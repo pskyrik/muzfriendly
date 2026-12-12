@@ -33,4 +33,4 @@ npm run content:publish -- <balíček>
 - [Obsahové modely](docs/CONTENT_SCHEMA.md) · [URL a struktura](docs/ROUTES.md)
 - [Designový systém](docs/DESIGN_SYSTEM.md) · [Komponenty](docs/COMPONENTS.md)
 - [Stav projektu](docs/PROJECT_STATUS.md) · [Rozhodnutí](docs/DECISIONS.md)
-- **[Přehled pro ChatGPT a tým: co je hotové a co dál](docs/PREHLED_PRO_CHATGPT.md)**
+- **[Podklad pro ChatGPT (stav webu, zásady, formát) – jeden dokument](docs/PRO_CHATGPT.md)**

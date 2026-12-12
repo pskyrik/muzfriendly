@@ -1,6 +1,6 @@
 # Stav implementace
 
-_Aktualizováno 2026-12-12. Souhrn pro ChatGPT a tým: [PREHLED_PRO_CHATGPT.md](PREHLED_PRO_CHATGPT.md)_
+_Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md)_
 
 ## Fáze 1 – produktová kostra ✅ (první verze)
 
@@ -24,7 +24,7 @@ _Aktualizováno 2026-12-12. Souhrn pro ChatGPT a tým: [PREHLED_PRO_CHATGPT.md](
 - [ ] Logo MUNI ARTS (SVG) z brandcloudu
 - [ ] Ověřit pravidla publicity VISK 2 (logo MK ČR?)
 - [ ] Kontakty, tým, partneři
-- [ ] Souhlasy respondentů se zveřejněním výpovědí
+- [ ] Souhlasy mužů se zveřejněním výpovědí
 
 ## Fáze 2 – interaktivní vrstva (nezačato)
 

@@ -1,5 +1,7 @@
 # Prompt pro ChatGPT: příprava obsahového balíčku
 
+> Aktuální, úplnou verzi (stav webu + zásady + formát v jednom) najdete v [PRO_CHATGPT.md](PRO_CHATGPT.md).
+
 Zkopíruj text níže do ChatGPT na začátek konverzace, ve které vzniká obsah. Na konec doplň, jaký balíček chceš (např. „Připrav balíček MF01: cíle, klíčové otázky, dilema, 5 teoretických karet, nástroje MF01.1–MF01.5, checklist, výzvu a prototypy MF01-P1 a MF01-P2“).
 
 ---
@@ -44,8 +46,8 @@ SLOŽKY A POVINNÁ POLE
 - challenges/<id>.md: title, updated, workshop, weeks, summary
 - prototypes/<id>.md: title, code, workshop, updated, validation: concept, thesis, need, users, principle,
   effort (nízká|střední|vysoká), assumptions[], experiment, risks[], tools[], insights[]; tělo = uživatelský scénář
-- insights/<id>.json: title, updated, claim: finding, summary, theme, sample{n, denominator, source, method},
-  quotes[{text, respondent}], workshops[], tools[], prototypes[]
+- insights/<id>.json (postřeh z rozhovorů): title, updated, claim: voices, summary, theme, sample{n, denominator, source, method},
+  quotes[{text, respondent}] (respondent = kód rozhovoru, např. R045), workshops[], tools[], prototypes[]
 - case-studies/<id>.md: title, updated, country, organisation, url, concepts[], references[]
 - books/<id>.json: title, updated, authors[], year, isbn, publisher,
   category (identita|otcovstvi|pratelstvi|emoce|vztahy|zmeny|prace|uceni|beletrie), note
@@ -56,13 +58,14 @@ SLOŽKY A POVINNÁ POLE
 - why/<id>.md: title, updated, order (1–10), claim, references[]
 
 TYP TVRZENÍ (pole claim)
-finding = výzkumné zjištění, concept = teoretický koncept, synthesis = autorská syntéza projektu,
+voices = postřeh z rozhovorů s muži, finding = zjištění z publikovaného výzkumu (jen s ověřeným zdrojem), concept = teoretický koncept, synthesis = autorská syntéza projektu,
 hypothesis = pracovní hypotéza, recommendation = praktické doporučení, example = ukázkový koncept.
 
 ZÁSADY OBSAHU (nepřekročitelné)
 - Nevymýšlej citace, autory, roky, DOI, ISBN ani URL. Pokud si údajem nejsi jistý, pole vynech
   a do "relevance" napiš „OVĚŘIT“.
-- Nevymýšlej výsledky výzkumu, čísla ani výpovědi respondentů. Výzkumné vhledy (insights)
+- Rozhovory s muži nejsou výzkum: piš „muži v rozhovorech“, ne „respondenti“ ani „zjištění“.
+- Nevymýšlej čísla ani výpovědi mužů. Postřehy z rozhovorů (insights)
   připravuj jen z dat, která ti dodám.
 - Nevydávej fiktivní příklady za skutečnou praxi. Ukázkové příklady označ claim: example.
 - Ukázkový prototyp není skutečný pilot (validation: concept).
