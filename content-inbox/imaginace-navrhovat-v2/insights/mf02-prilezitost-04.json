@@ -1,0 +1,23 @@
+{
+  "title": "Knihovna jako půjčovna",
+  "summary": "Designová otázka: Jak rozšířit její užitnou hodnotu?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "Knihovna jako půjčovna",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor 159 záznamů, nikoli počet zmínek tohoto tématu",
+    "source": "Hlasy mužů – projektové rozhovory",
+    "method": "Tematická reinterpretace podnětů z prvního workshopu; neformální rozhovory, nikoli nové systematické kódování."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf02"
+  ],
+  "tools": [
+    "mf02-1",
+    "mf02-2"
+  ],
+  "prototypes": []
+}

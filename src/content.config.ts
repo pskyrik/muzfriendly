@@ -350,6 +350,19 @@ const kits = defineCollection({
     /** Kapitola Designového deníku tohoto workshopu. */
     /** `from` = pole přebírá (editovatelnou) hodnotu z pole dřívější kapitoly, např. { workshop: 'mf01', field: 'p5' }. */
     journal: z.array(z.object({ id: z.string(), label: z.string(), prompt: z.string().default(''), from: z.object({ workshop: workshopId, field: z.string() }).optional() })).default([]),
+    /**
+     * Generátor designové imaginace „Co kdyby…?“: kategorie karet (obvykle 4 × 6 možností),
+     * ruční výběr, losování celé kombinace i jedné karty, vlastní nápad, zápis do deníku.
+     */
+    ideaGenerator: z
+      .object({
+        title: z.string().default('Co kdyby…?'),
+        intro: z.string().default(''),
+        categories: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), label: z.string(), options: z.array(z.string()).min(2) })).min(2),
+        journalField: z.string().optional(),
+        note: z.string().default(''),
+      })
+      .optional(),
     /** Interaktivní pracovní plátna nástrojů. */
     canvases: z
       .array(
@@ -380,6 +393,8 @@ const kits = defineCollection({
           /* service-explorer: uživatel volí variantu modelové služby a prozkoumává důsledky designových rozhodnutí */
           choiceLabel: z.string().default(''),
           flowLabel: z.string().default(''),
+          programLabel: z.string().default(''),
+          scaleLabel: z.string().default(''),
           options: z
             .array(
               z.object({
@@ -387,6 +402,10 @@ const kits = defineCollection({
                 label: z.string(),
                 summary: z.string().default(''),
                 flow: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+                /** Časová osa programu (minuty a název bloku), např. 90minutové setkání. */
+                program: z.array(z.object({ minutes: z.number().int().positive(), title: z.string() })).default([]),
+                /** Relativní rozsah varianty 1–3 pro schéma prostoru a organizační náročnosti. */
+                scale: z.number().int().min(1).max(3).optional(),
                 perspectives: z.array(z.object({ label: z.string(), text: z.string() })).default([]),
                 sections: z.array(z.object({ title: z.string(), text: z.string().default(''), items: z.array(z.string()).default([]) })).default([]),
               }),

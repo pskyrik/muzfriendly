@@ -1,6 +1,6 @@
 # MužFriendly knihovny: podklad pro ChatGPT
 
-_Stav k 2026-12-12: první workshop (Porozumět) je zveřejněný, zapracována rozhodnutí týmu po jeho integraci._
+_Stav k 2026-12-12: Porozumět je zveřejněný; Navrhovat (balíček v2) je integrovaný ve stavu review a čeká na schválení týmu. Dokument obsahuje schéma demonstrátorů, generátoru „Co kdyby…?“ a navazování Designového deníku pro přípravu Oslovovat a Ověřovat._
 
 Připravuješ odborný obsah pro web „MužFriendly knihovny“. Web staví a spravuje Claude (Claude Code), obsah dodáváš ty, o obsahu a postupu rozhoduje tým projektu. Tento dokument popisuje, co na webu je, jakou terminologii používat, jaké zásady platí a v jakém formátu obsah předávat. Co máš připravit, ti zadám zvlášť.
 
@@ -59,8 +59,8 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 | 01 | Proč MužFriendly? | /proc/ | struktura, bez obsahu |
 | 02 | Porozumět maskulinitám | /porozumet/ | struktura pro studie, glosář a bibliografii |
 | 03 | Hlasy mužů | /hlasy-muzu/ | hotovo: průzkumník 159 rozhovorů |
-| 04 | Imaginace | /imaginace/ | workshop Porozumět zveřejněný, ostatní tři jako struktura |
-| 05 | Nástrojovna | /nastrojovna/ | 20 nástrojů (5 s obsahem), 8 možných budoucností (2 s obsahem), Designový deník |
+| 04 | Imaginace | /imaginace/ | Porozumět zveřejněný; Navrhovat integrovaný ve stavu review (vidí jej jen vývojový náhled); Oslovovat a Ověřovat jako struktura |
+| 05 | Nástrojovna | /nastrojovna/ | 20 nástrojů (10 s obsahem), 8 možných budoucností (4 s obsahem), Designový deník |
 | 06 | Inspirace a čítárna | /inspirace/ | struktura |
 | 07 | O projektu | /projekt/ | struktura |
 
@@ -151,6 +151,8 @@ imaginace-navrhovat-v1/
 - `"updated": "RRRR-MM-DD"`. Nový obsah vždy `"status": "review"`, nikdy `"published"`.
 - Vazby jen přes ID (`workshops: [mf02]`, `references: [connell-1995]`). Používej jen ID, která existují nebo která vytváříš v témže balíčku.
 - Existující zástupné soubory nástrojů a možných budoucností balíček záměrně přepíše. Zachovej v nich `title` a `urlSlug` z tabulky níže.
+- Všechna data patří do importní složky, včetně demonstrátorů a generátorů v `kits/<id>.json`. Nové typy, které schéma ještě nezná, popiš v poznámce pro Claude; data k nim dej do kitu pod navrženým klíčem a Claude rozšíří schéma.
+- Workshop Navrhovat ukázal dvě chyby, kterým se vyhni: v balíčku chyběl povinný `urlSlug` a předvyplnění deníku bylo mimo kit (`journalPrefill`). Použij rovnou `journal[].from`.
 
 ### Existující ID a pracovní názvy
 
@@ -271,13 +273,17 @@ Jeden soubor na workshop. Všechny části jsou nepovinné; co chybí, web nahra
       "intro": "Úvod demonstrátoru: co si uživatel může vyzkoušet.",
       "choiceLabel": "Rozsah služby",
       "flowLabel": "Modelové fungování služby",
-      "journalField": "n2",
+      "programLabel": "Modelový program (90 minut)",
+      "scaleLabel": "Schéma rozsahu a organizační náročnosti (ilustrace)",
+      "journalField": "p5",
       "options": [
         {
           "id": "dilna-bez-dilny",
           "label": "Dílna bez dílny",
           "summary": "Jedna věta, co tato varianta znamená.",
+          "scale": 1,
           "flow": [ { "title": "Krok", "text": "Co se v kroku děje." } ],
+          "program": [ { "minutes": 10, "title": "Příchod a volné objevování" } ],
           "perspectives": [
             { "label": "Uživatel", "text": "Co varianta znamená pro uživatele." },
             { "label": "Knihovna", "text": "Co znamená pro knihovnu." },
@@ -292,7 +298,19 @@ Jeden soubor na workshop. Všechny části jsou nepovinné; co chybí, web nahra
       ],
       "note": "Modelová ukázka k ověření, ne existující služba."
     }
-  ]
+  ],
+  "ideaGenerator": {
+    "title": "Co kdyby…?",
+    "intro": "Krátký úvod ke hře.",
+    "categories": [
+      { "id": "situace", "label": "Životní situace", "options": [ "Rodičovství", "…" ] },
+      { "id": "hodnota", "label": "Hodnota", "options": [ "…" ] },
+      { "id": "format", "label": "Formát", "options": [ "…" ] },
+      { "id": "zdroje", "label": "Zdroje", "options": [ "…" ] }
+    ],
+    "journalField": "p2",
+    "note": "Generátor neurčuje skutečné potřeby mužů; je to kreativní rozcvička a zdroj designových hypotéz."
+  }
 }
 ```
 
@@ -302,15 +320,25 @@ Jeden soubor na workshop. Všechny části jsou nepovinné; co chybí, web nahra
     - **Navrhovat** začíná převzetím designové výzvy z kapitoly Porozumět (`mf01` / `p5` „Jakou designovou výzvu budeme dále řešit?“).
     - **Oslovovat** přebírá z kapitoly Navrhovat návrh služby a její hodnotovou nabídku.
     - **Ověřovat** přebírá návrh služby (Navrhovat), kritické předpoklady (Navrhovat) a komunikační koncept (Oslovovat).
-  - Kapitola Navrhovat proto musí obsahovat samostatná pole pro návrh služby, hodnotovou nabídku a kritické předpoklady (aby na ně šlo odkázat) a kapitola Oslovovat pole pro komunikační koncept. ID polí zvol krátká a stabilní (`n1`, `n2` … u Navrhovat, `o1` … u Oslovovat, `v1` … u Ověřovat).
+  - ID polí stačí, aby byla jedinečná v rámci kapitoly (vazba je vždy dvojice workshop + pole). Musí být krátká a po zveřejnění stabilní, protože podle nich se ukládají zápisy uživatelů.
+  - Kapitola Navrhovat (`mf02`, integrovaná) má pole `p1`–`p7`: p1 Jakou designovou výzvu přebíráme z kapitoly Porozumět? (`from` mf01/p5) · p2 Jakou službu navrhujeme? · p3 Jakou hodnotu má vytvářet? · p4 Jak jsme zapojili potenciální uživatele? · p5 Jak služba funguje a co potřebujeme? · p6 Jaké máme kritické předpoklady? · p7 Jak návrh ověříme a co jsme se už dozvěděli?
+  - Pro **Oslovovat** tedy: `from` mf02/p2 (návrh služby) a mf02/p3 (hodnota). Kapitola musí mít samostatné pole pro komunikační koncept. Pro **Ověřovat**: mf02/p2, mf02/p6 (kritické předpoklady) a pole komunikačního konceptu z Oslovovat.
+  - Převzetí funguje takto: prázdné pole se předvyplní textem zdroje a zobrazí poznámku, odkud text pochází. Text lze libovolně upravit. Když se zdroj později změní, deník to ohlásí a nabídne „Převzít novou verzi“ (s potvrzením) nebo „Ponechat můj text“; nic nepřepíše sám.
   - Kapitola Porozumět má pole `p1`–`p6`: p1 Koho chceme lépe poznat? · p2 Co jsme skutečně zjistili a z jakých zdrojů? · p3 Jaké potřeby a bariéry jsme identifikovali? · p4 Co nás překvapilo nebo změnilo naše předpoklady? · p5 Jakou designovou výzvu budeme dále řešit? · p6 Co potřebujeme ještě ověřit?
 - `canvases`: interaktivní plátno ke každému nástroji. Buď `fields` (pole plátna), nebo `intro` + `questions` (scénář rozhovoru; ke každé otázce se zobrazí pole na poznámky).
 - `demos`: **úplná** data demonstrátoru každé možné budoucnosti (včetně všech textů nabídek a variant). Web umí tři typy:
   - `listening`: cyklus služby po krocích + modelová databáze záznamů + otázky k reflexi;
   - `life-situations`: rozcestník podle situací, každá s nabídkami typu `info` (informace), `learning` (vzdělávání), `community` (setkávání), a srovnání s klasickým menu knihovny;
-  - `service-explorer` (znovupoužitelný, od workshopu Navrhovat): uživatel mění parametry modelové služby (`options`, 2–4 varianty) a prozkoumává důsledky designových rozhodnutí. Každá varianta: `summary`, `flow` (fungování nebo průběh setkání, název bloku v `flowLabel`), `perspectives` (pohledy aktérů), `sections` (libovolné bloky s `text` nebo `items`: zdroje, rizika, spolutvorba, validační experiment, další kroky …). `journalField` = pole kapitoly deníku téhož workshopu, kam lze inspiraci vložit; inspiraci lze i zkopírovat.
-    - Dílna dobrých věcí: `choiceLabel` „Rozsah služby“, varianty dílna bez dílny / komunitní opravárna / otevřená komunitní dílna; perspektivy uživatele, knihovny a validačního experimentu; bloky modelové fungování, potřebné zdroje, rizika, další kroky.
-    - Soboty s tátou: `choiceLabel` „Typ programu“, varianty čtenářské dobrodružství / společné tvoření / badatelská expedice; `flowLabel` „Modelový průběh setkání“; perspektivy pečujícího muže, dítěte a knihovny; bloky potřebné zdroje, možnosti spolutvorby, první validační experiment.
+  - `service-explorer` (znovupoužitelný, od workshopu Navrhovat): uživatel mění parametry modelové služby (`options`, 2–4 varianty, volba v `choiceLabel`) a prozkoumává důsledky designových rozhodnutí. Každá varianta může mít (všechno nepovinné):
+    - `summary`: jedna věta o variantě;
+    - `scale` (1–3): relativní rozsah; web nakreslí schematický půdorys se společnými stoly a ukazatel organizační náročnosti (popisek `scaleLabel`);
+    - `program`: časová osa programu `[{ minutes, title }]`, interaktivní (popisek `programLabel`, součet minut se zobrazí);
+    - `flow`: kroky fungování `[{ title, text }]` (popisek `flowLabel`);
+    - `perspectives`: pohledy aktérů `[{ label, text }]`, zobrazí se jako přepínací záložky;
+    - `sections`: libovolné bloky `[{ title, text, items }]` (způsob fungování, zdroje, rizika, ověřovací experiment …).
+    `journalField` = pole kapitoly deníku téhož workshopu, kam lze inspiraci vložit; inspiraci lze i zkopírovat. Web vždy označí obsah „Modelový koncept k ověření“.
+    - Integrované příklady: Dílna dobrých věcí (`scale` 1–3, perspektivy uživatele a knihovny, bloky způsob fungování / zdroje / rizika a organizační nároky / první ověřovací experiment) a Soboty s tátou (`program` 90 min, perspektivy pečujícího muže, dítěte a knihovny, bloky zdroje / rizika / návrh ověření).
+- `ideaGenerator` (nepovinné): hravý generátor designové imaginace „Co kdyby…?“. 2–6 kategorií po 2+ kartách (Navrhovat: 4 × 6). Uživatel vybírá karty ručně, losuje celou kombinaci nebo vymění jednu kartu, zapíše vlastní nápad, zkopíruje ho nebo uloží do pole `journalField` své kapitoly. Generátor je kreativní rozcvička a zdroj hypotéz, ne nástroj pro určování potřeb; to musí říkat `note`. Na stránce workshopu se zobrazí v oddílu Nástroje (kotva `#co-kdyby`).
   Pokud možná budoucnost potřebuje další typ, popiš ho slovy v poznámce pro Claude a Claude doplní novou komponentu.
 - Interní ID v kitu (`mf02-s01`) se na webu nezobrazují.
 

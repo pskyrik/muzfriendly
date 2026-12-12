@@ -80,7 +80,8 @@ Sdílené třídy v `global.css`: `.ia` (blok s horní linkou), `.ia-label` (dro
 | `DiscussionCards` | balíček diskusních otázek (další / předchozí / náhodná) | – |
 | `Canvas` | plátno nástroje, autosave | `canvas-<tool>` |
 | `Journal` | Designový deník: více deníků, kapitoly, přebírání mezi kapitolami s upozorněním na změnu, export/import JSON, .md, tisk | `journals` |
-| `ServiceExplorerDemo` | demonstrátor `service-explorer`: volba varianty služby, průběh, perspektivy, bloky; kopírování a vložení do deníku | – |
+| `ServiceExplorerDemo` | demonstrátor `service-explorer`: volba varianty (radio), schematický půdorys se stoly a ukazatel organizační náročnosti (`scale`), interaktivní časová osa programu (tlačítka s `aria-pressed`, výstup `aria-live`), perspektivy jako záložky WAI-ARIA (šipky, Home/End), bloky; kopírování a vložení do deníku. Při tisku se zobrazí všechny perspektivy. | – |
+| `IdeaGenerator` | „Co kdyby…?“: karty kategorií (select s popiskem), losování kombinace, výměna jedné karty, vlastní nápad, kopírování a uložení do deníku | `mf-idea-<workshop>` |
 | `WorkshopMotif` | geometrický motiv workshopu (SVG) | – |
 | `HmwGenerator` | „Jak bychom mohli…?“, upozorní na řešení v otázce a na obecné „muži“; zápis do deníku | `hmw` |
 | `ListeningDemo` | demonstrátor „Knihovna naslouchá“: cyklus + modelová databáze | `demo-listening` |

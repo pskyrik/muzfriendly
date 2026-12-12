@@ -1,9 +1,9 @@
 {
   "title": "Design služeb pro muže 35+",
-  "summary": "",
-  "tags": [],
-  "status": "placeholder",
+  "summary": "Jakou hodnotu může knihovna vytvářet v každodenním životě mužů? Workshop propojuje design služeb, komunitní knihovnictví, zdravé maskulinity a praktické prototypování. Výsledkem je koncept služby a plán nejmenšího experimentu.",
+  "status": "review",
   "updated": "2026-12-12",
+  "tags": [],
   "code": "MF02",
   "number": "02",
   "verb": "Navrhovat",
@@ -11,15 +11,46 @@
   "accent": "#0000DC",
   "outcome": "Prototyp služby a plán jeho ověření.",
   "topics": [
-    "Knihovna jako sociální infrastruktura",
+    "Sociální infrastruktura",
     "Genderově senzitivní design",
-    "5C Framework",
-    "Zahraniční inspirace",
-    "Participativní design",
-    "Prototypování a validace"
+    "Pět perspektiv návrhu",
+    "Spolutvorba",
+    "Designová imaginace",
+    "Prototypování"
   ],
-  "goals": [],
-  "keyQuestions": [],
+  "goals": [
+    "Vytvářet alternativní možnosti.",
+    "Navrhovat bez stereotypizace.",
+    "Zapojovat lidi do rozhodování.",
+    "Popsat hodnotu a fungování služby.",
+    "Zhmotnit návrh do prototypu.",
+    "Naplánovat ověření kritického předpokladu."
+  ],
+  "keyQuestions": [
+    "Co může být knihovna mimo tradiční role?",
+    "Jakou hodnotu umožníme?",
+    "Jak navrhovat bez stereotypů?",
+    "Jak mohou lidé přispívat?",
+    "Jak rychle a bezpečně ověřit předpoklad?"
+  ],
+  "dilemma": "mf02-dilema",
+  "theoryCards": [
+    "socialni-infrastruktura",
+    "genderovy-design",
+    "pet-perspektiv",
+    "spolutvorba",
+    "prenos-principu",
+    "prototypovani"
+  ],
+  "insights": [
+    "mf02-prilezitost-01",
+    "mf02-prilezitost-02",
+    "mf02-prilezitost-03",
+    "mf02-prilezitost-04",
+    "mf02-prilezitost-05",
+    "mf02-prilezitost-06"
+  ],
+  "glossary": [],
   "tools": [
     "mf02-1",
     "mf02-2",
@@ -31,10 +62,171 @@
     "mf02-p1",
     "mf02-p2"
   ],
+  "checklist": "mf02-checklist",
+  "challenge": "mf02-challenge",
+  "downloads": [
+    "mf02-designovy-denik-docx",
+    "mf02-designovy-denik-pdf",
+    "mf02-karty-docx",
+    "mf02-karty-pdf",
+    "mf02-metodika-docx",
+    "mf02-metodika-pdf",
+    "mf02-mozne-budoucnosti-docx",
+    "mf02-mozne-budoucnosti-pdf",
+    "mf02-navrhovat-pdf",
+    "mf02-navrhovat-pptx",
+    "mf02-pracovni-listy-a3-docx",
+    "mf02-pracovni-listy-a3-pdf",
+    "mf02-zrcadlo-docx",
+    "mf02-zrcadlo-pdf"
+  ],
+  "references": [
+    "foettinger-2022",
+    "aabo-2010",
+    "galdas-2023",
+    "elliott-2016",
+    "granovetter-1973",
+    "klinenberg-2018",
+    "ideo-libraries"
+  ],
   "paths": {
-    "full": [],
-    "self": [],
-    "team": []
+    "full": [
+      {
+        "label": "Co kdyby knihovna byla…",
+        "minutes": 15,
+        "ref": "#uvod",
+        "note": "Rozdejte metafory, 3 min individuálně, 7 min ve skupině, 5 min sdílení. Výstup: alternativní role knihovny."
+      },
+      {
+        "label": "Sociální infrastruktura a hodnota",
+        "minutes": 25,
+        "ref": "#perspektivy",
+        "note": "Slidy 5–9. Vysvětlete slabé vazby a různé role knihovny; neprezentujte zdravotní účinky jako jistotu."
+      },
+      {
+        "label": "Genderový design a 5C",
+        "minutes": 20,
+        "ref": "#perspektivy",
+        "note": "Slidy 10–16. Rozlište senzitivitu a transformaci, diskutujte etické dilema. 5C je adaptace."
+      },
+      {
+        "label": "Anatomie inspirativní služby",
+        "minutes": 30,
+        "ref": "#hlasy",
+        "note": "Slidy 17–22. Skupiny analyzují jednu kartu, 15 min práce, 10 min sdílení, 5 min volba podnětu. Hlasy mužů jsou neformální rozhovory."
+      },
+      {
+        "label": "Přestávka",
+        "minutes": 15,
+        "ref": "#facilitace",
+        "note": "Připravte papíry a pracovní listy."
+      },
+      {
+        "label": "Dvanáct nápadů",
+        "minutes": 25,
+        "ref": "#nastroje",
+        "note": "Slidy 23–25. 12 min generování, 8 min třídění, 5 min výběr. Použijte karty příležitostí."
+      },
+      {
+        "label": "Návrh služby",
+        "minutes": 30,
+        "ref": "/nastrojovna/mf02-2/",
+        "note": "Slidy 26–27. 20 min plátno, 10 min pět perspektiv. Uveďte oporu a neověřené předpoklady."
+      },
+      {
+        "label": "Zhmotnění nápadu",
+        "minutes": 20,
+        "ref": "/nastrojovna/mf02-4/",
+        "note": "Slidy 28–30. 10 min storyboard, 10 min papírový prototyp či hraný scénář. Zpětná vazba kolegů není test s uživateli."
+      },
+      {
+        "label": "Jak to ověříme?",
+        "minutes": 10,
+        "ref": "/nastrojovna/mf02-5/",
+        "note": "Slide 31. Karta experimentu: kritický předpoklad, pozorování, rozhodnutí, osoba, termín."
+      },
+      {
+        "label": "Galerie a reflexe",
+        "minutes": 20,
+        "ref": "#denik",
+        "note": "Slide 32. 8 min galerie, 5 min Zrcadlo, 7 min deník a dohoda na terénním experimentu."
+      }
+    ],
+    "self": [
+      {
+        "label": "Úvod a výzva",
+        "minutes": 5,
+        "ref": "#uvod",
+        "note": "Převezměte nebo formulujte jednu designovou výzvu."
+      },
+      {
+        "label": "Perspektivy",
+        "minutes": 15,
+        "ref": "#perspektivy",
+        "note": "Přečtěte si perspektivy sociální infrastruktury, 5C a spolutvorby."
+      },
+      {
+        "label": "Možné budoucnosti",
+        "minutes": 10,
+        "ref": "#budoucnosti",
+        "note": "Porovnejte dvě modelové služby a přenositelné principy."
+      },
+      {
+        "label": "Generování alternativ",
+        "minutes": 10,
+        "ref": "/nastrojovna/mf02-1/",
+        "note": "Vytvořte alespoň tři odlišné alternativy."
+      },
+      {
+        "label": "Plátno návrhu služby",
+        "minutes": 15,
+        "ref": "/nastrojovna/mf02-2/",
+        "note": "Rozpracujte jednu alternativu v plátně."
+      },
+      {
+        "label": "Další krok",
+        "minutes": 5,
+        "ref": "#experiment",
+        "note": "Zapište kritický předpoklad a další krok do deníku."
+      }
+    ],
+    "team": [
+      {
+        "label": "Výzva",
+        "minutes": 5,
+        "ref": "#uvod",
+        "note": "Dohodněte se na jedné výzvě."
+      },
+      {
+        "label": "Inspirace",
+        "minutes": 5,
+        "ref": "#budoucnosti",
+        "note": "Vyberte inspirativní princip z modelových služeb."
+      },
+      {
+        "label": "Alternativy",
+        "minutes": 10,
+        "ref": "/nastrojovna/mf02-1/",
+        "note": "Vymyslete alespoň tři různé možnosti."
+      },
+      {
+        "label": "Volba konceptu",
+        "minutes": 5,
+        "ref": "/nastrojovna/mf02-2/",
+        "note": "Vyberte koncept podle relevance a proveditelnosti."
+      },
+      {
+        "label": "Dohoda na experimentu",
+        "minutes": 5,
+        "ref": "#experiment",
+        "note": "Dohodněte první ověření, odpovědnou osobu a termín."
+      }
+    ]
   },
-  "next": "mf03"
+  "next": "mf03",
+  "pathOutputs": {
+    "full": "Prototyp služby, rozpracovaný Designový deník a plán ověření kritického předpokladu.",
+    "self": "Rozpracovaný návrh služby, kritický předpoklad a jeden další krok.",
+    "team": "Jeden vybraný koncept a dohoda na prvním experimentu, odpovědnosti a termínu."
+  }
 }

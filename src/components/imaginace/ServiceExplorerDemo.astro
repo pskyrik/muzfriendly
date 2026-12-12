@@ -1,15 +1,21 @@
 ---
 /**
  * Demonstrátor typu `service-explorer`: uživatel volí variantu modelové služby (rozsah, typ programu …)
- * a prozkoumává důsledky designových rozhodnutí – fungování nebo průběh, pohledy jednotlivých aktérů,
- * zdroje, rizika, spolutvorbu, validační experiment. Inspiraci lze zkopírovat nebo vložit
- * do Designového deníku. Znovupoužitelný pro libovolnou možnou budoucnost.
+ * a prozkoumává důsledky designových rozhodnutí. Volitelné části varianty:
+ * - `scale` (1–3): schéma prostoru se společnými stoly a relativní organizační náročnost,
+ * - `program`: interaktivní časová osa programu (minuty),
+ * - `flow`: kroky fungování,
+ * - `perspectives`: přepínání perspektiv aktérů,
+ * - `sections`: bloky (zdroje, rizika, experiment …).
+ * Inspiraci lze zkopírovat nebo vložit do Designového deníku. Znovupoužitelný pro libovolnou možnou budoucnost.
  */
 interface Option {
   id: string;
   label: string;
   summary: string;
   flow: { title: string; text: string }[];
+  program: { minutes: number; title: string }[];
+  scale?: number;
   perspectives: { label: string; text: string }[];
   sections: { title: string; text: string; items: string[] }[];
 }
@@ -18,25 +24,40 @@ interface Props {
   intro: string;
   choiceLabel: string;
   flowLabel: string;
+  programLabel: string;
+  scaleLabel: string;
   options: Option[];
   note: string;
   workshop?: string;
   journalField?: string;
   journalHref?: string;
 }
-const { title, intro, choiceLabel, flowLabel, options, note, workshop, journalField, journalHref } = Astro.props;
+const { title, intro, choiceLabel, flowLabel, programLabel, scaleLabel, options, note, workshop, journalField, journalHref } = Astro.props;
 const uid = `sx${Math.random().toString(36).slice(2, 7)}`;
+const scaleText = ['', 'nižší', 'střední', 'vyšší'];
+const ranges = (p: Option['program']) => {
+  let t = 0;
+  return p.map((b) => { const from = t; t += b.minutes; return { ...b, from, to: t }; });
+};
+const total = (p: Option['program']) => p.reduce((a, b) => a + b.minutes, 0);
 const md = (o: Option) =>
   [
     `## ${title}: ${o.label}`,
     o.summary,
+    o.program.length ? `### ${programLabel || 'Program'}\n` + ranges(o.program).map((b) => `- ${b.from}.–${b.to}. min: ${b.title}`).join('\n') : '',
     o.flow.length ? `### ${flowLabel || 'Modelové fungování služby'}\n` + o.flow.map((f, i) => `${i + 1}. **${f.title}** – ${f.text}`).join('\n') : '',
     o.perspectives.length ? '### Perspektivy\n' + o.perspectives.map((p) => `- **${p.label}:** ${p.text}`).join('\n') : '',
     ...o.sections.map((s) => `### ${s.title}\n` + [s.text, ...s.items.map((i) => `- ${i}`)].filter(Boolean).join('\n')),
-    '_Modelová ukázka z webu MužFriendly knihovny – upravte podle své knihovny._',
+    '_Modelová ukázka k ověření z webu MužFriendly knihovny – upravte podle své knihovny._',
   ]
     .filter(Boolean)
     .join('\n\n');
+// Rozmístění stolů ve schématu podle rozsahu (1 = jeden stůl v běžném prostoru, 3 = stálá dílna).
+const tables: Record<number, [number, number][]> = {
+  1: [[120, 60]],
+  2: [[60, 45], [120, 45], [180, 45], [90, 85], [150, 85]],
+  3: [[40, 35], [90, 35], [140, 35], [190, 35], [40, 85], [90, 85], [140, 85], [190, 85]],
+};
 ---
 <div class="ia sx" data-sx data-ws={journalField ? workshop : undefined} data-field={journalField}>
   {intro && <p>{intro}</p>}
@@ -54,9 +75,47 @@ const md = (o: Option) =>
 
   {options.map((o, i) => (
     <section class="sx__panel" data-panel={o.id} hidden={i !== 0} aria-label={o.label}>
-      <p class="badge badge--example sx__badge">Modelová ukázka</p>
+      <p class="badge badge--example sx__badge">Modelový koncept k ověření</p>
       <h3 class="h3 sx__title">{o.label}</h3>
       {o.summary && <p class="sx__summary">{o.summary}</p>}
+
+      {o.scale && (
+        <figure class="sx__scale">
+          <svg viewBox="0 0 240 120" role="img" aria-label={`Schéma: ${tables[o.scale].length === 1 ? 'jeden společný stůl v běžném prostoru knihovny' : `${tables[o.scale].length} společných stolů`}${o.scale === 3 ? ' ve vyhrazeném prostoru' : ''}`}>
+            <rect x="4" y="4" width="232" height="112" fill="#fff" stroke="#000" stroke-width="2" />
+            {o.scale === 3 && <rect x="8" y="8" width="224" height="104" fill="#DBF3FF" />}
+            {o.scale < 3 && <><line x1="20" y1="16" x2="20" y2="104" stroke="#000" stroke-width="2" stroke-dasharray="4 4" /><line x1="220" y1="16" x2="220" y2="104" stroke="#000" stroke-width="2" stroke-dasharray="4 4" /></>}
+            <rect x="100" y="112" width="40" height="8" fill="#fff" />
+            {tables[o.scale].map(([x, y]) => <rect x={x - 18} y={y - 12} width="36" height="24" fill="#4BC8FF" stroke="#0000DC" stroke-width="2" />)}
+          </svg>
+          <figcaption>
+            <span class="ia-label">{scaleLabel || 'Rozsah služby (ilustrace)'}</span>
+            <span class="sx__meter" aria-label={`Organizační náročnost: ${scaleText[o.scale]}`}>
+              {[1, 2, 3].map((n) => <span class:list={['sx__meter-step', { on: n <= o.scale! }]} aria-hidden="true"></span>)}
+              <span class="meta">Organizační náročnost: {scaleText[o.scale]} (relativně mezi variantami)</span>
+            </span>
+          </figcaption>
+        </figure>
+      )}
+
+      {o.program.length > 0 && (
+        <div class="sx__block" data-timeline>
+          <h4 class="ia-label">{programLabel || 'Program'} <span class="meta">· celkem {total(o.program)} min</span></h4>
+          <div class="sx__tl no-print" role="group" aria-label="Časová osa programu">
+            {ranges(o.program).map((b, j) => (
+              <button type="button" class="sx__tl-seg" style={`flex-grow:${b.minutes}`} aria-pressed={j === 0 ? 'true' : 'false'} data-seg={j} aria-label={`${b.from}.–${b.to}. minuta: ${b.title}`}>
+                <span>{b.minutes}′</span>
+              </button>
+            ))}
+          </div>
+          <p class="sx__tl-now" aria-live="polite" data-seg-out>
+            <span class="label">{ranges(o.program)[0].from}.–{ranges(o.program)[0].to}. min</span> {o.program[0].title}
+          </p>
+          <ol class="sx__tl-list">
+            {ranges(o.program).map((b, j) => <li data-seg-item={j}><span class="label">{b.from}.–{b.to}. min</span> <span data-seg-title>{b.title}</span></li>)}
+          </ol>
+        </div>
+      )}
 
       {o.flow.length > 0 && (
         <div class="sx__block">
@@ -68,11 +127,19 @@ const md = (o: Option) =>
       )}
 
       {o.perspectives.length > 0 && (
-        <div class="sx__block">
-          <h4 class="ia-label">Perspektivy</h4>
-          <ul class="sx__persp">
-            {o.perspectives.map((p) => <li><span class="label">{p.label}</span><p>{p.text}</p></li>)}
-          </ul>
+        <div class="sx__block" data-persp>
+          <h4 class="ia-label" id={`${uid}-${o.id}-p`}>Perspektivy</h4>
+          <div class="sx__ptabs no-print" role="tablist" aria-labelledby={`${uid}-${o.id}-p`}>
+            {o.perspectives.map((p, j) => (
+              <button type="button" role="tab" id={`${uid}-${o.id}-t${j}`} aria-controls={`${uid}-${o.id}-pp${j}`} aria-selected={j === 0 ? 'true' : 'false'} tabindex={j === 0 ? 0 : -1} class="sx__ptab">{p.label}</button>
+            ))}
+          </div>
+          {o.perspectives.map((p, j) => (
+            <div class="sx__ppanel" role="tabpanel" id={`${uid}-${o.id}-pp${j}`} aria-labelledby={`${uid}-${o.id}-t${j}`} hidden={j !== 0}>
+              <p class="label print-label">{p.label}</p>
+              <p>„{p.text}“</p>
+            </div>
+          ))}
         </div>
       )}
 
@@ -113,6 +180,54 @@ const md = (o: Option) =>
     root.querySelectorAll<HTMLInputElement>('[data-opt]').forEach((r) =>
       r.addEventListener('change', () => panels.forEach((p) => (p.hidden = p !== current()))),
     );
+
+    // časová osa programu
+    root.querySelectorAll<HTMLElement>('[data-timeline]').forEach((tl) => {
+      const segs = Array.from(tl.querySelectorAll<HTMLButtonElement>('[data-seg]'));
+      const out = tl.querySelector<HTMLElement>('[data-seg-out]')!;
+      const items = Array.from(tl.querySelectorAll<HTMLElement>('[data-seg-item]'));
+      segs.forEach((s, i) =>
+        s.addEventListener('click', () => {
+          segs.forEach((x) => x.setAttribute('aria-pressed', String(x === s)));
+          items.forEach((it, j) => it.classList.toggle('is-on', j === i));
+          out.innerHTML = '';
+          const lab = document.createElement('span');
+          lab.className = 'label';
+          lab.textContent = items[i].querySelector('.label')!.textContent ?? '';
+          out.append(lab, ' ', items[i].querySelector('[data-seg-title]')!.textContent ?? '');
+        }),
+      );
+      items[0]?.classList.add('is-on');
+    });
+
+    // přepínání perspektiv (WAI-ARIA tabs)
+    root.querySelectorAll<HTMLElement>('[data-persp]').forEach((box) => {
+      const tabs = Array.from(box.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+      const select = (t: HTMLButtonElement) => {
+        tabs.forEach((x) => {
+          const on = x === t;
+          x.setAttribute('aria-selected', String(on));
+          x.tabIndex = on ? 0 : -1;
+          box.querySelector<HTMLElement>('#' + x.getAttribute('aria-controls'))!.hidden = !on;
+        });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t));
+        t.addEventListener('keydown', (e) => {
+          const k = e.key;
+          let n = -1;
+          if (k === 'ArrowRight') n = (i + 1) % tabs.length;
+          else if (k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+          else if (k === 'Home') n = 0;
+          else if (k === 'End') n = tabs.length - 1;
+          if (n < 0) return;
+          e.preventDefault();
+          select(tabs[n]);
+          tabs[n].focus();
+        });
+      });
+    });
+
     root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text()));
     root.querySelector<HTMLButtonElement>('[data-to-journal]')?.addEventListener('click', () => {
       const store = loadStore();
@@ -125,19 +240,49 @@ const md = (o: Option) =>
 <style>
   .sx__choice { border: 0; padding: 0; margin: 0 0 1.5rem; }
   .sx__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-  .sx__panel { border-top: 3px solid var(--muni-blue); padding-top: 1.25rem; display: grid; gap: 1.25rem; }
+  .sx__panel { border-top: 3px solid var(--muni-blue); padding-top: 1.25rem; display: grid; gap: 1.5rem; }
   .sx__badge { justify-self: start; margin: 0; }
   .sx__title { margin: 0; }
   .sx__summary { font-size: var(--fs-l); max-width: 46rem; margin: 0; }
+  .sx__block h4 .meta { text-transform: none; letter-spacing: 0; }
+
+  .sx__scale { margin: 0; display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 1rem 1.5rem; align-items: center; }
+  .sx__scale svg { width: 100%; height: auto; }
+  .sx__scale figcaption { display: grid; gap: 0.6rem; }
+  .sx__meter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+  .sx__meter-step { width: 2.25rem; height: 0.75rem; border: 2px solid var(--muni-blue); background: var(--paper); }
+  .sx__meter-step.on { background: var(--muni-blue); }
+  .sx__meter .meta { margin-left: 0.5rem; }
+  @media (max-width: 40rem) { .sx__scale { grid-template-columns: 1fr; } }
+
+  .sx__tl { display: flex; gap: 3px; margin-top: 0.6rem; }
+  .sx__tl-seg { flex-basis: 0; min-width: 2.75rem; min-height: 44px; border: 2px solid var(--muni-blue); background: var(--arts-blue-soft); color: var(--ink); font: inherit; font-family: var(--font-label); font-size: var(--fs-xs); cursor: pointer; padding: 0; }
+  .sx__tl-seg[aria-pressed='true'] { background: var(--muni-blue); color: var(--paper); }
+  .sx__tl-seg:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .sx__tl-now { margin: 0.75rem 0 0; font-size: var(--fs-l); }
+  .sx__tl-list { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.25rem; font-size: var(--fs-s); }
+  .sx__tl-list li { padding: 0.25rem 0.5rem; border-left: 3px solid transparent; }
+  .sx__tl-list li.is-on { border-left-color: var(--muni-blue); background: var(--paper-2); }
+
   .sx__flow { list-style: none; counter-reset: sx; display: grid; gap: 0.5rem; padding: 0; margin: 0.5rem 0 0; }
   .sx__flow li { counter-increment: sx; display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line-soft); }
   .sx__flow li::before { content: counter(sx, decimal-leading-zero); grid-row: span 2; font-family: var(--font-label); color: var(--muni-blue); }
-  .sx__persp { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--gap); padding: 0; margin: 0.5rem 0 0; }
-  .sx__persp li { padding: 1rem; background: var(--arts-blue-soft); color: var(--ink); border-left: 4px solid var(--arts-blue); }
-  .sx__persp p { margin: 0.35rem 0 0; }
+
+  .sx__ptabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0; }
+  .sx__ptab { min-height: 44px; padding: 0 1rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: inherit; font-size: var(--fs-s); cursor: pointer; }
+  .sx__ptab[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+  .sx__ptab:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .sx__ppanel { margin-top: 0.75rem; padding: 1rem 1.25rem; background: var(--arts-blue-soft); color: var(--ink); border-left: 4px solid var(--arts-blue); max-width: 46rem; }
+  .sx__ppanel p { margin: 0; font-size: var(--fs-l); }
+  .print-label { display: none; }
+
   .sx__sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--gap); }
   .sx__sec { padding: 1rem; border: 1px solid var(--line); }
   .sx__sec p, .sx__sec ul { margin: 0.4rem 0 0; }
   .sx__sec ul { padding-left: 1.1rem; }
   .sx__note { margin-top: 1rem; max-width: 46rem; }
+  @media print {
+    .sx__ppanel[hidden] { display: block !important; }
+    .print-label { display: block; margin-bottom: 0.25rem !important; font-size: var(--fs-xs) !important; }
+  }
 </style>

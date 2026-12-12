@@ -1,0 +1,23 @@
+{
+  "title": "Praktické činnosti a učení",
+  "summary": "Designová otázka: Jak propojit zdroje, tvorbu a kompetence?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "Praktické činnosti a učení",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor 159 záznamů, nikoli počet zmínek tohoto tématu",
+    "source": "Hlasy mužů – projektové rozhovory",
+    "method": "Tematická reinterpretace podnětů z prvního workshopu; neformální rozhovory, nikoli nové systematické kódování."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf02"
+  ],
+  "tools": [
+    "mf02-1",
+    "mf02-2"
+  ],
+  "prototypes": []
+}

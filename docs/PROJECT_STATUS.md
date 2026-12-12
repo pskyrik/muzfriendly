@@ -26,7 +26,17 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [ ] Odborná kontrola relevance zdrojů (`relevanceApproved`) – i u 4 už zveřejněných
 - [ ] Ověřit metadata Connell 1995, Trávníček 2024, DCMS/Ipsos 2025, IDEO (katalog / vydavatel)
 - [ ] Obsahová kontrola modelových nabídek v demonstrátoru Knihovna v životních změnách
-- [ ] Balíček Navrhovat (`imaginace-navrhovat-v1`) od ChatGPT, pak Oslovovat a Ověřovat
+- [ ] Balíček Navrhovat: viz níže
+- [ ] Oslovovat a Ověřovat od ChatGPT
+
+## Imaginace: druhý workshop (Navrhovat) – integrován, čeká na schválení
+
+- [x] Balíček `imaginace-navrhovat-v2` (44 objektů, 14 dokumentů) zkontrolován a zařazen; doplněn chybějící `urlSlug` u 7 souborů; přepsáno 8 zástupných souborů
+- [x] `service-explorer.json` převeden do `kits/mf02.json` (Dílna dobrých věcí se schématem rozsahu, Soboty s tátou s časovou osou), generátor „Co kdyby…?“, deník: p1 přebírá výzvu z Porozumět (mf01/p5)
+- [x] Bibliografie: 5 článků ověřeno přes Crossref (Aabø 2010, Elliott 2016, Foettinger 2022, Galdas 2023, Granovetter 1973), doplněny DOI, úplní autoři a podtitul
+- [ ] Klinenberg 2018 (monografie, bez DOI): ověřit v knihovním katalogu nebo u vydavatele (automatický dotaz do katalogu LoC byl zablokován)
+- [ ] Odborná kontrola relevance všech 6 zdrojů (`relevanceApproved`)
+- [ ] Schválení obsahu týmem → `npm run content:publish -- imaginace-navrhovat-v2` (obsah i dokumenty společně)
 
 ## Čeká na vstupy od týmu
 

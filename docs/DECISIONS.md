@@ -38,6 +38,9 @@ Vzdělávací část se jmenuje **Imaginace** („Od představivosti ke změně.
 ## 2026-12-12 · Kolekce `kits` pro interaktivní prvky
 Karty, scénář facilitace, kapitola deníku, pole pláten a data demonstrátorů jednoho workshopu jsou v jednom souboru `content/kits/<workshop>.json`. Odborné objekty (nástroje, možné budoucnosti) tak zůstávají čitelné a interaktivní vrstva se dá doplnit nebo upravit odděleně. Komponenty jsou statické Astro skripty bez frameworku, data jen v localStorage, bez registrace.
 
+## 2026-12-12 · Integrace Navrhovat: data demonstrátorů do kitu
+Soubor `service-explorer.json` mimo importní balíček převeden do `kits/mf02.json` (`demos`, nový klíč `ideaGenerator`, `journal[0].from` místo `journalPrefill`). Varianty Dílny dobrých věcí dostaly čitelná ID a `scale` 1–3 podle původních s/m/l; schéma prostoru a ukazatel náročnosti jsou ilustrace relativního rozsahu, ne odborné tvrzení. Pole deníku Navrhovat zůstala `p1`–`p7` podle balíčku (vazba je vždy workshop + pole, kolize s Porozumět nehrozí). Generátor „Jak bychom mohli…?“ se na stránce Navrhovat nezobrazuje, výzva se přebírá z Porozumět a jeho místo zastupuje „Co kdyby…?“.
+
 ## 2026-12-12 · Workshop jako stránka vždy, obsah až po schválení
 Stránka workshopu existuje vždy (navigace, adresy). Dokud workshop není `published`, produkční web ukáže jen hlavičku a oznámení „Připravujeme“. Náhled celého obsahu je jen ve vývojovém režimu. Odkazy z veřejných stránek na nástroje ve stavu `review` se vykreslují podmíněně.
 

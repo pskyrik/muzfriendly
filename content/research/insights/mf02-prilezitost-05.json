@@ -1,0 +1,23 @@
+{
+  "title": "Osobní témata mimo knihovnu",
+  "summary": "Designová otázka: Jak nabídnout nepřímou podporu bez terapeutického rámce?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "Osobní témata mimo knihovnu",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor 159 záznamů, nikoli počet zmínek tohoto tématu",
+    "source": "Hlasy mužů – projektové rozhovory",
+    "method": "Tematická reinterpretace podnětů z prvního workshopu; neformální rozhovory, nikoli nové systematické kódování."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf02"
+  ],
+  "tools": [
+    "mf02-1",
+    "mf02-2"
+  ],
+  "prototypes": []
+}

@@ -113,7 +113,8 @@ Jeden soubor na workshop, název = ID workshopu (`mf02.json`). Všechny části 
 - `demos`: data demonstrátoru možné budoucnosti. `kind` vybírá komponentu:
   - `listening`: cyklus služby + modelová databáze podnětů (`steps`, `record`, `reflection`);
   - `life-situations`: rozcestník podle životních situací (`situations[].offers[]`, `type` = `info` | `learning` | `community`);
-  - `service-explorer`: volba varianty modelové služby a její důsledky (`choiceLabel`, `flowLabel`, `options[]` s `id`, `label`, `summary`, `flow[{title,text}]`, `perspectives[{label,text}]`, `sections[{title,text,items[]}]`; `journalField` = pole kapitoly deníku téhož workshopu, kam lze inspiraci vložit). Úplný příklad v PRO_CHATGPT.md.
+  - `service-explorer`: volba varianty modelové služby a její důsledky (`choiceLabel`, `flowLabel`, `programLabel`, `scaleLabel`, `options[]` s `id`, `label`, `summary`, `scale` 1–3 (schéma prostoru a organizační náročnosti), `program[{minutes,title}]` (interaktivní časová osa), `flow[{title,text}]`, `perspectives[{label,text}]` (přepínací záložky), `sections[{title,text,items[]}]`; `journalField` = pole kapitoly deníku téhož workshopu, kam lze inspiraci vložit). Úplný příklad v PRO_CHATGPT.md.
+- `ideaGenerator` (nepovinné): generátor designové imaginace „Co kdyby…?“: `title`, `intro`, `categories[{id,label,options[]}]` (2+ kategorií po 2+ kartách), `journalField`, `note`. Komponenta `IdeaGenerator`, kotva `#co-kdyby` v oddílu Nástroje.
   Nový typ demonstrátoru vyžaduje novou komponentu: popište ho slovy a Claude ho doplní.
 - `journal[].from`: `{ "workshop": "mf01", "field": "p5" }` – pole převezme (editovatelný) text z pole jiné kapitoly; viz Designový deník níže.
 - Interní ID v kitu (`mf02-s01`) se na webu nezobrazují.

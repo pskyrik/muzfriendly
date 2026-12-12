@@ -86,6 +86,8 @@ Pravidla:
 - Nový obsah přichází ve stavu `review` (případně `draft`). `published` nastavuje až člověk po kontrole.
 - Vzor všech typů je v [`content-inbox/_example/`](../content-inbox/_example/).
 
+Poučení z balíčku Navrhovat v2: data mimo importní složku (např. `service-explorer.json`) se ručně převádějí do kitu a zapisují do DECISIONS.md; chybějící povinná pole (`urlSlug`) Claude doplní podle schválené tabulky a zaznamená v přehledu změn.
+
 ## Stavy
 
 | Publikační stav | Význam | Veřejný web |

@@ -17,6 +17,7 @@ import Mirror from '../../components/imaginace/Mirror.astro';
 import SituationCards from '../../components/imaginace/SituationCards.astro';
 import DiscussionCards from '../../components/imaginace/DiscussionCards.astro';
 import HmwGenerator from '../../components/imaginace/HmwGenerator.astro';
+import IdeaGenerator from '../../components/imaginace/IdeaGenerator.astro';
 
 import Journal from '../../components/imaginace/Journal.astro';
 import { allWorkshops, isVisible, claimLabel, toolPath, protoPath, resolvePath, journalChapters } from '../../lib/content';
@@ -303,6 +304,13 @@ const methodology = dl('methodology');
                 </ul>
               ) : <Placeholder source={src}><p>Pět pracovních nástrojů workshopu.</p></Placeholder>}
 
+              {kit?.data.ideaGenerator && (
+                <div class="block block--wide" id="co-kdyby">
+                  <h3 class="block__title">{kit.data.ideaGenerator.title} Generátor designové imaginace</h3>
+                  <IdeaGenerator {...kit.data.ideaGenerator} workshop={entry.id} journalHref="#denik" />
+                </div>
+              )}
+
               <div class="block block--wide" id="situace">
                 <h3 class="block__title">Karty životních situací</h3>
                 {kit && kit.data.situations.length ? <SituationCards cards={kit.data.situations} toolHref={tools.find((t) => t.id.endsWith('-2')) ? href(toolPath(tools.find((t) => t.id.endsWith('-2'))!)) : undefined} />
@@ -362,10 +370,12 @@ const methodology = dl('methodology');
                 ) : <Placeholder source={src}><p>Malý experiment, který knihovna zkusí po workshopu.</p></Placeholder>}
               </div>
 
-              <div class="block block--wide" id="hmw">
-                <h3 class="block__title">Jak bychom mohli…? Generátor designové výzvy</h3>
-                <HmwGenerator workshop={hmwField ? entry.id : undefined} journalField={hmwField} journalHref="#denik" />
-              </div>
+              {(hmwField || !kit?.data.ideaGenerator) && (
+                <div class="block block--wide" id="hmw">
+                  <h3 class="block__title">Jak bychom mohli…? Generátor designové výzvy</h3>
+                  <HmwGenerator workshop={hmwField ? entry.id : undefined} journalField={hmwField} journalHref="#denik" />
+                </div>
+              )}
 
               <div class="block block--wide" id="denik">
                 <h3 class="block__title">Designový deník – kapitola {wsLabel(w)}</h3>

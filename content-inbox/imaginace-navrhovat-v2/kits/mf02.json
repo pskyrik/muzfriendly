@@ -1,0 +1,355 @@
+{
+  "title": "Interaktivní podklady – Navrhovat",
+  "status": "review",
+  "updated": "2026-12-12",
+  "workshop": "mf02",
+  "situations": [
+    {
+      "id": "mf02-s01",
+      "title": "Otec malých dětí",
+      "body": "Hledá společný program, ale má omezený čas.",
+      "fictional": true
+    },
+    {
+      "id": "mf02-s02",
+      "title": "Muž měnící práci",
+      "body": "Potřebuje orientaci v možnostech dalšího vzdělávání.",
+      "fictional": true
+    },
+    {
+      "id": "mf02-s03",
+      "title": "Muž hledající nové zájmy",
+      "body": "Rád by zkusil novou činnost bez dlouhého závazku.",
+      "fictional": true
+    },
+    {
+      "id": "mf02-s04",
+      "title": "Muž pečující o blízké",
+      "body": "Potřebuje snadno dostupné informace a čas pro sebe.",
+      "fictional": true
+    },
+    {
+      "id": "mf02-s05",
+      "title": "Muž spokojený se životem",
+      "body": "Mohl by nabídnout zkušenosti, pokud sám chce.",
+      "fictional": true
+    },
+    {
+      "id": "mf02-s06",
+      "title": "Muž po změně vztahu",
+      "body": "Zvažuje nové aktivity, ale nemusí chtít sdílet osobní témata.",
+      "fictional": true
+    }
+  ],
+  "discussion": [
+    {
+      "id": "mf02-d01",
+      "question": "Co může být knihovna mimo tradiční role?"
+    },
+    {
+      "id": "mf02-d02",
+      "question": "Jakou hodnotu umožníme?"
+    },
+    {
+      "id": "mf02-d03",
+      "question": "Jak navrhovat bez stereotypů?"
+    },
+    {
+      "id": "mf02-d04",
+      "question": "Jak mohou lidé přispívat?"
+    },
+    {
+      "id": "mf02-d05",
+      "question": "Jak rychle a bezpečně ověřit předpoklad?"
+    }
+  ],
+  "facilitation": [
+    {
+      "time": "00–15",
+      "title": "Co kdyby knihovna byla…",
+      "instructions": "Rozdejte metafory, 3 min individuálně, 7 min ve skupině, 5 min sdílení. Výstup: alternativní role knihovny.",
+      "slides": "1–4",
+      "output": "Alternativní role knihovny"
+    },
+    {
+      "time": "15–40",
+      "title": "Sociální infrastruktura a hodnota",
+      "instructions": "Slidy 5–9. Vysvětlete slabé vazby a různé role knihovny; neprezentujte zdravotní účinky jako jistotu.",
+      "slides": "5–9",
+      "output": "Principy hodnoty"
+    },
+    {
+      "time": "40–60",
+      "title": "Genderový design a 5C",
+      "instructions": "Slidy 10–16. Rozlište senzitivitu a transformaci, diskutujte etické dilema. 5C je adaptace.",
+      "slides": "10–16",
+      "output": "Reflexe stereotypů a 5C"
+    },
+    {
+      "time": "60–90",
+      "title": "Anatomie inspirativní služby",
+      "instructions": "Slidy 17–22. Skupiny analyzují jednu kartu, 15 min práce, 10 min sdílení, 5 min volba podnětu. Hlasy mužů jsou neformální rozhovory.",
+      "slides": "17–22",
+      "output": "Přenositelný princip a výzva"
+    },
+    {
+      "time": "90–105",
+      "title": "Přestávka",
+      "instructions": "Připravte papíry a pracovní listy.",
+      "slides": "—",
+      "output": "Připravené pomůcky"
+    },
+    {
+      "time": "105–130",
+      "title": "Dvanáct nápadů",
+      "instructions": "Slidy 23–25. 12 min generování, 8 min třídění, 5 min výběr. Použijte karty příležitostí.",
+      "slides": "23–25",
+      "output": "Vybraný nápad",
+      "tool": "mf02-1"
+    },
+    {
+      "time": "130–160",
+      "title": "Návrh služby",
+      "instructions": "Slidy 26–27. 20 min plátno, 10 min pět perspektiv. Uveďte oporu a neověřené předpoklady.",
+      "slides": "26–27",
+      "output": "Plátno služby a reflexe 5C",
+      "tool": "mf02-2"
+    },
+    {
+      "time": "160–180",
+      "title": "Zhmotnění nápadu",
+      "instructions": "Slidy 28–30. 10 min storyboard, 10 min papírový prototyp či hraný scénář. Zpětná vazba kolegů není test s uživateli.",
+      "slides": "28–30",
+      "output": "Storyboard a prototyp",
+      "tool": "mf02-4"
+    },
+    {
+      "time": "180–190",
+      "title": "Jak to ověříme?",
+      "instructions": "Slide 31. Karta experimentu: kritický předpoklad, pozorování, rozhodnutí, osoba, termín.",
+      "slides": "31",
+      "output": "Plán testu",
+      "tool": "mf02-5"
+    },
+    {
+      "time": "190–210",
+      "title": "Galerie a reflexe",
+      "instructions": "Slide 32. 8 min galerie, 5 min Zrcadlo, 7 min deník a dohoda na terénním experimentu.",
+      "slides": "32",
+      "output": "Dohoda a zápis do deníku"
+    }
+  ],
+  "journal": [
+    {
+      "id": "p1",
+      "label": "Jakou designovou výzvu přebíráme z kapitoly Porozumět?",
+      "prompt": "Převezměte předchozí výzvu; lze ji upravit bez přepsání původní.",
+      "from": {
+        "workshop": "mf01",
+        "field": "p5"
+      }
+    },
+    {
+      "id": "p2",
+      "label": "Jakou službu navrhujeme?",
+      "prompt": "Zapište konkrétní návrh nebo dosud otevřenou otázku."
+    },
+    {
+      "id": "p3",
+      "label": "Jakou hodnotu má vytvářet?",
+      "prompt": "Zapište konkrétní návrh nebo dosud otevřenou otázku."
+    },
+    {
+      "id": "p4",
+      "label": "Jak jsme zapojili potenciální uživatele?",
+      "prompt": "Zapište konkrétní návrh nebo dosud otevřenou otázku."
+    },
+    {
+      "id": "p5",
+      "label": "Jak služba funguje a co potřebujeme?",
+      "prompt": "Zapište konkrétní návrh nebo dosud otevřenou otázku."
+    },
+    {
+      "id": "p6",
+      "label": "Jaké máme kritické předpoklady?",
+      "prompt": "Zapište konkrétní návrh nebo dosud otevřenou otázku."
+    },
+    {
+      "id": "p7",
+      "label": "Jak návrh ověříme a co jsme se už dozvěděli?",
+      "prompt": "Zapište konkrétní návrh nebo dosud otevřenou otázku."
+    }
+  ],
+  "canvases": [
+    {
+      "tool": "mf02-1",
+      "meta": "25 min • skupina • slidy 23–25",
+      "instructions": "Vytvořte alternativy, potom vyberte jednu.",
+      "fields": [
+        {
+          "label": "Životní situace a doložený podnět",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Hodnota, kterou může služba umožnit",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Dostupné zdroje knihovny",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Dvanáct různých nápadů",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Výběr: relevance, inkluze, proveditelnost, testovatelnost",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Co ještě nevíme?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Modelový příklad: společný stůl pro vzájemné učení."
+    },
+    {
+      "tool": "mf02-2",
+      "meta": "20 min • skupina • slide 26",
+      "instructions": "Popište jednu službu a její hodnotu.",
+      "fields": [
+        {
+          "label": "Pro koho a jaká situace?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Jakou hodnotu služba umožní?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Co se děje při využití?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Jak lidé spolutvoří?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Jaké zdroje a partnery potřebujeme?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Bariéry, rizika a kritický předpoklad",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Modelový příklad: jednorázové otevřené setkání bez registrace."
+    },
+    {
+      "tool": "mf02-3",
+      "meta": "10 min • skupina • slide 27",
+      "instructions": "Kriticky projděte pět perspektiv návrhu.",
+      "fields": [
+        {
+          "label": "Spolutvorba – kdo rozhoduje a kdo chybí?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Kontext – kde, kdy a za jakých podmínek?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Obsah – co lidé dělají, co získávají?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Náklady – čas, peníze, energie a kapacity?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Komunikace – jak se lidé o službě dozvědí?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Co upravíme a proč?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Modelový příklad: ověřit vhodný čas s lidmi, kteří pracují."
+    },
+    {
+      "tool": "mf02-4",
+      "meta": "10 min • skupina • slide 28",
+      "instructions": "Popište cestu člověka od prvního kontaktu po návrat.",
+      "fields": [
+        {
+          "label": "Dozví se – zdroj a očekávání",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Rozhoduje se – motivace a bariéry",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Přichází – první kontakt",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Využívá – činnost a podpora",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Odchází – hodnota a další krok",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Vrací se? – důvod nebo překážka",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Modelový příklad: pozvání od souseda, příchod, společná činnost, odchod."
+    },
+    {
+      "tool": "mf02-5",
+      "meta": "10 min • skupina • slide 31",
+      "instructions": "Vyberte jeden kritický předpoklad a plán ověření.",
+      "fields": [
+        {
+          "label": "Kritický předpoklad",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Co vytvoříme a ukážeme?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "S kým a za jakých podmínek?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Jak bude experiment probíhat?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Co budeme pozorovat a zaznamenávat?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        },
+        {
+          "label": "Kdy návrh zachováme, změníme nebo opustíme?",
+          "prompt": "Zapište konkrétní návrh, oporu nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Modelový příklad: zda lidé přijdou i bez vlastního projektu."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+---
+/**
+ * Generátor designové imaginace „Co kdyby…?“ (kit.ideaGenerator).
+ * Uživatel kombinuje karty z několika kategorií: ručně, losováním celé kombinace nebo výměnou jedné karty,
+ * dopíše vlastní nápad, zkopíruje ho nebo uloží do aktivního Designového deníku.
+ * Kreativní rozcvička a zdroj designových hypotéz, ne nástroj pro určování skutečných potřeb.
+ */
+interface Category { id: string; label: string; options: string[] }
+interface Props {
+  title: string;
+  intro: string;
+  categories: Category[];
+  note: string;
+  workshop?: string;
+  journalField?: string;
+  journalHref?: string;
+}
+const { title, intro, categories, note, workshop, journalField, journalHref } = Astro.props;
+const canWrite = Boolean(workshop && journalField);
+const uid = `ig${Math.random().toString(36).slice(2, 7)}`;
+---
+<div class="ia ig" data-ig data-ws={canWrite ? workshop : undefined} data-field={canWrite ? journalField : undefined} data-title={title}>
+  {intro && <p>{intro}</p>}
+  <div class="ig__cards">
+    {categories.map((c, i) => (
+      <div class="ig__card" data-cat={c.id} data-label={c.label}>
+        <label class="ia-label" for={`${uid}-${c.id}`}><span class="ig__n">{String(i + 1).padStart(2, '0')}</span> {c.label}</label>
+        <select id={`${uid}-${c.id}`} data-select>
+          <option value="">— vyberte —</option>
+          {c.options.map((o) => <option value={o}>{o}</option>)}
+        </select>
+        <p class="ig__face" aria-hidden="true" data-face>?</p>
+        <button type="button" class="btn ig__swap no-print" data-swap>Vyměnit kartu<span class="visually-hidden"> {c.label}</span></button>
+      </div>
+    ))}
+  </div>
+  <div class="ia-actions no-print">
+    <button type="button" class="btn btn--primary" data-draw>Vylosovat kombinaci</button>
+    <button type="button" class="btn" data-clear>Vyčistit</button>
+  </div>
+  <div class="ig__out" aria-live="polite">
+    <p class="label">Co kdyby…</p>
+    <p class="ig__q" data-out>Vyberte nebo vylosujte karty.</p>
+  </div>
+  <label class="ig__idea">
+    <span class="ia-label">Váš nápad</span>
+    <span class="meta">Jak by taková služba mohla vypadat? Co by na ní mohlo být nečekané?</span>
+    <textarea rows="4" data-idea></textarea>
+  </label>
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat nápad</button>
+    {canWrite && <button type="button" class="btn btn--primary" data-to-journal>Uložit do Designového deníku</button>}
+    {canWrite && journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
+    <span class="meta" aria-live="polite" data-status></span>
+  </div>
+  {note && <p class="meta ig__note">{note}</p>}
+</div>
+
+<script>
+  import { load, save, copyText } from '../../scripts/local';
+  import { loadStore, appendField, active } from '../../scripts/journal';
+  document.querySelectorAll<HTMLElement>('[data-ig]').forEach((root) => {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-cat]'));
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const idea = root.querySelector<HTMLTextAreaElement>('[data-idea]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const key = `idea-${root.dataset.ws ?? 'x'}`;
+    const sel = (c: HTMLElement) => c.querySelector<HTMLSelectElement>('[data-select]')!;
+    const opts = (c: HTMLElement) => Array.from(sel(c).options).slice(1).map((o) => o.value);
+    const pick = (list: string[], not?: string) => {
+      const pool = list.filter((v) => v !== not);
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
+    const store = load<{ values?: Record<string, string>; idea?: string }>(key, {});
+    cards.forEach((c) => (sel(c).value = store.values?.[c.dataset.cat!] ?? ''));
+    idea.value = store.idea ?? '';
+
+    const combo = () => cards.filter((c) => sel(c).value).map((c) => `${c.dataset.label}: ${sel(c).value}`);
+    const render = () => {
+      cards.forEach((c) => {
+        c.querySelector('[data-face]')!.textContent = sel(c).value || '?';
+        c.classList.toggle('is-set', Boolean(sel(c).value));
+      });
+      const v = cards.map((c) => sel(c).value);
+      out.textContent = v.every(Boolean)
+        ? `…knihovna nabídla v situaci „${v[0].toLowerCase()}“ hodnotu „${v[1].toLowerCase()}“ ve formátu „${v[2].toLowerCase()}“ a opřela se přitom o zdroj „${v[3].toLowerCase()}“?`
+        : combo().length ? combo().join(' · ') : 'Vyberte nebo vylosujte karty.';
+      if (cards.length !== 4 && v.every(Boolean)) out.textContent = combo().join(' · ');
+      save(key, { values: Object.fromEntries(cards.map((c) => [c.dataset.cat!, sel(c).value])), idea: idea.value });
+    };
+    cards.forEach((c) => {
+      sel(c).addEventListener('change', render);
+      c.querySelector('[data-swap]')!.addEventListener('click', () => { sel(c).value = pick(opts(c), sel(c).value); render(); });
+    });
+    root.querySelector('[data-draw]')!.addEventListener('click', () => { cards.forEach((c) => (sel(c).value = pick(opts(c)))); render(); });
+    root.querySelector('[data-clear]')!.addEventListener('click', () => { cards.forEach((c) => (sel(c).value = '')); idea.value = ''; render(); });
+    idea.addEventListener('input', render);
+
+    const text = () =>
+      [`### ${root.dataset.title}`, ...combo().map((l) => `- ${l}`), out.textContent && combo().length === cards.length ? `\n${out.textContent}` : '', idea.value.trim() ? `\n**Nápad:** ${idea.value.trim()}` : '', '\n_Designová hypotéza k ověření, ne zjištěná potřeba._']
+        .filter(Boolean)
+        .join('\n');
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text()));
+    root.querySelector('[data-to-journal]')?.addEventListener('click', () => {
+      if (!combo().length && !idea.value.trim()) { status.textContent = 'Nejdřív vyberte karty nebo zapište nápad.'; return; }
+      const s = loadStore();
+      appendField(s, root.dataset.ws!, root.dataset.field!, text());
+      status.textContent = `Uloženo do deníku „${active(s).name}“.`;
+    });
+    render();
+  });
+</script>
+
+<style>
+  .ig__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--gap); margin: 1rem 0; }
+  .ig__card { border: 2px solid var(--ink); padding: 0.9rem; display: grid; gap: 0.6rem; align-content: start; background: var(--paper); }
+  .ig__card.is-set { border-color: var(--muni-blue); }
+  .ig__n { color: var(--muni-blue); }
+  .ig__card select { width: 100%; min-height: 44px; font: inherit; border: 1px solid var(--ink); background: var(--paper); padding: 0 0.5rem; }
+  .ig__face { margin: 0; min-height: 4.5rem; display: grid; place-items: center; text-align: center; font-size: var(--fs-l); font-weight: 700; background: var(--arts-blue-soft); color: var(--ink); padding: 0.5rem; }
+  .ig__card.is-set .ig__face { background: var(--muni-blue); color: var(--paper); }
+  .ig__swap { justify-self: start; }
+  .ig__out { margin: 1.25rem 0; padding: 1rem 1.25rem; border-left: 6px solid var(--muni-blue); background: var(--paper-2); }
+  .ig__out .label { margin: 0 0 0.25rem; }
+  .ig__q { margin: 0; font-size: var(--fs-l); max-width: 46rem; }
+  .ig__idea { display: grid; gap: 0.3rem; max-width: 46rem; }
+  .ig__idea textarea { width: 100%; font: inherit; border: 1px solid var(--ink); padding: 0.6rem; }
+  .ig__note { margin-top: 1rem; max-width: 46rem; }
+</style>

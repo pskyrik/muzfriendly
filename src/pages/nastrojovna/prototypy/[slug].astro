@@ -52,7 +52,7 @@ const blocks = [
       ) : demo?.kind === 'life-situations' ? (
         <LifeSituationsDemo intro={demo.intro} situations={demo.situations} note={demo.note} />
       ) : demo?.kind === 'service-explorer' ? (
-        <ServiceExplorerDemo title={p.title} intro={demo.intro} choiceLabel={demo.choiceLabel} flowLabel={demo.flowLabel} options={demo.options} note={demo.note} workshop={ws.id} journalField={demo.journalField} journalHref={wsHref(ws.id, 'denik')} />
+        <ServiceExplorerDemo title={p.title} intro={demo.intro} choiceLabel={demo.choiceLabel} flowLabel={demo.flowLabel} programLabel={demo.programLabel} scaleLabel={demo.scaleLabel} options={demo.options} note={demo.note} workshop={ws.id} journalField={demo.journalField} journalHref={wsHref(ws.id, 'denik')} />
       ) : (
         <Placeholder label="Demonstrátor" source={src}><p>Interaktivní ukázka možné služby.</p></Placeholder>
       )}
@@ -83,7 +83,7 @@ const blocks = [
   .proto__head a { color: inherit; }
   .proto__notice { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; padding: 0.75rem 1rem; background: var(--arts-blue-soft); border-left: 4px solid var(--arts-blue); font-size: var(--fs-s); }
   .proto__demo h2 { margin-bottom: 1rem; }
-  .proto__status { display: flex; gap: 0.5rem; align-items: center; }
+  .proto__status { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
   .proto__demo { padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
   .proto__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
   .pblock { padding-block: 2rem; border-bottom: 1px solid var(--line-soft); }

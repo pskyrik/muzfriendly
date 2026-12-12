@@ -1,0 +1,69 @@
+{
+  "title": "Zrcadlo knihovny: Jak navrhujeme služby?",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "workshop": "mf02",
+  "items": [
+    {
+      "id": "c01",
+      "question": "Vycházíme z poznání potřeb.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Ověřte konkrétní podnět."
+    },
+    {
+      "id": "c02",
+      "question": "Rozlišujeme potřebu a řešení.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Formulujte otevřenou výzvu."
+    },
+    {
+      "id": "c03",
+      "question": "Hledáme více alternativ.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Vytvořte dvanáct nápadů."
+    },
+    {
+      "id": "c04",
+      "question": "Zapojujeme potenciální uživatele.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Pozvěte je ke konzultaci či spolutvorbě."
+    },
+    {
+      "id": "c05",
+      "question": "Reflektujeme stereotypy.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Použijte pět perspektiv."
+    },
+    {
+      "id": "c06",
+      "question": "Umožňujeme lidem přispívat.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Najděte dobrovolnou roli."
+    },
+    {
+      "id": "c07",
+      "question": "Zohledňujeme bariéry a náklady.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Popište čas, dopravu i kapacity."
+    },
+    {
+      "id": "c08",
+      "question": "Umíme vytvořit prototyp.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Zkuste papír nebo hraný scénář."
+    },
+    {
+      "id": "c09",
+      "question": "Testujeme před realizací.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Naplánujte nejmenší experiment."
+    },
+    {
+      "id": "c10",
+      "question": "Umíme opustit nefunkční nápad.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Určete rozhodovací kritérium předem."
+    }
+  ]
+}
