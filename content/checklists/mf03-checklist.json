@@ -1,0 +1,69 @@
+{
+  "title": "Zrcadlo knihovny: Jak oslovujeme lidi?",
+  "summary": "Reflexe bez skóre.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "workshop": "mf03",
+  "items": [
+    {
+      "id": "c01",
+      "question": "Známe představy neuživatelů.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Zeptejte se mimo knihovnu."
+    },
+    {
+      "id": "c02",
+      "question": "Ukazujeme širší nabídku.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Zviditelněte existující službu."
+    },
+    {
+      "id": "c03",
+      "question": "Muži jsou vidět v různých rolích.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Proveďte audit reprezentace."
+    },
+    {
+      "id": "c04",
+      "question": "Vyhýbáme se stereotypům.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Posuďte jazyk s různými lidmi."
+    },
+    {
+      "id": "c05",
+      "question": "Popisujeme uživatelskou hodnotu.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Použijte plátno hodnoty."
+    },
+    {
+      "id": "c06",
+      "question": "Vytváříme alternativní rámce.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Navrhněte tři varianty."
+    },
+    {
+      "id": "c07",
+      "question": "Oslovujeme mimo vlastní kanály.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Najděte místní partnery."
+    },
+    {
+      "id": "c08",
+      "question": "První krok je jasný.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Doplňte čas, místo, podmínky."
+    },
+    {
+      "id": "c09",
+      "question": "Testujeme s potenciálními uživateli.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Použijte kartu testování."
+    },
+    {
+      "id": "c10",
+      "question": "Rozlišujeme dosah a účast.",
+      "hint": "Posuzujte skutečnou praxi.",
+      "recommendation": "Sledujte první návštěvy a zkušenosti."
+    }
+  ]
+}

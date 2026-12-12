@@ -38,6 +38,9 @@ Vzdělávací část se jmenuje **Imaginace** („Od představivosti ke změně.
 ## 2026-12-12 · Kolekce `kits` pro interaktivní prvky
 Karty, scénář facilitace, kapitola deníku, pole pláten a data demonstrátorů jednoho workshopu jsou v jednom souboru `content/kits/<workshop>.json`. Odborné objekty (nástroje, možné budoucnosti) tak zůstávají čitelné a interaktivní vrstva se dá doplnit nebo upravit odděleně. Komponenty jsou statické Astro skripty bez frameworku, data jen v localStorage, bez registrace.
 
+## 2026-12-12 · Integrace Oslovovat: rozšíření deníku a nové interakce
+`journal[].from` umí více polí jedné kapitoly (`fields`) a převzetí po potvrzení (`confirm`); zpětně kompatibilní s `{ workshop, field }`. Převzetí z více polí skládá text s otázkami zdroje jako nadpisy. Nové typy `campaign-explorer` a `outreach-explorer` a klíč `translator` vznikly z návrhu `extensions/mf03-interactions.json` (složka sama do repozitáře nepatří). Demonstrátory nikdy nepřepíší text upravený uživatelem bez potvrzení. Sdílené zdroje se z balíčků nepřebírají, pokud už jsou v repozitáři ověřené.
+
 ## 2026-12-12 · Integrace Navrhovat: data demonstrátorů do kitu
 Soubor `service-explorer.json` mimo importní balíček převeden do `kits/mf02.json` (`demos`, nový klíč `ideaGenerator`, `journal[0].from` místo `journalPrefill`). Varianty Dílny dobrých věcí dostaly čitelná ID a `scale` 1–3 podle původních s/m/l; schéma prostoru a ukazatel náročnosti jsou ilustrace relativního rozsahu, ne odborné tvrzení. Pole deníku Navrhovat zůstala `p1`–`p7` podle balíčku (vazba je vždy workshop + pole, kolize s Porozumět nehrozí). Generátor „Jak bychom mohli…?“ se na stránce Navrhovat nezobrazuje, výzva se přebírá z Porozumět a jeho místo zastupuje „Co kdyby…?“.
 

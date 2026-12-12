@@ -72,20 +72,38 @@ export function appendField(s: Store, ws: string, field: string, text: string): 
   setField(s, ws, field, cur ? `${cur}\n${text}` : text);
 }
 
-export interface FromRef { workshop: string; field: string }
+/**
+ * Zdroj převzetí: jedno nebo více polí jedné kapitoly. U více polí se text skládá
+ * s otázkou zdroje jako nadpisem (`labels`), prázdná pole se vynechají.
+ * `confirm` = prázdné pole se nepředvyplní samo, uživatel převzetí potvrdí.
+ */
+export interface FromRef { workshop: string; fields: string[]; labels?: string[]; confirm?: boolean }
 export type CarryState =
   | { kind: 'none' }
   | { kind: 'prefilled' } // pole je prázdné a zdroj ještě nebyl převzat → předvyplnit
+  | { kind: 'offer'; source: string } // jako prefilled, ale převzetí čeká na potvrzení uživatele
   | { kind: 'changed'; source: string }; // zdroj se od převzetí změnil a pole už má obsah → oznámit
+
+/** Text zdroje: jedno pole beze změny, více polí jako bloky „Otázka:\ntext“. */
+export function sourceText(j: Journal, from: FromRef): string {
+  const vals = from.fields.map((f) => (j.chapters[from.workshop]?.fields[f] ?? '').trim());
+  if (from.fields.length === 1) return vals[0];
+  return vals
+    .map((v, i) => (v ? `${from.labels?.[i] ?? from.fields[i]}\n${v}` : ''))
+    .filter(Boolean)
+    .join('\n\n');
+}
 
 /** Zjistí, co udělat s polem, které přebírá údaj z jiné kapitoly. Nic nemění. */
 export function carryState(j: Journal, ws: string, field: string, from: FromRef): CarryState {
-  const source = (j.chapters[from.workshop]?.fields[from.field] ?? '').trim();
+  const source = sourceText(j, from).trim();
   const c = j.chapters[ws];
   const value = (c?.fields[field] ?? '').trim();
   const taken = c?.taken?.[field];
   if (!source) return { kind: 'none' };
-  if (taken === undefined) return value ? (value === source ? { kind: 'none' } : { kind: 'changed', source }) : { kind: 'prefilled' };
+  if (value === source) return { kind: 'none' };
+  if (!value && (taken === undefined || taken.trim() !== source)) return from.confirm || taken !== undefined ? { kind: 'offer', source } : { kind: 'prefilled' };
+  if (taken === undefined) return { kind: 'changed', source };
   if (taken.trim() === source) return { kind: 'none' };
   return { kind: 'changed', source };
 }
@@ -93,7 +111,7 @@ export function carryState(j: Journal, ws: string, field: string, from: FromRef)
 /** Převezme aktuální hodnotu zdroje do pole (přepíše ho) a zapamatuje si ji. */
 export function takeSource(s: Store, ws: string, field: string, from: FromRef): void {
   const j = active(s);
-  const source = j.chapters[from.workshop]?.fields[from.field] ?? '';
+  const source = sourceText(j, from);
   const c = chapter(j, ws);
   c.fields[field] = source;
   c.taken[field] = source;
@@ -104,7 +122,7 @@ export function takeSource(s: Store, ws: string, field: string, from: FromRef): 
 /** Ponechá vlastní text pole a označí současnou verzi zdroje za vyřízenou. */
 export function keepOwn(s: Store, ws: string, field: string, from: FromRef): void {
   const j = active(s);
-  chapter(j, ws).taken[field] = j.chapters[from.workshop]?.fields[from.field] ?? '';
+  chapter(j, ws).taken[field] = sourceText(j, from);
   saveStore(s);
 }
 

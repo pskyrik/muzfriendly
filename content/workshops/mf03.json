@@ -1,25 +1,56 @@
 {
   "title": "Komunikace, která muže osloví",
-  "summary": "",
-  "tags": [],
-  "status": "placeholder",
+  "summary": "Mentální modely, reprezentace, komunikační rámování a oslovování neuživatelů. Výstupem je komunikační koncept služby a plán testování.",
+  "status": "review",
   "updated": "2026-12-12",
+  "tags": [],
   "code": "MF03",
   "number": "03",
   "verb": "Oslovovat",
-  "mainQuestion": "Jak dostaneme tuto hodnotu k lidem?",
+  "mainQuestion": "Jakou hodnotu dokážeme srozumitelně komunikovat?",
   "accent": "#0000DC",
-  "outcome": "Komunikační koncept a strategie oslovování uživatelů.",
+  "outcome": "Komunikační koncept, mapa oslovování a plán testování.",
   "topics": [
-    "Obraz knihovny a symbolické bariéry",
-    "Narativy maskulinity",
-    "Framing a stigma",
-    "Hodnotová nabídka",
-    "Outreach",
-    "Testování komunikace"
+    "Mentální modely knihovny",
+    "Komunikační rámování",
+    "Reprezentace a symbolická dostupnost",
+    "Komunikace respektující maskulinity",
+    "Knihovna mimo knihovnu",
+    "Od sdělení k jednání"
   ],
-  "goals": [],
-  "keyQuestions": [],
+  "goals": [
+    "Reflektovat reprezentaci",
+    "Rozpoznat mentální modely",
+    "Vytvářet alternativní rámce",
+    "Formulovat hodnotu",
+    "Oslovovat neuživatele",
+    "Testovat sdělení"
+  ],
+  "keyQuestions": [
+    "Jaký příběh o knihovně vyprávíme?",
+    "Kdo se v něm poznává a kdo chybí?",
+    "Jak oslovovat bez stereotypů?",
+    "Jak oslovit lidi mimo vlastní kanály?",
+    "Jak poznáme, že sdělení lidé pochopili?"
+  ],
+  "dilemma": "mf03-dilema",
+  "theoryCards": [
+    "mentalni-modely-knihovny",
+    "komunikacni-ramovani",
+    "reprezentace-muzu",
+    "citliva-komunikace",
+    "outreach-knihovny",
+    "com-b-knihovna"
+  ],
+  "insights": [
+    "mf03-podnet-01",
+    "mf03-podnet-02",
+    "mf03-podnet-03",
+    "mf03-podnet-04",
+    "mf03-podnet-05",
+    "mf03-podnet-06"
+  ],
+  "glossary": [],
   "tools": [
     "mf03-1",
     "mf03-2",
@@ -31,10 +62,169 @@
     "mf03-p1",
     "mf03-p2"
   ],
+  "checklist": "mf03-checklist",
+  "challenge": "mf03-challenge",
+  "downloads": [
+    "mf03-oslovovat-pptx",
+    "mf03-oslovovat-pdf",
+    "mf03-pracovni-listy-a3-docx",
+    "mf03-pracovni-listy-a3-pdf",
+    "mf03-metodika-docx",
+    "mf03-metodika-pdf",
+    "mf03-karty-docx",
+    "mf03-karty-pdf",
+    "mf03-zrcadlo-docx",
+    "mf03-zrcadlo-pdf",
+    "mf03-designovy-denik-docx",
+    "mf03-designovy-denik-pdf",
+    "mf03-mozne-budoucnosti-docx",
+    "mf03-mozne-budoucnosti-pdf"
+  ],
+  "references": [
+    "entman-1993",
+    "michie-2011",
+    "duthie-2024",
+    "dcms-ipsos-2025",
+    "galdas-2023"
+  ],
   "paths": {
-    "full": [],
-    "self": [],
-    "team": []
+    "full": [
+      {
+        "label": "Kdyby knihovna byla člověk",
+        "minutes": 15,
+        "ref": "#uvod",
+        "note": "3 min individuálně, 7 min skupina, 5 min sdílení. Metafora není uživatelská evidence."
+      },
+      {
+        "label": "Mentální modely, framing a reprezentace",
+        "minutes": 25,
+        "ref": "#perspektivy",
+        "note": "10 min výklad, 10 min porovnání sdělení, 5 min reflexe rolí."
+      },
+      {
+        "label": "Citlivá komunikace, outreach a COM-B",
+        "minutes": 20,
+        "ref": "#hlasy",
+        "note": "8 min dilema, 7 min modely, 5 min podněty z rozhovorů."
+      },
+      {
+        "label": "Audit komunikace",
+        "minutes": 30,
+        "ref": "/nastrojovna/mf03-1/",
+        "note": "5 min výběr materiálů, 15 min audit, 10 min sdílení."
+      },
+      {
+        "label": "Přestávka",
+        "minutes": 15,
+        "ref": "#facilitace",
+        "note": "Připravte plátna."
+      },
+      {
+        "label": "Překladač knihovničtiny",
+        "minutes": 25,
+        "ref": "/nastrojovna/mf03-2/",
+        "note": "5 min karty, 15 min tři rámce, 5 min výběr."
+      },
+      {
+        "label": "Hodnotová nabídka",
+        "minutes": 20,
+        "ref": "/nastrojovna/mf03-3/",
+        "note": "5 min převzetí služby, 10 min plátno, 5 min kontrola pravdivosti."
+      },
+      {
+        "label": "Mapa kontaktů",
+        "minutes": 20,
+        "ref": "/nastrojovna/mf03-4/",
+        "note": "5 min inspirace, 10 min tři cesty, 5 min kontrola souhlasu partnerů."
+      },
+      {
+        "label": "Testování sdělení",
+        "minutes": 20,
+        "ref": "/nastrojovna/mf03-5/",
+        "note": "5 min příprava, 10 min kolegiální test, 5 min plán terénního testu."
+      },
+      {
+        "label": "Reflexe a experiment",
+        "minutes": 20,
+        "ref": "#denik",
+        "note": "5 min Zrcadlo, 10 min deník, 5 min odpovědnost a termín."
+      }
+    ],
+    "self": [
+      {
+        "label": "Úvod",
+        "minutes": 5,
+        "ref": "#uvod",
+        "note": "Převezměte službu."
+      },
+      {
+        "label": "Perspektivy",
+        "minutes": 15,
+        "ref": "#perspektivy",
+        "note": "Přečtěte šest perspektiv."
+      },
+      {
+        "label": "Audit",
+        "minutes": 10,
+        "ref": "/nastrojovna/mf03-1/",
+        "note": "Vyberte jeden materiál."
+      },
+      {
+        "label": "Rámování",
+        "minutes": 15,
+        "ref": "/nastrojovna/mf03-2/",
+        "note": "Vytvořte tři rámce."
+      },
+      {
+        "label": "Hodnota a outreach",
+        "minutes": 10,
+        "ref": "/nastrojovna/mf03-3/",
+        "note": "Zapište hodnotu a jednu cestu."
+      },
+      {
+        "label": "Reflexe",
+        "minutes": 5,
+        "ref": "#denik",
+        "note": "Zapište otázku k ověření."
+      }
+    ],
+    "team": [
+      {
+        "label": "Úvod",
+        "minutes": 5,
+        "ref": "#uvod",
+        "note": "Vyberte službu."
+      },
+      {
+        "label": "Audit",
+        "minutes": 5,
+        "ref": "/nastrojovna/mf03-1/",
+        "note": "Najděte jednu bariéru."
+      },
+      {
+        "label": "Rámování",
+        "minutes": 10,
+        "ref": "/nastrojovna/mf03-2/",
+        "note": "Vytvořte varianty."
+      },
+      {
+        "label": "Outreach",
+        "minutes": 5,
+        "ref": "/nastrojovna/mf03-4/",
+        "note": "Vyberte kontaktní bod."
+      },
+      {
+        "label": "Dohoda",
+        "minutes": 5,
+        "ref": "#experiment",
+        "note": "Určete test a odpovědnost."
+      }
+    ]
   },
-  "next": "mf04"
+  "next": "mf04",
+  "pathOutputs": {
+    "full": "Komunikační koncept, mapa oslovování a plán testování.",
+    "self": "Jedna rozpracovaná komunikační varianta a otázka k ověření.",
+    "team": "Jedna konkrétní změna komunikace a plán ověření."
+  }
 }

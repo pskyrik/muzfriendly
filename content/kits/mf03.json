@@ -1,0 +1,585 @@
+{
+  "title": "Interaktivní podklady – Oslovovat",
+  "status": "review",
+  "updated": "2026-12-12",
+  "workshop": "mf03",
+  "situations": [
+    {
+      "id": "mf03-s01",
+      "title": "Otec s omezeným časem",
+      "body": "Hledá program s dítětem; potřebuje znát délku.",
+      "fictional": true
+    },
+    {
+      "id": "mf03-s02",
+      "title": "Muž měnící práci",
+      "body": "Hledá praktické informace, knihovnu s nimi nespojuje.",
+      "fictional": true
+    },
+    {
+      "id": "mf03-s03",
+      "title": "Muž pečující o blízké",
+      "body": "Potřebuje flexibilitu a soukromí.",
+      "fictional": true
+    },
+    {
+      "id": "mf03-s04",
+      "title": "Muž s novým zájmem",
+      "body": "Chce zkusit činnost bez závazku.",
+      "fictional": true
+    },
+    {
+      "id": "mf03-s05",
+      "title": "Spokojený neuživatel",
+      "body": "Nemá potřebu knihovnu navštěvovat; respektujme to.",
+      "fictional": true
+    },
+    {
+      "id": "mf03-s06",
+      "title": "Muž po změně vztahu",
+      "body": "Může hledat nové aktivity, nikoli nutně osobní sdílení.",
+      "fictional": true
+    }
+  ],
+  "discussion": [
+    {
+      "id": "mf03-d01",
+      "question": "Jaký příběh o knihovně vyprávíme?"
+    },
+    {
+      "id": "mf03-d02",
+      "question": "Kdo se v něm poznává a kdo chybí?"
+    },
+    {
+      "id": "mf03-d03",
+      "question": "Jak oslovovat bez stereotypů?"
+    },
+    {
+      "id": "mf03-d04",
+      "question": "Jak oslovit lidi mimo vlastní kanály?"
+    },
+    {
+      "id": "mf03-d05",
+      "question": "Jak poznáme, že sdělení lidé pochopili?"
+    }
+  ],
+  "facilitation": [
+    {
+      "time": "00–15",
+      "title": "Kdyby knihovna byla člověk",
+      "instructions": "3 min individuálně, 7 min skupina, 5 min sdílení. Metafora není uživatelská evidence.",
+      "slides": "1–5",
+      "output": "Pracovní obraz instituce"
+    },
+    {
+      "time": "15–40",
+      "title": "Mentální modely, framing a reprezentace",
+      "instructions": "10 min výklad, 10 min porovnání sdělení, 5 min reflexe rolí.",
+      "slides": "6–13",
+      "output": "Alternativní pohledy"
+    },
+    {
+      "time": "40–60",
+      "title": "Citlivá komunikace, outreach a COM-B",
+      "instructions": "8 min dilema, 7 min modely, 5 min podněty z rozhovorů.",
+      "slides": "14–21",
+      "output": "Otázka k ověření"
+    },
+    {
+      "time": "60–90",
+      "title": "Audit komunikace",
+      "instructions": "5 min výběr materiálů, 15 min audit, 10 min sdílení.",
+      "slides": "22",
+      "output": "Jedna změna"
+    },
+    {
+      "time": "90–105",
+      "title": "Přestávka",
+      "instructions": "Připravte plátna.",
+      "slides": "—",
+      "output": "Odpočinek"
+    },
+    {
+      "time": "105–130",
+      "title": "Překladač knihovničtiny",
+      "instructions": "5 min karty, 15 min tři rámce, 5 min výběr.",
+      "slides": "23–24",
+      "output": "Tři sdělení"
+    },
+    {
+      "time": "130–150",
+      "title": "Hodnotová nabídka",
+      "instructions": "5 min převzetí služby, 10 min plátno, 5 min kontrola pravdivosti.",
+      "slides": "25–26",
+      "output": "Hodnotová nabídka"
+    },
+    {
+      "time": "150–170",
+      "title": "Mapa kontaktů",
+      "instructions": "5 min inspirace, 10 min tři cesty, 5 min kontrola souhlasu partnerů.",
+      "slides": "27–29",
+      "output": "Mapa oslovení"
+    },
+    {
+      "time": "170–190",
+      "title": "Testování sdělení",
+      "instructions": "5 min příprava, 10 min kolegiální test, 5 min plán terénního testu.",
+      "slides": "30–31",
+      "output": "Plán testu"
+    },
+    {
+      "time": "190–210",
+      "title": "Reflexe a experiment",
+      "instructions": "5 min Zrcadlo, 10 min deník, 5 min odpovědnost a termín.",
+      "slides": "32–34",
+      "output": "Další krok"
+    }
+  ],
+  "journal": [
+    {
+      "id": "p1",
+      "label": "Výchozí návrh",
+      "prompt": "Převezměte název služby, situaci a hodnotu z Navrhovat; upravujte bez přepisu originálu.",
+      "from": {
+        "workshop": "mf02",
+        "fields": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "confirm": true
+      }
+    },
+    {
+      "id": "p2",
+      "label": "Publikum",
+      "prompt": "Koho konkrétně oslovujeme?"
+    },
+    {
+      "id": "p3",
+      "label": "Mentální model",
+      "prompt": "Jaké představy předpokládáme a jak je ověříme?"
+    },
+    {
+      "id": "p4",
+      "label": "Sdělení",
+      "prompt": "Zapište varianty a hodnotovou nabídku."
+    },
+    {
+      "id": "p5",
+      "label": "Outreach",
+      "prompt": "Kde, kdy, přes koho a s jakým souhlasem?"
+    },
+    {
+      "id": "p6",
+      "label": "Ověření",
+      "prompt": "Co pozorujeme, co změníme, kdo a kdy?"
+    }
+  ],
+  "canvases": [
+    {
+      "tool": "mf03-1",
+      "meta": "30 min • skupina • slide 22",
+      "instructions": "Vyberte tři skutečné materiály. U každého oddělte pozorování od interpretace.",
+      "fields": [
+        {
+          "label": "Viditelnost",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Role mužů",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Jazyk a předpoklady",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Zobrazovaná hodnota",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Dostupnost a první krok",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Absence a návrh změny",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Na plakátu jsou muži jen jako přednášející; ověřme, zda to ovlivňuje vnímání nabídky."
+    },
+    {
+      "tool": "mf03-2",
+      "meta": "25 min • skupina • slide 24",
+      "instructions": "Zachovejte stejné skutečné parametry služby, měňte pouze zdůrazněnou hodnotu.",
+      "fields": [
+        {
+          "label": "Služba a publikum",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Praktický rámec",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Vztahový rámec",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Explorativní rámec",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Přispívající rámec",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Varianty k testu a proč",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Digitální poradna: vyřešit problém / učit se společně / objevit nástroj."
+    },
+    {
+      "tool": "mf03-3",
+      "meta": "20 min • skupina • slide 26",
+      "instructions": "Převezměte návrh služby a přepište jej do jazyka konkrétního člověka.",
+      "fields": [
+        {
+          "label": "Koho oslovujeme?",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Co chce člověk udělat?",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Co skutečně nabízíme?",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Jakou hodnotu umožňujeme?",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Jaký je první krok?",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Co musíme ověřit?",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Sobotní tvoření: společný čas bez přípravy programu doma."
+    },
+    {
+      "tool": "mf03-4",
+      "meta": "20 min • skupina • slide 27",
+      "instructions": "Najděte tři různé cesty mimo vlastní kanály. Ověřte ochotu partnerů.",
+      "fields": [
+        {
+          "label": "Publikum",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Prostředí",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Důvěryhodní prostředníci",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Kontaktní bod a souhlas",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Sdělení",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Vstup do služby a odpovědnost",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Škola předá dobrovolnou pozvánku rodičům; knihovna nezískává jejich kontakty."
+    },
+    {
+      "tool": "mf03-5",
+      "meta": "20 min • skupina • slide 30",
+      "instructions": "Ukažte varianty bez vysvětlování, střídejte pořadí, zapisujte interpretace bez identifikátorů.",
+      "fields": [
+        {
+          "label": "Varianty a pořadí ukázání",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Koho oslovíme a souhlas",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Co nabídka obsahuje a pro koho je?",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Co přináší, co odrazuje a chybí?",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Jaký je další krok?",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        },
+        {
+          "label": "Pozorování, úprava, termín",
+          "prompt": "Zapište konkrétní pozorování, návrh nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Pět lidí vysvětlí pozvánku vlastními slovy; nepočítáme reprezentativní preference."
+    }
+  ],
+  "demos": [
+    {
+      "prototype": "mf03-p1",
+      "kind": "campaign-explorer",
+      "intro": "Zvolte komunikační rámec a formát sdělení a doplňte skutečné údaje své knihovny.",
+      "journalField": "p4",
+      "frames": [
+        {
+          "id": "uceni",
+          "label": "Učení",
+          "headline": "Knihovna. Když se chceš něco naučit.",
+          "body": "Kurzy a nové dovednosti",
+          "audience": "Dospělí hledající nové dovednosti",
+          "formats": [
+            {
+              "type": "poster",
+              "label": "Plakát",
+              "text": "Knihovna. Když se chceš něco naučit.\nKurzy a nové dovednosti\n[čas, místo, podmínky, kontakt]"
+            },
+            {
+              "type": "social",
+              "label": "Příspěvek na sociální sítě",
+              "text": "Knihovna. Když se chceš něco naučit. Kurzy a nové dovednosti Podrobnosti: [odkaz]"
+            },
+            {
+              "type": "partner",
+              "label": "Text pro partnera",
+              "text": "Pozvánka místní knihovny: Knihovna. Když se chceš něco naučit. Kurzy a nové dovednosti [kontakt]"
+            }
+          ],
+          "experiment": "Ukažte variantu bez vysvětlení a zjistěte, jak jí člověk rozumí."
+        },
+        {
+          "id": "tvorba",
+          "label": "Tvorba",
+          "headline": "Knihovna. Když chceš něco vytvořit.",
+          "body": "Společná tvorba a experimentování",
+          "audience": "Lidé se zájmem o tvorbu",
+          "formats": [
+            {
+              "type": "poster",
+              "label": "Plakát",
+              "text": "Knihovna. Když chceš něco vytvořit.\nSpolečná tvorba a experimentování\n[čas, místo, podmínky, kontakt]"
+            },
+            {
+              "type": "social",
+              "label": "Příspěvek na sociální sítě",
+              "text": "Knihovna. Když chceš něco vytvořit. Společná tvorba a experimentování Podrobnosti: [odkaz]"
+            },
+            {
+              "type": "partner",
+              "label": "Text pro partnera",
+              "text": "Pozvánka místní knihovny: Knihovna. Když chceš něco vytvořit. Společná tvorba a experimentování [kontakt]"
+            }
+          ],
+          "experiment": "Ukažte variantu bez vysvětlení a zjistěte, jak jí člověk rozumí."
+        },
+        {
+          "id": "klid",
+          "label": "Klid",
+          "headline": "Knihovna. Když chceš mít chvíli pro sebe.",
+          "body": "Prostor pro soustředění a odpočinek",
+          "audience": "Lidé hledající klid",
+          "formats": [
+            {
+              "type": "poster",
+              "label": "Plakát",
+              "text": "Knihovna. Když chceš mít chvíli pro sebe.\nProstor pro soustředění a odpočinek\n[čas, místo, podmínky, kontakt]"
+            },
+            {
+              "type": "social",
+              "label": "Příspěvek na sociální sítě",
+              "text": "Knihovna. Když chceš mít chvíli pro sebe. Prostor pro soustředění a odpočinek Podrobnosti: [odkaz]"
+            },
+            {
+              "type": "partner",
+              "label": "Text pro partnera",
+              "text": "Pozvánka místní knihovny: Knihovna. Když chceš mít chvíli pro sebe. Prostor pro soustředění a odpočinek [kontakt]"
+            }
+          ],
+          "experiment": "Ukažte variantu bez vysvětlení a zjistěte, jak jí člověk rozumí."
+        },
+        {
+          "id": "prispivani",
+          "label": "Přispívání",
+          "headline": "Knihovna. Když máš co předat.",
+          "body": "Sdílení zkušeností a dobrovolnictví",
+          "audience": "Lidé ochotní předávat zkušenosti",
+          "formats": [
+            {
+              "type": "poster",
+              "label": "Plakát",
+              "text": "Knihovna. Když máš co předat.\nSdílení zkušeností a dobrovolnictví\n[čas, místo, podmínky, kontakt]"
+            },
+            {
+              "type": "social",
+              "label": "Příspěvek na sociální sítě",
+              "text": "Knihovna. Když máš co předat. Sdílení zkušeností a dobrovolnictví Podrobnosti: [odkaz]"
+            },
+            {
+              "type": "partner",
+              "label": "Text pro partnera",
+              "text": "Pozvánka místní knihovny: Knihovna. Když máš co předat. Sdílení zkušeností a dobrovolnictví [kontakt]"
+            }
+          ],
+          "experiment": "Ukažte variantu bez vysvětlení a zjistěte, jak jí člověk rozumí."
+        },
+        {
+          "id": "rodina",
+          "label": "Rodina",
+          "headline": "Knihovna. Když chcete něco zažít spolu.",
+          "body": "Příběhy a společné objevování",
+          "audience": "Pečující dospělí s dětmi",
+          "formats": [
+            {
+              "type": "poster",
+              "label": "Plakát",
+              "text": "Knihovna. Když chcete něco zažít spolu.\nPříběhy a společné objevování\n[čas, místo, podmínky, kontakt]"
+            },
+            {
+              "type": "social",
+              "label": "Příspěvek na sociální sítě",
+              "text": "Knihovna. Když chcete něco zažít spolu. Příběhy a společné objevování Podrobnosti: [odkaz]"
+            },
+            {
+              "type": "partner",
+              "label": "Text pro partnera",
+              "text": "Pozvánka místní knihovny: Knihovna. Když chcete něco zažít spolu. Příběhy a společné objevování [kontakt]"
+            }
+          ],
+          "experiment": "Ukažte variantu bez vysvětlení a zjistěte, jak jí člověk rozumí."
+        },
+        {
+          "id": "orientace",
+          "label": "Orientace",
+          "headline": "Knihovna. Když hledáš odpovědi.",
+          "body": "Informační asistence",
+          "audience": "Lidé hledající informace",
+          "formats": [
+            {
+              "type": "poster",
+              "label": "Plakát",
+              "text": "Knihovna. Když hledáš odpovědi.\nInformační asistence\n[čas, místo, podmínky, kontakt]"
+            },
+            {
+              "type": "social",
+              "label": "Příspěvek na sociální sítě",
+              "text": "Knihovna. Když hledáš odpovědi. Informační asistence Podrobnosti: [odkaz]"
+            },
+            {
+              "type": "partner",
+              "label": "Text pro partnera",
+              "text": "Pozvánka místní knihovny: Knihovna. Když hledáš odpovědi. Informační asistence [kontakt]"
+            }
+          ],
+          "experiment": "Ukažte variantu bez vysvětlení a zjistěte, jak jí člověk rozumí."
+        }
+      ],
+      "note": "Modelové rámce k ověření. Doplňte skutečný čas, místo, podmínky a kontakt a nenabízejte službu, kterou knihovna neposkytuje. Ukázka nepředpovídá účinnost sdělení."
+    },
+    {
+      "prototype": "mf03-p2",
+      "kind": "outreach-explorer",
+      "intro": "Zvolte službu a cestu; upravte text tak, aby odpovídal skutečné službě, doplňte čas a místo. Kopírujte do deníku.",
+      "journalField": "p5",
+      "services": [
+        "Komunitní dílna",
+        "Digitální poradna",
+        "Sobotní tvoření"
+      ],
+      "routes": [
+        {
+          "id": "prijdte-ve-dvou",
+          "label": "Přijďte ve dvou",
+          "intermediary": "Stávající návštěvník",
+          "channel": "Osobní pozvání",
+          "message": "Přijď se mnou na komunitní dílnu, pokud tě to láká.",
+          "conditions": "Dobrovolné pozvání bez odměn; možnost přijít samostatně.",
+          "experiment": "Zeptejte se dobrovolného prostředníka na zkušenost a návštěvníka na první kontakt."
+        },
+        {
+          "id": "pozvani-pres-spolek",
+          "label": "Pozvání přes spolek",
+          "intermediary": "Místní spolek",
+          "channel": "Partnerský newsletter",
+          "message": "V knihovně se chystá digitální poradna. Podrobnosti najdete u knihovny.",
+          "conditions": "Partner souhlasí; nepředává osobní kontakty.",
+          "experiment": "Zeptejte se dobrovolného prostředníka na zkušenost a návštěvníka na první kontakt."
+        },
+        {
+          "id": "pozvani-od-spolutvurce",
+          "label": "Pozvání od spolutvůrce",
+          "intermediary": "Dobrovolný spolutvůrce",
+          "channel": "Rozhovor nebo kartička",
+          "message": "Pomáhám připravit sobotní tvoření. Pokud chcete, přijďte se podívat.",
+          "conditions": "Bez tlaku a bez povinnosti přivést další lidi.",
+          "experiment": "Zeptejte se dobrovolného prostředníka na zkušenost a návštěvníka na první kontakt."
+        }
+      ],
+      "note": "Modelové cesty oslovení k ověření. Pozvání je dobrovolné: žádné odměny za přivedení dalších lidí a žádný sběr kontaktů třetích osob."
+    }
+  ],
+  "translator": {
+    "title": "Překladač knihovničtiny",
+    "intro": "Porovnejte institucionální název aktivity s formulací z pohledu člověka, kterého chcete oslovit, a zkuste vlastní variantu.",
+    "pairs": [
+      {
+        "institution": "Beseda s odborníkem na digitální technologie",
+        "user": "Jak si usnadnit život pomocí AI?"
+      },
+      {
+        "institution": "Cyklus vzdělávacích aktivit pro dospělé",
+        "user": "Naučte se něco, na co dosud nebyl čas."
+      },
+      {
+        "institution": "Komunitní setkání mužů",
+        "user": "Potkejte lidi, se kterými vás něco spojuje."
+      },
+      {
+        "institution": "Mezigenerační vzdělávací program",
+        "user": "Co se můžeme naučit jeden od druhého?"
+      },
+      {
+        "institution": "Workshop rodičovských kompetencí",
+        "user": "Společné dobrodružství pro vás a vaše děti."
+      },
+      {
+        "institution": "Prezentace informačních zdrojů",
+        "user": "Kde hledat informace, kterým můžete věřit?"
+      }
+    ],
+    "journalField": "p4",
+    "note": "Modelové dvojice, ne automatický ani AI překladač. Vlastní formulaci ověřte s lidmi, které chcete oslovit."
+  }
+}

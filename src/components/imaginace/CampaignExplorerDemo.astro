@@ -1,0 +1,146 @@
+---
+/**
+ * Demonstrátor `campaign-explorer`: uživatel volí komunikační rámec a formát sdělení,
+ * vidí náhled (plakát / příspěvek / text pro partnera) a doplní skutečné údaje své knihovny
+ * (čas, místo, podmínky, kontakt, odkaz). Zástupné hranaté závorky v textu nahradí vyplněné údaje.
+ * Text lze upravit, zkopírovat a vložit do Designového deníku. Nejde o predikci účinnosti.
+ */
+interface Format { type: string; label: string; text: string }
+interface Frame { id: string; label: string; headline: string; body: string; audience: string; formats: Format[]; experiment: string }
+interface Props { intro: string; frames: Frame[]; note: string; workshop?: string; journalField?: string; journalHref?: string }
+const { intro, frames, note, workshop, journalField, journalHref } = Astro.props;
+const uid = `cx${Math.random().toString(36).slice(2, 7)}`;
+const formatTypes = [...new Map(frames.flatMap((f) => f.formats).map((f) => [f.type, f.label])).entries()];
+const details = [
+  { id: 'cas', label: 'Čas', hint: 'např. každou středu 17–19 h' },
+  { id: 'misto', label: 'Místo', hint: 'např. pobočka Lesná, 1. patro' },
+  { id: 'podminky', label: 'Podmínky', hint: 'např. zdarma, bez registrace' },
+  { id: 'kontakt', label: 'Kontakt', hint: 'telefon, e-mail nebo jméno knihovníka' },
+  { id: 'odkaz', label: 'Odkaz', hint: 'adresa stránky s podrobnostmi' },
+];
+---
+<div class="ia cx" data-cx data-ws={journalField ? workshop : undefined} data-field={journalField} data-frames={JSON.stringify(frames)}>
+  {intro && <p>{intro}</p>}
+  <fieldset class="cx__set no-print">
+    <legend class="ia-label">Komunikační rámec</legend>
+    <div class="cx__opts">
+      {frames.map((f, i) => (
+        <label class="ia-choice"><input type="radio" name={`${uid}-f`} value={f.id} checked={i === 0} data-frame /><span>{f.label}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <fieldset class="cx__set no-print">
+    <legend class="ia-label">Formát sdělení</legend>
+    <div class="cx__opts">
+      {formatTypes.map(([type, label], i) => (
+        <label class="ia-choice"><input type="radio" name={`${uid}-t`} value={type} checked={i === 0} data-format /><span>{label}</span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="cx__grid">
+    <div class="cx__preview-wrap">
+      <p class="badge badge--example cx__badge">Modelové sdělení k ověření</p>
+      <div class="cx__preview" data-preview data-kind="poster" aria-live="polite">
+        <p class="cx__headline" data-headline></p>
+        <p class="cx__body" data-body></p>
+        <p class="cx__facts" data-facts></p>
+      </div>
+      <p class="meta"><span class="label">Publikum</span> <span data-audience></span></p>
+      <p class="meta"><span class="label">Jak to ověřit</span> <span data-experiment></span></p>
+    </div>
+
+    <div class="cx__form">
+      <p class="ia-label">Skutečné údaje vaší knihovny</p>
+      <p class="meta">Doplňte jen to, co knihovna opravdu nabízí. Prázdné údaje zůstanou v textu jako [závorka].</p>
+      {details.map((d) => (
+        <label class="cx__field">
+          <span>{d.label}</span>
+          <input type="text" data-detail={d.id} placeholder={d.hint} autocomplete="off" />
+        </label>
+      ))}
+      <label class="cx__field cx__field--text">
+        <span class="ia-label">Text sdělení</span>
+        <span class="meta">Vychází z rámce a vašich údajů. Upravte ho; při změně rámce nebo formátu se vás zeptáme, zda upravený text nahradit.</span>
+        <textarea rows="6" data-text></textarea>
+      </label>
+    </div>
+  </div>
+
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat text</button>
+    {journalField && <button type="button" class="btn btn--primary" data-to-journal>Vložit do Designového deníku</button>}
+    {journalField && journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
+    <span class="meta" aria-live="polite" data-status></span>
+  </div>
+  {note && <p class="meta cx__note">{note}</p>}
+</div>
+
+<script>
+  import { copyText } from '../../scripts/local';
+  import { loadStore, appendField, active } from '../../scripts/journal';
+  interface Frame { id: string; label: string; headline: string; body: string; audience: string; formats: { type: string; label: string; text: string }[]; experiment: string }
+  document.querySelectorAll<HTMLElement>('[data-cx]').forEach((root) => {
+    const frames: Frame[] = JSON.parse(root.dataset.frames!);
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const text = $<HTMLTextAreaElement>('[data-text]');
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-detail]'));
+    const val = (id: string) => inputs.find((i) => i.dataset.detail === id)!.value.trim();
+    const frame = () => frames.find((f) => f.id === root.querySelector<HTMLInputElement>('[data-frame]:checked')!.value)!;
+    const formatType = () => root.querySelector<HTMLInputElement>('[data-format]:checked')!.value;
+    const fill = (t: string) => {
+      const facts = ['cas', 'misto', 'podminky', 'kontakt'].map(val).filter(Boolean).join(' · ');
+      return t
+        .replace(/\[čas, místo, podmínky, kontakt\]/g, facts || '[čas, místo, podmínky, kontakt]')
+        .replace(/\[kontakt\]/g, val('kontakt') || '[kontakt]')
+        .replace(/\[odkaz\]/g, val('odkaz') || '[odkaz]');
+    };
+    let edited = false;
+    const render = (regenerate: boolean) => {
+      const f = frame();
+      const fmt = f.formats.find((x) => x.type === formatType()) ?? f.formats[0];
+      if (!edited || (regenerate && confirm('Nahradit váš upravený text sdělením zvoleného rámce a formátu?'))) { text.value = fill(fmt.text); edited = false; }
+      const preview = $('[data-preview]');
+      preview.dataset.kind = fmt.type;
+      $('[data-headline]').textContent = f.headline;
+      $('[data-body]').textContent = f.body;
+      const facts = fmt.type === 'poster' ? fill('[čas, místo, podmínky, kontakt]') : fmt.type === 'social' ? `Podrobnosti: ${fill('[odkaz]')}` : fill('[kontakt]');
+      $('[data-facts]').textContent = facts;
+      $('[data-audience]').textContent = f.audience;
+      $('[data-experiment]').textContent = f.experiment;
+    };
+    root.querySelectorAll('[data-frame],[data-format]').forEach((r) => r.addEventListener('change', () => render(true)));
+    inputs.forEach((i) => i.addEventListener('input', () => render(false)));
+    text.addEventListener('input', () => (edited = true));
+    const out = () => `### Komunikační rámec: ${frame().label}\n\n${text.value.trim()}\n\n_Publikum: ${frame().audience}. Ověření: ${frame().experiment}_`;
+    $<HTMLButtonElement>('[data-copy]').addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text.value.trim()));
+    root.querySelector('[data-to-journal]')?.addEventListener('click', () => {
+      const s = loadStore();
+      appendField(s, root.dataset.ws!, root.dataset.field!, out());
+      $('[data-status]').textContent = `Vloženo do deníku „${active(s).name}“.`;
+    });
+    render(true);
+  });
+</script>
+
+<style>
+  .cx__set { border: 0; padding: 0; margin: 0 0 1rem; }
+  .cx__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .cx__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); margin-top: 1.25rem; align-items: start; }
+  @media (max-width: 48rem) { .cx__grid { grid-template-columns: minmax(0, 1fr); } }
+  .cx__badge { margin: 0 0 0.75rem; }
+  .cx__preview { border: 3px solid var(--ink); padding: 1.5rem; display: grid; gap: 0.75rem; align-content: start; }
+  .cx__preview[data-kind='poster'] { aspect-ratio: 1 / 1.414; background: var(--muni-blue); color: var(--paper); border-color: var(--muni-blue); }
+  .cx__preview[data-kind='social'] { background: var(--arts-blue-soft); color: var(--ink); border-color: var(--arts-blue); }
+  .cx__preview[data-kind='partner'] { background: var(--paper); color: var(--ink); }
+  .cx__headline { margin: 0; font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+  .cx__body { margin: 0; font-size: var(--fs-l); }
+  .cx__facts { margin: auto 0 0; padding-top: 0.75rem; border-top: 2px solid currentColor; font-size: var(--fs-s); overflow-wrap: anywhere; }
+  .cx__preview-wrap .meta { margin: 0.5rem 0 0; }
+  .cx__form { display: grid; gap: 0.6rem; }
+  .cx__form > .meta { margin: 0; }
+  .cx__field { display: grid; gap: 0.2rem; font-size: var(--fs-s); }
+  .cx__field input, .cx__field textarea { width: 100%; min-height: 44px; font: inherit; border: 1px solid var(--ink); padding: 0.4rem 0.6rem; background: var(--paper); }
+  .cx__field--text { margin-top: 0.5rem; }
+  .cx__note { margin-top: 1rem; max-width: 46rem; }
+</style>

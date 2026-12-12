@@ -1,0 +1,26 @@
+{
+  "title": "Omezený čas",
+  "summary": "Uvádějme délku, flexibilitu a podmínky.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "Omezený čas",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor záznamů, nikoli četnost tématu",
+    "source": "Hlasy mužů",
+    "method": "Pracovní reinterpretace dříve zpracovaných podnětů; před zveřejněním ověřit vazbu na původní záznamy. Nejde o výzkum."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf03"
+  ],
+  "tools": [
+    "mf03-1",
+    "mf03-2",
+    "mf03-3",
+    "mf03-4",
+    "mf03-5"
+  ],
+  "prototypes": []
+}

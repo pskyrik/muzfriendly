@@ -348,8 +348,24 @@ const kits = defineCollection({
       .array(z.object({ time: z.string(), slides: z.string().default(''), title: z.string(), instructions: z.string(), output: z.string().default(''), tool: reference('tools').optional() }))
       .default([]),
     /** Kapitola Designového deníku tohoto workshopu. */
-    /** `from` = pole přebírá (editovatelnou) hodnotu z pole dřívější kapitoly, např. { workshop: 'mf01', field: 'p5' }. */
-    journal: z.array(z.object({ id: z.string(), label: z.string(), prompt: z.string().default(''), from: z.object({ workshop: workshopId, field: z.string() }).optional() })).default([]),
+    /**
+     * `from` = pole přebírá (editovatelnou) hodnotu z dřívější kapitoly: { workshop: 'mf01', field: 'p5' }
+     * nebo z více polí téže kapitoly { workshop: 'mf02', fields: ['p2', 'p3'] }.
+     * `confirm: true` = prázdné pole se nepředvyplní samo; uživatel převzetí potvrdí tlačítkem.
+     */
+    journal: z
+      .array(
+        z.object({
+          id: z.string(),
+          label: z.string(),
+          prompt: z.string().default(''),
+          from: z
+            .object({ workshop: workshopId, field: z.string().optional(), fields: z.array(z.string()).min(1).optional(), confirm: z.boolean().default(false) })
+            .refine((f) => Boolean(f.field) !== Boolean(f.fields), { message: 'from: uveďte buď field, nebo fields' })
+            .optional(),
+        }),
+      )
+      .default([]),
     /**
      * Generátor designové imaginace „Co kdyby…?“: kategorie karet (obvykle 4 × 6 možností),
      * ruční výběr, losování celé kombinace i jedné karty, vlastní nápad, zápis do deníku.
@@ -378,11 +394,50 @@ const kits = defineCollection({
       )
       .default([]),
     /** Data interaktivních demonstrátorů Možných budoucností. */
+    /** Překladač knihovničtiny: modelové dvojice institucionální formulace a formulace z pohledu uživatele. */
+    translator: z
+      .object({
+        title: z.string().default('Překladač knihovničtiny'),
+        intro: z.string().default(''),
+        pairs: z.array(z.object({ institution: z.string(), user: z.string() })).min(1),
+        journalField: z.string().optional(),
+        note: z.string().default(''),
+      })
+      .optional(),
     demos: z
       .array(
         z.object({
           prototype: reference('prototypes'),
-          kind: z.enum(['listening', 'life-situations', 'service-explorer']),
+          kind: z.enum(['listening', 'life-situations', 'service-explorer', 'campaign-explorer', 'outreach-explorer']),
+          /* campaign-explorer: komunikační rámce × formáty sdělení, náhled plakátu, doplnění skutečných údajů */
+          frames: z
+            .array(
+              z.object({
+                id: z.string().regex(/^[a-z0-9-]+$/),
+                label: z.string(),
+                headline: z.string(),
+                body: z.string().default(''),
+                audience: z.string().default(''),
+                formats: z.array(z.object({ type: z.string().regex(/^[a-z0-9-]+$/), label: z.string(), text: z.string() })).min(1),
+                experiment: z.string().default(''),
+              }),
+            )
+            .default([]),
+          /* outreach-explorer: služba × cesta oslovení (prostředník, kanál, editovatelná pozvánka, podmínky, experiment) */
+          services: z.array(z.string()).default([]),
+          routes: z
+            .array(
+              z.object({
+                id: z.string().regex(/^[a-z0-9-]+$/),
+                label: z.string(),
+                intermediary: z.string(),
+                channel: z.string(),
+                message: z.string(),
+                conditions: z.string().default(''),
+                experiment: z.string().default(''),
+              }),
+            )
+            .default([]),
           intro: z.string().default(''),
           steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
           record: z.array(field).default([]),

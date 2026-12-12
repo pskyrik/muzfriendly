@@ -1,0 +1,134 @@
+---
+/**
+ * Demonstrátor `outreach-explorer`: uživatel zvolí službu a jednu z cest oslovení
+ * (prostředník, kanál, podmínky, experiment) a upraví pozvánku. Text pozvánky se nikdy
+ * nemění sám podle služby: po změně služby komponenta jen upozorní, že je potřeba text přizpůsobit.
+ * Žádné odměny za nábor ani sběr kontaktů třetích osob (uvádí poznámka v datech).
+ */
+interface Route { id: string; label: string; intermediary: string; channel: string; message: string; conditions: string; experiment: string }
+interface Props { intro: string; services: string[]; routes: Route[]; note: string; workshop?: string; journalField?: string; journalHref?: string }
+const { intro, services, routes, note, workshop, journalField, journalHref } = Astro.props;
+const uid = `ox${Math.random().toString(36).slice(2, 7)}`;
+---
+<div class="ia ox" data-ox data-ws={journalField ? workshop : undefined} data-field={journalField} data-routes={JSON.stringify(routes)}>
+  {intro && <p>{intro}</p>}
+  <div class="ox__pick no-print">
+    <label class="ox__service">
+      <span class="ia-label">Služba, na kterou zveme</span>
+      <select data-service>
+        {services.map((s) => <option value={s}>{s}</option>)}
+      </select>
+    </label>
+    <fieldset class="ox__set">
+      <legend class="ia-label">Cesta oslovení</legend>
+      <div class="ox__opts">
+        {routes.map((r, i) => (
+          <label class="ia-choice"><input type="radio" name={uid} value={r.id} checked={i === 0} data-route /><span>{r.label}</span></label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <p class="badge badge--example ox__badge">Modelová cesta oslovení k ověření</p>
+  <ol class="ox__path" aria-label="Cesta pozvání">
+    <li><span class="label">Knihovna</span><span data-service-out></span></li>
+    <li><span class="label">Prostředník</span><span data-intermediary></span></li>
+    <li><span class="label">Kanál</span><span data-channel></span></li>
+    <li><span class="label">Pozvaný člověk</span><span>rozhoduje sám, jestli přijde</span></li>
+  </ol>
+
+  <div class="ox__grid">
+    <label class="ox__msg">
+      <span class="ia-label">Pozvánka</span>
+      <span class="meta">Modelový text. Upravte ho tak, aby odpovídal skutečné službě, a doplňte čas a místo.</span>
+      <textarea rows="5" data-message></textarea>
+    </label>
+    <div class="ox__side">
+      <p class="ox__warn" data-warn role="status" hidden></p>
+      <div class="ox__box"><p class="ia-label">Podmínky</p><p data-conditions></p></div>
+      <div class="ox__box"><p class="ia-label">Experiment</p><p data-experiment></p></div>
+    </div>
+  </div>
+
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat pozvánku</button>
+    {journalField && <button type="button" class="btn btn--primary" data-to-journal>Vložit do Designového deníku</button>}
+    {journalField && journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
+    <span class="meta" aria-live="polite" data-status></span>
+  </div>
+  {note && <p class="meta ox__note">{note}</p>}
+</div>
+
+<script>
+  import { copyText } from '../../scripts/local';
+  import { loadStore, appendField, active } from '../../scripts/journal';
+  interface Route { id: string; label: string; intermediary: string; channel: string; message: string; conditions: string; experiment: string }
+  document.querySelectorAll<HTMLElement>('[data-ox]').forEach((root) => {
+    const routes: Route[] = JSON.parse(root.dataset.routes!);
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const service = $<HTMLSelectElement>('[data-service]');
+    const msg = $<HTMLTextAreaElement>('[data-message]');
+    const warn = $('[data-warn]');
+    const route = () => routes.find((r) => r.id === root.querySelector<HTMLInputElement>('[data-route]:checked')!.value)!;
+    let textFor = service.value; // služba, pro kterou byl text naposledy upraven nebo potvrzen
+
+    const showWarn = () => {
+      const stale = service.value !== textFor;
+      warn.hidden = !stale;
+      warn.textContent = !stale ? '' : textFor ? `Změnili jste službu na „${service.value}“. Pozvánka se sama nemění: upravte text, aby odpovídal této službě.` : `Modelová pozvánka ještě není přizpůsobená službě „${service.value}“. Upravte ji, než ji použijete.`;
+      msg.classList.toggle('is-stale', stale);
+    };
+    const render = (newRoute: boolean) => {
+      const r = route();
+      $('[data-service-out]').textContent = service.value;
+      $('[data-intermediary]').textContent = r.intermediary;
+      $('[data-channel]').textContent = r.channel;
+      $('[data-conditions]').textContent = r.conditions;
+      $('[data-experiment]').textContent = r.experiment;
+      if (newRoute && (textFor === '' || confirm('Nahradit váš upravený text modelovou pozvánkou zvolené cesty?'))) {
+        msg.value = r.message;
+        textFor = '';
+      }
+      showWarn();
+    };
+    root.querySelectorAll('[data-route]').forEach((x) => x.addEventListener('change', () => render(true)));
+    service.addEventListener('change', () => render(false));
+    msg.addEventListener('input', () => { textFor = service.value; showWarn(); });
+
+    const out = () => {
+      const r = route();
+      return `### Cesta oslovení: ${r.label}\n- Služba: ${service.value}\n- Prostředník: ${r.intermediary}\n- Kanál: ${r.channel}\n- Podmínky: ${r.conditions}\n- Experiment: ${r.experiment}\n\n**Pozvánka:** ${msg.value.trim()}`;
+    };
+    $<HTMLButtonElement>('[data-copy]').addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, msg.value.trim()));
+    root.querySelector('[data-to-journal]')?.addEventListener('click', () => {
+      const s = loadStore();
+      appendField(s, root.dataset.ws!, root.dataset.field!, out());
+      $('[data-status]').textContent = `Vloženo do deníku „${active(s).name}“.${service.value !== textFor ? ' Nezapomeňte pozvánku přizpůsobit službě.' : ''}`;
+    });
+    // Modelová pozvánka je psaná pro konkrétní službu; dokud ji uživatel neupraví, upozorňujeme (textFor = '').
+    render(true);
+  });
+</script>
+
+<style>
+  .ox__pick { display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+  .ox__service { display: grid; gap: 0.3rem; max-width: 24rem; }
+  .ox__service select { min-height: 44px; font: inherit; border: 1px solid var(--ink); background: var(--paper); padding: 0 0.5rem; }
+  .ox__set { border: 0; padding: 0; margin: 0; }
+  .ox__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .ox__badge { margin: 0 0 0.75rem; }
+  .ox__path { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+  .ox__path li { display: grid; gap: 0.25rem; align-content: start; padding: 0.75rem; background: var(--arts-blue-soft); color: var(--ink); border-top: 4px solid var(--muni-blue); }
+  @media (max-width: 40rem) { .ox__path { grid-template-columns: minmax(0, 1fr); } }
+  .ox__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap); align-items: start; }
+  @media (max-width: 48rem) { .ox__grid { grid-template-columns: minmax(0, 1fr); } }
+  .ox__msg { display: grid; gap: 0.3rem; }
+  .ox__msg textarea { width: 100%; font: inherit; font-size: var(--fs-l); border: 2px solid var(--ink); padding: 0.75rem; }
+  .ox__msg textarea.is-stale { border-color: var(--muni-blue); border-style: dashed; }
+  .ox__side { display: grid; gap: 0.75rem; }
+  .ox__warn { margin: 0; padding: 0.75rem; border-left: 6px solid var(--muni-blue); background: var(--paper-2); font-size: var(--fs-s); }
+  .ox__box { padding: 0.75rem; border: 1px solid var(--line); }
+  .ox__box p { margin: 0; }
+  .ox__box p + p { margin-top: 0.3rem; }
+  .ox__note { margin-top: 1rem; max-width: 46rem; }
+</style>

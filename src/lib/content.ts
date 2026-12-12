@@ -115,12 +115,16 @@ export async function journalChapters(only?: string) {
         open: isVisible(w.data.status) && fields.length > 0,
         fields: fields.map((f) => {
           const src = f.from ? workshops.find((x) => x.id === f.from!.workshop) : undefined;
-          const srcField = f.from ? kitOf(f.from.workshop)?.data.journal.find((x) => x.id === f.from!.field) : undefined;
+          const ids = f.from ? (f.from.fields ?? [f.from.field!]) : [];
+          const srcFields = ids.map((id) => kitOf(f.from!.workshop)?.data.journal.find((x) => x.id === id)).filter((x) => x !== undefined);
           return {
             id: f.id,
             label: f.label,
             prompt: f.prompt,
-            from: f.from && src && srcField ? { workshop: f.from.workshop, field: f.from.field, chapterLabel: wsLabel(src.data), fieldLabel: srcField.label } : undefined,
+            from:
+              f.from && src && srcFields.length === ids.length
+                ? { workshop: f.from.workshop, fields: ids, confirm: f.from.confirm, chapterLabel: wsLabel(src.data), fieldLabels: srcFields.map((x) => x.label) }
+                : undefined,
           };
         }),
       };

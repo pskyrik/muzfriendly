@@ -7,6 +7,8 @@ import StatusBadge from '../../../components/StatusBadge.astro';
 import ListeningDemo from '../../../components/imaginace/ListeningDemo.astro';
 import LifeSituationsDemo from '../../../components/imaginace/LifeSituationsDemo.astro';
 import ServiceExplorerDemo from '../../../components/imaginace/ServiceExplorerDemo.astro';
+import CampaignExplorerDemo from '../../../components/imaginace/CampaignExplorerDemo.astro';
+import OutreachExplorerDemo from '../../../components/imaginace/OutreachExplorerDemo.astro';
 import { visible, isVisible, toolPath } from '../../../lib/content';
 import { href, wsHref, wsLabel } from '../../../lib/site';
 
@@ -53,6 +55,10 @@ const blocks = [
         <LifeSituationsDemo intro={demo.intro} situations={demo.situations} note={demo.note} />
       ) : demo?.kind === 'service-explorer' ? (
         <ServiceExplorerDemo title={p.title} intro={demo.intro} choiceLabel={demo.choiceLabel} flowLabel={demo.flowLabel} programLabel={demo.programLabel} scaleLabel={demo.scaleLabel} options={demo.options} note={demo.note} workshop={ws.id} journalField={demo.journalField} journalHref={wsHref(ws.id, 'denik')} />
+      ) : demo?.kind === 'campaign-explorer' ? (
+        <CampaignExplorerDemo intro={demo.intro} frames={demo.frames} note={demo.note} workshop={ws.id} journalField={demo.journalField} journalHref={wsHref(ws.id, 'denik')} />
+      ) : demo?.kind === 'outreach-explorer' ? (
+        <OutreachExplorerDemo intro={demo.intro} services={demo.services} routes={demo.routes} note={demo.note} workshop={ws.id} journalField={demo.journalField} journalHref={wsHref(ws.id, 'denik')} />
       ) : (
         <Placeholder label="Demonstrátor" source={src}><p>Interaktivní ukázka možné služby.</p></Placeholder>
       )}

@@ -1,0 +1,103 @@
+---
+/**
+ * Překladač knihovničtiny (kit.translator): modelové dvojice „jak to říká knihovna“ ×
+ * „jak to může znít z pohledu člověka“. Uživatel vybere dvojici, napíše vlastní variantu
+ * (lze začít z modelové), zkopíruje ji nebo zapíše do deníku. Žádné automatické ani AI překlady.
+ */
+interface Props { title: string; intro: string; pairs: { institution: string; user: string }[]; note: string; workshop?: string; journalField?: string; journalHref?: string }
+const { title, intro, pairs, note, workshop, journalField, journalHref } = Astro.props;
+const canWrite = Boolean(workshop && journalField);
+const uid = `tr${Math.random().toString(36).slice(2, 7)}`;
+---
+<div class="ia tr" data-tr data-ws={canWrite ? workshop : undefined} data-field={canWrite ? journalField : undefined} data-title={title}>
+  {intro && <p>{intro}</p>}
+  <fieldset class="tr__set">
+    <legend class="ia-label">Modelové dvojice</legend>
+    <ul class="tr__pairs">
+      {pairs.map((p, i) => (
+        <li>
+          <label class="tr__pair">
+            <input type="radio" name={uid} value={i} checked={i === 0} data-pair data-inst={p.institution} data-user={p.user} />
+            <span class="tr__inst"><span class="label">Knihovna říká</span>{p.institution}</span>
+            <span class="tr__arrow" aria-hidden="true">→</span>
+            <span class="tr__user"><span class="label">Z pohledu člověka</span>{p.user}</span>
+          </label>
+        </li>
+      ))}
+    </ul>
+  </fieldset>
+
+  <div class="tr__own">
+    <label class="tr__field">
+      <span class="ia-label">Institucionální formulace</span>
+      <span class="meta">Název aktivity, jak ho dnes používá vaše knihovna.</span>
+      <input type="text" data-inst-own autocomplete="off" />
+    </label>
+    <label class="tr__field">
+      <span class="ia-label">Vaše varianta</span>
+      <span class="meta">Co člověk získá, jeho slovy. Bez slibů, které knihovna nesplní.</span>
+      <textarea rows="3" data-user-own></textarea>
+    </label>
+  </div>
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-start>Převzít vybranou dvojici k úpravě</button>
+    <button type="button" class="btn" data-copy>Kopírovat</button>
+    {canWrite && <button type="button" class="btn btn--primary" data-to-journal>Zapsat do Designového deníku</button>}
+    {canWrite && journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
+    <span class="meta" aria-live="polite" data-status></span>
+  </div>
+  {note && <p class="meta tr__note">{note}</p>}
+</div>
+
+<script>
+  import { load, save, copyText } from '../../scripts/local';
+  import { loadStore, appendField, active } from '../../scripts/journal';
+  document.querySelectorAll<HTMLElement>('[data-tr]').forEach((root) => {
+    const inst = root.querySelector<HTMLInputElement>('[data-inst-own]')!;
+    const user = root.querySelector<HTMLTextAreaElement>('[data-user-own]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const key = `translator-${root.dataset.ws ?? 'x'}`;
+    const st = load<{ inst?: string; user?: string }>(key, {});
+    inst.value = st.inst ?? '';
+    user.value = st.user ?? '';
+    const persist = () => save(key, { inst: inst.value, user: user.value });
+    inst.addEventListener('input', persist);
+    user.addEventListener('input', persist);
+    root.querySelector('[data-start]')!.addEventListener('click', () => {
+      const p = root.querySelector<HTMLInputElement>('[data-pair]:checked')!;
+      if ((inst.value.trim() || user.value.trim()) && !confirm('Nahradit váš rozpracovaný text vybranou modelovou dvojicí?')) return;
+      inst.value = p.dataset.inst!;
+      user.value = p.dataset.user!;
+      persist();
+      user.focus();
+      status.textContent = 'Dvojice převzata. Upravte ji pro svou knihovnu.';
+    });
+    const text = () => `- Knihovna říká: ${inst.value.trim() || '…'}\n- Z pohledu člověka: ${user.value.trim() || '…'}`;
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text()));
+    root.querySelector('[data-to-journal]')?.addEventListener('click', () => {
+      if (!user.value.trim()) { status.textContent = 'Nejdřív napište vlastní variantu.'; return; }
+      const s = loadStore();
+      appendField(s, root.dataset.ws!, root.dataset.field!, `### ${root.dataset.title}\n${text()}`);
+      status.textContent = `Zapsáno do deníku „${active(s).name}“.`;
+    });
+  });
+</script>
+
+<style>
+  .tr__set { border: 0; padding: 0; margin: 0; }
+  .tr__pairs { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.5rem; }
+  .tr__pair { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: center; padding: 0.75rem 1rem; border: 1px solid var(--ink); cursor: pointer; }
+  .tr__pair input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .tr__pair:has(input:checked) { border: 2px solid var(--muni-blue); background: var(--arts-blue-soft); color: var(--ink); }
+  .tr__pair:has(input:focus-visible) { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .tr__inst, .tr__user { display: grid; gap: 0.2rem; }
+  .tr__inst { color: var(--ink-2, var(--ink)); }
+  .tr__user { font-weight: 700; }
+  .tr__arrow { color: var(--muni-blue); font-size: 1.5rem; }
+  @media (max-width: 40rem) { .tr__pair { grid-template-columns: minmax(0, 1fr); } .tr__arrow { transform: rotate(90deg); justify-self: start; } }
+  .tr__own { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); margin-top: 1.25rem; }
+  @media (max-width: 48rem) { .tr__own { grid-template-columns: minmax(0, 1fr); } }
+  .tr__field { display: grid; gap: 0.3rem; align-content: start; }
+  .tr__field input, .tr__field textarea { width: 100%; min-height: 44px; font: inherit; border: 1px solid var(--ink); padding: 0.5rem 0.6rem; background: var(--paper); }
+  .tr__note { margin-top: 1rem; max-width: 46rem; }
+</style>

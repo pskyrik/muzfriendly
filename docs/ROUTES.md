@@ -30,7 +30,7 @@ Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve ve�
 
 ## Kotvy na stránce workshopu
 
-Kromě oddílů níže: `#co-kdyby` (generátor designové imaginace, jen pokud ho kit obsahuje), `#hmw` (generátor „Jak bychom mohli…?“, jen u workshopu s vlastním polem pro výzvu nebo bez generátoru „Co kdyby…?“).
+Kromě oddílů níže: `#prekladac` (Překladač knihovničtiny, jen pokud ho kit obsahuje), `#co-kdyby` (generátor designové imaginace, jen pokud ho kit obsahuje), `#hmw` (generátor „Jak bychom mohli…?“, jen u workshopu s vlastním polem pro výzvu nebo bez generátoru „Co kdyby…?“).
 
 
 Studijní cesty nahoře (`#paths-title`, záložky 210 / 60 / 30 min), dále:

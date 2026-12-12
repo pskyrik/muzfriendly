@@ -10,7 +10,7 @@ export interface JournalField {
   id: string;
   label: string;
   prompt?: string;
-  from?: { workshop: string; field: string; chapterLabel: string; fieldLabel: string };
+  from?: { workshop: string; fields: string[]; confirm: boolean; chapterLabel: string; fieldLabels: string[] };
 }
 export interface JournalChapter {
   ws: string;
@@ -72,7 +72,7 @@ const uid = `j${Math.random().toString(36).slice(2, 7)}`;
                 <div class="jcarry" data-carry hidden>
                   <p class="jcarry__msg" data-carry-msg></p>
                   <details class="jcarry__src" data-carry-src hidden>
-                    <summary>Zobrazit verzi z kapitoly {f.from.chapterLabel}</summary>
+                    <summary>Zobrazit text z kapitoly {f.from.chapterLabel}</summary>
                     <p data-carry-text></p>
                   </details>
                   <div class="jcarry__actions" data-carry-actions hidden>
@@ -87,9 +87,11 @@ const uid = `j${Math.random().toString(36).slice(2, 7)}`;
                 data-field={f.id}
                 data-label={f.label}
                 data-from-ws={f.from?.workshop}
-                data-from-field={f.from?.field}
+                data-from-fields={f.from?.fields.join(',')}
+                data-from-confirm={f.from?.confirm ? '' : undefined}
                 data-from-label={f.from?.chapterLabel}
-                data-from-question={f.from?.fieldLabel}
+                data-from-question={f.from?.fieldLabels.join('“, „')}
+                data-from-questions={f.from?.fieldLabels.join('\u001f')}
                 aria-describedby={f.prompt ? `${uid}-${c.ws}-${f.id}-hint` : undefined}
               ></textarea>
             </li>
@@ -138,27 +140,50 @@ const uid = `j${Math.random().toString(36).slice(2, 7)}`;
       $<HTMLElement>('[data-print-title]').textContent = `Designový deník: ${active(store).name}`;
     };
 
+    const fromOf = (a: HTMLTextAreaElement) => ({
+      workshop: a.dataset.fromWs!,
+      fields: (a.dataset.fromFields ?? '').split(','),
+      labels: (a.dataset.fromQuestions ?? '').split('\u001f'),
+      confirm: a.dataset.fromConfirm !== undefined,
+    });
+
     const renderCarry = (a: HTMLTextAreaElement) => {
       const box = a.parentElement!.querySelector<HTMLElement>('[data-carry]');
       if (!box || !a.dataset.fromWs) return;
       const ws = wsOf(a);
-      const from = { workshop: a.dataset.fromWs, field: a.dataset.fromField! };
+      const from = fromOf(a);
       const j = active(store);
+      const takeBtn = box.querySelector<HTMLButtonElement>('[data-take]')!;
+      const keepBtn = box.querySelector<HTMLButtonElement>('[data-keep]')!;
+      const where = `kapitoly ${a.dataset.fromLabel} (pole „${a.dataset.fromQuestion}“)`;
       let st = carryState(j, ws, a.dataset.field!, from);
       if (st.kind === 'prefilled') {
         takeSource(store, ws, a.dataset.field!, from);
         a.value = chapter(active(store), ws).fields[a.dataset.field!] ?? '';
         box.hidden = false;
-        box.querySelector('[data-carry-msg]')!.textContent = `Převzato z kapitoly ${a.dataset.fromLabel} (pole „${a.dataset.fromQuestion}“). Text můžete upravit; původní kapitola se tím nezmění.`;
+        box.querySelector('[data-carry-msg]')!.textContent = `Převzato z ${where}. Text můžete upravit; původní kapitola se tím nezmění.`;
         box.querySelector<HTMLElement>('[data-carry-actions]')!.hidden = true;
         box.querySelector<HTMLElement>('[data-carry-src]')!.hidden = true;
         box.classList.remove('jcarry--changed');
         return;
       }
+      if (st.kind === 'offer') {
+        box.hidden = false;
+        box.classList.add('jcarry--changed');
+        box.querySelector('[data-carry-msg]')!.textContent = `Z ${where} můžete převzít rozpracovaný text. Nic se nepřevezme, dokud to nepotvrdíte; text pak můžete upravit.`;
+        takeBtn.textContent = 'Převzít text';
+        keepBtn.textContent = 'Nepřebírat';
+        box.querySelector('[data-carry-text]')!.textContent = st.source;
+        box.querySelector<HTMLElement>('[data-carry-src]')!.hidden = false;
+        box.querySelector<HTMLElement>('[data-carry-actions]')!.hidden = false;
+        return;
+      }
       if (st.kind === 'changed') {
         box.hidden = false;
         box.classList.add('jcarry--changed');
-        box.querySelector('[data-carry-msg]')!.textContent = `V kapitole ${a.dataset.fromLabel} (pole „${a.dataset.fromQuestion}“) se text od převzetí změnil. Váš text zůstává, dokud nerozhodnete jinak.`;
+        takeBtn.textContent = 'Převzít novou verzi';
+        keepBtn.textContent = 'Ponechat můj text';
+        box.querySelector('[data-carry-msg]')!.textContent = `Text ${where} se liší od vašeho. Váš text zůstává, dokud nerozhodnete jinak.`;
         box.querySelector('[data-carry-text]')!.textContent = st.source;
         box.querySelector<HTMLElement>('[data-carry-src]')!.hidden = false;
         box.querySelector<HTMLElement>('[data-carry-actions]')!.hidden = false;
@@ -192,11 +217,11 @@ const uid = `j${Math.random().toString(36).slice(2, 7)}`;
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-take],[data-keep]');
       if (!b) return;
       const a = b.closest('.jfield')!.querySelector<HTMLTextAreaElement>('textarea')!;
-      const from = { workshop: a.dataset.fromWs!, field: a.dataset.fromField! };
+      const from = fromOf(a);
       if (b.hasAttribute('data-take')) {
         if (a.value.trim() && !confirm('Převzít novou verzi? Váš současný text v tomto poli se nahradí. Pokud si ho chcete ponechat, nejdřív ho zkopírujte.')) return;
         takeSource(store, wsOf(a), a.dataset.field!, from);
-        say('Nová verze převzata.');
+        say('Text převzat. Můžete ho upravit.');
       } else {
         keepOwn(store, wsOf(a), a.dataset.field!, from);
         say('Váš text zůstává beze změny.');
