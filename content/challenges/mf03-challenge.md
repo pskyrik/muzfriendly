@@ -1,7 +1,7 @@
 ---
 title: Jedna služba. Tři příběhy. Pět lidí.
 summary: Kvalitativní test sdělení.
-status: review
+status: published
 updated: '2026-12-12'
 workshop: mf03
 weeks: 4

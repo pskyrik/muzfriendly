@@ -3,7 +3,7 @@ title: Reprezentace a symbolická dostupnost
 summary: 'Audit fotografií a textů sleduje nejen přítomnost mužů, ale také jejich
   role: pečující, učící se, tvořící, hledající podporu či odpočívající. Jde o reflexivní
   designovou perspektivu, nikoli důkaz kauzálního účinku obrazu.'
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

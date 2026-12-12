@@ -1,6 +1,6 @@
 # MužFriendly knihovny: podklad pro ChatGPT
 
-_Stav k 2026-12-12: Porozumět a Navrhovat jsou zveřejněné včetně bibliografie; Oslovovat (balíček v1) je integrovaný ve stavu review a čeká na schválení. Dokument obsahuje schéma všech demonstrátorů, generátorů a navazování Designového deníku pro přípravu Ověřovat._
+_Stav k 2026-12-12: Porozumět a Navrhovat jsou zveřejněné včetně bibliografie; Oslovovat je zveřejněný (tři nové zdroje čekají na kontrolu relevance). Dokument obsahuje schéma všech demonstrátorů, generátorů a navazování Designového deníku pro přípravu Ověřovat._
 
 Připravuješ odborný obsah pro web „MužFriendly knihovny“. Web staví a spravuje Claude (Claude Code), obsah dodáváš ty, o obsahu a postupu rozhoduje tým projektu. Tento dokument popisuje, co na webu je, jakou terminologii používat, jaké zásady platí a v jakém formátu obsah předávat. Co máš připravit, ti zadám zvlášť.
 
@@ -59,7 +59,7 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 | 01 | Proč MužFriendly? | /proc/ | struktura, bez obsahu |
 | 02 | Porozumět maskulinitám | /porozumet/ | struktura pro studie, glosář a bibliografii |
 | 03 | Hlasy mužů | /hlasy-muzu/ | hotovo: průzkumník 159 rozhovorů |
-| 04 | Imaginace | /imaginace/ | Porozumět a Navrhovat zveřejněné; Oslovovat ve stavu review; Ověřovat jako struktura |
+| 04 | Imaginace | /imaginace/ | Porozumět, Navrhovat a Oslovovat zveřejněné; Ověřovat jako struktura |
 | 05 | Nástrojovna | /nastrojovna/ | 20 nástrojů (15 s obsahem), 8 možných budoucností (6 s obsahem), Designový deník |
 | 06 | Inspirace a čítárna | /inspirace/ | struktura |
 | 07 | O projektu | /projekt/ | struktura |

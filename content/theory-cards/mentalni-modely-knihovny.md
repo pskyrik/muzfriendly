@@ -3,7 +3,7 @@ title: Mentální modely knihovny
 summary: Lidé jednají podle své představy o instituci. Pokud knihovnu spojují jen
   s výpůjčkami, jiné služby nemusí vůbec zvažovat. Britská zpráva o neuživatelích
   nabízí oborovou inspiraci, nikoli závěr o českých mužích.
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

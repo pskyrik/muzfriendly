@@ -3,7 +3,7 @@ title: Knihovna mimo knihovnu
 summary: Outreach znamená oslovování v prostředích, kde se lidé pohybují. Místní spolky,
   školy, zaměstnavatelé a sousedé mohou zprostředkovat dobrovolné pozvání. Partnerství
   je hypotéza k ověření, nikoli záruka dosahu.
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

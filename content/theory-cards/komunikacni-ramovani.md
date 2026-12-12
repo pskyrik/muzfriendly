@@ -3,7 +3,7 @@ title: Komunikační rámování
 summary: Framing vybírá a zvýrazňuje aspekty skutečnosti (Entman, 1993). Stejnou službu
   lze představit jako praktickou pomoc, vztahovou příležitost, objevování nebo přispívání.
   Tyto čtyři rámce jsou autorskou pomůckou, ne validovanou typologií.
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:
