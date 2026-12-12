@@ -10,11 +10,12 @@
   "container": "Psychotherapy and Psychosomatics",
   "type": "article",
   "verified": true,
-  "status": "review",
+  "status": "published",
   "language": "en",
-  "relevance": "Před publikací ověřit odbornou relevanci.",
+  "relevance": "",
   "doi": "10.1159/000376585",
   "url": "https://doi.org/10.1159/000376585",
   "metadataSource": "crossref",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "relevanceApproved": true
 }

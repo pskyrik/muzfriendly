@@ -28,7 +28,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [ ] Obsahová kontrola modelových nabídek v demonstrátoru Knihovna v životních změnách
 - [x] Ověřovat od ChatGPT (viz níže)
 
-## Imaginace: čtvrtý workshop (Ověřovat) ✅ zveřejněno (bez 7 nových zdrojů)
+## Imaginace: čtvrtý workshop (Ověřovat) ✅ zveřejněno (bez BetterEvaluation)
 
 - [x] Balíček `imaginace-overovat-v1` (45 objektů, 14 dokumentů) zařazen; doplněn `urlSlug`; schválený název „Plátno teorie změny“ místo „Plátno společné teorie změny“; `phase: evaluation` → `evaluate`; typ zdroje `website` → `web`
 - [x] Duplicitní `klin-2018` nahrazen existujícím `klinenberg-2018`; odkazy krátké a týmové cesty vedou na kotvy a nástroje
@@ -38,7 +38,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [ ] BetterEvaluation: ověřit ručně (automatický přístup blokován)
 - [ ] WHO-5 a UCLA-3: před případným přidáním položek či skórování ověřit českou validaci a licenci (balíček je neobsahuje)
 - [x] Zveřejněno i s dokumenty (2026-12-12)
-- [ ] Odborná kontrola relevance 7 nových zdrojů
+- [x] Zveřejněno 6 nových zdrojů (relevance schválena 2026-12-12)
 
 ## Imaginace: třetí workshop (Oslovovat) ✅ zveřejněno
 

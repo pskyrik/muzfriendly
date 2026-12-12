@@ -7,11 +7,12 @@
   "container": "Evaluation",
   "type": "article",
   "verified": true,
-  "status": "review",
+  "status": "published",
   "language": "en",
-  "relevance": "Před publikací ověřit odbornou relevanci.",
+  "relevance": "",
   "doi": "10.1177/1356389012451663",
   "url": "https://doi.org/10.1177/1356389012451663",
   "metadataSource": "crossref",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "relevanceApproved": true
 }

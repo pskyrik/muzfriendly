@@ -7,10 +7,11 @@
   "container": "New Approaches to Evaluating Community Initiatives: Concepts, Methods, and Contexts",
   "type": "chapter",
   "verified": true,
-  "status": "review",
+  "status": "published",
   "language": "en",
-  "relevance": "Před publikací ověřit odbornou relevanci.",
+  "relevance": "",
   "publisher": "Aspen Institute",
   "metadataSource": "katalog",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "relevanceApproved": true
 }

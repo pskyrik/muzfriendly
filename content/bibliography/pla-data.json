@@ -5,12 +5,13 @@
   "title": "Data-Driven Librarianship",
   "type": "web",
   "verified": true,
-  "status": "review",
+  "status": "published",
   "language": "en",
   "url": "https://www.ala.org/pla/data",
-  "relevance": "Před publikací ověřit odbornou relevanci a podmínky použití.",
+  "relevance": "",
   "year": "n.d.",
   "publisher": "Public Library Association",
   "metadataSource": "vydavatel",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "relevanceApproved": true
 }
