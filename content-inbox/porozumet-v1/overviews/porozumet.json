@@ -1,0 +1,156 @@
+{
+  "title": "Porozumět maskulinitám",
+  "status": "review",
+  "updated": "2026-12-12",
+  "motto": "Neexistuje jeden způsob, jak být mužem.",
+  "lead": "Mužství, identita, vztahy, péče, zdraví, společnost a možnosti veřejných knihoven.",
+  "paths": [
+    {
+      "id": "quick",
+      "title": "Zorientovat se",
+      "minutes": "5–10",
+      "steps": [
+        {
+          "label": "Úvod",
+          "block": "intro"
+        },
+        {
+          "label": "Pracovní definice",
+          "block": "definition"
+        },
+        {
+          "label": "Pět poznatků",
+          "block": "insights"
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Porozumět souvislostem",
+      "minutes": "25–40",
+      "steps": [
+        {
+          "label": "Průvodce oborem",
+          "block": "guide"
+        },
+        {
+          "label": "Osm dimenzí",
+          "block": "dimensions"
+        },
+        {
+          "label": "Konceptuální atlas",
+          "block": "atlas"
+        },
+        {
+          "label": "Spory",
+          "block": "debates"
+        }
+      ]
+    },
+    {
+      "id": "deep",
+      "title": "Studovat do hloubky",
+      "minutes": "60–90+",
+      "steps": [
+        {
+          "label": "Odborná studie",
+          "block": "study"
+        },
+        {
+          "label": "Glosář",
+          "block": "glossary"
+        },
+        {
+          "label": "Akademická knihovna",
+          "block": "library"
+        },
+        {
+          "label": "Metodologie",
+          "block": "methodology"
+        }
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "text": "Mužství není osobnostní typ.",
+      "claim": "concept",
+      "references": [
+        "connell-1995"
+      ]
+    },
+    {
+      "text": "Muži nejsou homogenní skupinou.",
+      "claim": "concept",
+      "references": [
+        "hearn-2004",
+        "crenshaw-1989"
+      ]
+    },
+    {
+      "text": "Jednotlivé normy mají rozdílné souvislosti se zdravím.",
+      "claim": "finding",
+      "references": [
+        "wong-2017"
+      ]
+    },
+    {
+      "text": "Na organizaci institucí záleží.",
+      "claim": "concept",
+      "references": [
+        "addis-2003"
+      ]
+    },
+    {
+      "text": "Zdravé maskulinity nejsou nový ideál správného muže.",
+      "claim": "synthesis",
+      "references": [],
+      "projectSource": true
+    }
+  ],
+  "definition": {
+    "text": "Zdravé maskulinity jsou rozmanité a proměnlivé způsoby, jak žít mužství, které podporují tělesné, duševní a sociální zdraví mužů. Umožňují vytvářet respektující vztahy, pečovat o sebe i druhé, vyhledávat podporu a podílet se na životě komunity, aniž by identita závisela na dominanci, potlačování vlastních potřeb nebo omezování druhých.",
+    "note": "Definice je autorskou syntézou projektu, ne převzatou definicí. Neznamená odmítnutí vlastností tradičně spojovaných s mužstvím; rozhoduje, jak flexibilně jsou uplatňovány a jaké mají důsledky.",
+    "references": []
+  },
+  "bridges": {
+    "title": "Pět mostů do praxe",
+    "lead": "Aplikační hypotézy odvozené z literatury a veřejného poslání knihoven, nikoli prokázané účinky. Ověřují se místním poznáváním, spolutvorbou, pilotní službou a přiměřenou evaluací.",
+    "items": [
+      {
+        "title": "Informační podpora",
+        "mechanism": "Srozumitelný a diskrétní přístup k důvěryhodným zdrojům.",
+        "pilot": "Orientace, užitečnost informací, další krok."
+      },
+      {
+        "title": "Sociální infrastruktura",
+        "mechanism": "Opakovaný dobrovolný kontakt a sdílená činnost.",
+        "pilot": "Zkušenost přijetí, bariéry vstupu, nové kontakty."
+      },
+      {
+        "title": "Celoživotní vzdělávání",
+        "mechanism": "Přístup k učení relevantnímu pro životní změny.",
+        "pilot": "Využitelnost znalostí či dovedností."
+      },
+      {
+        "title": "Smysluplná činnost",
+        "mechanism": "Možnost přispívat, tvořit a vzájemně se učit.",
+        "pilot": "Vnímaná hodnota a skutečný vliv účastníků."
+      },
+      {
+        "title": "Kulturní reprezentace",
+        "mechanism": "Rozmanité příběhy zpřístupňují širší repertoár identit.",
+        "pilot": "Zkušenost s nabídkou, relevance, alternativní interpretace."
+      }
+    ]
+  },
+  "methodology": {
+    "title": "Metodologie",
+    "paragraphs": [
+      "Studie je narativní přehled, nikoli systematická rešerše. Rozlišujeme teorii, empirickou asociaci, normativní východisko a aplikační hypotézu.",
+      "Osm dimenzí je návrhový rámec pro navrhování služeb, ne validovaná psychologická škála. Neslouží k hodnocení ani skórování lidí.",
+      "Vztahy v atlasu vyjadřují teoretické souvislosti, navržené mechanismy, empirické asociace a hypotézy projektu. Žádný z nich není prezentován jako kauzální.",
+      "Neformální rozhovory projektu nejsou reprezentativní výzkum a nejsou podkladem tohoto přehledu."
+    ]
+  }
+}

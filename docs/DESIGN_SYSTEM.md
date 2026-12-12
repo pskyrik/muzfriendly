@@ -110,6 +110,15 @@ Závěr posledního workshopu (`#novy-cyklus`): motiv 01, pět principů (Naslou
 
 Námitky jsou nativní `<details>` s tlačítkem „Rozbalit všechny“; při tisku se rozbalí. Charta je černá plocha se světle modrými linkami (v tisku na bílé). Teorie změny je řetězec šesti kroků s čárkovanými šipkami (= předpoklad) a skrytým textovým vysvětlením. Tisk jednotlivého výstupu: `printSheet()` v `src/scripts/local.ts` vytiskne jen zadaný text (třída `print-sheet` na `<html>`).
 
+## Sekce Porozumět maskulinitám (`src/components/porozumet/`)
+
+| Komponenta | Co dělá | Úložiště |
+|---|---|---|
+| `DimensionWheel` | kruh osmi rovnocenných výsečí (SVG odkazy) a seznam; vybraná výseč modrá, hover světle modrá plocha; šipky mění výběr; bez JS a v tisku všechny karty | žádné |
+| `ConceptAtlas` | atlas v pásech vrstev; pořadí uzlů minimalizuje délku vztahů; typ vztahu: teoretický = plná černá, mechanismus = čárkovaná modrá, asociace = tečkovaná černá, hypotéza = čerchovaná modrá, vždy i textem v legendě, detailu a tabulce; mapa se na úzkém displeji posouvá do stran (min. 760 px), textová alternativa pod ní | žádné |
+
+Světle modrá #4BC8FF jen jako plocha (hover výseče, zvýraznění řádku), nikdy jako čára nebo text na bílé.
+
 ## Přístupnost
 
 Skip link, viditelný focus (3 px MUNI modrá), sémantické landmarky, ARIA tabs s klávesovým ovládáním (šipky, Home, End), volby Zrcadla jako radio ve `fieldset` + `legend`, živé oblasti (`aria-live`) pro doporučení a výstup generátoru, grafy s tabulkou pro čtečky, `prefers-reduced-motion`, tiskové styly.

@@ -5,44 +5,79 @@ import Placeholder from '../../../components/Placeholder.astro';
 import { visible } from '../../../lib/content';
 import { href } from '../../../lib/site';
 
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const terms = (await visible('glossary')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
 const areas = [...new Set(terms.map((t) => t.data.area))].sort((a, b) => a.localeCompare(b, 'cs'));
 ---
-<BaseLayout title="Glosář" description="Interaktivní glosář pojmů z oblasti studií mužů a maskulinit, knihovnictví a designu služeb.">
-  <PageHead no="02" eyebrow="Porozumět / Glosář" title="Glosář" lead="Pojmy, se kterými pracují studie, workshopy a nástroje. Hesla jsou vzájemně propojená." />
+<BaseLayout title="Glosář" description="Interaktivní glosář pojmů z oblasti studií mužů a maskulinit, informační vědy, komunity a designu služeb.">
+  <PageHead no="02" eyebrow="Porozumět / Glosář" title="Glosář" lead="Pojmy, se kterými pracují studie, workshopy a nástroje. U každého hesla najdete hranice pojmu, poznámku pro knihovny a zdroj." />
   <section class="wrap gl">
     {terms.length === 0 ? (
       <Placeholder source="balíček Glosář"><p>Přibližně 50 hesel. Každé heslo je samostatný soubor v content/glossary/ (šablona v content-inbox/_example/).</p></Placeholder>
     ) : (
       <>
-        <form class="gl__filters no-print" role="search" aria-label="Hledat v glosáři">
-          <label>Hledat pojem <input type="search" name="q" autocomplete="off" /></label>
+        <form class="gl__filters no-print" role="search" aria-label="Hledat v glosáři" onsubmit="return false">
+          <label>Hledat pojem <input type="search" name="q" autocomplete="off" aria-describedby="gl-hint" /></label>
           <label>Oblast <select name="area"><option value="">Všechny oblasti</option>{areas.map((a) => <option>{a}</option>)}</select></label>
+          <p class="meta gl__hint" id="gl-hint">Hledá v názvu, anglickém výrazu i definici, s diakritikou i bez ní.</p>
         </form>
+        <p class="gl__count" aria-live="polite" data-count>{terms.length} hesel</p>
         <ul class="list-ruled" data-terms>
           {terms.map((t) => (
-            <li data-area={t.data.area} data-text={`${t.data.title} ${t.data.summary}`.toLowerCase()}>
-              <a class="row-link" href={href(`/porozumet/glosar/${t.id}/`)}><span class="label">{t.data.area}</span><span><span class="row-link__title">{t.data.title}</span><span class="meta" style="display:block">{t.data.summary}</span></span></a>
+            <li data-area={t.data.area} data-text={fold(`${t.data.title} ${t.data.english} ${t.data.summary}`)}>
+              <a class="row-link" href={href(`/porozumet/glosar/${t.id}/`)}>
+                <span class="label">{t.data.area}</span>
+                <span>
+                  <span class="row-link__title">{t.data.title}</span>{t.data.english && <span class="gl__en" lang="en"> {t.data.english}</span>}
+                  <span class="meta" style="display:block">{t.data.summary}</span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
+        <p class="gl__empty" data-empty hidden>Žádné heslo neodpovídá. Zkuste jiný výraz nebo všechny oblasti.</p>
       </>
     )}
   </section>
 </BaseLayout>
 <script>
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const form = document.querySelector<HTMLFormElement>('.gl__filters');
   const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-terms] > li'));
-  form?.addEventListener('input', () => {
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const apply = () => {
+    if (!form) return;
     const f = new FormData(form);
-    const q = String(f.get('q') ?? '').toLowerCase().trim();
+    const q = fold(String(f.get('q') ?? ''));
     const area = String(f.get('area') ?? '');
-    items.forEach((li) => { li.hidden = !((!q || li.dataset.text!.includes(q)) && (!area || li.dataset.area === area)); });
-  });
+    let n = 0;
+    items.forEach((li) => {
+      const show = (!q || q.split(/\s+/).every((w) => li.dataset.text!.includes(w))) && (!area || li.dataset.area === area);
+      li.hidden = !show;
+      if (show) n++;
+    });
+    if (count) count.textContent = `${n} ${n === 1 ? 'heslo' : n >= 2 && n <= 4 ? 'hesla' : 'hesel'}`;
+    if (empty) empty.hidden = n > 0;
+    const url = new URL(location.href);
+    q ? url.searchParams.set('q', String(f.get('q'))) : url.searchParams.delete('q');
+    area ? url.searchParams.set('oblast', area) : url.searchParams.delete('oblast');
+    history.replaceState(null, '', url);
+  };
+  if (form) {
+    const p = new URLSearchParams(location.search);
+    (form.elements.namedItem('q') as HTMLInputElement).value = p.get('q') ?? '';
+    (form.elements.namedItem('area') as HTMLSelectElement).value = p.get('oblast') ?? '';
+    form.addEventListener('input', apply);
+    if (p.has('q') || p.has('oblast')) apply();
+  }
 </script>
 <style>
   .gl { padding-block: 2.5rem var(--section); }
-  .gl__filters { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .gl__filters { display: flex; gap: 0.75rem 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: flex-end; }
   .gl__filters label { display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; }
-  .gl__filters input, .gl__filters select { font-family: var(--font-text); font-size: var(--fs-m); padding: 0.6rem; border: 1px solid var(--ink); border-radius: 0; min-width: 16rem; text-transform: none; letter-spacing: 0; }
+  .gl__filters input, .gl__filters select { font-family: var(--font-text); font-size: var(--fs-m); padding: 0.6rem; min-height: 44px; border: 1px solid var(--ink); border-radius: 0; width: min(100%, 18rem); text-transform: none; letter-spacing: 0; }
+  .gl__hint { flex-basis: 100%; margin: 0; }
+  .gl__count { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
+  .gl__en { color: var(--ink-3); font-style: italic; }
 </style>

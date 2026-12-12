@@ -27,6 +27,9 @@ export const claimType = z.enum(['finding', 'voices', 'concept', 'synthesis', 'h
 
 const workshopId = z.enum(['mf01', 'mf02', 'mf03', 'mf04']);
 
+/** Kategorie Biblioterapeutické čítárny (popisky v src/lib/content.ts, bookCategories). */
+export const bookCategory = z.enum(['identita', 'otcovstvi', 'pratelstvi', 'emoce', 'vztahy', 'zmeny', 'prace', 'uceni', 'beletrie']);
+
 /** Pole, která má každá entita. */
 const base = {
   title: z.string().min(1),
@@ -103,6 +106,19 @@ const glossary = defineCollection({
   schema: z.object({
     ...base,
     area: z.string().default('obecné'),
+    /** Kód z předávacího balíčku (g01–g50); stará adresa /porozumet/glosar/<kód>/ přesměrovává na slug. */
+    code: z.string().regex(/^g\d{2}$/).optional(),
+    english: z.string().default(''),
+    /** Hranice pojmu: co heslo neznamená. */
+    limitation: z.string().default(''),
+    /** Aplikační poznámka pro knihovny (návrh, ne doložený účinek). */
+    library: z.string().default(''),
+    /** Původ hesla (adaptace původního glosáře / rozšíření). Nezobrazuje se. */
+    origin: z.string().default(''),
+    /** Heslo vychází z autorské syntézy projektu (studie 2.0), ne z externího zdroje. */
+    projectSource: z.boolean().default(false),
+    /** Perspektivy workshopů Imaginace, které pojem rozvíjejí. */
+    theoryCards: z.array(reference('theoryCards')).default([]),
     related: z.array(reference('glossary')).default([]),
     workshops: z.array(reference('workshops')).default([]),
     references: z.array(reference('references')).default([]),
@@ -256,17 +272,7 @@ const books = defineCollection({
     year: z.number().int().optional(),
     isbn: z.string().optional(),
     publisher: z.string().optional(),
-    category: z.enum([
-      'identita',
-      'otcovstvi',
-      'pratelstvi',
-      'emoce',
-      'vztahy',
-      'zmeny',
-      'prace',
-      'uceni',
-      'beletrie',
-    ]),
+    category: bookCategory,
     note: z.string().default(''),
   }),
 });
@@ -319,7 +325,7 @@ const downloads = defineCollection({
     kind: z.enum(['presentation', 'methodology', 'self-study', 'team-guide', 'worksheet', 'passport', 'publication', 'report']),
     workshop: reference('workshops').optional(),
     /** Dokument sekce webu mimo workshopy (např. Proč MužFriendly?). */
-    section: z.enum(['proc']).optional(),
+    section: z.enum(['proc', 'porozumet']).optional(),
   }),
 });
 
@@ -330,7 +336,106 @@ const studies = defineCollection({
     ...base,
     authors: z.array(z.string()).default([]),
     pdf: reference('downloads').optional(),
+    docx: reference('downloads').optional(),
+    /** study = odborná studie, guide = průvodce oborem. */
+    kind: z.enum(['study', 'guide']).default('study'),
+    /** Redakční upozornění nad textem (např. stav ověření). */
+    note: z.string().default(''),
+    /** Kapitoly s pevnými kotvami (id nadpisu v textu); bez nich se obsah tvoří z nadpisů h2. */
+    chapters: z.array(z.object({ id: z.string(), title: z.string() })).default([]),
     references: z.array(reference('references')).default([]),
+  }),
+});
+
+/** Dimenze zdravých maskulinit: návrhový rámec, ne škála. JSON. */
+const dimensions = defineCollection({
+  loader: json('dimensions'),
+  schema: z.object({
+    ...base,
+    code: z.string().regex(/^d\d{2}$/),
+    order: z.number().int(),
+    definition: z.string(),
+    example: z.string().default(''),
+    question: z.string().default(''),
+    frame: z.string().default(''),
+    limitation: z.string().default(''),
+    /** Kategorie Biblioterapeutické čítárny, kam dimenze vede. */
+    readingRoom: z.array(bookCategory).default([]),
+    references: z.array(reference('references')).default([]),
+  }),
+});
+
+/** Odborný spor: perspektiva, kritika a autorská syntéza projektu. JSON. */
+const debates = defineCollection({
+  loader: json('debates'),
+  schema: z.object({
+    ...base,
+    code: z.string(),
+    order: z.number().int(),
+    perspective: z.string(),
+    critique: z.string(),
+    synthesis: z.string(),
+    note: z.string().default(''),
+    references: z.array(reference('references')).default([]),
+  }),
+});
+
+export const relationType = z.enum(['theory', 'mechanism', 'association', 'hypothesis']);
+
+/** Konceptuální atlas: uzly a vztahy. Šipka vyjadřuje směr úvahy, ne kauzalitu. JSON. */
+const atlas = defineCollection({
+  loader: json('atlas'),
+  schema: z
+    .object({
+      ...base,
+      layers: z.array(z.object({ id: z.string(), title: z.string() })).min(1),
+      nodes: z.array(z.object({ id: z.string(), title: z.string(), layer: z.string(), glossary: reference('glossary').optional() })).min(1),
+      edges: z.array(
+        z.object({
+          id: z.string(),
+          source: z.string(),
+          target: z.string(),
+          type: relationType,
+          description: z.string(),
+          references: z.array(reference('references')).default([]),
+          projectSource: z.boolean().default(false),
+        }),
+      ),
+    })
+    .superRefine((a, ctx) => {
+      const layers = new Set(a.layers.map((l) => l.id));
+      const nodes = new Set(a.nodes.map((n) => n.id));
+      for (const n of a.nodes) if (!layers.has(n.layer)) ctx.addIssue({ code: 'custom', message: `Uzel ${n.id}: neznámá vrstva ${n.layer}` });
+      for (const e of a.edges) for (const end of [e.source, e.target]) if (!nodes.has(end)) ctx.addIssue({ code: 'custom', message: `Vztah ${e.id}: neznámý uzel ${end}` });
+    }),
+});
+
+/** Anotace zdroje v Akademické knihovně (id = id záznamu v bibliografii). JSON. */
+const annotations = defineCollection({
+  loader: json('annotations'),
+  schema: z.object({
+    ...base,
+    reference: reference('references'),
+    order: z.number().int(),
+    studyType: z.string(),
+    annotation: z.string(),
+    limitation: z.string().default(''),
+    libraryUse: z.string().default(''),
+  }),
+});
+
+/** Úvodní obsah sekce Porozumět maskulinitám: cesty, poznatky, definice, mosty do praxe. JSON. */
+const overviews = defineCollection({
+  loader: json('overviews'),
+  schema: z.object({
+    ...base,
+    motto: z.string().default(''),
+    lead: z.string().default(''),
+    paths: z.array(z.object({ id: z.string(), title: z.string(), minutes: z.string(), steps: z.array(z.object({ label: z.string(), block: z.enum(['intro', 'definition', 'insights', 'guide', 'study', 'dimensions', 'atlas', 'debates', 'glossary', 'library', 'methodology']) })).min(1) })).default([]),
+    insights: z.array(z.object({ text: z.string(), claim: claimType, references: z.array(reference('references')).default([]), projectSource: z.boolean().default(false) })).default([]),
+    definition: z.object({ text: z.string(), note: z.string().default(''), references: z.array(reference('references')).default([]) }),
+    bridges: z.object({ title: z.string(), lead: z.string().default(''), items: z.array(z.object({ title: z.string(), mechanism: z.string(), pilot: z.string() })).min(1) }),
+    methodology: z.object({ title: z.string(), paragraphs: z.array(z.string()).min(1) }),
   }),
 });
 
@@ -592,6 +697,11 @@ export const collections = {
   workshops,
   theoryCards,
   glossary,
+  dimensions,
+  debates,
+  atlas,
+  annotations,
+  overviews,
   insights,
   visualizations,
   tools,

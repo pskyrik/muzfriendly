@@ -2,7 +2,7 @@
 import { getEntries, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
-import { visible } from '../../../lib/content';
+import { visible, isVisible, citation } from '../../../lib/content';
 import { href, wsHref, wsLabel } from '../../../lib/site';
 
 export async function getStaticPaths() {
@@ -10,25 +10,64 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const g = entry.data;
-const related = await getEntries(g.related);
-const workshops = await getEntries(g.workshops);
-const refs = await getEntries(g.references);
+const ok = <T extends { data: { status: string } }>(list: (T | undefined)[]) => list.filter((x): x is T => !!x && isVisible(x.data.status));
+const related = ok(await getEntries(g.related));
+const refs = ok(await getEntries(g.references));
+/** Perspektivy Imaginace, které pojem rozvíjejí, a workshopy, kde se objevují. */
+const cards = ok(await getEntries(g.theoryCards));
+const viaCards = await Promise.all(cards.map(async (c) => ({ c, ws: ok(await getEntries(c.data.workshops)) })));
+const directWs = ok(await getEntries(g.workshops));
 const { Content } = await render(entry);
+const hasBody = (entry.body ?? '').trim().length > 0;
 ---
 <BaseLayout title={`${g.title} – glosář`} description={g.summary}>
   <article class="wrap term">
-    <p class="label"><a href={href('/porozumet/glosar/')}>Glosář</a> / {g.area}</p>
-    <h1 class="h1">{g.title}</h1>
+    <p class="label"><a href={href('/porozumet/glosar/')}>Glosář</a> / <a href={href(`/porozumet/glosar/?oblast=${encodeURIComponent(g.area)}`)}>{g.area}</a></p>
+    <div>
+      <h1 class="h1">{g.title}</h1>
+      {g.english && <p class="term__en" lang="en">{g.english}</p>}
+    </div>
     <StatusBadge status={g.status} />
     {g.summary && <p class="lead">{g.summary}</p>}
-    <div class="prose"><Content /></div>
-    {related.length > 0 && <p><span class="label">Související pojmy</span><br />{related.map((r, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/glosar/${r.id}/`)}>{r.data.title}</a></>)}</p>}
-    {workshops.length > 0 && <p><span class="label">Ve workshopech</span><br />{workshops.map((w, i) => <>{i > 0 && ' · '}<a href={wsHref(w.id)}>{wsLabel(w.data)}</a></>)}</p>}
-    {refs.length > 0 && <ul class="refs">{refs.map((r) => <li>{r.data.authors.join(', ')} ({r.data.year}). <em>{r.data.title}</em>.</li>)}</ul>}
+    {hasBody && <div class="prose"><Content /></div>}
+    {(g.limitation || g.library) && (
+      <dl class="term__dl">
+        {g.limitation && <><dt>Hranice pojmu</dt><dd>{g.limitation}</dd></>}
+        {g.library && <><dt>Pro knihovny</dt><dd>{g.library} <span class="meta">Aplikační návrh, ne doložený účinek.</span></dd></>}
+      </dl>
+    )}
+    {related.length > 0 && <p><span class="label">Související hesla</span><br />{related.map((r, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/glosar/${r.id}/`)}>{r.data.title}</a></>)}</p>}
+    {(viaCards.length > 0 || directWs.length > 0) && (
+      <div>
+        <p class="label">V Imaginaci</p>
+        <ul class="term__ws">
+          {viaCards.flatMap(({ c, ws }) => ws.map((w) => <li><a href={wsHref(w.id, `perspektiva-${c.id}`)}>{c.data.title}</a> <span class="meta">perspektiva ve workshopu {wsLabel(w.data)}</span></li>))}
+          {directWs.map((w) => <li><a href={wsHref(w.id)}>{wsLabel(w.data)}</a></li>)}
+        </ul>
+      </div>
+    )}
+    {(refs.length > 0 || g.projectSource) && (
+      <div>
+        <p class="label">Zdroj</p>
+        <ul class="refs">
+          {refs.map((r) => <li><a href={href(`/porozumet/bibliografie/#${r.id}`)}>{citation(r)}</a></li>)}
+          {g.projectSource && <li>Pracovní vymezení projektu MužFriendly (studie Zdravé maskulinity, verze 2.0).</li>}
+        </ul>
+      </div>
+    )}
   </article>
 </BaseLayout>
 <style>
   .term { padding-block: 2.5rem var(--section); display: grid; gap: 1.25rem; max-width: 52rem; }
   .term > p:first-child a { color: inherit; }
-  .refs { padding-left: 1.25rem; font-size: var(--fs-s); }
+  .term .h1 { margin: 0; }
+  .term__en { margin: 0.25rem 0 0; color: var(--ink-3); font-style: italic; }
+  .term__dl { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 0.75rem 1.25rem; margin: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .term__dl dt { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); padding-top: 0.25rem; }
+  .term__dl dd { margin: 0; }
+  @media (max-width: 36rem) { .term__dl { grid-template-columns: minmax(0, 1fr); } }
+  .term__ws { list-style: none; padding: 0; margin: 0.3rem 0 0; }
+  .term__ws li { padding: 0.2rem 0; }
+  .refs { overflow-wrap: anywhere; padding-left: 1.25rem; font-size: var(--fs-s); margin: 0.3rem 0 0; }
+  .refs a { color: var(--ink); }
 </style>

@@ -1,0 +1,20 @@
+{
+  "title": "Flexibilita identity",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "d07",
+  "order": 7,
+  "definition": "Přizpůsobit se změnám rolí (ztráta práce, rozchod, stárnutí).",
+  "example": "Informační podpora při změně práce či role.",
+  "question": "Jak reagujeme na životní změny?",
+  "frame": "autorský návrhový rámec",
+  "limitation": "Opora není validací dimenze ani důkazem účinku služby.",
+  "readingRoom": [
+    "zmeny",
+    "prace"
+  ],
+  "references": [
+    "oneil-2008",
+    "smidova-2025"
+  ]
+}

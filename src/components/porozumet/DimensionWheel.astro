@@ -1,0 +1,167 @@
+---
+/**
+ * Osm dimenzí zdravých maskulinit jako kruh osmi stejných výsečí a jako seznam.
+ * Bez JS: výseče i seznam jsou odkazy na karty pod kruhem, všechny karty jsou vidět.
+ * S JS: vybraná dimenze se zobrazí v jedné kartě; šipky přesouvají výběr. Žádné skóre ani hodnocení.
+ */
+interface Source { short: string; full: string }
+interface Dim {
+  id: string; code: string; title: string; definition: string; example: string; question: string;
+  frame: string; limitation: string; reading: { href: string; label: string }[]; sources: Source[];
+}
+interface Props { items: Dim[] }
+const { items } = Astro.props;
+
+const C = 200, R = 190, r = 62;
+const n = items.length;
+const pt = (rad: number, a: number) => [C + rad * Math.cos(a), C + rad * Math.sin(a)].map((v) => v.toFixed(2)).join(' ');
+const seg = (i: number) => {
+  const a0 = -Math.PI / 2 - Math.PI / n + (i * 2 * Math.PI) / n;
+  const a1 = a0 + (2 * Math.PI) / n;
+  const am = (a0 + a1) / 2;
+  return {
+    d: `M ${pt(r, a0)} L ${pt(R, a0)} A ${R} ${R} 0 0 1 ${pt(R, a1)} L ${pt(r, a1)} A ${r} ${r} 0 0 0 ${pt(r, a0)} Z`,
+    x: (C + ((R + r) / 2) * Math.cos(am)).toFixed(1),
+    y: (C + ((R + r) / 2) * Math.sin(am)).toFixed(1),
+  };
+};
+const no = (i: number) => String(i + 1).padStart(2, '0');
+---
+<div class="dw" data-dw>
+  <div class="dw__top">
+    <svg class="dw__wheel" viewBox="0 0 400 400" role="group" aria-label="Kruh osmi rovnocenných dimenzí. Výseč otevře popis dimenze.">
+      {items.map((d, i) => {
+        const s = seg(i);
+        return (
+          <a href={`#dim-${d.id}`} class="dw__seg" data-i={i} aria-label={`${no(i)} ${d.title}`}>
+            <path d={s.d} />
+            <text x={s.x} y={s.y} text-anchor="middle" dominant-baseline="central" aria-hidden="true">{no(i)}</text>
+          </a>
+        );
+      })}
+      <text x={C} y={C - 8} text-anchor="middle" class="dw__center" aria-hidden="true">Osm</text>
+      <text x={C} y={C + 14} text-anchor="middle" class="dw__center" aria-hidden="true">dimenzí</text>
+    </svg>
+    <div class="dw__side">
+      <p class="dw__note">Dimenze jsou rovnocenné perspektivy pro navrhování služeb, ne škála. Nic se v nich neměří ani nesčítá.</p>
+      <ol class="dw__index" aria-label="Seznam dimenzí">
+        {items.map((d, i) => (
+          <li><a href={`#dim-${d.id}`} data-i={i}><span class="label">{no(i)}</span> {d.title}</a></li>
+        ))}
+      </ol>
+      <button type="button" class="dw__all btn no-print" data-all hidden aria-pressed="false">Zobrazit všechny dimenze</button>
+    </div>
+  </div>
+
+  <div class="dw__cards">
+    {items.map((d, i) => (
+      <article class="dw__card" id={`dim-${d.id}`} data-i={i} tabindex="-1" aria-labelledby={`dim-${d.id}-t`}>
+        <p class="label dw__code">Dimenze {no(i)} · {d.frame}</p>
+        <h3 class="h3" id={`dim-${d.id}-t`}>{d.title}</h3>
+        <p class="dw__def">{d.definition}</p>
+        <dl class="dw__dl">
+          {d.example && <><dt>Modelový příklad v knihovně</dt><dd>{d.example}</dd></>}
+          {d.question && <><dt>Otázka pro tým</dt><dd>{d.question}</dd></>}
+          {d.limitation && <><dt>Hranice</dt><dd>{d.limitation}</dd></>}
+          {d.sources.length > 0 && <><dt>Opora v literatuře</dt><dd>{d.sources.map((s, k) => <>{k > 0 && '; '}<abbr title={s.full}>{s.short}</abbr></>)}</dd></>}
+        </dl>
+        {d.reading.length > 0 && (
+          <p class="dw__read"><span class="label">V Čítárně</span> {d.reading.map((l, k) => <>{k > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</p>
+        )}
+      </article>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dw]').forEach((root) => {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('.dw__card'));
+    const segs = Array.from(root.querySelectorAll<SVGAElement>('.dw__seg'));
+    const idx = Array.from(root.querySelectorAll<HTMLAnchorElement>('.dw__index a'));
+    const all = root.querySelector<HTMLButtonElement>('[data-all]')!;
+    let current = 0;
+    let showAll = false;
+    root.classList.add('is-js');
+    all.hidden = false;
+
+    const render = () => {
+      cards.forEach((c, i) => (c.hidden = !showAll && i !== current));
+      [...segs, ...idx].forEach((el) => {
+        const on = Number(el.dataset.i) === current && !showAll;
+        el.classList.toggle('is-on', on);
+        if (on) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
+      });
+      all.setAttribute('aria-pressed', String(showAll));
+      all.textContent = showAll ? 'Zobrazit jednu dimenzi' : 'Zobrazit všechny dimenze';
+    };
+    const select = (i: number, focusCard = false) => {
+      current = (i + cards.length) % cards.length;
+      showAll = false;
+      render();
+      if (focusCard) cards[current].focus();
+    };
+    const wire = (list: Element[], group: Element[]) =>
+      list.forEach((el) => {
+        el.addEventListener('click', (e) => { e.preventDefault(); select(Number((el as HTMLElement).dataset.i)); });
+        el.addEventListener('keydown', (e) => {
+          const k = (e as KeyboardEvent).key;
+          const step = k === 'ArrowRight' || k === 'ArrowDown' ? 1 : k === 'ArrowLeft' || k === 'ArrowUp' ? -1 : 0;
+          if (step) {
+            e.preventDefault();
+            select(current + step);
+            (group[current] as HTMLElement | SVGElement).focus();
+          }
+        });
+      });
+    wire(segs, segs);
+    wire(idx, idx);
+    all.addEventListener('click', () => { showAll = !showAll; render(); });
+    window.addEventListener('beforeprint', () => { showAll = true; render(); });
+    window.addEventListener('afterprint', () => { showAll = false; render(); });
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const fromHash = cards.findIndex((c) => c.id === hash);
+    select(fromHash >= 0 ? fromHash : 0);
+  });
+</script>
+
+<style>
+  .dw__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: center; }
+  @media (max-width: 52rem) { .dw__top { grid-template-columns: minmax(0, 1fr); } .dw__wheel { max-width: 22rem; margin-inline: auto; } }
+  .dw__wheel { width: 100%; height: auto; display: block; }
+  .dw__seg path { fill: #fff; stroke: var(--muni-blue); stroke-width: 2; transition: fill 0.15s; }
+  .dw__seg text { font-family: var(--font-label); font-size: 22px; fill: var(--ink); pointer-events: none; }
+  .dw__seg:hover path { fill: var(--arts-blue); }
+  .dw__seg:focus { outline: none; }
+  .dw__seg:focus-visible path { stroke: var(--ink); stroke-width: 5; }
+  .dw__seg.is-on path { fill: var(--muni-blue); }
+  .dw__seg.is-on text { fill: #fff; }
+  .dw__center { font-family: var(--font-label); font-size: 15px; text-transform: uppercase; letter-spacing: 0.12em; fill: var(--ink-3); }
+  .dw__note { color: var(--ink-2); margin: 0 0 1rem; max-width: 34rem; }
+  .dw__index { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 1px solid var(--line); columns: 2 14rem; column-gap: 1.5rem; }
+  .dw__index li { break-inside: avoid; border-bottom: 1px solid var(--line-soft); }
+  .dw__index a { display: flex; gap: 0.6rem; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; padding: 0.25rem 0.4rem; }
+  .dw__index a:hover { background: var(--arts-blue-soft); }
+  .dw__index a.is-on { background: var(--muni-blue); color: #fff; }
+  .dw__index a.is-on .label { color: #fff; }
+  .dw__index .label { color: var(--ink-3); }
+  .dw__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 2rem; }
+  .dw.is-js .dw__cards { grid-template-columns: minmax(0, 1fr); }
+  .dw.is-js .dw__cards:has(.dw__card:not([hidden]) ~ .dw__card:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 52rem) { .dw__cards, .dw.is-js .dw__cards:has(.dw__card:not([hidden]) ~ .dw__card:not([hidden])) { grid-template-columns: minmax(0, 1fr); } }
+  .dw__card { border-top: 4px solid var(--muni-blue); padding-top: 1rem; max-width: 48rem; }
+  .dw__card:focus { outline: none; }
+  .dw__card .h3 { margin: 0.25rem 0 0.5rem; }
+  .dw__code { color: var(--ink-3); }
+  .dw__def { font-size: var(--fs-l); line-height: 1.4; margin: 0 0 1rem; }
+  .dw__dl { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.4rem 1rem; margin: 0 0 1rem; }
+  .dw__dl dt { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); padding-top: 0.2rem; }
+  .dw__dl dd { margin: 0; }
+  .dw__dl abbr { text-decoration: none; }
+  @media (max-width: 36rem) { .dw__dl { grid-template-columns: minmax(0, 1fr); } .dw__dl dd { margin-bottom: 0.4rem; } }
+  .dw__read .label { margin-right: 0.4rem; color: var(--ink-2); }
+  @media print {
+    .dw__card[hidden] { display: block !important; }
+    .dw__cards { grid-template-columns: minmax(0, 1fr) !important; }
+    .dw__card { break-inside: avoid; }
+  }
+</style>

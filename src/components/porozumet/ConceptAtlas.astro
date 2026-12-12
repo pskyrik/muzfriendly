@@ -1,0 +1,307 @@
+---
+/**
+ * Konceptuální atlas: uzly ve čtyřech vrstvách a vztahy čtyř typů.
+ * Typ vztahu se liší barvou, čárou i textem (legenda, popisek, textová alternativa).
+ * Šipka ukazuje směr úvahy, ne příčinu. Bez JS: uzly a vztahy odkazují do textové alternativy pod mapou.
+ * S JS: filtr vrstev a detail uzlu či vztahu nad mapou.
+ */
+interface Source { short: string; full: string }
+interface Node { id: string; title: string; layer: string; glossary?: { href: string; title: string } }
+interface Edge { id: string; source: string; target: string; type: 'theory' | 'mechanism' | 'association' | 'hypothesis'; description: string; sources: Source[]; project: boolean }
+interface Props { layers: { id: string; title: string }[]; nodes: Node[]; edges: Edge[] }
+const { layers, nodes, edges } = Astro.props;
+
+const typeLabel = {
+  theory: 'Teoretický vztah',
+  mechanism: 'Navržený mechanismus',
+  association: 'Empirická asociace',
+  hypothesis: 'Hypotéza projektu',
+} as const;
+const dash = { theory: '', mechanism: '9 5', association: '2 5', hypothesis: '12 4 2 4' } as const;
+const color = { theory: '#000', mechanism: '#0000dc', association: '#000', hypothesis: '#0000dc' } as const;
+
+/*
+ * Rozložení: vrstvy pod sebou. Pořadí uzlů ve vrstvě se hledá úplným prohledáním permutací tak,
+ * aby byla co nejkratší vodorovná délka vztahů (vztahy uvnitř vrstvy váží víc). Méně křížení a kratší oblouky.
+ */
+const W = 1000, BAND = 182, TOP = 10, BW = 108, BH = 64;
+const byLayer = layers.map((l) => nodes.filter((n) => n.layer === l.id));
+const pos = new Map<string, { x: number; y: number }>();
+const xAt = (i: number, count: number) => 20 + ((W - 40) / count) * (i + 0.5);
+const place = () => byLayer.forEach((list, li) => list.forEach((n, i) => pos.set(n.id, { x: xAt(i, list.length), y: TOP + li * BAND + 100 })));
+place();
+const layerOf = new Map(nodes.map((n) => [n.id, n.layer]));
+const cost = () => edges.reduce((sum, e) => sum + Math.abs(pos.get(e.source)!.x - pos.get(e.target)!.x) * (layerOf.get(e.source) === layerOf.get(e.target) ? 3 : 1), 0);
+function* perms<T>(arr: T[], k = arr.length): Generator<T[]> {
+  if (k <= 1) { yield arr; return; }
+  for (let i = 0; i < k; i++) { yield* perms(arr, k - 1); const j = k % 2 ? 0 : i; [arr[j], arr[k - 1]] = [arr[k - 1], arr[j]]; }
+}
+for (let round = 0; round < 3; round++) {
+  byLayer.forEach((list, li) => {
+    let best = cost(), bestOrder = [...list];
+    for (const order of perms([...list])) {
+      order.forEach((n, i) => pos.set(n.id, { x: xAt(i, order.length), y: TOP + li * BAND + 100 }));
+      const c = cost();
+      if (c < best - 0.01) { best = c; bestOrder = [...order]; }
+    }
+    byLayer[li] = bestOrder;
+    place();
+  });
+}
+const H = TOP + layers.length * BAND + 10;
+const lines = (t: string, max = 14) => {
+  const out: string[] = [];
+  for (const w of t.split(' ')) { const last = out[out.length - 1]; if (last && (last + ' ' + w).length <= max) out[out.length - 1] = last + ' ' + w; else out.push(w); }
+  return out;
+};
+const path = (e: Edge) => {
+  const s = pos.get(e.source)!, t = pos.get(e.target)!;
+  if (Math.abs(s.y - t.y) < 1) {
+    const y = s.y + BH / 2, sx = s.x + (t.x > s.x ? 12 : -12), tx = t.x + (t.x > s.x ? -12 : 12);
+    const depth = Math.min(40, 14 + Math.abs(t.x - s.x) / 8);
+    return `M ${sx} ${y} C ${sx} ${y + depth} ${tx} ${y + depth} ${tx} ${y + 4}`;
+  }
+  const down = t.y > s.y;
+  const sy = s.y + (down ? BH / 2 : -BH / 2), ty = t.y + (down ? -BH / 2 - 4 : BH / 2 + 4);
+  const m = (ty - sy) / 2;
+  return `M ${s.x} ${sy} C ${s.x} ${sy + m} ${t.x} ${ty - m} ${t.x} ${ty}`;
+};
+const title = (id: string) => nodes.find((n) => n.id === id)!.title;
+const layerTitle = Object.fromEntries(layers.map((l) => [l.id, l.title]));
+const data = { nodes: nodes.map((n) => ({ ...n, layerTitle: layerTitle[n.layer] })), edges: edges.map((e) => ({ ...e, typeLabel: typeLabel[e.type] })) };
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<div class="atlas" data-atlas>
+  <div class="atlas__bar">
+    <fieldset class="atlas__filter no-print" data-filter hidden>
+      <legend class="label">Zobrazit vrstvy</legend>
+      {layers.map((l) => <label><input type="checkbox" value={l.id} checked /> {l.title}</label>)}
+    </fieldset>
+    <ul class="atlas__legend" aria-label="Typy vztahů">
+      {(Object.keys(typeLabel) as (keyof typeof typeLabel)[]).map((k) => (
+        <li>
+          <svg width="46" height="14" aria-hidden="true"><line x1="2" y1="7" x2="44" y2="7" stroke={color[k]} stroke-width="2.5" stroke-dasharray={dash[k]} stroke-linecap={k === 'association' ? 'round' : 'butt'} /></svg>
+          {typeLabel[k]}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="atlas__scroll" tabindex="0" role="region" aria-label="Konceptuální atlas (mapu lze posouvat do stran)">
+    <svg class="atlas__svg" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Konceptuální atlas: ${nodes.length} pojmů a ${edges.length} vztahů. Textová alternativa je pod mapou.`}>
+      <defs>
+        {(['#000', '#0000dc'] as const).map((c, i) => (
+          <marker id={`atlas-arrow-${i}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={c} /></marker>
+        ))}
+      </defs>
+      {layers.map((l, li) => (
+        <g class="atlas__band" data-layer={l.id}>
+          <rect x="0" y={TOP + li * BAND} width={W} height={BAND - 6} />
+          <text x="12" y={TOP + li * BAND + 22} class="atlas__band-label">{l.title}</text>
+        </g>
+      ))}
+      <g class="atlas__edges">
+        {edges.map((e) => (
+          <a href={`#atlas-${e.id}`} class={`atlas__edge atlas__edge--${e.type}`} data-edge={e.id} data-from={e.source} data-to={e.target} aria-label={`${title(e.source)} → ${title(e.target)}: ${typeLabel[e.type]}`}>
+            <title>{`${typeLabel[e.type]}: ${e.description}`}</title>
+            <path class="atlas__hit" d={path(e)} />
+            <path class="atlas__line" d={path(e)} stroke={color[e.type]} stroke-dasharray={dash[e.type] || undefined} marker-end={`url(#atlas-arrow-${color[e.type] === '#000' ? 0 : 1})`} />
+          </a>
+        ))}
+      </g>
+      <g class="atlas__nodes">
+        {nodes.map((n) => {
+          const p = pos.get(n.id)!;
+          const ls = lines(n.title);
+          return (
+            <a href={`#atlas-${n.id}`} class="atlas__node" data-node={n.id} data-layer={n.layer} aria-label={`${n.title} (vrstva ${layerTitle[n.layer]})`}>
+              <rect x={p.x - BW / 2} y={p.y - BH / 2} width={BW} height={BH} />
+              <text x={p.x} y={p.y - ((ls.length - 1) * 15) / 2} text-anchor="middle" dominant-baseline="central">
+                {ls.map((t, i) => <tspan x={p.x} dy={i === 0 ? 0 : 15}>{t}</tspan>)}
+              </text>
+            </a>
+          );
+        })}
+      </g>
+    </svg>
+  </div>
+
+  <div class="atlas__detail" data-detail aria-live="polite" hidden></div>
+
+  <section class="atlas__text" aria-labelledby="atlas-text-title">
+    <h3 class="h3" id="atlas-text-title">Atlas jako text</h3>
+    <p class="atlas__caveat">Šipka ukazuje směr úvahy, ne příčinu. Žádný vztah v atlasu není prezentován jako kauzální.</p>
+    <div class="atlas__table-wrap">
+      <table class="atlas__table">
+        <caption class="visually-hidden">Vztahy mezi pojmy atlasu</caption>
+        <thead><tr><th scope="col">Od</th><th scope="col">Typ vztahu</th><th scope="col">K</th><th scope="col">Popis</th><th scope="col">Opora</th></tr></thead>
+        <tbody>
+          {edges.map((e) => (
+            <tr id={`atlas-${e.id}`} data-row-from={e.source} data-row-to={e.target} tabindex="-1">
+              <td>{title(e.source)}</td>
+              <td><span class={`atlas__type atlas__type--${e.type}`}>{typeLabel[e.type]}</span></td>
+              <td>{title(e.target)}</td>
+              <td>{e.description}</td>
+              <td>{e.sources.map((s, k) => <>{k > 0 && '; '}<abbr title={s.full}>{s.short}</abbr></>)}{e.project && <>{e.sources.length > 0 && '; '}autorská syntéza projektu</>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h4 class="label atlas__nodes-title">Pojmy podle vrstev</h4>
+    <div class="atlas__layers">
+      {layers.map((l, li) => (
+        <div data-layer-list={l.id}>
+          <p class="label">{l.title}</p>
+          <ul>
+            {byLayer[li].map((n) => (
+              <li id={`atlas-${n.id}`} data-node-item={n.id} tabindex="-1">
+                {n.glossary ? <a href={n.glossary.href}>{n.title}</a> : n.title}
+                {n.glossary && n.glossary.title !== n.title && <span class="meta"> (heslo {n.glossary.title})</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <script type="application/json" data-atlas-json set:html={json} />
+</div>
+
+<script>
+  type Src = { short: string; full: string };
+  type N = { id: string; title: string; layer: string; layerTitle: string; glossary?: { href: string; title: string } };
+  type E = { id: string; source: string; target: string; typeLabel: string; description: string; sources: Src[]; project: boolean };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  document.querySelectorAll<HTMLElement>('[data-atlas]').forEach((root) => {
+    const data = JSON.parse(root.querySelector('[data-atlas-json]')!.textContent!) as { nodes: N[]; edges: E[] };
+    const node = (id: string) => data.nodes.find((n) => n.id === id)!;
+    const detail = root.querySelector<HTMLElement>('[data-detail]')!;
+    const filter = root.querySelector<HTMLFieldSetElement>('[data-filter]')!;
+    const nodeEls = Array.from(root.querySelectorAll<SVGAElement>('[data-node]'));
+    const edgeEls = Array.from(root.querySelectorAll<SVGAElement>('[data-edge]'));
+    filter.hidden = false;
+
+    const srcText = (e: E) => [...e.sources.map((s) => `<abbr title="${esc(s.full)}">${esc(s.short)}</abbr>`), ...(e.project ? ['autorská syntéza projektu'] : [])].join('; ');
+    const highlight = (ids: Set<string>, edgeIds: Set<string>) => {
+      const any = ids.size > 0;
+      nodeEls.forEach((n) => n.classList.toggle('is-dim', any && !ids.has(n.dataset.node!)));
+      edgeEls.forEach((e) => e.classList.toggle('is-dim', any && !edgeIds.has(e.dataset.edge!)));
+      nodeEls.forEach((n) => n.classList.toggle('is-on', any && ids.has(n.dataset.node!) && n.dataset.node === [...ids][0]));
+    };
+    const close = () => { detail.hidden = true; detail.innerHTML = ''; highlight(new Set(), new Set()); };
+    const relLine = (e: E, dir: 'out' | 'in') =>
+      `<li><button type="button" class="atlas__rel" data-show-edge="${e.id}">${dir === 'out' ? '→' : '←'} ${esc(node(dir === 'out' ? e.target : e.source).title)}</button> <span class="meta">${esc(e.typeLabel)}</span></li>`;
+
+    const showNode = (id: string) => {
+      const n = node(id);
+      const out = data.edges.filter((e) => e.source === id), inn = data.edges.filter((e) => e.target === id);
+      detail.innerHTML =
+        `<p class="label">Pojem · vrstva ${esc(n.layerTitle)}</p><h4 class="h3">${esc(n.title)}</h4>` +
+        (n.glossary ? `<p><a href="${n.glossary.href}">Heslo v glosáři: ${esc(n.glossary.title)}</a></p>` : '') +
+        (out.length ? `<p class="label">Vede k</p><ul class="atlas__rels">${out.map((e) => relLine(e, 'out')).join('')}</ul>` : '') +
+        (inn.length ? `<p class="label">Vychází z</p><ul class="atlas__rels">${inn.map((e) => relLine(e, 'in')).join('')}</ul>` : '') +
+        `<button type="button" class="btn" data-close>Zavřít detail</button>`;
+      detail.hidden = false;
+      highlight(new Set([id, ...out.map((e) => e.target), ...inn.map((e) => e.source)]), new Set([...out, ...inn].map((e) => e.id)));
+    };
+    const showEdge = (id: string) => {
+      const e = data.edges.find((x) => x.id === id)!;
+      detail.innerHTML =
+        `<p class="label">Vztah · ${esc(e.typeLabel)}</p><h4 class="h3">${esc(node(e.source).title)} → ${esc(node(e.target).title)}</h4>` +
+        `<p>${esc(e.description)}</p><p class="meta">Šipka ukazuje směr úvahy, ne příčinu.</p>` +
+        `<p><span class="label">Opora</span> ${srcText(e)}</p>` +
+        `<p><button type="button" class="atlas__rel" data-show-node="${e.source}">Pojem ${esc(node(e.source).title)}</button> · <button type="button" class="atlas__rel" data-show-node="${e.target}">Pojem ${esc(node(e.target).title)}</button></p>` +
+        `<button type="button" class="btn" data-close>Zavřít detail</button>`;
+      detail.hidden = false;
+      highlight(new Set([e.source, e.target]), new Set([e.id]));
+    };
+
+    nodeEls.forEach((el) => el.addEventListener('click', (ev) => { ev.preventDefault(); showNode(el.dataset.node!); }));
+    edgeEls.forEach((el) => el.addEventListener('click', (ev) => { ev.preventDefault(); showEdge(el.dataset.edge!); }));
+    detail.addEventListener('click', (ev) => {
+      const t = (ev.target as HTMLElement).closest<HTMLElement>('[data-show-edge],[data-show-node],[data-close]');
+      if (!t) return;
+      if (t.dataset.showEdge) showEdge(t.dataset.showEdge);
+      else if (t.dataset.showNode) showNode(t.dataset.showNode);
+      else close();
+      (detail.querySelector('h4') as HTMLElement | null)?.setAttribute('tabindex', '-1');
+      (detail.querySelector('h4') as HTMLElement | null)?.focus();
+    });
+    root.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !detail.hidden) close(); });
+
+    filter.addEventListener('change', () => {
+      const on = new Set(Array.from(filter.querySelectorAll<HTMLInputElement>('input:checked')).map((i) => i.value));
+      const visible = new Set(data.nodes.filter((n) => on.has(n.layer)).map((n) => n.id));
+      root.querySelectorAll<SVGGElement>('.atlas__band').forEach((b) => b.classList.toggle('is-off', !on.has(b.dataset.layer!)));
+      nodeEls.forEach((n) => n.classList.toggle('is-hidden', !visible.has(n.dataset.node!)));
+      edgeEls.forEach((e) => e.classList.toggle('is-hidden', !(visible.has(e.dataset.from!) && visible.has(e.dataset.to!))));
+      root.querySelectorAll<HTMLElement>('[data-row-from]').forEach((r) => (r.hidden = !(visible.has(r.dataset.rowFrom!) && visible.has(r.dataset.rowTo!))));
+      root.querySelectorAll<HTMLElement>('[data-layer-list]').forEach((l) => (l.hidden = !on.has(l.dataset.layerList!)));
+      close();
+    });
+  });
+</script>
+
+<style>
+  .atlas__bar { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+  .atlas__filter { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: center; }
+  .atlas__filter legend { float: left; margin-right: 1rem; color: var(--ink-2); padding-top: 0.75rem; }
+  .atlas__filter label { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 44px; }
+  .atlas__filter input { width: 1.2rem; height: 1.2rem; accent-color: var(--muni-blue); }
+  .atlas__legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: var(--fs-s); }
+  .atlas__legend li { display: inline-flex; gap: 0.5rem; align-items: center; min-height: 32px; }
+  .atlas__scroll { overflow-x: auto; border: 1px solid var(--line-soft); }
+  .atlas__scroll:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .atlas__svg { display: block; width: 100%; min-width: 760px; height: auto; }
+  .atlas__band rect { fill: #fff; }
+  .atlas__band:nth-child(even) rect { fill: var(--paper-2); }
+  .atlas__band.is-off { opacity: 0.35; }
+  .atlas__band-label { font-family: var(--font-label); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; fill: var(--ink-2); }
+  .atlas__line { fill: none; stroke-width: 2.2; }
+  .atlas__edge--association .atlas__line { stroke-linecap: round; stroke-width: 2.8; }
+  .atlas__hit { fill: none; stroke: transparent; stroke-width: 14; }
+  .atlas__edge:hover .atlas__line, .atlas__edge:focus-visible .atlas__line { stroke-width: 4.5; }
+  .atlas__edge:focus { outline: none; }
+  .atlas__node rect { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+  .atlas__node text { font-size: 13.5px; fill: var(--ink); font-family: var(--font-text); }
+  .atlas__node:hover rect { fill: var(--arts-blue-soft); }
+  .atlas__node:focus { outline: none; }
+  .atlas__node:focus-visible rect { stroke: var(--muni-blue); stroke-width: 4; }
+  .atlas__node.is-on rect { fill: var(--muni-blue); stroke: var(--muni-blue); }
+  .atlas__node.is-on text { fill: #fff; }
+  .is-dim { opacity: 0.18; }
+  .is-hidden { display: none; }
+  .atlas__detail { margin-top: 1rem; padding: 1.25rem; border: 2px solid var(--muni-blue); max-width: 46rem; }
+  .atlas__detail :global(h4) { margin: 0.2rem 0 0.75rem; }
+  .atlas__detail :global(h4:focus) { outline: none; }
+  .atlas__detail :global(.atlas__rels) { list-style: none; padding: 0; margin: 0.25rem 0 1rem; }
+  .atlas__detail :global(.atlas__rel) { background: none; border: 0; padding: 0.5rem 0; min-height: 44px; color: var(--muni-blue); text-decoration: underline; font: inherit; cursor: pointer; text-align: left; }
+  .atlas__detail :global(abbr) { text-decoration: none; }
+  .atlas__text { margin-top: 2.5rem; }
+  .atlas__caveat { color: var(--ink-2); }
+  .atlas__table-wrap { overflow-x: auto; }
+  .atlas__table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); min-width: 40rem; }
+  .atlas__table th, .atlas__table td { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem 0.55rem 0; border-bottom: 1px solid var(--line-soft); }
+  .atlas__table thead th { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid var(--ink); }
+  .atlas__table tr:target, .atlas__layers li:target { background: var(--arts-blue-soft); }
+  .atlas__table abbr { text-decoration: none; }
+  .atlas__type { display: inline-block; padding-bottom: 2px; border-bottom: 3px solid var(--ink); white-space: nowrap; }
+  .atlas__type--mechanism { border-bottom: 3px dashed var(--muni-blue); }
+  .atlas__type--association { border-bottom: 3px dotted var(--ink); }
+  .atlas__type--hypothesis { border-bottom: 3px double var(--muni-blue); }
+  .atlas__nodes-title { margin: 2rem 0 0.5rem; color: var(--ink-2); }
+  .atlas__layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  @media (max-width: 56rem) { .atlas__layers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 30rem) { .atlas__layers { grid-template-columns: minmax(0, 1fr); } }
+  .atlas__layers ul { padding-left: 1.1rem; margin: 0.4rem 0 0; }
+  .atlas__layers li { margin-bottom: 0.3rem; }
+  @media print {
+    .atlas__scroll { overflow: visible; border: 0; }
+    .atlas__svg { min-width: 0; }
+    .atlas__detail { display: none; }
+    .atlas__table { min-width: 0; }
+    .is-dim { opacity: 1; }
+  }
+</style>

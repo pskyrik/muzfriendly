@@ -1,0 +1,19 @@
+{
+  "title": "Komunita a sounáležitost",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "d06",
+  "order": 6,
+  "definition": "Být součástí společenství, přispívat i přijímat.",
+  "example": "Dobrovolnictví a spolutvorba programů.",
+  "question": "Kdo může ovlivnit podobu služby?",
+  "frame": "autorský návrhový rámec",
+  "limitation": "Opora není validací dimenze ani důkazem účinku služby.",
+  "readingRoom": [
+    "pratelstvi"
+  ],
+  "references": [
+    "foettinger-2022",
+    "klinenberg-2018"
+  ]
+}

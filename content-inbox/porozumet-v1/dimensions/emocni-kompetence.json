@@ -1,0 +1,19 @@
+{
+  "title": "Emoční kompetence",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "d02",
+  "order": 2,
+  "definition": "Rozpoznávat, regulovat a přiměřeně vyjadřovat emoce.",
+  "example": "Diskuse nad literárními postavami a emocemi.",
+  "question": "Jaké příběhy o emocích zpřístupňujeme?",
+  "frame": "autorský návrhový rámec",
+  "limitation": "Opora není validací dimenze ani důkazem účinku služby.",
+  "readingRoom": [
+    "emoce"
+  ],
+  "references": [
+    "apa-2018",
+    "di-bianca-2022"
+  ]
+}

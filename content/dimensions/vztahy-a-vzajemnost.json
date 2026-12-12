@@ -1,0 +1,20 @@
+{
+  "title": "Vztahy a vzájemnost",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "d04",
+  "order": 4,
+  "definition": "Přátelství, důvěra, spolupráce.",
+  "example": "Pravidelná dobrovolná společná činnost.",
+  "question": "Jak umožňujeme opakovaný kontakt?",
+  "frame": "autorský návrhový rámec",
+  "limitation": "Opora není validací dimenze ani důkazem účinku služby.",
+  "readingRoom": [
+    "vztahy",
+    "pratelstvi"
+  ],
+  "references": [
+    "di-bianca-2022",
+    "holt-lunstad-2015"
+  ]
+}

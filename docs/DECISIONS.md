@@ -2,6 +2,9 @@
 
 Záznam důležitých technických a produktových rozhodnutí. Nové přidávej nahoru.
 
+## 2026-12-12 · Integrace sekce Porozumět maskulinitám
+Balíček je neutrální formát; převod popisuje [MIGRACE_POROZUMET.md](MIGRACE_POROZUMET.md). Hesla dostala čitelné české slugy, kódy g01–g50 zůstávají v poli `code` a staré adresy přesměrovávají. Zdroje se slučují podle DOI, jinak podle autora a roku; 22 z 59 už v registru bylo. Atlas, dimenze, spory a anotace mají vlastní kolekce; úvod sekce je `overviews/porozumet.json`. Glosář se s Imaginací propojuje přes perspektivy (`theoryCards`), workshopy samotné se neměnily. Dimenze vedou do okruhů Čítárny, mosty do praxe do Nástrojovny (možné budoucnosti, piloty). Z textu studie vypuštěno tvrzení o audioknihách (zdroj ho neuvádí) a zpřesněny pasáže Wojnicka a Gater; PDF a DOCX zůstávají v review, dokud se neopraví. Průvodce oborem je ve stavu review jako podklad k redakci. Vše čeká na schválení garanta.
+
 ## 2026-12-12 · Astro místo Next.js
 Zadání preferovalo Next.js. Web ale běží na GitHub Pages, kde by Next.js fungoval jen jako statický export bez většiny svých výhod. **Astro 7** má vestavěné *content collections* s typovanými Zod schématy a vazbami `reference()`, které při buildu odhalí neplatné ID. To přesně odpovídá požadavku na oddělený, validovaný a propojený obsah. Interaktivita se přidává jen tam, kde je potřeba (islands). Výsledek je statické HTML: rychlé, přístupné a bez serveru.
 

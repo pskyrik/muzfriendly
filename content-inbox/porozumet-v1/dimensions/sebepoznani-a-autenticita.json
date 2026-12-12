@@ -1,0 +1,19 @@
+{
+  "title": "Sebepoznání a autenticita",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "d01",
+  "order": 1,
+  "definition": "Rozumět vlastním potřebám a hodnotám bez nutnosti dokazovat mužství.",
+  "example": "Reflexivní četba a životní příběhy.",
+  "question": "Jaké možnosti identity naše nabídka otevírá?",
+  "frame": "autorský návrhový rámec",
+  "limitation": "Opora není validací dimenze ani důkazem účinku služby.",
+  "readingRoom": [
+    "identita"
+  ],
+  "references": [
+    "wilson-2022",
+    "vandello-2013"
+  ]
+}

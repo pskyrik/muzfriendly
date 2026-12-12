@@ -1,0 +1,11 @@
+{
+  "title": "holt-lunstad-2015",
+  "status": "review",
+  "updated": "2026-12-12",
+  "reference": "holt-lunstad-2015",
+  "order": 7,
+  "studyType": "Metaanalýza",
+  "annotation": "Sociální vztahy a mortalita.",
+  "limitation": "Poměry šancí nejsou pravděpodobnosti.",
+  "libraryUse": "Význam sociálního kontaktu."
+}

@@ -1,55 +1,335 @@
 ---
+/**
+ * 02 Porozumět maskulinitám. Obsah: content/overviews/porozumet.json (cesty, poznatky, definice, mosty, metodologie),
+ * content/dimensions, content/atlas/porozumet.json, content/debates, studie (content/studies), glosář a anotace
+ * Akademické knihovny. Každý blok má zástupný text, dokud jeho obsah není zveřejněný.
+ */
+import { getEntry, getEntries } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
-import { visible } from '../../lib/content';
+import Claim from '../../components/Claim.astro';
+import DimensionWheel from '../../components/porozumet/DimensionWheel.astro';
+import ConceptAtlas from '../../components/porozumet/ConceptAtlas.astro';
+import { visible, isVisible, citation, shortCite, claimLabel, bookCategories } from '../../lib/content';
 import { href } from '../../lib/site';
 
-const studies = await visible('studies');
-const terms = await visible('glossary');
-const refs = await visible('references');
----
-<BaseLayout title="Porozumět maskulinitám" description="Odborná přehledová studie, koncept zdravých maskulinit, glosář a bibliografie.">
-  <PageHead no="02" eyebrow="Porozumět maskulinitám" title="Odborné zázemí projektu"
-    lead="Přehled mužských studií, koncept zdravých maskulinit, glosář pojmů a akademická bibliografie." />
+type RefLike = { id: string; collection: 'references' };
+const src = async (list: RefLike[] = []) =>
+  (await getEntries(list)).filter((r) => r && isVisible(r.data.status)).map((r) => ({ short: shortCite(r), full: citation(r), id: r.id }));
 
-  <section class="section"><div class="wrap">
-    <SectionHead no="Studie" title="Odborná přehledová studie" lead="Čitelná přímo na webu jako vysázený odborný text a ke stažení v PDF." />
+const ovEntry = await getEntry('overviews', 'porozumet');
+const ov = ovEntry && isVisible(ovEntry.data.status) ? ovEntry.data : undefined;
+const studies = await visible('studies');
+const study = studies.find((s) => s.id === 'zdrave-maskulinity');
+const guide = studies.find((s) => s.id === 'muzska-studia');
+const otherStudies = studies.filter((s) => s !== study && s !== guide);
+const terms = await visible('glossary');
+const refsAll = await visible('references');
+const annotations = await visible('annotations');
+
+const dims = await Promise.all((await visible('dimensions')).sort((a, b) => a.data.order - b.data.order).map(async (d) => ({
+  id: d.id, code: d.data.code, title: d.data.title, definition: d.data.definition, example: d.data.example, question: d.data.question,
+  frame: d.data.frame, limitation: d.data.limitation, sources: await src(d.data.references),
+  reading: d.data.readingRoom.map((k) => ({ href: href(`/inspirace/citarna/#${k}`), label: bookCategories[k] })),
+})));
+
+const atlasEntry = await getEntry('atlas', 'porozumet');
+const atlasData = atlasEntry && isVisible(atlasEntry.data.status) ? atlasEntry.data : undefined;
+const atlas = atlasData && {
+  layers: atlasData.layers,
+  nodes: await Promise.all(atlasData.nodes.map(async (n) => {
+    const g = n.glossary ? await getEntry(n.glossary) : undefined;
+    return { id: n.id, title: n.title, layer: n.layer, glossary: g && isVisible(g.data.status) ? { href: href(`/porozumet/glosar/${g.id}/`), title: g.data.title } : undefined };
+  })),
+  edges: await Promise.all(atlasData.edges.map(async (e) => ({ id: e.id, source: e.source, target: e.target, type: e.type, description: e.description, sources: await src(e.references), project: e.projectSource }))),
+};
+
+const debates = await Promise.all((await visible('debates')).sort((a, b) => a.data.order - b.data.order).map(async (d) => ({ d, sources: await src(d.data.references) })));
+const debateNotes = [...new Set(debates.map(({ d }) => d.data.note).filter(Boolean))];
+const insights = ov ? await Promise.all(ov.insights.map(async (i) => ({ ...i, sources: await src(i.references) }))) : [];
+
+/** Bloky sekce: kam vedou a zda je jejich obsah k dispozici. */
+const blocks = {
+  intro: { label: 'Úvod', href: '#uvod', ok: true },
+  insights: { label: 'Pět poznatků', href: '#poznatky', ok: !!ov },
+  definition: { label: 'Pracovní definice', href: '#definice', ok: !!ov },
+  guide: { label: 'Průvodce oborem', href: guide ? href(`/porozumet/studie/${guide.id}/`) : '', ok: !!guide },
+  study: { label: 'Odborná studie', href: study ? href(`/porozumet/studie/${study.id}/`) : '', ok: !!study },
+  dimensions: { label: 'Osm dimenzí', href: '#dimenze', ok: dims.length > 0 },
+  atlas: { label: 'Konceptuální atlas', href: '#atlas', ok: !!atlas },
+  debates: { label: 'Spory a kritika', href: '#spory', ok: debates.length > 0 },
+  glossary: { label: 'Glosář', href: href('/porozumet/glosar/'), ok: terms.length > 0 },
+  library: { label: 'Akademická knihovna', href: href('/porozumet/knihovna/'), ok: annotations.length > 0 },
+  methodology: { label: 'Metodologie', href: '#metodologie', ok: !!ov },
+} as const;
+type BlockKey = keyof typeof blocks;
+const grid: { key: BlockKey; text: string }[] = [
+  { key: 'guide', text: 'Co jsou mužská studia, jak vznikla a kdo je dělá u nás.' },
+  { key: 'study', text: 'Devět kapitol od teorie maskulinit k veřejným knihovnám.' },
+  { key: 'definition', text: 'Pracovní definice zdravých maskulinit a pět poznatků.' },
+  { key: 'dimensions', text: 'Osm rovnocenných perspektiv pro navrhování služeb.' },
+  { key: 'atlas', text: 'Mapa vztahů mezi pojmy: teorie, mechanismy, asociace, hypotézy.' },
+  { key: 'debates', text: 'Šest sporů: perspektiva, kritika a postoj projektu.' },
+  { key: 'glossary', text: 'Padesát pojmů s hranicemi a poznámkou pro knihovny.' },
+  { key: 'library', text: 'Klíčové zdroje s anotací, omezením a citací.' },
+];
+
+const pageSources = new Map<string, { short: string; full: string; id: string }>();
+for (const list of [...insights.map((i) => i.sources), ...dims.map((d) => d.sources), ...(atlas?.edges.map((e) => e.sources) ?? []), ...debates.map((d) => d.sources)])
+  for (const r of list) pageSources.set(r.id, r);
+const bibliography = [...pageSources.values()].sort((a, b) => a.full.localeCompare(b.full, 'cs'));
+const claimLegend = ['finding', 'concept', 'normative', 'synthesis', 'hypothesis'] as const;
+const no = (i: number) => String(i + 1).padStart(2, '0');
+---
+<BaseLayout title="Porozumět maskulinitám" description="Mužská studia, odborná studie o zdravých maskulinitách, osm dimenzí, konceptuální atlas, spory, glosář a akademická knihovna.">
+  <PageHead no="02" eyebrow="Porozumět maskulinitám" title={ov?.motto || 'Odborné zázemí projektu'}
+    lead={ov?.lead || 'Přehled mužských studií, koncept zdravých maskulinit, glosář pojmů a akademická bibliografie.'} />
+
+  {ov ? (
+    <>
+      <section class="section paths" id="uvod" aria-labelledby="paths-title"><div class="wrap">
+        <div class="paths__head">
+          <h2 class="h2" id="paths-title">Kolik máte času?</h2>
+          {ovEntry && <StatusBadge status={ovEntry.data.status} />}
+        </div>
+        <ol class="paths__list">
+          {ov.paths.map((p) => (
+            <li class="paths__item">
+              <p class="label paths__min">{p.minutes} minut</p>
+              <h3 class="h3">{p.title}</h3>
+              <ol class="paths__steps">
+                {p.steps.map((s) => {
+                  const b = blocks[s.block];
+                  return <li>{b.ok ? <a href={b.href}>{s.label}</a> : <span>{s.label} <span class="meta">(připravujeme)</span></span>}</li>;
+                })}
+              </ol>
+            </li>
+          ))}
+        </ol>
+      </div></section>
+
+      <nav class="section surface-paper2 blocks" aria-labelledby="blocks-title"><div class="wrap">
+        <h2 class="label blocks__title" id="blocks-title">Osm obsahových bloků</h2>
+        <ol class="blocks__grid">
+          {grid.map((g, i) => {
+            const b = blocks[g.key];
+            return (
+              <li class={`blocks__item${b.ok ? '' : ' is-off'}`}>
+                {b.ok ? (
+                  <a href={b.href}><span class="label">{no(i)}</span><span class="blocks__name">{b.label}</span><span class="blocks__text">{g.text}</span></a>
+                ) : (
+                  <div><span class="label">{no(i)}</span><span class="blocks__name">{b.label}</span><span class="blocks__text">{g.text}</span><span class="meta">Připravujeme</span></div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div></nav>
+
+      <section class="section" aria-labelledby="poznatky"><div class="wrap insights">
+        <div>
+          <p class="label">Rychlá orientace</p>
+          <h2 class="h2" id="poznatky">Pět poznatků</h2>
+        </div>
+        <ol class="insights__list">
+          {insights.map((i, k) => (
+            <li>
+              <span class="insights__no label">{no(k)}</span>
+              <div>
+                <p class="insights__text">{i.text}</p>
+                <p class="meta">{claimLabel[i.claim]}{i.sources.length > 0 && <> · {i.sources.map((s, j) => <>{j > 0 && '; '}<abbr title={s.full}>{s.short}</abbr></>)}</>}{i.projectSource && ' · autorská syntéza projektu'}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div></section>
+
+      <section class="section surface-ink definition" aria-labelledby="definice"><div class="wrap">
+        <p class="label">Pracovní definice</p>
+        <h2 class="visually-hidden" id="definice">Pracovní definice zdravých maskulinit</h2>
+        <blockquote class="definition__text"><p>{ov.definition.text}</p></blockquote>
+        {ov.definition.note && <p class="definition__note">{ov.definition.note}</p>}
+      </div></section>
+    </>
+  ) : (
+    <section class="section"><div class="wrap">
+      <SectionHead no="Úvod" title="Cesty sekcí a pět poznatků" />
+      <Placeholder source="balíček Porozumět maskulinitám"><p>Tři čtenářské cesty, pět poznatků a pracovní definice zdravých maskulinit.</p></Placeholder>
+    </div></section>
+  )}
+
+  <section class="section" id="studie"><div class="wrap">
+    <SectionHead no="Studie" title="Odborná studie a průvodce oborem" lead="Čitelné přímo na webu jako vysázený odborný text; studie i ke stažení v PDF a DOCX." />
     {studies.length ? (
-      <ul class="list-ruled">{studies.map((s) => <li><a class="row-link" href={href(`/porozumet/studie/${s.id}/`)}><span class="label">Studie</span><span class="row-link__title">{s.data.title}</span><StatusBadge status={s.data.status} /></a></li>)}</ul>
+      <ul class="list-ruled">{[study, guide, ...otherStudies].filter((s) => !!s).map((s) => (
+        <li><a class="row-link" href={href(`/porozumet/studie/${s!.id}/`)}><span class="label">{s!.data.kind === 'guide' ? 'Průvodce' : 'Studie'}</span><span><span class="row-link__title">{s!.data.title}</span>{s!.data.summary && <span class="meta" style="display:block">{s!.data.summary}</span>}</span><StatusBadge status={s!.data.status} /></a></li>
+      ))}</ul>
     ) : <Placeholder source="balíček Odborná studie"><p>Přehledová studie mužských studií a konceptu zdravých maskulinit.</p></Placeholder>}
   </div></section>
 
-  <section class="section"><div class="wrap grid">
-    <div class="half">
-      <SectionHead no="Koncept" title="Osm dimenzí zdravých maskulinit" />
-      <Placeholder source="balíček Odborná studie"><p>Osm dimenzí jako samostatné teoretické karty s odkazy do glosáře a workshopů.</p></Placeholder>
+  <section class="section surface-paper2" aria-labelledby="dimenze"><div class="wrap">
+    <div class="sh">
+      <p class="label">Návrhový rámec</p>
+      <h2 class="h2" id="dimenze">Osm dimenzí zdravých maskulinit</h2>
+      <p class="sh__lead">Pracovní model pro navrhování služeb, ne validovaná psychologická škála. Dimenze se překrývají záměrně a nemají stejnou váhu u každého člověka.</p>
     </div>
-    <div class="half">
-      <SectionHead no="Mapa" title="Konceptuální mapa" />
-      <Placeholder source="balíček Odborná studie"><p>Vizuální mapa vztahů mezi klíčovými pojmy.</p></Placeholder>
-    </div>
+    {dims.length ? <DimensionWheel items={dims} /> : <Placeholder source="balíček Odborná studie"><p>Osm dimenzí jako samostatné karty s odkazy do glosáře, Čítárny a workshopů.</p></Placeholder>}
   </div></section>
 
-  <section class="section surface-paper2"><div class="wrap grid">
-    <div class="half">
-      <p class="label">Glosář</p>
-      <h2 class="h2" style="margin:1rem 0"><a href={href('/porozumet/glosar/')}>Interaktivní glosář →</a></h2>
-      <p>Přibližně 50 pojmů s vyhledáváním, filtrem podle tematických oblastí a vzájemnými odkazy. {terms.length > 0 && `Nyní ${terms.length} hesel.`}</p>
+  <section class="section" aria-labelledby="atlas"><div class="wrap">
+    <div class="sh">
+      <p class="label">Mapa pojmů</p>
+      <h2 class="h2" id="atlas">Konceptuální atlas</h2>
+      <p class="sh__lead">Jak spolu souvisejí pojmy studie. Šipka ukazuje směr úvahy, ne příčinu. Vyberte pojem nebo vztah, nebo čtěte atlas jako text pod mapou.</p>
     </div>
-    <div class="half">
-      <p class="label">Bibliografie</p>
-      <h2 class="h2" style="margin:1rem 0"><a href={href('/porozumet/bibliografie/')}>Akademická bibliografie →</a></h2>
-      <p>Centrální bibliografické záznamy, na které odkazují všechny odborné texty webu. {refs.length > 0 && `Nyní ${refs.length} záznamů.`}</p>
+    {atlas ? <ConceptAtlas {...atlas} /> : <Placeholder source="balíček Odborná studie"><p>Vizuální mapa vztahů mezi klíčovými pojmy.</p></Placeholder>}
+  </div></section>
+
+  <section class="section surface-paper2" aria-labelledby="spory"><div class="wrap">
+    <div class="sh">
+      <p class="label">Spory a kritika</p>
+      <h2 class="h2" id="spory">O čem se v oboru vedou spory</h2>
+      <p class="sh__lead">Ke každé otázce perspektiva, její kritika a postoj, který z nich vyvozuje projekt. {debateNotes.join(' ')}</p>
+    </div>
+    {debates.length ? (
+      <ol class="deb">
+        {debates.map(({ d, sources }, i) => (
+          <li class="deb__item" id={`spor-${d.id}`}>
+            <h3 class="h3"><span class="label deb__no">{no(i)}</span> {d.data.title}</h3>
+            <div class="deb__cols">
+              <div><p class="label">Perspektiva</p><p>{d.data.perspective}</p></div>
+              <div><p class="label">Kritika</p><p>{d.data.critique}</p></div>
+            </div>
+            <Claim type="synthesis"><p>{d.data.synthesis}</p></Claim>
+            {sources.length > 0 && <p class="meta deb__src">Opora: {sources.map((s, j) => <>{j > 0 && '; '}<abbr title={s.full}>{s.short}</abbr></>)}</p>}
+          </li>
+        ))}
+      </ol>
+    ) : <Placeholder source="balíček Odborná studie"><p>Odborné spory o zdravé, toxické a pečující maskulinity a o komunitních programech.</p></Placeholder>}
+  </div></section>
+
+  {ov && (
+    <section class="section" aria-labelledby="mosty"><div class="wrap">
+      <div class="sh">
+        <p class="label">Do praxe</p>
+        <h2 class="h2" id="mosty">{ov.bridges.title}</h2>
+      </div>
+      <Claim type="hypothesis"><p>{ov.bridges.lead}</p></Claim>
+      <div class="bridges-wrap">
+        <table class="bridges">
+          <thead><tr><th scope="col">Oblast</th><th scope="col">Předpokládaný mechanismus</th><th scope="col">Co lze zkoumat v pilotu</th></tr></thead>
+          <tbody>{ov.bridges.items.map((b) => <tr><th scope="row">{b.title}</th><td>{b.mechanism}</td><td>{b.pilot}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="bridges__next">Hypotézy převádějte na ověřitelné služby v <a href={href('/nastrojovna/#prototypy')}>Nástrojovně: Možné budoucnosti</a> a sledujte je v <a href={href('/nastrojovna/#piloty')}>pilotních službách</a>. Postup ověřování popisuje workshop <a href={href('/imaginace/overovat/')}>04 Ověřovat</a>.</p>
+    </div></section>
+  )}
+
+  <section class="section surface-paper2" aria-labelledby="metodologie"><div class="wrap method">
+    <div>
+      <p class="label">Metodologie a zdroje</p>
+      <h2 class="h2" id="metodologie">{ov?.methodology.title ?? 'Glosář a bibliografie'}</h2>
+    </div>
+    <div>
+      {ov && ov.methodology.paragraphs.map((p) => <p>{p}</p>)}
+      {ov && (
+        <ul class="method__legend" aria-label="Typy tvrzení">
+          {claimLegend.map((c) => <li class={`claim claim--${c}`}><span class="label">{claimLabel[c]}</span></li>)}
+        </ul>
+      )}
+      <p class="method__links">
+        <a href={href('/porozumet/glosar/')}>Glosář</a>{terms.length > 0 && ` (${terms.length} hesel)`} ·
+        {annotations.length > 0 && <><a href={href('/porozumet/knihovna/')}> Akademická knihovna</a> ·</>}
+        <a href={href('/porozumet/bibliografie/')}> Centrální bibliografie</a>{refsAll.length > 0 && ` (${refsAll.length} záznamů)`}
+      </p>
+      {bibliography.length > 0 && (
+        <details class="method__bib">
+          <summary>Zdroje citované na této stránce ({bibliography.length})</summary>
+          <ol>{bibliography.map((r) => <li>{r.full}</li>)}</ol>
+        </details>
+      )}
     </div>
   </div></section>
 </BaseLayout>
+
 <style>
-  .half { grid-column: span 6; }
-  .half :global(.section-head) { grid-template-columns: 1fr; }
-  .half :global(.section-head h2) { grid-column: 1; }
-  .half h2 a { color: var(--ink); }
-  @media (max-width: 48rem) { .half { grid-column: 1 / -1; } }
+  .paths__head { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .paths__head .h2 { margin: 0; }
+  .paths__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  @media (max-width: 52rem) { .paths__list { grid-template-columns: minmax(0, 1fr); } }
+  .paths__item { border-top: 4px solid var(--muni-blue); padding-top: 1rem; }
+  .paths__item .h3 { margin: 0.25rem 0 0.75rem; }
+  .paths__min { color: var(--ink-3); }
+  .paths__steps { padding-left: 1.3rem; margin: 0; }
+  .paths__steps li { padding: 0.15rem 0; }
+  .paths__steps a { display: inline-block; min-height: 32px; padding-top: 0.2rem; }
+
+  .blocks__title { color: var(--ink-2); margin: 0 0 1rem; }
+  .blocks__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  @media (max-width: 60rem) { .blocks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 30rem) { .blocks__grid { grid-template-columns: minmax(0, 1fr); } }
+  .blocks__item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+  .blocks__item > a, .blocks__item > div { display: grid; gap: 0.35rem; padding: 1.1rem 1.1rem 1.3rem; height: 100%; color: var(--ink); text-decoration: none; }
+  .blocks__item > a:hover { background: var(--muni-blue); color: #fff; }
+  .blocks__item > a:hover .label, .blocks__item > a:hover .blocks__text { color: #fff; }
+  .blocks__item .label { color: var(--ink-3); }
+  .blocks__name { font-weight: 700; font-size: var(--fs-l); }
+  .blocks__text { color: var(--ink-2); font-size: var(--fs-s); }
+  .blocks__item.is-off { background: transparent; }
+  .blocks__item.is-off .blocks__name { color: var(--ink-3); }
+
+  .insights { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); }
+  @media (max-width: 48rem) { .insights { grid-template-columns: minmax(0, 1fr); } }
+  .insights__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .insights__list li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line-soft); }
+  .insights__no { color: var(--muni-blue); padding-top: 0.35rem; }
+  .insights__text { font-size: var(--fs-l); font-weight: 700; margin: 0 0 0.25rem; }
+  .insights__list .meta { margin: 0; }
+  abbr { text-decoration: none; }
+
+  .definition__text { margin: 1rem 0 1.5rem; padding: 0; border: 0; max-width: 52rem; }
+  .definition__text p { font-size: var(--fs-xl); line-height: 1.3; margin: 0; }
+  .definition__note { max-width: 44rem; opacity: 0.85; margin: 0; }
+
+  .sh { max-width: 52rem; margin-bottom: 2rem; }
+  .sh .label { color: var(--ink-3); }
+  .sh .h2 { margin: 0.4rem 0 0.75rem; }
+  .sh__lead { color: var(--ink-2); margin: 0; }
+
+  .deb { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 1rem + 3vw, 3.5rem) var(--gap); }
+  @media (max-width: 56rem) { .deb { grid-template-columns: minmax(0, 1fr); } }
+  .deb__item { border-top: 1px solid var(--line); padding-top: 1rem; break-inside: avoid; }
+  .deb__item .h3 { margin: 0 0 1rem; display: flex; gap: 0.6rem; align-items: baseline; }
+  .deb__no { color: var(--ink-3); }
+  .deb__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  @media (max-width: 30rem) { .deb__cols { grid-template-columns: minmax(0, 1fr); } }
+  .deb__cols p { margin: 0 0 0.25rem; }
+  .deb__cols .label { color: var(--ink-2); }
+  .deb__src { margin: 0.75rem 0 0; }
+
+  .bridges-wrap { overflow-x: auto; margin: 1.5rem 0 1rem; }
+  .bridges { width: 100%; border-collapse: collapse; min-width: 36rem; }
+  .bridges th, .bridges td { text-align: left; vertical-align: top; padding: 0.8rem 0.9rem 0.8rem 0; border-bottom: 1px solid var(--line-soft); }
+  .bridges thead th { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 2px solid var(--ink); }
+  .bridges tbody th { font-weight: 700; width: 22%; }
+  .bridges__next { max-width: 52rem; }
+
+  .method { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); }
+  @media (max-width: 48rem) { .method { grid-template-columns: minmax(0, 1fr); } }
+  .method p { max-width: 48rem; }
+  .method__legend { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; }
+  .method__legend li { margin: 0; }
+  .method__bib summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+  .method__bib ol { overflow-wrap: anywhere; font-size: var(--fs-s); padding-left: 1.4rem; }
+  .method__bib li { margin-bottom: 0.4rem; }
+  @media print {
+    .blocks { display: none; }
+    .method__bib ol { display: block; }
+  }
 </style>
+<script>
+  window.addEventListener('beforeprint', () => document.querySelectorAll<HTMLDetailsElement>('.method__bib').forEach((d) => (d.open = true)));
+</script>

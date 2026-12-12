@@ -45,6 +45,11 @@ const COLLECTIONS = {
   objections: { dir: 'objections', ext: '.json', name: 'objections' },
   perspectives: { dir: 'perspectives', ext: '.md', name: 'perspectives' },
   sections: { dir: 'sections', ext: '.json', name: 'sections' },
+  dimensions: { dir: 'dimensions', ext: '.json', name: 'dimensions' },
+  debates: { dir: 'debates', ext: '.json', name: 'debates' },
+  atlas: { dir: 'atlas', ext: '.json', name: 'atlas' },
+  annotations: { dir: 'annotations', ext: '.json', name: 'annotations' },
+  overviews: { dir: 'overviews', ext: '.json', name: 'overviews' },
   kits: { dir: 'kits', ext: '.json', name: 'kits' },
 };
 
@@ -64,6 +69,11 @@ const REQUIRED = {
   evidence: [...BASE_REQUIRED, 'order', 'population', 'period', 'table', 'interpretation', 'limit', 'references'],
   objections: [...BASE_REQUIRED, 'order', 'answer'],
   perspectives: [...BASE_REQUIRED, 'order'],
+  dimensions: [...BASE_REQUIRED, 'code', 'order', 'definition'],
+  debates: [...BASE_REQUIRED, 'code', 'order', 'perspective', 'critique', 'synthesis'],
+  atlas: [...BASE_REQUIRED, 'layers', 'nodes', 'edges'],
+  annotations: [...BASE_REQUIRED, 'reference', 'order', 'studyType', 'annotation'],
+  overviews: [...BASE_REQUIRED, 'definition', 'bridges', 'methodology'],
   kits: [...BASE_REQUIRED, 'workshop'],
 };
 
@@ -71,7 +81,7 @@ const REQUIRED = {
 const REFS = {
   workshops: { dilemma: 'dilemmas', theoryCards: 'theoryCards', insights: 'insights', glossary: 'glossary', tools: 'tools', prototypes: 'prototypes', checklist: 'checklists', challenge: 'challenges', downloads: 'downloads', references: 'references', next: 'workshops' },
   theoryCards: { workshops: 'workshops', glossary: 'glossary', references: 'references' },
-  glossary: { related: 'glossary', workshops: 'workshops', references: 'references' },
+  glossary: { related: 'glossary', workshops: 'workshops', references: 'references', theoryCards: 'theoryCards' },
   insights: { workshops: 'workshops', tools: 'tools', prototypes: 'prototypes' },
   visualizations: { insights: 'insights' },
   tools: { workshop: 'workshops', downloads: 'downloads', related: 'tools', nextStep: 'tools' },
@@ -83,7 +93,10 @@ const REFS = {
   caseStudies: { concepts: 'glossary', references: 'references' },
   resources: { reference: 'references' },
   downloads: { workshop: 'workshops' },
-  studies: { pdf: 'downloads', references: 'references' },
+  studies: { pdf: 'downloads', docx: 'downloads', references: 'references' },
+  dimensions: { references: 'references' },
+  debates: { references: 'references' },
+  annotations: { reference: 'references' },
   arguments: { references: 'references' },
   evidence: { references: 'references' },
   objections: { references: 'references' },

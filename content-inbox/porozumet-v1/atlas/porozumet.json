@@ -1,0 +1,353 @@
+{
+  "title": "Konceptuální atlas",
+  "status": "review",
+  "updated": "2026-12-12",
+  "summary": "Mapa vztahů mezi pojmy studie. Šipka ukazuje směr úvahy, ne příčinu.",
+  "layers": [
+    {
+      "id": "spolecnost",
+      "title": "Společnost"
+    },
+    {
+      "id": "normy",
+      "title": "Normy"
+    },
+    {
+      "id": "instituce",
+      "title": "Instituce"
+    },
+    {
+      "id": "kazdodennost",
+      "title": "Každodennost"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n01",
+      "title": "Genderový řád a hegemonie",
+      "layer": "spolecnost",
+      "glossary": "genderovy-rad"
+    },
+    {
+      "id": "n02",
+      "title": "Restriktivní normy",
+      "layer": "normy",
+      "glossary": "restriktivni-genderove-normy"
+    },
+    {
+      "id": "n03",
+      "title": "Instituce a služby",
+      "layer": "instituce",
+      "glossary": "muzfriendly-instituce"
+    },
+    {
+      "id": "n04",
+      "title": "Socioekonomické podmínky",
+      "layer": "spolecnost",
+      "glossary": "intersekcionalita"
+    },
+    {
+      "id": "n05",
+      "title": "Konformita k normám",
+      "layer": "normy",
+      "glossary": "konformita-k-maskulinnim-normam"
+    },
+    {
+      "id": "n06",
+      "title": "Vyhledávání pomoci",
+      "layer": "kazdodennost",
+      "glossary": "vyhledavani-pomoci"
+    },
+    {
+      "id": "n07",
+      "title": "Duševní zdraví",
+      "layer": "kazdodennost",
+      "glossary": "wellbeing"
+    },
+    {
+      "id": "n08",
+      "title": "Izolace a osamělost",
+      "layer": "kazdodennost",
+      "glossary": "socialni-izolace-vs-osamelost"
+    },
+    {
+      "id": "n09",
+      "title": "Předčasné úmrtí",
+      "layer": "kazdodennost",
+      "glossary": "socialni-izolace-vs-osamelost"
+    },
+    {
+      "id": "n10",
+      "title": "Vztahy empatie a vzájemnosti",
+      "layer": "kazdodennost",
+      "glossary": "relacne-kulturni-teorie"
+    },
+    {
+      "id": "n11",
+      "title": "Pečující praxe",
+      "layer": "kazdodennost",
+      "glossary": "pecujici-maskulinity"
+    },
+    {
+      "id": "n12",
+      "title": "Zdravé a pečující maskulinity",
+      "layer": "normy",
+      "glossary": "zdrave-maskulinity"
+    },
+    {
+      "id": "n13",
+      "title": "Sociální infrastruktura",
+      "layer": "instituce",
+      "glossary": "socialni-infrastruktura"
+    },
+    {
+      "id": "n14",
+      "title": "Komunitní programy",
+      "layer": "instituce",
+      "glossary": "mens-sheds"
+    },
+    {
+      "id": "n15",
+      "title": "MužFriendly knihovna",
+      "layer": "instituce",
+      "glossary": "muzfriendly-instituce"
+    },
+    {
+      "id": "n16",
+      "title": "Informační praktiky",
+      "layer": "kazdodennost",
+      "glossary": "informacni-praktiky"
+    },
+    {
+      "id": "n17",
+      "title": "Životní tranzice",
+      "layer": "kazdodennost",
+      "glossary": "zivotni-tranzice"
+    },
+    {
+      "id": "n18",
+      "title": "Participativní design",
+      "layer": "instituce",
+      "glossary": "participativni-design"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "source": "n01",
+      "target": "n02",
+      "type": "theory",
+      "description": "Genderový řád rámuje očekávání.",
+      "references": [
+        "connell-messerschmidt-2005"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e02",
+      "source": "n04",
+      "target": "n02",
+      "type": "mechanism",
+      "description": "Podmínky života mohou formovat normy.",
+      "references": [
+        "galdas-2026",
+        "gater-2026"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e03",
+      "source": "n02",
+      "target": "n05",
+      "type": "theory",
+      "description": "Konformita operacionalizuje vztah k normám.",
+      "references": [
+        "mahalik-2003"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e04",
+      "source": "n05",
+      "target": "n07",
+      "type": "association",
+      "description": "Souvislosti se liší podle konkrétní normy.",
+      "references": [
+        "wong-2017"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e05",
+      "source": "n05",
+      "target": "n06",
+      "type": "association",
+      "description": "Normy souvisejí s vyhledáváním podpory.",
+      "references": [
+        "wong-2017",
+        "seidler-2016"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e06",
+      "source": "n03",
+      "target": "n06",
+      "type": "mechanism",
+      "description": "Podoba služby může ovlivnit přístup.",
+      "references": [
+        "addis-2003",
+        "galdas-2023"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e07",
+      "source": "n02",
+      "target": "n08",
+      "type": "theory",
+      "description": "Restrikce vztahovosti mohou přispívat k odpojení.",
+      "references": [
+        "di-bianca-2022"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e08",
+      "source": "n08",
+      "target": "n09",
+      "type": "association",
+      "description": "Prospektivní asociace, nikoli individuální prognóza.",
+      "references": [
+        "holt-lunstad-2015"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e09",
+      "source": "n10",
+      "target": "n12",
+      "type": "mechanism",
+      "description": "Vzájemnost jako předpokládaná cesta růstu.",
+      "references": [
+        "di-bianca-2022"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e10",
+      "source": "n12",
+      "target": "n11",
+      "type": "theory",
+      "description": "Postoj nemusí odpovídat praxi.",
+      "references": [
+        "elliott-2016",
+        "wojnicka-2025"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e11",
+      "source": "n13",
+      "target": "n08",
+      "type": "mechanism",
+      "description": "Místa mohou umožňovat kontakt.",
+      "references": [
+        "klinenberg-2018"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e12",
+      "source": "n14",
+      "target": "n08",
+      "type": "association",
+      "description": "Omezená evidence, zejména starší muži.",
+      "references": [
+        "foettinger-2022"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e13",
+      "source": "n14",
+      "target": "n07",
+      "type": "association",
+      "description": "Omezená evidence, bez jistého kauzálního účinku.",
+      "references": [
+        "foettinger-2022"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e14",
+      "source": "n15",
+      "target": "n13",
+      "type": "hypothesis",
+      "description": "Knihovna může vytvářet příležitosti k setkání.",
+      "references": [],
+      "projectSource": true
+    },
+    {
+      "id": "e15",
+      "source": "n15",
+      "target": "n14",
+      "type": "hypothesis",
+      "description": "Společná činnost jako možnost k ověření.",
+      "references": [],
+      "projectSource": true
+    },
+    {
+      "id": "e16",
+      "source": "n15",
+      "target": "n06",
+      "type": "hypothesis",
+      "description": "Diskrétní informační orientace.",
+      "references": [],
+      "projectSource": true
+    },
+    {
+      "id": "e17",
+      "source": "n15",
+      "target": "n10",
+      "type": "hypothesis",
+      "description": "Dobrovolná vzájemnost.",
+      "references": [],
+      "projectSource": true
+    },
+    {
+      "id": "e18",
+      "source": "n17",
+      "target": "n16",
+      "type": "theory",
+      "description": "Životní kontext rámuje informační potřeby.",
+      "references": [
+        "elder-1998",
+        "savolainen-1995"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e19",
+      "source": "n03",
+      "target": "n16",
+      "type": "mechanism",
+      "description": "Důvěra a sociální normy ovlivňují přístup.",
+      "references": [
+        "chatman-1996"
+      ],
+      "projectSource": false
+    },
+    {
+      "id": "e20",
+      "source": "n18",
+      "target": "n15",
+      "type": "hypothesis",
+      "description": "Spolutvorba může zlepšit relevanci nabídky.",
+      "references": [
+        "sanders-2008"
+      ],
+      "projectSource": true
+    }
+  ]
+}

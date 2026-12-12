@@ -1,0 +1,19 @@
+{
+  "title": "Smysl a rozvoj",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "d08",
+  "order": 8,
+  "definition": "Učení, tvorba a smysl v průběhu celého života.",
+  "example": "Mentoring a tvořivé dílny.",
+  "question": "Jak mohou lidé předávat zkušenosti?",
+  "frame": "autorský návrhový rámec",
+  "limitation": "Opora není validací dimenze ani důkazem účinku služby.",
+  "readingRoom": [
+    "uceni",
+    "prace"
+  ],
+  "references": [
+    "foettinger-2022"
+  ]
+}

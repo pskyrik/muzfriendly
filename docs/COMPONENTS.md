@@ -24,6 +24,10 @@ Mirror (Zrcadlo knihovny), SituationCards, DiscussionCards, Canvas (plátna nás
 
 ArgumentPicker (10 PROČ s výběrem tří), EvidenceCards (Mužství v číslech), DilemmaDeck (Otázky bez snadných odpovědí). Opakovaně použité: Canvas (s volbou `consent`), Claim, SectionHead, PageHead, Placeholder, StatusBadge, WorkshopMotif. Citace: `citation()` a `shortCite()` v `src/lib/content.ts`.
 
+## Hotové (sekce Porozumět maskulinitám, `src/components/porozumet/`)
+
+DimensionWheel (osm dimenzí: kruh osmi stejných výsečí + seznam, šipky, „zobrazit všechny“, bez skóre), ConceptAtlas (atlas: vrstvy, čtyři typy vztahů odlišené barvou, čarou i textem, filtr vrstev, detail uzlu a vztahu, textová alternativa v tabulce). Glosář: hledání bez diakritiky, filtr oblastí v adrese (`?q=`, `?oblast=`). Akademická knihovna: filtr typu a kopírování citace (`copyText`). Opakovaně použité: Claim, SectionHead, PageHead, Placeholder, StatusBadge, `citation()`/`shortCite()`.
+
 ## Plánované
 
 - **Argumentační karty 10 PROČ**: výběr, seskupení, tisk.

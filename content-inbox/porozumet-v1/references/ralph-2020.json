@@ -1,0 +1,20 @@
+{
+  "checked": "2026-12-12",
+  "status": "review",
+  "relevance": "Název, rok a DOI ověřeny v Crossref; Crossref uvádí jako autora jen VicHealth, studie cituje Ralph, Stewart, Bartlett a Roberts. Autorství ověřit u vydavatele.",
+  "relevanceApproved": false,
+  "authors": [
+    "B. Ralph",
+    "R. Stewart",
+    "T. Bartlett",
+    "S. Roberts"
+  ],
+  "year": 2020,
+  "title": "Masculinities and health scoping review: a report prepared for VicHealth",
+  "type": "report",
+  "verified": false,
+  "metadataSource": "crossref",
+  "language": "en",
+  "doi": "10.37309/2020.MW897",
+  "publisher": "VicHealth"
+}

@@ -8,9 +8,10 @@ Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve ve�
 |---|---|---|
 | `/` | Homepage | workshops, caseStudies, books, Hlasy mužů |
 | `/proc/` | 01 Proč MužFriendly? (`#manifest`, `#kontext`, `#v-cislech`, `#argumenty`, `#co-je`, `#namitky`, `#dilemata`, `#porada`, `#charta`, `#teorie-zmeny`, `#zdroje`) | sections, perspectives, evidence, arguments, objections, dilemmas, downloads (`section: proc`) |
-| `/porozumet/` | 02 Porozumět maskulinitám | studies, glossary, references |
-| `/porozumet/studie/<id>/` | Odborná studie | studies |
-| `/porozumet/glosar/` + `/<id>/` | Glosář | glossary |
+| `/porozumet/` | 02 Porozumět maskulinitám (`#uvod`, `#poznatky`, `#definice`, `#studie`, `#dimenze` + `#dim-<slug>`, `#atlas` + `#atlas-n01`/`#atlas-e01`, `#spory` + `#spor-<slug>`, `#mosty`, `#metodologie`) | overviews, dimensions, atlas, debates, studies, glossary, annotations |
+| `/porozumet/studie/<id>/` | Odborná studie (`zdrave-maskulinity`, kotvy `#kapitola-1` … `#kapitola-9`) a průvodce oborem (`muzska-studia`) | studies |
+| `/porozumet/glosar/` + `/<slug>/` | Glosář (`?q=`, `?oblast=`); `/porozumet/glosar/g01/` … přesměrovává na slug | glossary |
+| `/porozumet/knihovna/` | Akademická knihovna (kotva = ID zdroje) | annotations, references |
 | `/porozumet/bibliografie/` | Centrální bibliografie | references |
 | `/hlasy-muzu/` | 03 Hlasy mužů: průzkumník 159 rozhovorů (`#otazka-1` … `#otazka-6`, `#jak-cist`, `#zkuste-to`) | `public/data/hlasy-muzu.json` |
 | `/imaginace/` | 04 Imaginace: přehled čtyř workshopů | workshops |
@@ -45,6 +46,7 @@ Krok studijní cesty (`paths.*[].ref`) může odkazovat na kotvu (`#zrcadlo`) ne
 | `/vyzkum/` | `/hlasy-muzu/` |
 | `/akademie/` | `/imaginace/` |
 | `/akademie/mf01/` … `/akademie/mf04/` | `/imaginace/porozumet/` … `/imaginace/overovat/` |
+| `/porozumet/glosar/g01/` … `/porozumet/glosar/g50/` | `/porozumet/glosar/<slug>/` (po zveřejnění hesla) |
 | `/nastrojovna/mf01-1/` … (ID nástroje) | `/nastrojovna/<urlSlug>/` |
 | `/nastrojovna/prototypy/mf01-p1/` … | `/nastrojovna/prototypy/<urlSlug>/` |
 

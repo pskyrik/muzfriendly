@@ -39,6 +39,25 @@ function idRedirects(folder, prefix) {
 }
 
 /**
+ * Stará adresa podle kódu z předávacího balíčku (např. /porozumet/glosar/g01) → čitelný slug.
+ * @param {string} folder
+ * @param {string} prefix
+ */
+function codeRedirects(folder, prefix) {
+  /** @type {Record<string, string>} */
+  const out = {};
+  for (const f of readdirSync(join(ROOT, `content/${folder}`)).filter((n) => n.endsWith('.md') && !n.startsWith('_'))) {
+    const text = readFileSync(join(ROOT, `content/${folder}/${f}`), 'utf8');
+    const code = field(text, 'code');
+    const status = field(text, 'status') ?? 'placeholder';
+    if (!code) continue;
+    if (!DEV && !PUBLIC_STATUSES.includes(status)) continue;
+    out[`${prefix}/${code}`] = `${BASE}${prefix}/${f.replace(/\.md$/, '')}/`;
+  }
+  return out;
+}
+
+/**
  * Soubory ke stažení, jejichž záznam není zveřejněný (např. `review`), se do produkčního
  * buildu nedostanou: po sestavení se z dist/downloads/ odstraní. Ve vývojovém náhledu
  * (npm run dev) jsou dostupné všechny. Zveřejněním záznamu (content:publish) se soubor
@@ -82,5 +101,6 @@ export default defineConfig({
     '/akademie/mf04': `${BASE}/imaginace/overovat/`,
     ...idRedirects('tools', '/nastrojovna'),
     ...idRedirects('prototypes', '/nastrojovna/prototypy'),
+    ...codeRedirects('glossary', '/porozumet/glosar'),
   },
 });

@@ -1,0 +1,32 @@
+{
+  "checked": "2026-12-12",
+  "status": "review",
+  "relevance": "",
+  "relevanceApproved": false,
+  "authors": [
+    "L. Heise",
+    "M. E. Greene",
+    "N. Opper",
+    "M. Stavropoulou",
+    "C. Harper",
+    "M. Nascimento",
+    "D. Zewdie",
+    "G. L. Darmstadt",
+    "M. E. Greene",
+    "S. Hawkes",
+    "S. Henry",
+    "J. Heymann",
+    "J. Klugman",
+    "R. Levine",
+    "A. Raj",
+    "G. Rao Gupta"
+  ],
+  "year": 2019,
+  "title": "Gender inequality and restrictive gender norms: framing the challenges to health",
+  "type": "article",
+  "verified": true,
+  "metadataSource": "crossref",
+  "language": "en",
+  "doi": "10.1016/S0140-6736(19)30652-X",
+  "container": "The Lancet"
+}

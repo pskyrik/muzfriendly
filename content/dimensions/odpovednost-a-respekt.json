@@ -1,0 +1,19 @@
+{
+  "title": "Odpovědnost a respekt",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "d05",
+  "order": 5,
+  "definition": "Odpovědnost za vlastní jednání, respekt k autonomii druhých.",
+  "example": "Diskuse o péči a respektující komunikaci.",
+  "question": "Jak chráníme autonomii účastníků?",
+  "frame": "autorský návrhový rámec",
+  "limitation": "Opora není validací dimenze ani důkazem účinku služby.",
+  "readingRoom": [
+    "otcovstvi",
+    "vztahy"
+  ],
+  "references": [
+    "elliott-2016"
+  ]
+}

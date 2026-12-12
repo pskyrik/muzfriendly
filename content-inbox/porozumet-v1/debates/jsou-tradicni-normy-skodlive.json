@@ -1,0 +1,15 @@
+{
+  "title": "Jsou tradiční normy škodlivé?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "deb1",
+  "order": 1,
+  "perspective": "Některé normy souvisejí s horšími výsledky duševního zdraví.",
+  "critique": "Jednotlivé normy mají různé souvislosti; agregace může zastřít rozdíly.",
+  "synthesis": "Zkoumejme konkrétní normy a kontext, ne mužství jako celek.",
+  "note": "Didaktická syntéza, nikoli dva vyčerpávající akademické tábory.",
+  "references": [
+    "wong-2017",
+    "seidler-2016"
+  ]
+}

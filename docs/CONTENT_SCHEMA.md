@@ -24,7 +24,7 @@ Sloupec „Veřejný název“ je označení v rozhraní webu. Technické názvy
 |---|---|---|---|---|
 | Workshop (`workshops`) | workshop Imaginace, např. „01 / Porozumět“ | `content/workshops/` | JSON | code, number, verb, mainQuestion, accent (`#0000DC` nebo `#000000`, výchozí `#0000DC`), outcome, topics, goals, keyQuestions, paths{full,self,team}, pathOutputs{full,self,team} → dilemma, theoryCards, insights, glossary, tools, prototypes, checklist, challenge, downloads, references, next |
 | TheoryCard (`theoryCards`) | Perspektiva | `theory-cards/` | MD | claim → workshops, glossary, references |
-| GlossaryTerm (`glossary`) | heslo glosáře | `glossary/` | MD | area → related, workshops, references |
+| GlossaryTerm (`glossary`) | heslo glosáře | `glossary/` | MD | area, code (g01–g50), english, limitation (hranice pojmu), library (poznámka pro knihovny), origin, projectSource → related, workshops, theoryCards, references |
 | ResearchInsight (`insights`) | postřeh z rozhovorů (Hlasy mužů) | `research/insights/` | JSON | claim, theme, sample{n, denominator, source, method}, quotes → workshops, tools, prototypes |
 | Visualization (`visualizations`) | graf | `research/visualizations/` | JSON | kind, unit, sample (povinné), rows → insights |
 | ToolkitItem (`tools`) | pracovní nástroj (Nástrojovna) | `tools/` | MD | **urlSlug** (veřejná adresa), code, purpose, whenToUse, minutes, mode, phase, formats, inputs, output, canvas → workshop, downloads, related, nextStep |
@@ -38,7 +38,12 @@ Sloupec „Veřejný název“ je označení v rozhraní webu. Technické názvy
 | Resource (`resources`) | zdroj | `resources/` | JSON | kind, language, url → reference |
 | Reference (`references`) | bibliografický záznam | `bibliography/` | JSON | authors, year, title, type, container, publisher, doi, isbn, url, language, relevance, **verified** + checked + metadataSource (kontrola metadat), **relevanceApproved** + relevanceChecked (odborná kontrola relevance), status (výchozí `review`) |
 | DownloadAsset (`downloads`) | dokument ke stažení | `downloads/` | JSON | file (cesta v `public/downloads/`), format, kind → workshop |
-| Study (`studies`) | odborná studie | `studies/` | MD | authors → pdf (download), references |
+| Study (`studies`) | odborná studie, průvodce oborem | `studies/` | MD | authors, kind (study, guide), note, chapters[{id, title}] (kotvy kapitol) → pdf, docx (download), references |
+| Dimenze (`dimensions`) | osm dimenzí zdravých maskulinit | `dimensions/` | JSON | code (d01–d08), order, definition, example, question, frame, limitation, readingRoom (okruhy Čítárny) → references. Návrhový rámec, ne škála. |
+| Spor (`debates`) | spory a kritika | `debates/` | JSON | code, order, perspective, critique, synthesis (autorská syntéza), note → references |
+| Atlas (`atlas`) | konceptuální atlas | `atlas/<sekce>.json` | JSON | layers[], nodes[{id, title, layer} → glossary], edges[{id, source, target, type (theory, mechanism, association, hypothesis), description, projectSource} → references]. Žádný vztah není kauzální. |
+| Anotace (`annotations`) | Akademická knihovna | `annotations/<id zdroje>.json` | JSON | order, studyType, annotation, limitation, libraryUse → reference |
+| Úvod sekce (`overviews`) | čtenářské cesty, poznatky, definice, mosty do praxe | `overviews/<sekce>.json` | JSON | motto, lead, paths[{steps[{label, block}]}], insights[{text, claim, projectSource} → references], definition, bridges, methodology |
 | Argument 10 PROČ (`arguments`) | argument „Proč“ | `why/` | MD | order, claim, claims[], example, limit, question → references |
 | Datová karta (`evidence`) | Mužství v číslech | `evidence/` | JSON | order, population, period, table, bars, interpretation, limit, sourceCheck → references |
 | Námitka (`objections`) | Pojďme o tom mluvit | `objections/` | JSON | order, answer → references |

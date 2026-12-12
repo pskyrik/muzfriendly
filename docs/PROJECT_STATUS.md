@@ -18,6 +18,17 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] content-inbox: kontrola, import s rollbackem, publikace; vzorový balíček
 - [x] Dokumentace + prompt pro ChatGPT
 
+## 02 Porozumět maskulinitám – integrováno, čeká na schválení garanta
+
+- [x] Balíček `MuzFriendly_Porozumet_Maskulinitam_Claude_v1` převeden (`content-inbox/porozumet-v1`, 122 objektů, 2 dokumenty); mapování ID v [MIGRACE_POROZUMET.md](MIGRACE_POROZUMET.md)
+- [x] Úvod se třemi cestami, pět poznatků, definice, osm dimenzí, atlas (18 uzlů, 20 vztahů), šest sporů, pět mostů do praxe, metodologie; studie (9 kapitol), průvodce oborem, glosář (50 hesel), Akademická knihovna (16 anotací)
+- [x] 59 zdrojů: 22 sloučeno s registrem, 36 nových (34 s ověřenými metadaty; APA 2018 a Ralph 2020 neověřeno), 1 autorská syntéza
+- [x] Statistiky ve studii ověřeny (Trávníček, ČSÚ, Holt-Lunstad, Maes, Wong, Foettinger, Lenstra); tři pasáže opraveny (audioknihy, Wojnicka, Gater)
+- [ ] Schválení garanta podle review/ACADEMIC_GATE.md, odborná relevance 36 nových zdrojů
+- [ ] PDF a DOCX studie opravit (audioknihy, „2016–2024“), pak zveřejnit
+- [ ] Průvodce oborem: ověřit historické a institucionální údaje a jeho vlastní zdroje
+- [ ] Plné zdroje pro wellbeing a sounáležitost (nyní pracovní vymezení projektu)
+
 ## 01 Proč MužFriendly? ✅ zveřejněno (bez čtyř tiskovin k opravě)
 
 - [x] Balíček `MuzFriendly_Proc_Claude_v1` převeden z neutrálního schématu do kolekcí (`content-inbox/proc-v1`, 78 objektů, 16 dokumentů), vše ve stavu review

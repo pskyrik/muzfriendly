@@ -57,7 +57,7 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 | | Oblast | Adresa | Stav |
 |---|---|---|---|
 | 01 | Proč MužFriendly? | /proc/ | zveřejněno včetně zdrojů (4 tiskoviny čekají na opravu) |
-| 02 | Porozumět maskulinitám | /porozumet/ | struktura pro studie, glosář a bibliografii |
+| 02 | Porozumět maskulinitám | /porozumet/ | obsah integrovaný (balíček porozumet-v1), ve stavu review; čeká na schválení garanta. Mapování ID v MIGRACE_POROZUMET.md |
 | 03 | Hlasy mužů | /hlasy-muzu/ | hotovo: průzkumník 159 rozhovorů |
 | 04 | Imaginace | /imaginace/ | všechny čtyři workshopy zveřejněné |
 | 05 | Nástrojovna | /nastrojovna/ | 20 nástrojů a 8 možných budoucností s obsahem, Designový deník |
