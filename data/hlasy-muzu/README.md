@@ -14,4 +14,6 @@ pip install -r data/hlasy-muzu/pipeline/requirements.txt
 python data/hlasy-muzu/pipeline/code_data.py
 ```
 
-Známé problémy k ruční kontrole: R112/R113 shodný text q2 (R113 označen jako duplicita); R139 píše v ženském rodě; R158 odpovídal anglicky; R073–R077 a R144–R150 nápadně jednotný styl (přepis, nebo shrnutí?). Kódování témat je poloautomatické (pokrytí cca 95 %).
+Anonymizace: názvy konkrétních knihoven (a město R104) jsou nahrazené obecným popisem v hranatých závorkách, viz seznam `ANON` ve skriptu. Nové takové zmínky přidávej tam.
+
+Známé zvláštnosti, které autor ponechává: R139 píše v ženském rodě; R158 odpovídal anglicky; R073–R077 a R144–R150 mají nápadně jednotný styl. R112/R113 mají shodný text q2 (R113 označen jako duplicita). Kódování témat je poloautomatické (pokrytí cca 95 %).

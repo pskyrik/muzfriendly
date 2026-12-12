@@ -126,6 +126,19 @@ JOKE = {
 PARAPHRASE = r'\b(respondent|podle nej|podle neho|chybi mu|by prisel|predstavil si|predstavi si|napadlo ho|napadne ho|nenapadlo ho|nenapada ho|vnima |nemysli si|byl naposledy|v knihovne byl|ocenil by|rad by|chtel by|zajimaly by ho|zajimal by ho|nevi,|do knihovny nechodi|nechodi,|tazatel|dedova|deda |by pro neho|by pro nej|by si predstavoval|bylo argumentovano|nechce se mu)'
 OLD_PARA = r'\b(respondent|podle nej|podle neho|rekl, ze|chybi mu|by prisel|by si predstavil|predstavil si|napadlo ho|napadne ho|nenapadlo ho|nenapada ho|nema |byl |chodi |vnima |nevi |nemysli|myslí si|bylo argumentovano|nechodi|predstavi si|ocenil by|chce|rad by|chtel by|zajimaly by ho|neumi|nema o)'
 
+# Anonymizace: konkrétní knihovny a místa, podle kterých by šlo muže dohledat (rozhodnutí autora 2026-12-12).
+ANON = [
+    ('Žďárská knihovna (Knihovna Matěje Josefa Sychry)', '[místní městská knihovna]'),
+    ('v Univerzitní knihovně v Bratislavě', 'v [univerzitní knihovně v zahraničí]'),
+    ('Knihovnu Bedřicha Beneše Buchlovana v Uherském Hradišti', '[místní městskou knihovnu]'),
+    ('Státní vědeckou knihovnu v Košicích', '[vědeckou knihovnu v zahraničí]'),
+    ('Knihovnu Jiřího Mahena u nás v Líšni', '[pobočku místní městské knihovny]'),
+    ('do knihovny ještě v Pardubicích', 'do knihovny ještě v [jiném městě]'),
+]
+def anon(t):
+    for a, b in ANON: t = t.replace(a, b)
+    return t
+
 MIMO={('R073','q4'),('R113','q3'),('R113','q2')}
 rows = []
 for i, r in df.iterrows():
@@ -133,7 +146,7 @@ for i, r in df.iterrows():
     pass
     texts = {q: ('' if pd.isna(r[q]) else str(r[q]).strip().strip('"').strip('„“').strip()) for q in QUESTIONS}
     for q in QUESTIONS:
-        t = texts[q].replace('spolku B3!','spolku [název]'); n = norm(t).strip()
+        t = anon(texts[q].replace('spolku B3!','spolku [název]')); n = norm(t).strip()
         flags = []; themes = []
         if re.match(NONANSWER, n):
             status = 'chybi'
