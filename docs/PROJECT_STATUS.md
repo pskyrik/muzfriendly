@@ -23,7 +23,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Balíček `imaginace-porozumet-v4` zveřejněn (35 objektů, 12 dokumentů); 4 zdroje s ověřenými metadaty zveřejněny
 - [x] Stránka workshopu se všemi částmi, interaktivní prvky, kolekce `kits`
 - [x] Rozhodnutí týmu (2026-12-12): české názvy a adresy nástrojů, paleta FF MU + geometrické motivy, Designový deník s více deníky a navazujícími kapitolami, demonstrátor `service-explorer`, review dokumenty mimo produkční build, dvoustupňová kontrola bibliografie
-- [ ] Odborná kontrola relevance zdrojů (`relevanceApproved`) – i u 4 už zveřejněných
+- [x] Odborná kontrola relevance všech zdrojů potvrzena týmem (2026-12-12)
 - [ ] Ověřit metadata Connell 1995, Trávníček 2024, DCMS/Ipsos 2025, IDEO (katalog / vydavatel)
 - [ ] Obsahová kontrola modelových nabídek v demonstrátoru Knihovna v životních změnách
 - [ ] Oslovovat a Ověřovat od ChatGPT
