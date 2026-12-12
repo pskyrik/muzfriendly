@@ -27,7 +27,7 @@ const shelfOk = shelf && isVisible(shelf.data.status);
         <li>
           <span class="label">{s.week}. týden{s.optional && ' · volitelné'}</span>
           <a class="itin__item" href={href(itemPath(s.entry.id))}>{s.entry.data.title}</a>
-          <span class="meta">{kindLabel[s.entry.data.kind]}{s.entry.data.creator && ` · ${s.entry.data.creator}`} · {languageLabel[s.entry.data.languageStatus]}</span>
+          <span class="meta">{kindLabel[s.entry.data.kind]}{s.entry.data.creator && ` · ${s.entry.data.creator}`}{languageLabel[s.entry.data.languageStatus] && ` · ${languageLabel[s.entry.data.languageStatus]}`}</span>
           <p>{s.prompt}</p>
         </li>
       ))}

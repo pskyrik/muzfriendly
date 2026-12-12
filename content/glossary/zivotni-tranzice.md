@@ -1,7 +1,7 @@
 ---
 title: "Životní tranzice"
 summary: "Přechody mezi životními rolemi či podmínkami."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Životní dráha"
 code: g40

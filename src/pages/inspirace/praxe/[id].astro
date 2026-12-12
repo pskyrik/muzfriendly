@@ -13,7 +13,6 @@ const c = entry.data;
 const concepts = (await getEntries(c.concepts)).filter((g) => isVisible(g.data.status));
 const refs = (await getEntries(c.references)).filter((r) => isVisible(r.data.status));
 const { Content } = await render(entry);
-const fmt = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()}`;
 ---
 <BaseLayout title={c.title} description={c.summary}>
   <article class="wrap case">
@@ -23,7 +22,6 @@ const fmt = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()
     <StatusBadge status={c.status} />
     {c.transfer && <section><h2 class="label">Co lze přenést do knihovny</h2><p class="lead">{c.transfer}</p></section>}
     {c.evidence && <section class="case__ev"><h2 class="label">Co je a není doloženo</h2><p>{c.evidence}</p></section>}
-    {c.activity && <p class="meta"><span class="label">Aktuální činnost</span> {c.activity}{c.checked && ` (kontrola ${fmt(c.checked)})`}</p>}
     <div class="prose"><Content /></div>
     {concepts.length > 0 && <p><span class="label">Související pojmy</span><br />{concepts.map((g, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/glosar/${g.id}/`)}>{g.data.title}</a></>)}</p>}
     {refs.length > 0 && <ul class="meta">{refs.map((r) => <li><a href={href(`/porozumet/bibliografie/#${r.id}`)}>{citation(r)}</a></li>)}</ul>}

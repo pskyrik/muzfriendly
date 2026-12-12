@@ -1,7 +1,7 @@
 ---
 title: "Sociální kapitál"
 summary: "Zdroje a možnosti spojené se sociálními sítěmi a vztahy; pojetí se liší podle autora."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Komunita"
 code: g43

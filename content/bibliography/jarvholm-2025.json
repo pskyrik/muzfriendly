@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "Mapuje výzkum facilitovaného společného čtení u dospělých; neprokazuje účinek jednotlivých děl (metodika kulturního kurátorství, sekce Inspirace).",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "K. Järvholm",
     "A. Ohlsson",
@@ -20,5 +20,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.3389/fpsyg.2025.1484839",
-  "container": "Frontiers in Psychology"
+  "container": "Frontiers in Psychology",
+  "relevanceChecked": "2026-12-12"
 }

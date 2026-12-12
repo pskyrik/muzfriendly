@@ -1,7 +1,7 @@
 ---
 title: "Přístup schopností"
 summary: "Hodnotí skutečné možnosti lidí žít život, kterého si cení."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Design"
 code: g48

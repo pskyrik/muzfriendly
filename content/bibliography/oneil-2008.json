@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "J. M. O'Neil"
   ],
@@ -13,5 +13,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1177/0011000008317057",
-  "container": "The Counseling Psychologist"
+  "container": "The Counseling Psychologist",
+  "relevanceChecked": "2026-12-12"
 }

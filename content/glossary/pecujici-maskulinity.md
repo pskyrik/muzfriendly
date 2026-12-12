@@ -1,7 +1,7 @@
 ---
 title: "Pečující maskulinity"
 summary: "Koncept mužských identit odmítajících dominanci a přijímajících péči, vztahovost a vzájemnou závislost."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Maskulinity"
 code: g13

@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "G. H. Elder"
   ],
@@ -13,5 +13,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1111/j.1467-8624.1998.tb06128.x",
-  "container": "Child Development"
+  "container": "Child Development",
+  "relevanceChecked": "2026-12-12"
 }

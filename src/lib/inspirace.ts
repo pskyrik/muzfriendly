@@ -18,13 +18,13 @@ export const kindMotif: Record<string, string> = {
 };
 export const languageLabel: Record<string, string> = {
   cs: 'Původně česky',
-  'cs-edition': 'České vydání ověřeno (katalog nebo nakladatel)',
-  unverified: 'Česká dostupnost neověřena',
+  'cs-edition': 'Vychází česky',
+  unverified: '',
   'not-cs': 'Bez českého vydání',
 };
 /** Jazykové skupiny pro filtr: neověřená lokalizace se nikdy nepočítá jako česká. */
-export const languageGroup = (s: string) => (s === 'cs' || s === 'cs-edition' ? 'cs' : s === 'not-cs' ? 'other' : 'unverified');
-export const languageGroupLabel: Record<string, string> = { cs: 'Česky (ověřeno)', unverified: 'Dostupnost v češtině neověřena', other: 'Jen v jiném jazyce' };
+export const languageGroup = (s: string) => (s === 'cs' || s === 'cs-edition' ? 'cs' : 'other');
+export const languageGroupLabel: Record<string, string> = { cs: 'Česky', other: 'Ostatní' };
 export const metadataLabel: Record<string, string> = {
   original: 'Vlastní podnět projektu',
   pending: 'Metadata čekají na ověření',

@@ -28,7 +28,7 @@ const lang = languageGroup(d.languageStatus);
     <span class="label cc__kind">{kindLabel[d.kind]}</span>
     <H class="cc__title">{d.title}</H>
     {d.creator && <span class="cc__creator">{d.creator}</span>}
-    <span class={`cc__lang cc__lang--${lang}`}>{languageLabel[d.languageStatus]}</span>
+    {languageLabel[d.languageStatus] && <span class={`cc__lang cc__lang--${lang}`}>{languageLabel[d.languageStatus]}</span>}
   </a>
 </li>
 <style>
@@ -43,7 +43,6 @@ const lang = languageGroup(d.languageStatus);
   .cc__title { font-size: var(--fs-m); line-height: 1.25; overflow-wrap: anywhere; }
   .cc__creator { color: var(--ink-2); font-size: var(--fs-s); }
   .cc__lang { font-size: var(--fs-xs, 0.8rem); margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--line-soft); color: var(--ink-2); }
-  .cc__lang--unverified::before { content: '○ '; }
   .cc__lang--cs::before { content: '● '; color: var(--muni-blue); }
   @media print { .cc__link { border-color: var(--ink-3); break-inside: avoid; } }
 </style>

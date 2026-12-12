@@ -1,7 +1,7 @@
 {
   "title": "Co by můj syn měl vědět o světě",
   "summary": "Humor a nejistota v rodičovství nabízejí alternativu k dokonalému otci.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Fredrik Backman",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Být tátou“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co chci dítěti předat? Osobní sdílení není podmínkou.",
   "audiences": [

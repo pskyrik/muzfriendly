@@ -1,7 +1,7 @@
 ---
 title: "Třetí místo"
 summary: "Neformální prostředí mimo domov a práci pro pravidelná setkání."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Komunita"
 code: g27

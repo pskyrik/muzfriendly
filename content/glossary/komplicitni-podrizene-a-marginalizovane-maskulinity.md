@@ -1,7 +1,7 @@
 ---
 title: "Komplicitní, podřízené a marginalizované maskulinity"
 summary: "Různé vztahové pozice vůči hegemonii: těžení z ní, podřízení či marginalizace v průniku nerovností."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Sociologie"
 code: g04

@@ -1,7 +1,7 @@
 ---
 title: "Zdravé maskulinity: mužství, společnost a role veřejných knihoven"
 summary: "Narativní přehled mužských studií, konceptu zdravých maskulinit a možností veřejných knihoven. Verze 2.0."
-status: review
+status: published
 updated: '2026-12-12'
 authors:
 - Projekt MužFriendly

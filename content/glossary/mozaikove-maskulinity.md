@@ -1,7 +1,7 @@
 ---
 title: "Mozaikové maskulinity"
 summary: "Ideály mužství mohou být skládány z různých kulturních a vztahových zdrojů."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Maskulinity"
 code: g11

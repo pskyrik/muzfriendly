@@ -1,7 +1,7 @@
 ---
 title: "Informační bariéry"
 summary: "Překážky nalezení, porozumění nebo využití informací."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Informační věda"
 code: g38

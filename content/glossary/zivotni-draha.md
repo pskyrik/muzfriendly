@@ -1,7 +1,7 @@
 ---
 title: "Životní dráha"
 summary: "Vývoj života v historickém čase a propojení rolí, vztahů a institucí."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Životní dráha"
 code: g39

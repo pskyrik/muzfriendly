@@ -1,7 +1,7 @@
 ---
 title: "Konformita k maskulinním normám"
 summary: "Míra přizpůsobení konkrétním normám, zkoumaná například CMNI."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Zdraví"
 code: g20

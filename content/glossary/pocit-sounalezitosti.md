@@ -1,7 +1,7 @@
 ---
 title: "Pocit sounáležitosti"
 summary: "Subjektivní zkušenost přijetí a vztahu ke skupině či místu."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Komunita"
 code: g47

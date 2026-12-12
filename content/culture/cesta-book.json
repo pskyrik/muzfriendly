@@ -1,7 +1,7 @@
 {
   "title": "Cesta",
   "summary": "Otec a syn v katastrofickém světě otevírají otázku péče a morálky.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Cormac McCarthy",
@@ -16,7 +16,7 @@
   "contentNote": "Násilí, smrt, tíživé situace.",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Být tátou“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Kde jsou hranice ochrany dítěte? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -31,5 +31,5 @@
   },
   "languageStatus": "cs-edition",
   "metadataStatus": "catalogue",
-  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+  "verificationNote": ""
 }

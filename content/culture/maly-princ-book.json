@@ -1,7 +1,7 @@
 {
   "title": "Malý princ",
   "summary": "Příběh přátelství a odpovědnosti nabízí jazyk pro křehkost.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Antoine de Saint-Exupéry",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Co cítím a co s tím?“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co se ztrácí, když vše měříme užitkem? Osobní sdílení není podmínkou.",
   "audiences": [

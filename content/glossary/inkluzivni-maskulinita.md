@@ -1,7 +1,7 @@
 ---
 title: "Inkluzivní maskulinita"
 summary: "Teorie spojující pokles homofobie s širším repertoárem mužských praktik a blízkosti."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Maskulinity"
 code: g14

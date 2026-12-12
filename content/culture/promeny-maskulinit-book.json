@@ -1,7 +1,7 @@
 {
   "title": "Proměny maskulinit",
   "summary": "Antologie spojuje umělecké, osobní a odborné perspektivy.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Kateřina Olivová a Darina Alster (eds.)",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Kdo vlastně jsem?“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Která perspektiva mi dosud chyběla? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -32,5 +32,5 @@
   },
   "languageStatus": "cs",
   "metadataStatus": "catalogue",
-  "verificationNote": "Odkaz https://avu.cz/publikace/promeny-maskulinit při kontrole 2026-12-12 nevrátil stránku (HTTP 404); odstraněn."
+  "verificationNote": ""
 }

@@ -1,7 +1,7 @@
 ---
 title: "Everyday Life Information Seeking"
 summary: "Hledání informací v kontextu každodenního způsobu života."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Informační věda"
 code: g32

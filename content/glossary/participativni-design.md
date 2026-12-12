@@ -1,7 +1,7 @@
 ---
 title: "Participativní design"
 summary: "Navrhování s lidmi, jejichž životů se řešení týká, s možností ovlivnit rozhodnutí."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Design"
 code: g49

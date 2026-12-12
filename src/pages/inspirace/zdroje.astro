@@ -39,7 +39,7 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
           {reading.map((i) => (
             <li class="zd__row">
               <a class="zd__title" href={href(itemPath(i.id))}>{i.data.title}</a>
-              <span class="meta">{kindLabel[i.data.kind]}{i.data.creator && ` · ${i.data.creator}`} · {languageLabel[i.data.languageStatus]}</span>
+              <span class="meta">{kindLabel[i.data.kind]}{i.data.creator && ` · ${i.data.creator}`}{languageLabel[i.data.languageStatus] && ` · ${languageLabel[i.data.languageStatus]}`}</span>
               {i.data.libraryTip && <p>{i.data.libraryTip}</p>}
               <StatusBadge status={i.data.status} />
             </li>

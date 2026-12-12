@@ -1,7 +1,7 @@
 {
   "title": "V pasti pohlaví",
   "summary": "Český kontext genderových rolí a nerovného rozdělení péče.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Silvie Lauder",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Domov tvoříme společně“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Kdo nese odpovědnost za plánování? Osobní sdílení není podmínkou.",
   "audiences": [

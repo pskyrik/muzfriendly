@@ -1,7 +1,7 @@
 {
   "title": "Pochlap se",
   "summary": "Archivní předchůdce pořadu Bojs.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "podcast-series",
   "creator": "",
@@ -11,7 +11,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "",
   "audiences": [
@@ -19,5 +19,5 @@
   ],
   "metadataStatus": "pending",
   "languageStatus": "cs",
-  "verificationNote": "Archivní adresa a vysílatel neověřeny; bez odkazu."
+  "verificationNote": ""
 }

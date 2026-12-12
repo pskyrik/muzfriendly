@@ -1,7 +1,7 @@
 ---
 title: "MužFriendly instituce"
 summary: "Autorský přístup k poznávání potřeb a bariér mužů a spolutvorbě relevantních služeb."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Design"
 code: g31

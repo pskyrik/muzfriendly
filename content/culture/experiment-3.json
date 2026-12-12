@@ -1,7 +1,7 @@
 {
   "title": "Mapa vztahů",
   "summary": "Soukromě si poznamenejte lidi, se kterými chcete udržovat kontakt.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "experiment",
   "creator": "MužFriendly",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "example",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
   "audiences": [

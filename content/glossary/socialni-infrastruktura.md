@@ -1,7 +1,7 @@
 ---
 title: "Sociální infrastruktura"
 summary: "Místa a instituce umožňující vznik a udržování sociálních vztahů."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Komunita"
 code: g26

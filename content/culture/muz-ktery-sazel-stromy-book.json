@@ -1,7 +1,7 @@
 {
   "title": "Muž, který sázel stromy",
   "summary": "Fikce o dlouhodobé péči o prostředí bez potřeby slávy.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Jean Giono",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Mám co nabídnout“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co lze dělat pro druhé bez okamžité odměny? Osobní sdílení není podmínkou.",
   "audiences": [

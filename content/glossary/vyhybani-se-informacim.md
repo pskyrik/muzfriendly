@@ -1,7 +1,7 @@
 ---
 title: "Vyhýbání se informacím"
 summary: "Jednání směřující k odložení či odmítnutí dostupné informace."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Informační věda"
 code: g36

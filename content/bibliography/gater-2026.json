@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "R. Gater"
   ],
@@ -13,5 +13,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1080/09589236.2026.2629861",
-  "container": "Journal of Gender Studies"
+  "container": "Journal of Gender Studies",
+  "relevanceChecked": "2026-12-12"
 }

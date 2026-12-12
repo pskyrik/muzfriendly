@@ -1,7 +1,7 @@
 ---
 title: "Maskulinita"
 summary: "Kulturně a sociálně utvářené praktiky, významy a očekávání spojované s mužstvím."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Sociologie"
 code: g01

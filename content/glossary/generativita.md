@@ -1,7 +1,7 @@
 ---
 title: "Generativita"
 summary: "Zájem o přispívání dalším generacím a pokračování života společnosti."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Životní dráha"
 code: g42

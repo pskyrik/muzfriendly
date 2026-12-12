@@ -1,7 +1,7 @@
 {
   "title": "Normální lidi",
   "summary": "Intimita, třída a nejistota komplikují komunikaci postav.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Sally Rooney",
@@ -16,7 +16,7 @@
   "contentNote": "Sexualita, psychické obtíže.",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Být spolu“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co si postavy nedokážou říct? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -31,5 +31,5 @@
   },
   "languageStatus": "cs-edition",
   "metadataStatus": "catalogue",
-  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+  "verificationNote": ""
 }

@@ -1,7 +1,7 @@
 ---
 title: "Prekérní mužství"
 summary: "Mužství chápané jako status vyžadující opakované sociální potvrzení."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Maskulinity"
 code: g17

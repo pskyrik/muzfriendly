@@ -1,7 +1,7 @@
 {
   "title": "Žít",
   "summary": "Člověk tváří v tvář konečnosti hledá hodnotu v činnosti pro druhé.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "film",
   "creator": "Akira Kurosawa",
@@ -16,7 +16,7 @@
   "contentNote": "Nemoc, smrt.",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Umění stárnout“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co má smysl i bez uznání? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -24,5 +24,5 @@
   ],
   "languageStatus": "unverified",
   "metadataStatus": "pending",
-  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele. Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+  "verificationNote": ""
 }

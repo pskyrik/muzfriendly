@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "L. Heise",
     "M. E. Greene",
@@ -28,5 +28,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1016/S0140-6736(19)30652-X",
-  "container": "The Lancet"
+  "container": "The Lancet",
+  "relevanceChecked": "2026-12-12"
 }

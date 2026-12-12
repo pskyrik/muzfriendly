@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "M. E. Addis",
     "J. R. Mahalik"
@@ -14,5 +14,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1037/0003-066X.58.1.5",
-  "container": "American Psychologist"
+  "container": "American Psychologist",
+  "relevanceChecked": "2026-12-12"
 }

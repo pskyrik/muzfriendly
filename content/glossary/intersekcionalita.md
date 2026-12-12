@@ -1,7 +1,7 @@
 ---
 title: "Intersekcionalita"
 summary: "Analýza vzájemného působení struktur nerovností, původně rasové a genderové diskriminace."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Sociologie"
 code: g08

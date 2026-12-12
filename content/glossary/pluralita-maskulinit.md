@@ -1,7 +1,7 @@
 ---
 title: "Pluralita maskulinit"
 summary: "Podoby mužství se liší v čase, prostředí a vztazích."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Sociologie"
 code: g02

@@ -1,7 +1,7 @@
 ---
 title: "Wellbeing"
 summary: "Široký koncept kvality života a dobrého fungování, subjektivních i objektivních podmínek."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Zdraví"
 code: g46

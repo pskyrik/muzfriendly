@@ -1,7 +1,7 @@
 ---
 title: "Information Grounds"
 summary: "Prostředí, kde při jiné činnosti vzniká neformální sdílení informací."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Informační věda"
 code: g34

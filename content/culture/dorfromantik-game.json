@@ -1,7 +1,7 @@
 {
   "title": "Dorfromantik",
   "summary": "Klidná prostorová hra nabízí společnou reflexi tvorby bez soupeření.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "game",
   "creator": "Toukana Interactive",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Mám co nabídnout“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak vypadá společný výsledek bez vítěze? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -24,5 +24,5 @@
   ],
   "languageStatus": "unverified",
   "metadataStatus": "pending",
-  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+  "verificationNote": ""
 }

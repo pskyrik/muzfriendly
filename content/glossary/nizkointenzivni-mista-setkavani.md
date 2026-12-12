@@ -1,7 +1,7 @@
 ---
 title: "Nízkointenzivní místa setkávání"
 summary: "Prostředí umožňující kontakt s odlišnými lidmi bez silného závazku."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Komunita"
 code: g45

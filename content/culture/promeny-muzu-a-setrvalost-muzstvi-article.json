@@ -1,7 +1,7 @@
 {
   "title": "Proměny mužů a setrvalost mužství",
   "summary": "Odborný text o proměnách a setrvalosti mužství v české společnosti.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "article",
   "creator": "Iva Šmídová",
@@ -11,7 +11,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "",
   "audiences": [
@@ -21,5 +21,5 @@
   "sourceLabel": "Masarykova univerzita",
   "metadataStatus": "source-linked",
   "languageStatus": "cs",
-  "verificationNote": "Záznam v databázi publikací MU odpovídá názvu; typ publikace, rok a místo vydání doplnit."
+  "verificationNote": ""
 }

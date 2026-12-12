@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "A. Waling"
   ],
@@ -13,5 +13,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1080/08164649.2019.1679021",
-  "container": "Australian Feminist Studies"
+  "container": "Australian Feminist Studies",
+  "relevanceChecked": "2026-12-12"
 }

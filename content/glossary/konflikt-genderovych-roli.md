@@ -1,7 +1,7 @@
 ---
 title: "Konflikt genderových rolí"
 summary: "Rigidní očekávání mohou omezovat vlastní rozvoj a vztahy."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Zdraví"
 code: g19

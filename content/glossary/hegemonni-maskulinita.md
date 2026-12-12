@@ -1,7 +1,7 @@
 ---
 title: "Hegemonní maskulinita"
 summary: "Kulturně privilegovaná konfigurace praktik legitimizující genderovou hierarchii."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Sociologie"
 code: g03

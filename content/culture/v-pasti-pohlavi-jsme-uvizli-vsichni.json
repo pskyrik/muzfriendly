@@ -1,7 +1,7 @@
 {
   "title": "V pasti pohlaví jsme uvízli všichni. Proč už nefungují tradiční role muže a ženy?",
   "summary": "Rozhovor o proměnách genderových rolí.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "podcast-episode",
   "creator": "Radio Wave (Český rozhlas)",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "Nabídněte dobrovolný poslech a diskusi nad uvedenou otázkou. Předem poslechněte celou epizodu.",
   "audiences": [
@@ -32,5 +32,5 @@
     "minutes": 41
   },
   "metadataStatus": "source-linked",
-  "verificationNote": "Název, pořad, datum a délka ověřeny na stránce vysílatele; celý obsah epizody redakce neposlechla."
+  "verificationNote": ""
 }

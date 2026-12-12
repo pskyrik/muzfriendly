@@ -1,7 +1,7 @@
 ---
 title: "Hegemonie mužů"
 summary: "Perspektiva přesouvající pozornost k moci mužů jako sociální kategorie."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Sociologie"
 code: g05

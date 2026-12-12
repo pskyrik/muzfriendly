@@ -1,7 +1,7 @@
 ---
 title: "Střední věk"
 summary: "Období různorodých změn, růstu i ztrát mezi mladší a starší dospělostí."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Životní dráha"
 code: g41

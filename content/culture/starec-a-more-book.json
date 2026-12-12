@@ -1,7 +1,7 @@
 {
   "title": "Stařec a moře",
   "summary": "Vytrvalost i závislost na okolí otevírají ambivalentní otázku mužské důstojnosti.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Ernest Hemingway",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Umění stárnout“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Kdy vytrvat a kdy přijmout pomoc? Osobní sdílení není podmínkou.",
   "audiences": [

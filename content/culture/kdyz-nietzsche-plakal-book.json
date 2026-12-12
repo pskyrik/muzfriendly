@@ -1,7 +1,7 @@
 {
   "title": "Když Nietzsche plakal",
   "summary": "Fiktivní setkání otevírá otázky pomoci, vztahu a zranitelnosti.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Irvin D. Yalom",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Nemusím všechno zvládnout sám“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co brání postavám přijmout pomoc? Osobní sdílení není podmínkou.",
   "audiences": [

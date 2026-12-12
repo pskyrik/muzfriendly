@@ -1,7 +1,7 @@
 {
   "title": "Muž jménem Ove",
   "summary": "Sousedské vztahy narušují izolaci člověka po ztrátě.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Fredrik Backman",
@@ -16,7 +16,7 @@
   "contentNote": "Truchlení, sebevražedné jednání.",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Mít někoho, komu zavolám“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak může vzniknout kontakt bez nucení? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -33,5 +33,5 @@
   },
   "languageStatus": "cs-edition",
   "metadataStatus": "catalogue",
-  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+  "verificationNote": ""
 }

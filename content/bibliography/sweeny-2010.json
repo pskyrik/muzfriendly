@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "K. Sweeny",
     "D. Melnyk",
@@ -16,5 +16,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1037/a0021288",
-  "container": "Review of General Psychology"
+  "container": "Review of General Psychology",
+  "relevanceChecked": "2026-12-12"
 }

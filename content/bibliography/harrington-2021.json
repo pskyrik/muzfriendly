@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "C. Harrington"
   ],
@@ -13,5 +13,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1177/1097184X20943254",
-  "container": "Men and Masculinities"
+  "container": "Men and Masculinities",
+  "relevanceChecked": "2026-12-12"
 }

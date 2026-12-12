@@ -1,7 +1,7 @@
 ---
 title: "Sense-Making"
 summary: "Přístup zkoumající, jak lidé překonávají mezery v porozumění v konkrétní situaci."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Informační věda"
 code: g33

@@ -1,7 +1,7 @@
 ---
 title: "Relačně-kulturní teorie"
 summary: "Perspektiva zdůrazňující růst prostřednictvím vztahů empatie a vzájemnosti a obtíže spojené s odpojením."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Zdraví"
 code: g24

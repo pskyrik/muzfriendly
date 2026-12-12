@@ -1,7 +1,7 @@
 ---
 title: "Spolutvorba"
 summary: "Společné vytváření hodnoty či návrhu více aktéry; v designu sdílená kreativní práce."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Design"
 code: g50

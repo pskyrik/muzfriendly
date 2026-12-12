@@ -1,7 +1,7 @@
 ---
 title: "Restriktivní genderové normy"
 summary: "Očekávání omezující možnosti jednání podle genderu."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Zdraví"
 code: g21

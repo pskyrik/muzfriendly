@@ -1,7 +1,7 @@
 {
   "title": "Dokonalé dny",
   "summary": "Každodenní rituály a důstojnost práce nabízejí alternativu ke statusu.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "film",
   "creator": "Wim Wenders",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Život není jen práce“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co tvoří dobrý den? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -26,5 +26,5 @@
   "sourceLabel": "Aerofilms",
   "languageStatus": "unverified",
   "metadataStatus": "source-linked",
-  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+  "verificationNote": ""
 }

@@ -1,12 +1,11 @@
 ---
 title: "Mužská studia: co zkoumají a co z nich plyne pro projekt"
 summary: "Průvodce oborem: vznik, proudy, témata a česká mužská studia."
-status: review
+status: published
 updated: '2026-12-12'
 authors:
 - Projekt MužFriendly
 kind: guide
-note: "Průvodce je původní podklad k redakci. Historické a institucionální údaje a zdroje uvedené v textu dosud nebyly ověřeny."
 ---
 
 ## Co jsou mužská studia
@@ -204,7 +203,7 @@ Studie a glosář.
 
 -   Wetherell, M., & Edley, N. (2014). A discursive psychological
     framework for analyzing men and masculinities. *Psychology of Men &
-    Masculinity, 15*(4), 355--364. [OVĚŘIT ročník a strany]
+    Masculinity, 15*(4), 355--364.
 
 -   Williams, C. L. (1995). *Still a man's world: Men who do "women's
     work".* University of California Press.

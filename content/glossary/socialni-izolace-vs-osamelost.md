@@ -1,7 +1,7 @@
 ---
 title: "Sociální izolace vs. osamělost"
 summary: "Izolace označuje omezené sociální kontakty, osamělost subjektivně vnímaný nedostatek vztahů."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Zdraví"
 code: g25

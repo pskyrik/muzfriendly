@@ -1,7 +1,7 @@
 ---
 title: "Napětí genderových rolí"
 summary: "Napětí vznikající z rozporných či obtížně naplnitelných genderových očekávání."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Zdraví"
 code: g18

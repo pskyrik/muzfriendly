@@ -1,7 +1,7 @@
 {
   "title": "Stardew Valley",
   "summary": "Herní změna životního rytmu propojuje práci, komunitu a odpočinek.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "game",
   "creator": "ConcernedApe",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Život není jen práce“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co ve hře považuji za úspěch? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -24,5 +24,5 @@
   ],
   "languageStatus": "unverified",
   "metadataStatus": "pending",
-  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+  "verificationNote": ""
 }

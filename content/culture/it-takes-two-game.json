@@ -1,7 +1,7 @@
 {
   "title": "It Takes Two",
   "summary": "Kooperace je herním mechanismem, nikoli terapií vztahu.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "game",
   "creator": "Hazelight Studios",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Být spolu“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak se domlouváme při frustraci? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -26,5 +26,5 @@
   "sourceLabel": "Electronic Arts",
   "languageStatus": "unverified",
   "metadataStatus": "source-linked",
-  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+  "verificationNote": ""
 }

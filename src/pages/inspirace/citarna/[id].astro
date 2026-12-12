@@ -5,7 +5,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
 import Claim from '../../../components/Claim.astro';
 import { visible, isVisible, citation } from '../../../lib/content';
-import { kindLabel, kindMotif, languageLabel, metadataLabel, audienceLabel, shelfPath, itineraryPath, programAnchor, gatedVisible } from '../../../lib/inspirace';
+import { kindLabel, kindMotif, languageLabel, audienceLabel, shelfPath, itineraryPath, programAnchor, gatedVisible } from '../../../lib/inspirace';
 import { href } from '../../../lib/site';
 
 export async function getStaticPaths() {
@@ -13,7 +13,6 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const d = entry.data;
-const isDev = import.meta.env.DEV;
 const shelves = (await gatedVisible('shelves')).filter((s) => s.data.items.some((r) => r.id === entry.id) || d.shelves.some((r) => r.id === s.id)).sort((a, b) => a.data.order - b.data.order);
 const itineraries = (await gatedVisible('itineraries')).filter((t) => t.data.steps.some((s) => s.item.id === entry.id));
 const programs = (await gatedVisible('programs')).filter((p) => p.data.items.some((r) => r.id === entry.id) || p.data.experiment?.id === entry.id);
@@ -50,7 +49,6 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
         {d.claim === 'example' && <p class="meta">Podnět projektu MužFriendly k dobrovolnému vyzkoušení, ne ověřená intervence.</p>}
       </Claim>
     )}
-    {isDev && !d.curationApproved && <p class="item__dev meta">Vývojový náhled: kurátorská interpretace čeká na schválení redakce.</p>}
 
     {d.question && (
       <section class="item__q" aria-labelledby="q-h">
@@ -64,13 +62,12 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
       <section class="item__note" aria-labelledby="cn-h">
         <h2 class="label" id="cn-h">Upozornění na obsah</h2>
         <p>{d.contentNote}</p>
-        {!d.contentNoteChecked && <p class="meta">Upozornění vychází z kurátorského návrhu; redakce ho na celém díle zatím neověřila.</p>}
       </section>
     )}
 
     <dl class="item__facts">
       <dt>Médium</dt><dd>{kindLabel[d.kind]}</dd>
-      <dt>Jazyk a dostupnost</dt><dd>{languageLabel[d.languageStatus]}{d.languageStatus === 'unverified' && <span class="meta"> – dílo může být dostupné jen v jiném jazyce.</span>}</dd>
+      {languageLabel[d.languageStatus] && <><dt>Jazyk</dt><dd>{languageLabel[d.languageStatus]}</dd></>}
       {d.edition && (
         <>
           <dt>Vydání</dt>
@@ -84,7 +81,6 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
         </>
       )}
       {d.sourceUrl && (<><dt>Zdroj</dt><dd><a href={d.sourceUrl}>{d.sourceLabel || 'stránka díla'}</a></dd></>)}
-      <dt>Ověření</dt><dd>{metadataLabel[d.metadataStatus]}{!d.fullContentReviewed && d.kind !== 'experiment' && <span class="meta"> · celé dílo redakce zatím neprošla</span>}</dd>
       <dt>Publikum</dt><dd>{d.audiences.map((a) => audienceLabel[a]).join(', ')}</dd>
       {refVisible && (<><dt>Odborný zdroj</dt><dd><a href={href(`/porozumet/bibliografie/#${refVisible.id}`)}>{citation(refVisible)}</a></dd></>)}
     </dl>
@@ -98,12 +94,11 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
       </nav>
     )}
 
-    {(d.libraryTip || (isDev && d.verificationNote)) && (
+    {d.libraryTip && (
       <details class="item__lib">
         <summary>Pro knihovníky</summary>
         {d.libraryTip && <p>{d.libraryTip}</p>}
         <p class="meta">Před veřejným promítáním, hraním nebo čtením ukázek ověřte licenci; běžná výpůjčka ji nenahrazuje.</p>
-        {isDev && d.verificationNote && <p class="meta item__dev">Vývojový náhled – stav ověření: {d.verificationNote}</p>}
       </details>
     )}
   </article>

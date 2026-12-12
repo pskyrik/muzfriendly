@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "Systematický přehled společného čtení u starších dospělých; přenositelnost na jiné skupiny je omezená (metodika kulturního kurátorství, sekce Inspirace).",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "C. Milani",
     "C. Biagi",
@@ -22,5 +22,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1093/heapro/daaf036",
-  "container": "Health Promotion International"
+  "container": "Health Promotion International",
+  "relevanceChecked": "2026-12-12"
 }

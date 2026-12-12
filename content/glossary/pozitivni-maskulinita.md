@@ -1,7 +1,7 @@
 ---
 title: "Pozitivní maskulinita"
 summary: "Přístup zdůrazňující silné stránky a psychosociální kompetence."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Maskulinity"
 code: g12

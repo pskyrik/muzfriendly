@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "S. Roberts",
     "R. Prattes"
@@ -14,5 +14,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1177/13607804231205978",
-  "container": "Sociological Research Online"
+  "container": "Sociological Research Online",
+  "relevanceChecked": "2026-12-12"
 }

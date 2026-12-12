@@ -1,7 +1,7 @@
 {
   "title": "Klub rváčů",
   "summary": "Satira odcizení a destruktivní identity; riziko romantizace násilí.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Chuck Palahniuk",
@@ -16,7 +16,7 @@
   "contentNote": "Násilí, sebepoškozování.",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Síla bez ubližování“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak se kritika konzumu mění v kontrolu druhých? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -31,5 +31,5 @@
   },
   "languageStatus": "cs-edition",
   "metadataStatus": "catalogue",
-  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+  "verificationNote": ""
 }

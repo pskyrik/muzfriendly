@@ -1,7 +1,7 @@
 ---
 title: "Vyhledávání pomoci"
 summary: "Proces rozpoznání potřeby, nalezení a využití podpory."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Zdraví"
 code: g22

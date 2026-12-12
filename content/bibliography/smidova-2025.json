@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "I. Šmídová",
     "P. Fučík",
@@ -22,5 +22,6 @@
   "url": "https://is.muni.cz/publication/2505724/cs",
   "language": "en",
   "verified": true,
-  "metadataSource": "vydavatel"
+  "metadataSource": "vydavatel",
+  "relevanceChecked": "2026-12-12"
 }

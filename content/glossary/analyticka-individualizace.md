@@ -1,7 +1,7 @@
 ---
 title: "Analytická individualizace"
 summary: "Redukce maskulinity na individuální vlastnost místo vztahů a institucí."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Zdraví"
 code: g23

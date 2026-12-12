@@ -1,7 +1,7 @@
 ---
 title: "Informační praktiky"
 summary: "Sociálně situované rutiny hledání, sdílení a využívání informací."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Informační věda"
 code: g37

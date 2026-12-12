@@ -1,7 +1,7 @@
 ---
 title: "Slabé vazby"
 summary: "Méně intenzivní sociální vztahy mohou spojovat odlišné sítě a zdroje informací."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Komunita"
 code: g44

@@ -1,7 +1,7 @@
 ---
 title: "Toxická maskulinita"
 summary: "Sporné označení škodlivých norem a praktik spojovaných s mužstvím."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Maskulinity"
 code: g16

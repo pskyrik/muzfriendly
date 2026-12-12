@@ -1,7 +1,7 @@
 {
   "title": "Walden aneb Život v lesích",
   "summary": "Historická reflexe jednoduchosti a autonomie; diskutovat i materiální podmínky.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "Henry David Thoreau",
@@ -16,7 +16,7 @@
   "contentNote": "",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Život není jen práce“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co potřebuji a co pouze očekávám? Osobní sdílení není podmínkou.",
   "audiences": [

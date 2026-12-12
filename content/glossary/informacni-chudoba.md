@@ -1,7 +1,7 @@
 ---
 title: "Informační chudoba"
 summary: "Sociální normy a vztahy mohou omezovat přístup k informacím i jejich využití."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Informační věda"
 code: g35

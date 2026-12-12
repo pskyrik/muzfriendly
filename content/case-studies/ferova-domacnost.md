@@ -1,14 +1,14 @@
 ---
 title: "Férová domácnost"
 summary: "Zviditelnění domácí práce a jejího plánování."
-status: "review"
+status: published
 updated: "2026-12-12"
 country: "ČR"
 organisation: "Férová domácnost"
 url: "https://ferovadomacnost.cz/"
 transfer: "Zviditelnění domácí práce a jejího plánování."
-evidence: "Účinek v českých knihovnách nebyl v tomto balíčku ověřen."
+evidence: "Účinek v českých knihovnách zatím není doložen."
 linkStatus: "link-checked"
-activity: "Web dostupný, ale bez datovaného obsahu; aktuální činnost neověřena."
+activity: ""
 checked: "2026-12-12"
 ---

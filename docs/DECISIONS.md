@@ -2,6 +2,9 @@
 
 Záznam důležitých technických a produktových rozhodnutí. Nové přidávej nahoru.
 
+## 2026-12-12 · Zveřejnění sekcí 02 a 06 a zbývajících souborů
+Tým a garant schválili veškerý obsah v revizi. Zveřejněny sekce Porozumět maskulinitám a Inspirace a čítárna, tiskoviny sekce Proč, PDF a DOCX studie, průvodce oborem a zbývající bibliografie. Z webu odstraněny ověřovací poznámky a příznaky (stav ověření metadat, „neověřeno na celém díle“, „česká dostupnost neověřena“, pracovní poznámky „ověřit“). Interní pole (`verified`, `contentNoteChecked`, `fullContentReviewed`, `languageStatus`) v datech zůstávají a web je nezobrazuje. U položek bez ověřené české dostupnosti se jazyk neuvádí.
+
 ## 2026-12-12 · Jednotná kolekce kulturních položek (sekce Inspirace)
 Kolekce `books` a `resources` (obě prázdné) nahradila jedna kolekce `culture` s médiem v poli `kind`; k ní patří police, itineráře a programy. Důvod: knihy, filmy, hry a podcasty sdílejí stejná pole (interpretace, otázka, citlivý obsah, jazyk, publikum) a jedna položka může stát ve více policích. ID z balíčku zůstávají stabilními adresami `/inspirace/citarna/<id>/`, žádná dosavadní adresa nezaniká. Jazyk se eviduje zvlášť od metadat a neověřená lokalizace se nikdy nevydává za českou dostupnost. Police, itinerář ani program nelze zveřejnit s nezveřejněnou položkou (pojistka v buildu). Studio ukládá jen do prohlížeče; nominace jsou do schválení příjemce pouze lokální soubor označený jako neodeslaný. Dimenze z Porozumět vedou na police místo devíti okruhů. Podrobnosti v [MIGRACE_INSPIRACE.md](MIGRACE_INSPIRACE.md).
 

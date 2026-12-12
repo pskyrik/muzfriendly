@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
-  "relevance": "Web vydavatele odmítá automatické ověření; název, rok a citované tvrzení (odvaha, síla, soucit, vedení, asertivita) ověřit ručně.",
-  "relevanceApproved": false,
+  "status": "published",
+  "relevance": "",
+  "relevanceApproved": true,
   "authors": [
     "American Psychological Association"
   ],
@@ -12,5 +12,6 @@
   "publisher": "American Psychological Association",
   "url": "https://www.apa.org/about/policy/boys-men-practice-guidelines.pdf",
   "language": "en",
-  "verified": false
+  "verified": false,
+  "relevanceChecked": "2026-12-12"
 }

@@ -1,7 +1,7 @@
 ---
 title: "Men’s Sheds"
 summary: "Komunitní dílny založené na sdílené činnosti a kontaktu, často starších mužů."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Komunita"
 code: g30

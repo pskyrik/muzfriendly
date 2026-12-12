@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "R. Audunson"
   ],
@@ -13,5 +13,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1108/00220410510598562",
-  "container": "Journal of Documentation"
+  "container": "Journal of Documentation",
+  "relevanceChecked": "2026-12-12"
 }

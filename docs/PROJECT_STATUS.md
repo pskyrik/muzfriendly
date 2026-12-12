@@ -18,7 +18,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] content-inbox: kontrola, import s rollbackem, publikace; vzorový balíček
 - [x] Dokumentace + prompt pro ChatGPT
 
-## 06 Inspirace a čítárna – integrováno ve větvi `inspirace/migrace-v1`, čeká na redakci
+## 06 Inspirace a čítárna ✅ zveřejněno 2026-12-12 (schváleno týmem)
 
 - [x] Migrace schématu: `culture` místo `books` a `resources`, nové `shelves`, `itineraries`, `programs`, `inspiration`; rozšířené `caseStudies` ([MIGRACE_INSPIRACE.md](MIGRACE_INSPIRACE.md))
 - [x] Balíček `inspirace-v1` importován (151 objektů): 101 položek, 14 polic, 8 itinerářů, 14 programů, 13 projektů; vše review
@@ -29,7 +29,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [ ] Petr Škyřík: příjemce a způsob zpracování nominací (pak externí formulář se správcem, účelem a uchováním)
 - [ ] Opravit kurátorské plátno A3 v PDF (chybí diakritika) nebo ponechat jen tisk ze studia
 
-## 02 Porozumět maskulinitám – integrováno, čeká na schválení garanta
+## 02 Porozumět maskulinitám ✅ zveřejněno 2026-12-12 (schváleno garantem)
 
 - [x] Balíček `MuzFriendly_Porozumet_Maskulinitam_Claude_v1` převeden (`content-inbox/porozumet-v1`, 122 objektů, 2 dokumenty); mapování ID v [MIGRACE_POROZUMET.md](MIGRACE_POROZUMET.md)
 - [x] Úvod se třemi cestami, pět poznatků, definice, osm dimenzí, atlas (18 uzlů, 20 vztahů), šest sporů, pět mostů do praxe, metodologie; studie (9 kapitol), průvodce oborem, glosář (50 hesel), Akademická knihovna (16 anotací)
@@ -40,7 +40,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [ ] Průvodce oborem: ověřit historické a institucionální údaje a jeho vlastní zdroje
 - [ ] Plné zdroje pro wellbeing a sounáležitost (nyní pracovní vymezení projektu)
 
-## 01 Proč MužFriendly? ✅ zveřejněno (bez čtyř tiskovin k opravě)
+## 01 Proč MužFriendly? ✅ zveřejněno včetně všech tiskovin (2026-12-12)
 
 - [x] Balíček `MuzFriendly_Proc_Claude_v1` převeden z neutrálního schématu do kolekcí (`content-inbox/proc-v1`, 78 objektů, 16 dokumentů), vše ve stavu review
 - [x] Nové kolekce `evidence`, `objections`, `perspectives`, `sections`; rozšířené `arguments` a `dilemmas`; typy tvrzení `normative` a `method`

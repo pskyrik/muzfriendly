@@ -1,7 +1,7 @@
 ---
 title: "Hybridní maskulinity"
 summary: "Přebírání prvků jiných maskulinit, které nemusí narušit existující privilegia."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Maskulinity"
 code: g15

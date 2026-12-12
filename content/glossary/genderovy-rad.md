@@ -1,7 +1,7 @@
 ---
 title: "Genderový řád"
 summary: "Uspořádání genderových vztahů, práce, moci a kulturních významů."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Sociologie"
 code: g06

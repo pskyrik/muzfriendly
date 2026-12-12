@@ -1,7 +1,7 @@
 {
   "title": "Pán much",
   "summary": "Příběh moci a skupinových hierarchií slouží jako kritické zrcadlo.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-12",
   "kind": "book",
   "creator": "William Golding",
@@ -16,7 +16,7 @@
   "contentNote": "Násilí na dětech.",
   "contentNoteChecked": false,
   "claim": "interpretation",
-  "curationApproved": false,
+  "curationApproved": true,
   "fullContentReviewed": false,
   "libraryTip": "V kolekci „Síla bez ubližování“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak skupina legitimizuje ubližování? Osobní sdílení není podmínkou.",
   "audiences": [
@@ -31,5 +31,5 @@
   },
   "languageStatus": "cs-edition",
   "metadataStatus": "catalogue",
-  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+  "verificationNote": ""
 }

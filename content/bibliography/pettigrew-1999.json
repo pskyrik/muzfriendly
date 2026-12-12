@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "K. E. Pettigrew"
   ],
@@ -13,5 +13,6 @@
   "metadataSource": "crossref",
   "language": "en",
   "doi": "10.1016/S0306-4573(99)00027-8",
-  "container": "Information Processing & Management"
+  "container": "Information Processing & Management",
+  "relevanceChecked": "2026-12-12"
 }

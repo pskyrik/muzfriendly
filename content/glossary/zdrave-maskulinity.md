@@ -1,7 +1,7 @@
 ---
 title: "Zdravé maskulinity"
 summary: "Zastřešující cíl podpory zdraví a méně omezujících praktik mužství ve vztazích."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Maskulinity"
 code: g10

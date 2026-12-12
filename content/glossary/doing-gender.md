@@ -1,7 +1,7 @@
 ---
 title: "Doing gender"
 summary: "Gender je průběžně vytvářen a potvrzován v interakcích."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Sociologie"
 code: g07

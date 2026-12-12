@@ -1,7 +1,7 @@
 ---
 title: "Kritická studia mužů a maskulinit"
 summary: "Interdisciplinární pole zkoumající muže jako genderově situované aktéry a vztahy moci."
-status: review
+status: published
 updated: '2026-12-12'
 area: "Sociologie"
 code: g09

@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-12",
-  "status": "review",
+  "status": "published",
   "relevance": "",
-  "relevanceApproved": false,
+  "relevanceApproved": true,
   "authors": [
     "E. H. Erikson"
   ],
@@ -12,5 +12,6 @@
   "publisher": "W. W. Norton",
   "verified": true,
   "metadataSource": "katalog",
-  "language": "en"
+  "language": "en",
+  "relevanceChecked": "2026-12-12"
 }
