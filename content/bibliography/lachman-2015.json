@@ -10,9 +10,11 @@
   "verified": true,
   "metadataSource": "crossref",
   "status": "published",
-  "relevance": "OVĚŘIT úplnost bibliografického záznamu před publikací.",
+  "relevance": "",
   "language": "en",
   "doi": "10.1177/0165025414533223",
   "container": "International Journal of Behavioral Development",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "relevanceApproved": true,
+  "relevanceChecked": "2026-12-12"
 }

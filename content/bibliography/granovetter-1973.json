@@ -6,12 +6,14 @@
   "title": "The Strength of Weak Ties",
   "type": "article",
   "verified": true,
-  "status": "review",
+  "status": "published",
   "relevance": "Odborné ukotvení workshopu; finální bibliografická kontrola před publikací.",
   "language": "en",
   "url": "https://doi.org/10.1086/225469",
   "container": "American Journal of Sociology",
   "doi": "10.1086/225469",
   "metadataSource": "crossref",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "relevanceApproved": true,
+  "relevanceChecked": "2026-12-12"
 }

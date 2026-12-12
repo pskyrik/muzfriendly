@@ -3,11 +3,16 @@
     "Jiří Trávníček"
   ],
   "year": 2024,
-  "title": "Čtení a kniha hledají své hranice",
+  "title": "Čtení a kniha hledají své hranice (nad výsledky pátého statistického výzkumu čtenářů a čtení v České republice)",
   "type": "article",
-  "verified": false,
-  "status": "review",
-  "relevance": "OVĚŘIT úplnost bibliografického záznamu před publikací.",
+  "verified": true,
+  "status": "published",
+  "relevance": "",
   "language": "cs",
-  "url": "https://knihovnarevue.nkp.cz/archiv/2024-2/knihovny-a-informace/cteni-a-kniha-hledaji-sve-hranice"
+  "url": "https://knihovnarevue.nkp.cz/archiv/2024-2/knihovny-a-informace/cteni-a-kniha-hledaji-sve-hranice",
+  "container": "Knihovnická revue",
+  "metadataSource": "vydavatel",
+  "checked": "2026-12-12",
+  "relevanceApproved": true,
+  "relevanceChecked": "2026-12-12"
 }

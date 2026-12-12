@@ -3,11 +3,17 @@
     "Eric Klinenberg"
   ],
   "year": 2018,
-  "title": "Palaces for the People",
+  "title": "Palaces for the People: How Social Infrastructure Can Help Fight Inequality, Polarization, and the Decline of Civic Life",
   "type": "book",
-  "verified": false,
-  "status": "review",
-  "relevance": "Odborné ukotvení workshopu; finální bibliografická kontrola před publikací. OVĚŘIT vydavatele a vydání; container se u monografie neuplatní.",
+  "verified": true,
+  "status": "published",
+  "relevance": "Odborné ukotvení workshopu; finální bibliografická kontrola před publikací.",
   "language": "en",
-  "url": "https://www.penguinrandomhouse.com/books/557044/palaces-for-the-people-by-eric-klinenberg/"
+  "url": "https://www.penguinrandomhouse.com/books/557044/palaces-for-the-people-by-eric-klinenberg/",
+  "publisher": "Crown",
+  "isbn": "9781524761172",
+  "metadataSource": "vydavatel",
+  "checked": "2026-12-12",
+  "relevanceApproved": true,
+  "relevanceChecked": "2026-12-12"
 }

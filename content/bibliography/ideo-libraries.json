@@ -5,9 +5,14 @@
   "year": "n.d.",
   "title": "Design Thinking for Libraries",
   "type": "other",
-  "verified": false,
-  "status": "review",
-  "relevance": "OVĚŘIT úplnost bibliografického záznamu před publikací.",
+  "verified": true,
+  "status": "published",
+  "relevance": "",
   "language": "en",
-  "url": "https://designthinkingforlibraries.com/toolkit"
+  "url": "https://designthinkingforlibraries.com/toolkit",
+  "publisher": "IDEO",
+  "metadataSource": "vydavatel",
+  "checked": "2026-12-12",
+  "relevanceApproved": true,
+  "relevanceChecked": "2026-12-12"
 }

@@ -5,8 +5,14 @@
   "year": 1995,
   "title": "Masculinities",
   "type": "book",
-  "verified": false,
-  "status": "review",
-  "relevance": "OVĚŘIT úplnost bibliografického záznamu před publikací.",
-  "language": "en"
+  "verified": true,
+  "status": "published",
+  "relevance": "",
+  "language": "en",
+  "publisher": "Polity Press",
+  "isbn": "0745614698",
+  "metadataSource": "katalog",
+  "checked": "2026-12-12",
+  "relevanceApproved": true,
+  "relevanceChecked": "2026-12-12"
 }

@@ -6,9 +6,14 @@
   "year": 2025,
   "title": "What Works to Engage Library Non-users",
   "type": "report",
-  "verified": false,
-  "status": "review",
-  "relevance": "OVĚŘIT úplnost bibliografického záznamu před publikací.",
+  "verified": true,
+  "status": "published",
+  "relevance": "",
   "language": "en",
-  "url": "https://www.gov.uk/government/publications/what-works-to-engage-library-non-users/what-works-to-engage-library-non-users"
+  "url": "https://www.gov.uk/government/publications/what-works-to-engage-library-non-users/what-works-to-engage-library-non-users",
+  "publisher": "Department for Culture, Media and Sport",
+  "metadataSource": "vydavatel",
+  "checked": "2026-12-12",
+  "relevanceApproved": true,
+  "relevanceChecked": "2026-12-12"
 }
