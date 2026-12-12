@@ -1,0 +1,3824 @@
+{
+  "generated": "2026-12-12",
+  "commit": "19914ef862282a38fa0131032fab33a1943fac47",
+  "workingTreeClean": true,
+  "site": "https://pskyrik.github.io/muzfriendly",
+  "counts": {
+    "tools": 20,
+    "checklists": 4,
+    "checklistQuestions": 40,
+    "prototypes": 8,
+    "pilots": 0,
+    "downloads": 72
+  },
+  "tools": [
+    {
+      "id": "mf01-1",
+      "code": "MF01.1",
+      "title": "Mapa předpokladů a evidence",
+      "urlSlug": "mapa-predpokladu-a-evidence",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/mapa-predpokladu-a-evidence/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf01-1/",
+      "workshop": "mf01",
+      "workshopPublic": "01 / Porozumět",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "",
+      "purpose": "Odlišit poznatky od předpokladů.",
+      "whenToUse": "Při poznávání uživatelů a přípravě designové výzvy.",
+      "minutes": 20,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Podněty, zkušenosti a otázky k ověření"
+      ],
+      "output": "Otázka k ověření",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Evidence",
+          "Zkušenosti",
+          "Předpoklady",
+          "Stereotypy",
+          "Co potřebujeme zjistit?"
+        ],
+        "meta": "15–20 min • jednotlivci a tým • slidy 4–5",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf01-2",
+        "mf01-3",
+        "mf01-4",
+        "mf01-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Reflexe předpokladů / Mapa předpokladů a evidence"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "summary",
+        "nextStep"
+      ],
+      "notes": [
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf01-2",
+      "code": "MF01.2",
+      "title": "Mapa životních situací",
+      "urlSlug": "mapa-zivotnich-situaci",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/mapa-zivotnich-situaci/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf01-2/",
+      "workshop": "mf01",
+      "workshopPublic": "01 / Porozumět",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "",
+      "purpose": "Porozumět životním situacím.",
+      "whenToUse": "Při poznávání uživatelů a přípravě designové výzvy.",
+      "minutes": 20,
+      "mode": [
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Podněty, zkušenosti a otázky k ověření"
+      ],
+      "output": "Mapa životních situací",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Práce a profesní identita",
+          "Rodina a péče",
+          "Partnerství a vztahy",
+          "Zdraví a stárnutí",
+          "Identita a životní orientace",
+          "Učení, zájmy a participace",
+          "Kterou oblast prozkoumáme a proč?"
+        ],
+        "meta": "10–20 min • skupina • slidy 19–21",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf01-1",
+        "mf01-3",
+        "mf01-4",
+        "mf01-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Životní situace / Mapa životních situací"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "summary",
+        "nextStep"
+      ],
+      "notes": [
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf01-3",
+      "code": "MF01.3",
+      "title": "Mapa potřeb, motivací a bariér",
+      "urlSlug": "mapa-potreb-motivaci-a-barier",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/mapa-potreb-motivaci-a-barier/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf01-3/",
+      "workshop": "mf01",
+      "workshopPublic": "01 / Porozumět",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "",
+      "purpose": "Najít potřeby, bariéry a alternativy.",
+      "whenToUse": "Při poznávání uživatelů a přípravě designové výzvy.",
+      "minutes": 30,
+      "mode": [
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Podněty, zkušenosti a otázky k ověření"
+      ],
+      "output": "Mapa potřeb a bariér",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Potřeby",
+          "Motivace",
+          "Bariéry",
+          "Alternativy",
+          "Příležitost pro knihovnu a otázka k ověření"
+        ],
+        "meta": "30 min • skupina • slide 31",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf01-1",
+        "mf01-2",
+        "mf01-4",
+        "mf01-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Mapa potřeb / Mapa potřeb, motivací a bariér"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "summary",
+        "nextStep"
+      ],
+      "notes": [
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf01-4",
+      "code": "MF01.4",
+      "title": "Scénář uživatelského rozhovoru",
+      "urlSlug": "scenar-uzivatelskeho-rozhovoru",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/scenar-uzivatelskeho-rozhovoru/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf01-4/",
+      "workshop": "mf01",
+      "workshopPublic": "01 / Porozumět",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "",
+      "purpose": "Učit se ptát a naslouchat.",
+      "whenToUse": "Při poznávání uživatelů a přípravě designové výzvy.",
+      "minutes": 25,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Podněty, zkušenosti a otázky k ověření"
+      ],
+      "output": "Anonymizované poznámky",
+      "interactiveCanvas": {
+        "type": "questions",
+        "fields": [
+          "Jak vypadá váš běžný týden? Co děláte, když máte chvíli pro sebe?",
+          "Co vás nyní zajímá? Co byste se chtěl naučit?",
+          "Když potřebujete něco zjistit nebo vyřešit, kam se obracíte? Popište poslední konkrétní situaci.",
+          "Kde se setkáváte s lidmi mimo práci a rodinu? Co vám vyhovuje?",
+          "Co se vám vybaví, když se řekne veřejná knihovna?",
+          "Kdy jste naposledy využil nějakou službu knihovny? Jaké to bylo? Pokud ji nevyužíváte, proč?",
+          "Co by vám mohla nabídnout místní knihovna, aby pro vás byla relevantní?",
+          "Chybí vám v místní komunitě nějaká služba, aktivita nebo prostor?",
+          "Jak byste se nejspíše dozvěděl o zajímavé nabídce knihovny?",
+          "Co jsme nezmínili a měli bychom vědět?"
+        ],
+        "meta": "",
+        "hasExample": false
+      },
+      "printWorksheet": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf01-1",
+        "mf01-2",
+        "mf01-3",
+        "mf01-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Přenos do praxe"
+      ],
+      "bodySections": [
+        "Postup",
+        "Otázky",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "summary",
+        "nextStep"
+      ],
+      "notes": [
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf01-5",
+      "code": "MF01.5",
+      "title": "Persona a designová výzva (HMW)",
+      "urlSlug": "persona-a-designova-vyzva",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/persona-a-designova-vyzva/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf01-5/",
+      "workshop": "mf01",
+      "workshopPublic": "01 / Porozumět",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "",
+      "purpose": "Formulovat otevřenou designovou výzvu.",
+      "whenToUse": "Při poznávání uživatelů a přípravě designové výzvy.",
+      "minutes": 30,
+      "mode": [
+        "team"
+      ],
+      "phase": [
+        "define"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Podněty, zkušenosti a otázky k ověření"
+      ],
+      "output": "Designová výzva",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Koho jsme poznali?",
+          "Z čeho vycházíme?",
+          "Potřeby a motivace",
+          "Bariéry a nejistoty",
+          "Jak bychom mohli…?  /  Jak ověříme relevanci?"
+        ],
+        "meta": "30 min • skupina • slidy 32–33",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf01-toolkit-a3-docx",
+          "title": "Pracovní listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.docx"
+        },
+        {
+          "id": "mf01-toolkit-a3-pdf",
+          "title": "Pracovní listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf01-1",
+        "mf01-2",
+        "mf01-3",
+        "mf01-4"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Persona a HMW / Persona a designová výzva"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "summary",
+        "nextStep"
+      ],
+      "notes": [
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf02-1",
+      "code": "MF02.1",
+      "title": "Karty designových příležitostí",
+      "urlSlug": "karty-designovych-prilezitosti",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/karty-designovych-prilezitosti/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf02-1/",
+      "workshop": "mf02",
+      "workshopPublic": "02 / Navrhovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Vytvořit alternativy místo prvního nápadu.",
+      "purpose": "Vytvořit alternativy místo prvního nápadu.",
+      "whenToUse": "Při návrhu a ověřování služby.",
+      "minutes": 25,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Designová výzva a podněty"
+      ],
+      "output": "Tři odlišné koncepty a jeden k rozpracování.",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Životní situace a doložený podnět",
+          "Hodnota, kterou může služba umožnit",
+          "Dostupné zdroje knihovny",
+          "Dvanáct různých nápadů",
+          "Výběr: relevance, inkluze, proveditelnost, testovatelnost",
+          "Co ještě nevíme?"
+        ],
+        "meta": "25 min • skupina • slidy 23–25",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf02-2",
+        "mf02-3",
+        "mf02-4",
+        "mf02-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Dvanáct nápadů"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Výstup"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf02-2",
+      "code": "MF02.2",
+      "title": "Plátno návrhu služby",
+      "urlSlug": "platno-navrhu-sluzby",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/platno-navrhu-sluzby/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf02-2/",
+      "workshop": "mf02",
+      "workshopPublic": "02 / Navrhovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Proměnit nápad v popis fungující služby.",
+      "purpose": "Proměnit nápad v popis fungující služby.",
+      "whenToUse": "Při návrhu a ověřování služby.",
+      "minutes": 30,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Designová výzva a podněty"
+      ],
+      "output": "Srozumitelný koncept služby.",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Pro koho a jaká situace?",
+          "Jakou hodnotu služba umožní?",
+          "Co se děje při využití?",
+          "Jak lidé spolutvoří?",
+          "Jaké zdroje a partnery potřebujeme?",
+          "Bariéry, rizika a kritický předpoklad"
+        ],
+        "meta": "20 min • skupina • slide 26",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf02-1",
+        "mf02-3",
+        "mf02-4",
+        "mf02-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Návrh služby"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Výstup"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf02-3",
+      "code": "MF02.3",
+      "title": "Pět perspektiv návrhu",
+      "urlSlug": "pet-perspektiv-navrhu",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/pet-perspektiv-navrhu/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf02-3/",
+      "workshop": "mf02",
+      "workshopPublic": "02 / Navrhovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Prověřit návrh pomocí adaptace 5C.",
+      "purpose": "Prověřit návrh pomocí adaptace 5C.",
+      "whenToUse": "Při návrhu a ověřování služby.",
+      "minutes": 10,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Designová výzva a podněty"
+      ],
+      "output": "Jedna prioritní změna návrhu.",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Spolutvorba – kdo rozhoduje a kdo chybí?",
+          "Kontext – kde, kdy a za jakých podmínek?",
+          "Obsah – co lidé dělají, co získávají?",
+          "Náklady – čas, peníze, energie a kapacity?",
+          "Komunikace – jak se lidé o službě dozvědí?",
+          "Co upravíme a proč?"
+        ],
+        "meta": "10 min • skupina • slide 27",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf02-1",
+        "mf02-2",
+        "mf02-4",
+        "mf02-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Výstup"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf02-4",
+      "code": "MF02.4",
+      "title": "Mapa uživatelské cesty a storyboard",
+      "urlSlug": "mapa-uzivatelske-cesty",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/mapa-uzivatelske-cesty/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf02-4/",
+      "workshop": "mf02",
+      "workshopPublic": "02 / Navrhovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Zviditelnit zkušenost člověka před, během a po využití služby.",
+      "purpose": "Zviditelnit zkušenost člověka před, během a po využití služby.",
+      "whenToUse": "Při návrhu a ověřování služby.",
+      "minutes": 10,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Designová výzva a podněty"
+      ],
+      "output": "Šest scén a jedno kritické místo.",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Dozví se – zdroj a očekávání",
+          "Rozhoduje se – motivace a bariéry",
+          "Přichází – první kontakt",
+          "Využívá – činnost a podpora",
+          "Odchází – hodnota a další krok",
+          "Vrací se? – důvod nebo překážka"
+        ],
+        "meta": "10 min • skupina • slide 28",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf02-1",
+        "mf02-2",
+        "mf02-3",
+        "mf02-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Zhmotnění nápadu"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Výstup"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf02-5",
+      "code": "MF02.5",
+      "title": "Karta prototypu a experimentu",
+      "urlSlug": "karta-prototypu-a-experimentu",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/karta-prototypu-a-experimentu/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf02-5/",
+      "workshop": "mf02",
+      "workshopPublic": "02 / Navrhovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Ověřit kritický předpoklad co nejmenším experimentem.",
+      "purpose": "Ověřit kritický předpoklad co nejmenším experimentem.",
+      "whenToUse": "Při návrhu a ověřování služby.",
+      "minutes": 10,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Designová výzva a podněty"
+      ],
+      "output": "Testovatelný plán s odpovědností a termínem.",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Kritický předpoklad",
+          "Co vytvoříme a ukážeme?",
+          "S kým a za jakých podmínek?",
+          "Jak bude experiment probíhat?",
+          "Co budeme pozorovat a zaznamenávat?",
+          "Kdy návrh zachováme, změníme nebo opustíme?"
+        ],
+        "meta": "10 min • skupina • slide 31",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf02-pracovni-listy-a3-docx",
+          "title": "Pět pracovních listů A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf02-pracovni-listy-a3-pdf",
+          "title": "Pět pracovních listů A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf02-1",
+        "mf02-2",
+        "mf02-3",
+        "mf02-4"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Jak to ověříme?"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Výstup"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf03-1",
+      "code": "MF03.1",
+      "title": "Audit viditelnosti a reprezentace",
+      "urlSlug": "audit-viditelnosti-a-reprezentace",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/audit-viditelnosti-a-reprezentace/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf03-1/",
+      "workshop": "mf03",
+      "workshopPublic": "03 / Oslovovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Jedna doložená změna komunikace",
+      "purpose": "Jedna doložená změna komunikace",
+      "whenToUse": "Při přípravě komunikace konkrétní služby.",
+      "minutes": 30,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační materiály"
+      ],
+      "output": "Jedna doložená změna komunikace",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Viditelnost",
+          "Role mužů",
+          "Jazyk a předpoklady",
+          "Zobrazovaná hodnota",
+          "Dostupnost a první krok",
+          "Absence a návrh změny"
+        ],
+        "meta": "30 min • skupina • slide 22",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf03-2",
+        "mf03-3",
+        "mf03-4",
+        "mf03-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf03-2",
+      "code": "MF03.2",
+      "title": "Plátno komunikačního rámování",
+      "urlSlug": "platno-komunikacniho-ramovani",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/platno-komunikacniho-ramovani/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf03-2/",
+      "workshop": "mf03",
+      "workshopPublic": "03 / Oslovovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Tři alternativní sdělení",
+      "purpose": "Tři alternativní sdělení",
+      "whenToUse": "Při přípravě komunikace konkrétní služby.",
+      "minutes": 25,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační materiály"
+      ],
+      "output": "Tři alternativní sdělení",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Služba a publikum",
+          "Praktický rámec",
+          "Vztahový rámec",
+          "Explorativní rámec",
+          "Přispívající rámec",
+          "Varianty k testu a proč"
+        ],
+        "meta": "25 min • skupina • slide 24",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf03-1",
+        "mf03-3",
+        "mf03-4",
+        "mf03-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf03-3",
+      "code": "MF03.3",
+      "title": "Plátno hodnotové nabídky",
+      "urlSlug": "platno-hodnotove-nabidky",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/platno-hodnotove-nabidky/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf03-3/",
+      "workshop": "mf03",
+      "workshopPublic": "03 / Oslovovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Srozumitelná hodnotová nabídka",
+      "purpose": "Srozumitelná hodnotová nabídka",
+      "whenToUse": "Při přípravě komunikace konkrétní služby.",
+      "minutes": 20,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační materiály"
+      ],
+      "output": "Srozumitelná hodnotová nabídka",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Koho oslovujeme?",
+          "Co chce člověk udělat?",
+          "Co skutečně nabízíme?",
+          "Jakou hodnotu umožňujeme?",
+          "Jaký je první krok?",
+          "Co musíme ověřit?"
+        ],
+        "meta": "20 min • skupina • slide 26",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf03-1",
+        "mf03-2",
+        "mf03-4",
+        "mf03-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf03-4",
+      "code": "MF03.4",
+      "title": "Mapa kontaktů a oslovování",
+      "urlSlug": "mapa-kontaktu-a-oslovovani",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/mapa-kontaktu-a-oslovovani/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf03-4/",
+      "workshop": "mf03",
+      "workshopPublic": "03 / Oslovovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Tři cesty k potenciálním uživatelům",
+      "purpose": "Tři cesty k potenciálním uživatelům",
+      "whenToUse": "Při přípravě komunikace konkrétní služby.",
+      "minutes": 20,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační materiály"
+      ],
+      "output": "Tři cesty k potenciálním uživatelům",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Publikum",
+          "Prostředí",
+          "Důvěryhodní prostředníci",
+          "Kontaktní bod a souhlas",
+          "Sdělení",
+          "Vstup do služby a odpovědnost"
+        ],
+        "meta": "20 min • skupina • slide 27",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf03-1",
+        "mf03-2",
+        "mf03-3",
+        "mf03-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf03-5",
+      "code": "MF03.5",
+      "title": "Karta testování sdělení",
+      "urlSlug": "karta-testovani-sdeleni",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/karta-testovani-sdeleni/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf03-5/",
+      "workshop": "mf03",
+      "workshopPublic": "03 / Oslovovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Plán kvalitativního testu",
+      "purpose": "Plán kvalitativního testu",
+      "whenToUse": "Při přípravě komunikace konkrétní služby.",
+      "minutes": 20,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "research"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační materiály"
+      ],
+      "output": "Plán kvalitativního testu",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Varianty a pořadí ukázání",
+          "Koho oslovíme a souhlas",
+          "Co nabídka obsahuje a pro koho je?",
+          "Co přináší, co odrazuje a chybí?",
+          "Jaký je další krok?",
+          "Pozorování, úprava, termín"
+        ],
+        "meta": "20 min • skupina • slide 30",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf03-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf03-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf03-1",
+        "mf03-2",
+        "mf03-3",
+        "mf03-4"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf04-1",
+      "code": "MF04.1",
+      "title": "Plátno teorie změny",
+      "urlSlug": "platno-teorie-zmeny",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/platno-teorie-zmeny/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf04-1/",
+      "workshop": "mf04",
+      "workshopPublic": "04 / Ověřovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Společná hypotéza změny",
+      "purpose": "Společná hypotéza změny",
+      "whenToUse": "Při přípravě a reflexi pilotní služby.",
+      "minutes": 35,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "evaluate"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační koncept"
+      ],
+      "output": "Společná hypotéza změny",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Žádoucí budoucnost",
+          "Pro koho a čí hlas chybí",
+          "Očekávané výsledky",
+          "Mechanismy a předpoklady",
+          "Aktivity, výstupy a zdroje",
+          "Rizika a vnější vlivy",
+          "Kritéria a důkazy",
+          "Společné učení a rozhodnutí"
+        ],
+        "meta": "35 min • tým",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf04-2",
+        "mf04-3",
+        "mf04-4",
+        "mf04-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Společná teorie změny"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf04-2",
+      "code": "MF04.2",
+      "title": "Mapa výsledků a ukazatelů",
+      "urlSlug": "mapa-vysledku-a-ukazatelu",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/mapa-vysledku-a-ukazatelu/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf04-2/",
+      "workshop": "mf04",
+      "workshopPublic": "04 / Ověřovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Dohodnuté ukazatele",
+      "purpose": "Dohodnuté ukazatele",
+      "whenToUse": "Při přípravě a reflexi pilotní služby.",
+      "minutes": 25,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "evaluate"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační koncept"
+      ],
+      "output": "Dohodnuté ukazatele",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Výsledek a perspektiva",
+          "Ukazatel a jednotka",
+          "Výchozí stav",
+          "Zdroj a čas měření",
+          "Kritérium úspěchu a neshoda",
+          "Alternativní vysvětlení"
+        ],
+        "meta": "25 min • tým",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf04-1",
+        "mf04-3",
+        "mf04-4",
+        "mf04-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Výsledky a ukazatele"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf04-3",
+      "code": "MF04.3",
+      "title": "Nástroje uživatelské zpětné vazby",
+      "urlSlug": "nastroje-uzivatelske-zpetne-vazby",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/nastroje-uzivatelske-zpetne-vazby/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf04-3/",
+      "workshop": "mf04",
+      "workshopPublic": "04 / Ověřovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Přiměřený nástroj zpětné vazby",
+      "purpose": "Přiměřený nástroj zpětné vazby",
+      "whenToUse": "Při přípravě a reflexi pilotní služby.",
+      "minutes": 20,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "evaluate"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační koncept"
+      ],
+      "output": "Přiměřený nástroj zpětné vazby",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Evaluační otázka",
+          "Krátká reflexe",
+          "Rozhovor",
+          "Pozorování",
+          "Případná standardizovaná škála",
+          "Souhlas a minimalizace dat"
+        ],
+        "meta": "20 min • tým",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf04-1",
+        "mf04-2",
+        "mf04-4",
+        "mf04-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Metody zpětné vazby"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf04-4",
+      "code": "MF04.4",
+      "title": "Plán evaluace",
+      "urlSlug": "plan-evaluace",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/plan-evaluace/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf04-4/",
+      "workshop": "mf04",
+      "workshopPublic": "04 / Ověřovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Realizovatelný evaluační plán",
+      "purpose": "Realizovatelný evaluační plán",
+      "whenToUse": "Při přípravě a reflexi pilotní služby.",
+      "minutes": 25,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "evaluate"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační koncept"
+      ],
+      "output": "Realizovatelný evaluační plán",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Služba a otázka",
+          "Koho zapojíme a jak",
+          "Výchozí stav a časové body",
+          "Metody a odpovědnost",
+          "Ochrana dat a výmaz",
+          "Rozhodovací pravidla"
+        ],
+        "meta": "25 min • tým",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf04-1",
+        "mf04-2",
+        "mf04-3",
+        "mf04-5"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Plán evaluace"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    },
+    {
+      "id": "mf04-5",
+      "code": "MF04.5",
+      "title": "Reflexe pilotní služby",
+      "urlSlug": "reflexe-pilotni-sluzby",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/reflexe-pilotni-sluzby/",
+      "legacyUrl": "https://pskyrik.github.io/muzfriendly/nastrojovna/mf04-5/",
+      "workshop": "mf04",
+      "workshopPublic": "04 / Ověřovat",
+      "status": "published",
+      "updated": "2026-12-12",
+      "summary": "Rozhodnutí a další experiment",
+      "purpose": "Rozhodnutí a další experiment",
+      "whenToUse": "Při přípravě a reflexi pilotní služby.",
+      "minutes": 20,
+      "mode": [
+        "individual",
+        "team"
+      ],
+      "phase": [
+        "evaluate"
+      ],
+      "formats": [
+        "pdf",
+        "editable"
+      ],
+      "inputs": [
+        "Návrh služby a komunikační koncept"
+      ],
+      "output": "Rozhodnutí a další experiment",
+      "interactiveCanvas": {
+        "type": "fields",
+        "fields": [
+          "Co jsme očekávali",
+          "Co jsme pozorovali",
+          "Čí hlas chybí",
+          "Co nás překvapilo a alternativy",
+          "Rozhodnutí a zdůvodnění",
+          "Další krok a termín"
+        ],
+        "meta": "20 min • tým",
+        "hasExample": true
+      },
+      "printWorksheet": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "mf04-pracovni-listy-a3-docx",
+          "title": "Pracovni listy A3 (DOCX)",
+          "format": "docx",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.docx"
+        },
+        {
+          "id": "mf04-pracovni-listy-a3-pdf",
+          "title": "Pracovni listy A3 (PDF)",
+          "format": "pdf",
+          "kind": "worksheet",
+          "status": "published",
+          "file": "imaginace/overovat/Pracovni_listy_A3.pdf"
+        }
+      ],
+      "related": [
+        "mf04-1",
+        "mf04-2",
+        "mf04-3",
+        "mf04-4"
+      ],
+      "nextStep": null,
+      "usedInFacilitation": [
+        "Reflexe pilotu"
+      ],
+      "bodySections": [
+        "Postup",
+        "Pracovní pole",
+        "Modelový příklad"
+      ],
+      "emptyFields": [
+        "nextStep"
+      ],
+      "notes": [
+        "summary = purpose (shodný text)",
+        "purpose = output (shodný text)",
+        "má interaktivní plátno, ale formats neobsahuje \"interactive\""
+      ]
+    }
+  ],
+  "checklists": [
+    {
+      "id": "mf01-checklist",
+      "title": "Zrcadlo knihovny: Jak dobře rozumíme mužům v naší komunitě?",
+      "workshop": "mf01",
+      "status": "published",
+      "url": "https://pskyrik.github.io/muzfriendly/imaginace/porozumet/#zrcadlo",
+      "storageKey": "mf-mirror-mf01-checklist",
+      "items": [
+        {
+          "id": "c01",
+          "question": "Víme, jaké skupiny mužů naše knihovna oslovuje.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c02",
+          "question": "Zkoumáme i potřeby neuživatelů.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c03",
+          "question": "Rozlišujeme životní situace mužů 35+.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c04",
+          "question": "Odlišujeme výzkum od předpokladů.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c05",
+          "question": "Reflektujeme stereotypní představy.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c06",
+          "question": "Zajímá nás informační chování mužů.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c07",
+          "question": "Zkoumáme praktické, sociální i symbolické bariéry.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c08",
+          "question": "Muže vnímáme i jako spolutvůrce.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c09",
+          "question": "Máme pravidelný kontakt s neuživateli.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c10",
+          "question": "Umíme formulovat výzvu podloženou poznatky.",
+          "hasHint": true,
+          "hasRecommendation": true
+        }
+      ]
+    },
+    {
+      "id": "mf02-checklist",
+      "title": "Zrcadlo knihovny: Jak navrhujeme služby?",
+      "workshop": "mf02",
+      "status": "published",
+      "url": "https://pskyrik.github.io/muzfriendly/imaginace/navrhovat/#zrcadlo",
+      "storageKey": "mf-mirror-mf02-checklist",
+      "items": [
+        {
+          "id": "c01",
+          "question": "Vycházíme z poznání potřeb.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c02",
+          "question": "Rozlišujeme potřebu a řešení.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c03",
+          "question": "Hledáme více alternativ.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c04",
+          "question": "Zapojujeme potenciální uživatele.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c05",
+          "question": "Reflektujeme stereotypy.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c06",
+          "question": "Umožňujeme lidem přispívat.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c07",
+          "question": "Zohledňujeme bariéry a náklady.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c08",
+          "question": "Umíme vytvořit prototyp.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c09",
+          "question": "Testujeme před realizací.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c10",
+          "question": "Umíme opustit nefunkční nápad.",
+          "hasHint": true,
+          "hasRecommendation": true
+        }
+      ]
+    },
+    {
+      "id": "mf03-checklist",
+      "title": "Zrcadlo knihovny: Jak oslovujeme lidi?",
+      "workshop": "mf03",
+      "status": "published",
+      "url": "https://pskyrik.github.io/muzfriendly/imaginace/oslovovat/#zrcadlo",
+      "storageKey": "mf-mirror-mf03-checklist",
+      "items": [
+        {
+          "id": "c01",
+          "question": "Známe představy neuživatelů.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c02",
+          "question": "Ukazujeme širší nabídku.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c03",
+          "question": "Muži jsou vidět v různých rolích.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c04",
+          "question": "Vyhýbáme se stereotypům.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c05",
+          "question": "Popisujeme uživatelskou hodnotu.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c06",
+          "question": "Vytváříme alternativní rámce.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c07",
+          "question": "Oslovujeme mimo vlastní kanály.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c08",
+          "question": "První krok je jasný.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c09",
+          "question": "Testujeme s potenciálními uživateli.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c10",
+          "question": "Rozlišujeme dosah a účast.",
+          "hasHint": true,
+          "hasRecommendation": true
+        }
+      ]
+    },
+    {
+      "id": "mf04-checklist",
+      "title": "Zrcadlo knihovny: Jak se učíme?",
+      "workshop": "mf04",
+      "status": "published",
+      "url": "https://pskyrik.github.io/muzfriendly/imaginace/overovat/#zrcadlo",
+      "storageKey": "mf-mirror-mf04-checklist",
+      "items": [
+        {
+          "id": "c01",
+          "question": "Známe hodnotu služby očima účastníků.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c02",
+          "question": "Kritéria úspěchu tvoříme společně.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c03",
+          "question": "Máme explicitní teorii změny.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c04",
+          "question": "Rozlišujeme výstupy a výsledky.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c05",
+          "question": "Sledujeme i bariéry a nezamýšlené důsledky.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c06",
+          "question": "Metody odpovídají otázkám.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c07",
+          "question": "Chráníme soukromí a dobrovolnost.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c08",
+          "question": "Zvažujeme alternativní vysvětlení.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c09",
+          "question": "Interpretujeme poznatky s účastníky.",
+          "hasHint": true,
+          "hasRecommendation": true
+        },
+        {
+          "id": "c10",
+          "question": "Výsledky vedou k rozhodnutí.",
+          "hasHint": true,
+          "hasRecommendation": true
+        }
+      ]
+    }
+  ],
+  "prototypes": [
+    {
+      "id": "mf01-p1",
+      "code": "MF01-P1",
+      "title": "Knihovna naslouchá",
+      "urlSlug": "knihovna-nasloucha",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/prototypy/knihovna-nasloucha/",
+      "workshop": "mf01",
+      "status": "published",
+      "validation": "concept",
+      "effort": "střední",
+      "tools": [
+        "mf01-4",
+        "mf01-5"
+      ],
+      "insights": [],
+      "demo": {
+        "kind": "listening",
+        "journalField": null
+      },
+      "bodySections": [],
+      "emptyFields": [],
+      "duplicateTexts": [
+        "thesis = principle"
+      ]
+    },
+    {
+      "id": "mf01-p2",
+      "code": "MF01-P2",
+      "title": "Knihovna v životních změnách",
+      "urlSlug": "knihovna-v-zivotnich-zmenach",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/prototypy/knihovna-v-zivotnich-zmenach/",
+      "workshop": "mf01",
+      "status": "published",
+      "validation": "concept",
+      "effort": "střední",
+      "tools": [
+        "mf01-4",
+        "mf01-5"
+      ],
+      "insights": [],
+      "demo": {
+        "kind": "life-situations",
+        "journalField": null
+      },
+      "bodySections": [],
+      "emptyFields": [],
+      "duplicateTexts": [
+        "thesis = principle"
+      ]
+    },
+    {
+      "id": "mf02-p1",
+      "code": "MF02-P1",
+      "title": "Dílna dobrých věcí",
+      "urlSlug": "dilna-dobrych-veci",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/prototypy/dilna-dobrych-veci/",
+      "workshop": "mf02",
+      "status": "published",
+      "validation": "concept",
+      "effort": "nízká",
+      "tools": [
+        "mf02-2",
+        "mf02-5"
+      ],
+      "insights": [],
+      "demo": {
+        "kind": "service-explorer",
+        "journalField": "p5"
+      },
+      "bodySections": [
+        "Fungování",
+        "Varianty",
+        "První experiment",
+        "Pozorování",
+        "Rizika"
+      ],
+      "emptyFields": [],
+      "duplicateTexts": [
+        "thesis = summary",
+        "thesis = need",
+        "summary = need"
+      ]
+    },
+    {
+      "id": "mf02-p2",
+      "code": "MF02-P2",
+      "title": "Soboty s tátou",
+      "urlSlug": "soboty-s-tatou",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/prototypy/soboty-s-tatou/",
+      "workshop": "mf02",
+      "status": "published",
+      "validation": "concept",
+      "effort": "nízká",
+      "tools": [
+        "mf02-2",
+        "mf02-5"
+      ],
+      "insights": [],
+      "demo": {
+        "kind": "service-explorer",
+        "journalField": "p5"
+      },
+      "bodySections": [
+        "Fungování",
+        "Varianty",
+        "První experiment",
+        "Pozorování",
+        "Rizika"
+      ],
+      "emptyFields": [],
+      "duplicateTexts": [
+        "thesis = summary",
+        "thesis = need",
+        "summary = need"
+      ]
+    },
+    {
+      "id": "mf03-p1",
+      "code": "MF03-P1",
+      "title": "Knihovna. I když nečteš.",
+      "urlSlug": "knihovna-i-kdyz-nectes",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/prototypy/knihovna-i-kdyz-nectes/",
+      "workshop": "mf03",
+      "status": "published",
+      "validation": "concept",
+      "effort": "nízká",
+      "tools": [
+        "mf03-1",
+        "mf03-2",
+        "mf03-3",
+        "mf03-4",
+        "mf03-5"
+      ],
+      "insights": [],
+      "demo": {
+        "kind": "campaign-explorer",
+        "journalField": "p4"
+      },
+      "bodySections": [
+        "Fungování",
+        "Varianty",
+        "Experiment",
+        "Rizika"
+      ],
+      "emptyFields": [],
+      "duplicateTexts": [
+        "thesis = summary"
+      ]
+    },
+    {
+      "id": "mf03-p2",
+      "code": "MF03-P2",
+      "title": "Pozvi souseda",
+      "urlSlug": "pozvi-souseda",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/prototypy/pozvi-souseda/",
+      "workshop": "mf03",
+      "status": "published",
+      "validation": "concept",
+      "effort": "nízká",
+      "tools": [
+        "mf03-1",
+        "mf03-2",
+        "mf03-3",
+        "mf03-4",
+        "mf03-5"
+      ],
+      "insights": [],
+      "demo": {
+        "kind": "outreach-explorer",
+        "journalField": "p5"
+      },
+      "bodySections": [
+        "Fungování",
+        "Varianty",
+        "Experiment",
+        "Rizika"
+      ],
+      "emptyFields": [],
+      "duplicateTexts": [
+        "thesis = summary"
+      ]
+    },
+    {
+      "id": "mf04-p1",
+      "code": "MF04-P1",
+      "title": "Puls knihovny",
+      "urlSlug": "puls-knihovny",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/prototypy/puls-knihovny/",
+      "workshop": "mf04",
+      "status": "published",
+      "validation": "concept",
+      "effort": "nízká",
+      "tools": [
+        "mf04-1",
+        "mf04-2",
+        "mf04-3",
+        "mf04-4",
+        "mf04-5"
+      ],
+      "insights": [],
+      "demo": {
+        "kind": "pulse-explorer",
+        "journalField": "p4"
+      },
+      "bodySections": [
+        "Fungování",
+        "Mechanismus",
+        "Experiment",
+        "Rizika"
+      ],
+      "emptyFields": [],
+      "duplicateTexts": [
+        "thesis = summary"
+      ]
+    },
+    {
+      "id": "mf04-p2",
+      "code": "MF04-P2",
+      "title": "Mapa komunitního dopadu",
+      "urlSlug": "mapa-komunitniho-dopadu",
+      "url": "https://pskyrik.github.io/muzfriendly/nastrojovna/prototypy/mapa-komunitniho-dopadu/",
+      "workshop": "mf04",
+      "status": "published",
+      "validation": "concept",
+      "effort": "nízká",
+      "tools": [
+        "mf04-1",
+        "mf04-2",
+        "mf04-3",
+        "mf04-4",
+        "mf04-5"
+      ],
+      "insights": [],
+      "demo": {
+        "kind": "impact-map",
+        "journalField": "p5"
+      },
+      "bodySections": [
+        "Fungování",
+        "Experiment",
+        "Rizika"
+      ],
+      "emptyFields": [],
+      "duplicateTexts": [
+        "thesis = summary"
+      ]
+    }
+  ],
+  "kits": [
+    {
+      "id": "mf01",
+      "workshop": "mf01",
+      "status": "published",
+      "situations": 6,
+      "discussion": 5,
+      "facilitationBlocks": 9,
+      "journalFields": [
+        {
+          "id": "p1",
+          "label": "Koho chceme lépe poznat?",
+          "from": null
+        },
+        {
+          "id": "p2",
+          "label": "Co jsme skutečně zjistili a z jakých zdrojů?",
+          "from": null
+        },
+        {
+          "id": "p3",
+          "label": "Jaké potřeby a bariéry jsme identifikovali?",
+          "from": null
+        },
+        {
+          "id": "p4",
+          "label": "Co nás překvapilo nebo změnilo naše předpoklady?",
+          "from": null
+        },
+        {
+          "id": "p5",
+          "label": "Jakou designovou výzvu budeme dále řešit?",
+          "from": null
+        },
+        {
+          "id": "p6",
+          "label": "Co potřebujeme ještě ověřit?",
+          "from": null
+        }
+      ],
+      "canvases": [
+        "mf01-1",
+        "mf01-2",
+        "mf01-3",
+        "mf01-5",
+        "mf01-4"
+      ],
+      "demos": [
+        {
+          "prototype": "mf01-p1",
+          "kind": "listening"
+        },
+        {
+          "prototype": "mf01-p2",
+          "kind": "life-situations"
+        }
+      ],
+      "ideaGenerator": false,
+      "theoryOfChange": false,
+      "translator": false
+    },
+    {
+      "id": "mf02",
+      "workshop": "mf02",
+      "status": "published",
+      "situations": 6,
+      "discussion": 5,
+      "facilitationBlocks": 10,
+      "journalFields": [
+        {
+          "id": "p1",
+          "label": "Jakou designovou výzvu přebíráme z kapitoly Porozumět?",
+          "from": {
+            "workshop": "mf01",
+            "field": "p5"
+          }
+        },
+        {
+          "id": "p2",
+          "label": "Jakou službu navrhujeme?",
+          "from": null
+        },
+        {
+          "id": "p3",
+          "label": "Jakou hodnotu má vytvářet?",
+          "from": null
+        },
+        {
+          "id": "p4",
+          "label": "Jak jsme zapojili potenciální uživatele?",
+          "from": null
+        },
+        {
+          "id": "p5",
+          "label": "Jak služba funguje a co potřebujeme?",
+          "from": null
+        },
+        {
+          "id": "p6",
+          "label": "Jaké máme kritické předpoklady?",
+          "from": null
+        },
+        {
+          "id": "p7",
+          "label": "Jak návrh ověříme a co jsme se už dozvěděli?",
+          "from": null
+        }
+      ],
+      "canvases": [
+        "mf02-1",
+        "mf02-2",
+        "mf02-3",
+        "mf02-4",
+        "mf02-5"
+      ],
+      "demos": [
+        {
+          "prototype": "mf02-p1",
+          "kind": "service-explorer"
+        },
+        {
+          "prototype": "mf02-p2",
+          "kind": "service-explorer"
+        }
+      ],
+      "ideaGenerator": true,
+      "theoryOfChange": false,
+      "translator": false
+    },
+    {
+      "id": "mf03",
+      "workshop": "mf03",
+      "status": "published",
+      "situations": 6,
+      "discussion": 5,
+      "facilitationBlocks": 10,
+      "journalFields": [
+        {
+          "id": "p1",
+          "label": "Výchozí návrh",
+          "from": {
+            "workshop": "mf02",
+            "fields": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "confirm": true
+          }
+        },
+        {
+          "id": "p2",
+          "label": "Publikum",
+          "from": null
+        },
+        {
+          "id": "p3",
+          "label": "Mentální model",
+          "from": null
+        },
+        {
+          "id": "p4",
+          "label": "Sdělení",
+          "from": null
+        },
+        {
+          "id": "p5",
+          "label": "Outreach",
+          "from": null
+        },
+        {
+          "id": "p6",
+          "label": "Ověření",
+          "from": null
+        }
+      ],
+      "canvases": [
+        "mf03-1",
+        "mf03-2",
+        "mf03-3",
+        "mf03-4",
+        "mf03-5"
+      ],
+      "demos": [
+        {
+          "prototype": "mf03-p1",
+          "kind": "campaign-explorer"
+        },
+        {
+          "prototype": "mf03-p2",
+          "kind": "outreach-explorer"
+        }
+      ],
+      "ideaGenerator": false,
+      "theoryOfChange": false,
+      "translator": true
+    },
+    {
+      "id": "mf04",
+      "workshop": "mf04",
+      "status": "published",
+      "situations": 6,
+      "discussion": 5,
+      "facilitationBlocks": 10,
+      "journalFields": [
+        {
+          "id": "p1",
+          "label": "Výchozí služba",
+          "from": {
+            "sources": [
+              {
+                "workshop": "mf02",
+                "field": "p2"
+              },
+              {
+                "workshop": "mf02",
+                "field": "p3"
+              },
+              {
+                "workshop": "mf02",
+                "field": "p6"
+              },
+              {
+                "workshop": "mf03",
+                "field": "p4"
+              }
+            ],
+            "confirm": true
+          }
+        },
+        {
+          "id": "p2",
+          "label": "Společná vize",
+          "from": null
+        },
+        {
+          "id": "p3",
+          "label": "Teorie změny",
+          "from": null
+        },
+        {
+          "id": "p4",
+          "label": "Ukazatele a metody",
+          "from": null
+        },
+        {
+          "id": "p5",
+          "label": "Poznatky a limity",
+          "from": null
+        },
+        {
+          "id": "p6",
+          "label": "Rozhodnutí",
+          "from": null
+        }
+      ],
+      "canvases": [
+        "mf04-1",
+        "mf04-2",
+        "mf04-3",
+        "mf04-4",
+        "mf04-5"
+      ],
+      "demos": [
+        {
+          "prototype": "mf04-p1",
+          "kind": "pulse-explorer"
+        },
+        {
+          "prototype": "mf04-p2",
+          "kind": "impact-map"
+        }
+      ],
+      "ideaGenerator": false,
+      "theoryOfChange": true,
+      "translator": false
+    }
+  ],
+  "challenges": [
+    {
+      "id": "mf01-challenge",
+      "title": "Pět mužů. Jedna nová příležitost.",
+      "workshop": "mf01",
+      "weeks": 4,
+      "status": "published",
+      "url": "https://pskyrik.github.io/muzfriendly/imaginace/porozumet/#experiment"
+    },
+    {
+      "id": "mf02-challenge",
+      "title": "Jeden nápad. Pět lidí. Jeden experiment.",
+      "workshop": "mf02",
+      "weeks": 4,
+      "status": "published",
+      "url": "https://pskyrik.github.io/muzfriendly/imaginace/navrhovat/#experiment"
+    },
+    {
+      "id": "mf03-challenge",
+      "title": "Jedna služba. Tři příběhy. Pět lidí.",
+      "workshop": "mf03",
+      "weeks": 4,
+      "status": "published",
+      "url": "https://pskyrik.github.io/muzfriendly/imaginace/oslovovat/#experiment"
+    },
+    {
+      "id": "mf04-challenge",
+      "title": "Jedna služba. Jedna hypotéza. Jeden cyklus učení.",
+      "workshop": "mf04",
+      "weeks": 4,
+      "status": "published",
+      "url": "https://pskyrik.github.io/muzfriendly/imaginace/overovat/#experiment"
+    }
+  ],
+  "curatorCanvas": {
+    "url": "https://pskyrik.github.io/muzfriendly/inspirace/studio/",
+    "storageKeys": [
+      "mf-studio-v1",
+      "mf-pece-v1"
+    ],
+    "fields": [
+      {
+        "id": "zivotni-situace",
+        "label": "Životní situace",
+        "prompt": "Jakou zkušenost otevíráme a kdo ji pomohl vybrat?"
+      },
+      {
+        "id": "perspektivy",
+        "label": "Perspektivy",
+        "prompt": "Které pohledy se doplňují nebo střetávají?"
+      },
+      {
+        "id": "kulturni-dila",
+        "label": "Kulturní díla",
+        "prompt": "Jaké položky jsou dostupné a ověřené?"
+      },
+      {
+        "id": "reflexe",
+        "label": "Reflexe",
+        "prompt": "Jaké otevřené otázky nabídneme?"
+      },
+      {
+        "id": "zkusenost",
+        "label": "Zkušenost",
+        "prompt": "Co mohou lidé dobrovolně vyzkoušet?"
+      },
+      {
+        "id": "zpristupneni",
+        "label": "Zpřístupnění",
+        "prompt": "Jak zajistíme jazyk, přístupnost a dostupnost?"
+      },
+      {
+        "id": "etika",
+        "label": "Etika",
+        "prompt": "Jak ošetříme citlivý obsah, soukromí a licence?"
+      },
+      {
+        "id": "uceni",
+        "label": "Učení",
+        "prompt": "Jak získáme zpětnou vazbu a upravíme kolekci?"
+      }
+    ],
+    "careAreas": [
+      "Péče o sebe",
+      "Péče o blízké",
+      "Péče o vztahy",
+      "Péče o komunitu",
+      "Péče o prostředí",
+      "Přijímání péče"
+    ],
+    "nominationNotice": "Nevkládejte osobní příběhy, zdravotní údaje ani údaje třetích osob. Nominace není automaticky publikována.",
+    "print": "A3 na šířku přímo ze stránky",
+    "pdfWorksheet": null
+  },
+  "downloads": [
+    {
+      "id": "mf01-design-passport-docx",
+      "title": "Designový deník – Porozumět (DOCX)",
+      "file": "imaginace/porozumet/MF01_Design_Passport.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Design_Passport.docx",
+      "format": "docx",
+      "kind": "passport",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 40253
+    },
+    {
+      "id": "mf01-design-passport-pdf",
+      "title": "Designový deník – Porozumět (PDF)",
+      "file": "imaginace/porozumet/MF01_Design_Passport.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Design_Passport.pdf",
+      "format": "pdf",
+      "kind": "passport",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 40179
+    },
+    {
+      "id": "mf01-checklist-docx",
+      "title": "Zrcadlo knihovny (DOCX)",
+      "file": "imaginace/porozumet/MF01_Checklist.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Checklist.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 40315
+    },
+    {
+      "id": "mf01-checklist-pdf",
+      "title": "Zrcadlo knihovny (PDF)",
+      "file": "imaginace/porozumet/MF01_Checklist.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Checklist.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 31644
+    },
+    {
+      "id": "mf01-karty-a4-docx",
+      "title": "Karty životních situací a diskusní otázky (DOCX)",
+      "file": "imaginace/porozumet/MF01_Karty_A4.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Karty_A4.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 40899
+    },
+    {
+      "id": "mf01-karty-a4-pdf",
+      "title": "Karty životních situací a diskusní otázky (PDF)",
+      "file": "imaginace/porozumet/MF01_Karty_A4.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Karty_A4.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 47292
+    },
+    {
+      "id": "mf01-metodika-docx",
+      "title": "Metodika facilitace (DOCX)",
+      "file": "imaginace/porozumet/MF01_Metodika.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Metodika.docx",
+      "format": "docx",
+      "kind": "methodology",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 42383
+    },
+    {
+      "id": "mf01-metodika-pdf",
+      "title": "Metodika facilitace (PDF)",
+      "file": "imaginace/porozumet/MF01_Metodika.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Metodika.pdf",
+      "format": "pdf",
+      "kind": "methodology",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 61243
+    },
+    {
+      "id": "mf01-porozumet-muni-arts-pdf",
+      "title": "Prezentace – Porozumět (PDF)",
+      "file": "imaginace/porozumet/MF01_Porozumet_MUNI_ARTS.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Porozumet_MUNI_ARTS.pdf",
+      "format": "pdf",
+      "kind": "presentation",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 266112
+    },
+    {
+      "id": "mf01-porozumet-muni-arts-pptx",
+      "title": "Prezentace – Porozumět (PPTX)",
+      "file": "imaginace/porozumet/MF01_Porozumet_MUNI_ARTS.pptx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Porozumet_MUNI_ARTS.pptx",
+      "format": "pptx",
+      "kind": "presentation",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 166977
+    },
+    {
+      "id": "mf01-toolkit-a3-docx",
+      "title": "Pracovní listy A3 (DOCX)",
+      "file": "imaginace/porozumet/MF01_Toolkit_A3.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Toolkit_A3.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 42411
+    },
+    {
+      "id": "mf01-toolkit-a3-pdf",
+      "title": "Pracovní listy A3 (PDF)",
+      "file": "imaginace/porozumet/MF01_Toolkit_A3.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/porozumet/MF01_Toolkit_A3.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf01",
+      "section": null,
+      "status": "published",
+      "bytes": 72224
+    },
+    {
+      "id": "mf02-designovy-denik-docx",
+      "title": "Designový deník – Navrhovat (DOCX)",
+      "file": "imaginace/navrhovat/Designovy_denik.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Designovy_denik.docx",
+      "format": "docx",
+      "kind": "passport",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 37093
+    },
+    {
+      "id": "mf02-designovy-denik-pdf",
+      "title": "Designový deník – Navrhovat (PDF)",
+      "file": "imaginace/navrhovat/Designovy_denik.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Designovy_denik.pdf",
+      "format": "pdf",
+      "kind": "passport",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 34641
+    },
+    {
+      "id": "mf02-karty-docx",
+      "title": "Kreativní a inspirační karty (DOCX)",
+      "file": "imaginace/navrhovat/Karty.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Karty.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 37883
+    },
+    {
+      "id": "mf02-karty-pdf",
+      "title": "Kreativní a inspirační karty (PDF)",
+      "file": "imaginace/navrhovat/Karty.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Karty.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 56212
+    },
+    {
+      "id": "mf02-metodika-docx",
+      "title": "Metodika facilitace (DOCX)",
+      "file": "imaginace/navrhovat/Metodika.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Metodika.docx",
+      "format": "docx",
+      "kind": "methodology",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 38780
+    },
+    {
+      "id": "mf02-metodika-pdf",
+      "title": "Metodika facilitace (PDF)",
+      "file": "imaginace/navrhovat/Metodika.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Metodika.pdf",
+      "format": "pdf",
+      "kind": "methodology",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 60909
+    },
+    {
+      "id": "mf02-mozne-budoucnosti-docx",
+      "title": "Možné budoucnosti – dva koncepty (DOCX)",
+      "file": "imaginace/navrhovat/Mozne_budoucnosti.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Mozne_budoucnosti.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 37519
+    },
+    {
+      "id": "mf02-mozne-budoucnosti-pdf",
+      "title": "Možné budoucnosti – dva koncepty (PDF)",
+      "file": "imaginace/navrhovat/Mozne_budoucnosti.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Mozne_budoucnosti.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 42622
+    },
+    {
+      "id": "mf02-navrhovat-pdf",
+      "title": "Prezentace – Navrhovat (PDF)",
+      "file": "imaginace/navrhovat/Navrhovat.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Navrhovat.pdf",
+      "format": "pdf",
+      "kind": "presentation",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 129222
+    },
+    {
+      "id": "mf02-navrhovat-pptx",
+      "title": "Prezentace – Navrhovat (PPTX)",
+      "file": "imaginace/navrhovat/Navrhovat.pptx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Navrhovat.pptx",
+      "format": "pptx",
+      "kind": "presentation",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 142594
+    },
+    {
+      "id": "mf02-pracovni-listy-a3-docx",
+      "title": "Pět pracovních listů A3 (DOCX)",
+      "file": "imaginace/navrhovat/Pracovni_listy_A3.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Pracovni_listy_A3.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 38164
+    },
+    {
+      "id": "mf02-pracovni-listy-a3-pdf",
+      "title": "Pět pracovních listů A3 (PDF)",
+      "file": "imaginace/navrhovat/Pracovni_listy_A3.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Pracovni_listy_A3.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 61140
+    },
+    {
+      "id": "mf02-zrcadlo-docx",
+      "title": "Zrcadlo knihovny (DOCX)",
+      "file": "imaginace/navrhovat/Zrcadlo.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Zrcadlo.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 37276
+    },
+    {
+      "id": "mf02-zrcadlo-pdf",
+      "title": "Zrcadlo knihovny (PDF)",
+      "file": "imaginace/navrhovat/Zrcadlo.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/navrhovat/Zrcadlo.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf02",
+      "section": null,
+      "status": "published",
+      "bytes": 30646
+    },
+    {
+      "id": "mf03-designovy-denik-docx",
+      "title": "Designovy denik (DOCX)",
+      "file": "imaginace/oslovovat/Designovy_denik.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Designovy_denik.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 37022
+    },
+    {
+      "id": "mf03-designovy-denik-pdf",
+      "title": "Designovy denik (PDF)",
+      "file": "imaginace/oslovovat/Designovy_denik.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Designovy_denik.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 36093
+    },
+    {
+      "id": "mf03-karty-docx",
+      "title": "Karty (DOCX)",
+      "file": "imaginace/oslovovat/Karty.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Karty.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 37301
+    },
+    {
+      "id": "mf03-karty-pdf",
+      "title": "Karty (PDF)",
+      "file": "imaginace/oslovovat/Karty.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Karty.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 44110
+    },
+    {
+      "id": "mf03-metodika-docx",
+      "title": "Metodika (DOCX)",
+      "file": "imaginace/oslovovat/Metodika.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Metodika.docx",
+      "format": "docx",
+      "kind": "methodology",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 37701
+    },
+    {
+      "id": "mf03-metodika-pdf",
+      "title": "Metodika (PDF)",
+      "file": "imaginace/oslovovat/Metodika.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Metodika.pdf",
+      "format": "pdf",
+      "kind": "methodology",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 48940
+    },
+    {
+      "id": "mf03-mozne-budoucnosti-docx",
+      "title": "Mozne budoucnosti (DOCX)",
+      "file": "imaginace/oslovovat/Mozne_budoucnosti.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Mozne_budoucnosti.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 37663
+    },
+    {
+      "id": "mf03-mozne-budoucnosti-pdf",
+      "title": "Mozne budoucnosti (PDF)",
+      "file": "imaginace/oslovovat/Mozne_budoucnosti.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Mozne_budoucnosti.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 42647
+    },
+    {
+      "id": "mf03-oslovovat-pdf",
+      "title": "Oslovovat (PDF)",
+      "file": "imaginace/oslovovat/Oslovovat.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Oslovovat.pdf",
+      "format": "pdf",
+      "kind": "presentation",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 85460
+    },
+    {
+      "id": "mf03-oslovovat-pptx",
+      "title": "Oslovovat (PPTX)",
+      "file": "imaginace/oslovovat/Oslovovat.pptx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Oslovovat.pptx",
+      "format": "pptx",
+      "kind": "presentation",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 108433
+    },
+    {
+      "id": "mf03-pracovni-listy-a3-docx",
+      "title": "Pracovni listy A3 (DOCX)",
+      "file": "imaginace/oslovovat/Pracovni_listy_A3.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Pracovni_listy_A3.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 38118
+    },
+    {
+      "id": "mf03-pracovni-listy-a3-pdf",
+      "title": "Pracovni listy A3 (PDF)",
+      "file": "imaginace/oslovovat/Pracovni_listy_A3.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Pracovni_listy_A3.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 58534
+    },
+    {
+      "id": "mf03-zrcadlo-docx",
+      "title": "Zrcadlo (DOCX)",
+      "file": "imaginace/oslovovat/Zrcadlo.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Zrcadlo.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 37170
+    },
+    {
+      "id": "mf03-zrcadlo-pdf",
+      "title": "Zrcadlo (PDF)",
+      "file": "imaginace/oslovovat/Zrcadlo.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/oslovovat/Zrcadlo.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf03",
+      "section": null,
+      "status": "published",
+      "bytes": 29117
+    },
+    {
+      "id": "mf04-designovy-denik-docx",
+      "title": "Designovy denik (DOCX)",
+      "file": "imaginace/overovat/Designovy_denik.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Designovy_denik.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 37031
+    },
+    {
+      "id": "mf04-designovy-denik-pdf",
+      "title": "Designovy denik (PDF)",
+      "file": "imaginace/overovat/Designovy_denik.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Designovy_denik.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 36366
+    },
+    {
+      "id": "mf04-karty-docx",
+      "title": "Karty (DOCX)",
+      "file": "imaginace/overovat/Karty.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Karty.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 37291
+    },
+    {
+      "id": "mf04-karty-pdf",
+      "title": "Karty (PDF)",
+      "file": "imaginace/overovat/Karty.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Karty.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 38430
+    },
+    {
+      "id": "mf04-metodika-docx",
+      "title": "Metodika (DOCX)",
+      "file": "imaginace/overovat/Metodika.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Metodika.docx",
+      "format": "docx",
+      "kind": "methodology",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 39394
+    },
+    {
+      "id": "mf04-metodika-pdf",
+      "title": "Metodika (PDF)",
+      "file": "imaginace/overovat/Metodika.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Metodika.pdf",
+      "format": "pdf",
+      "kind": "methodology",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 59465
+    },
+    {
+      "id": "mf04-mozne-budoucnosti-docx",
+      "title": "Mozne budoucnosti (DOCX)",
+      "file": "imaginace/overovat/Mozne_budoucnosti.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Mozne_budoucnosti.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 37201
+    },
+    {
+      "id": "mf04-mozne-budoucnosti-pdf",
+      "title": "Mozne budoucnosti (PDF)",
+      "file": "imaginace/overovat/Mozne_budoucnosti.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Mozne_budoucnosti.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 33590
+    },
+    {
+      "id": "mf04-overovat-pdf",
+      "title": "Ověřovat (PDF)",
+      "file": "imaginace/overovat/Overovat.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Overovat.pdf",
+      "format": "pdf",
+      "kind": "presentation",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 85825
+    },
+    {
+      "id": "mf04-overovat-pptx",
+      "title": "Ověřovat (PPTX)",
+      "file": "imaginace/overovat/Overovat.pptx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Overovat.pptx",
+      "format": "pptx",
+      "kind": "presentation",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 110827
+    },
+    {
+      "id": "mf04-pracovni-listy-a3-docx",
+      "title": "Pracovni listy A3 (DOCX)",
+      "file": "imaginace/overovat/Pracovni_listy_A3.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Pracovni_listy_A3.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 38130
+    },
+    {
+      "id": "mf04-pracovni-listy-a3-pdf",
+      "title": "Pracovni listy A3 (PDF)",
+      "file": "imaginace/overovat/Pracovni_listy_A3.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Pracovni_listy_A3.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 60189
+    },
+    {
+      "id": "mf04-zrcadlo-docx",
+      "title": "Zrcadlo (DOCX)",
+      "file": "imaginace/overovat/Zrcadlo.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Zrcadlo.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 37277
+    },
+    {
+      "id": "mf04-zrcadlo-pdf",
+      "title": "Zrcadlo (PDF)",
+      "file": "imaginace/overovat/Zrcadlo.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/imaginace/overovat/Zrcadlo.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": "mf04",
+      "section": null,
+      "status": "published",
+      "bytes": 27905
+    },
+    {
+      "id": "porozumet-studie-docx",
+      "title": "Zdravé maskulinity: mužství, společnost a role veřejných knihoven (studie 2.0, DOCX)",
+      "file": "porozumet/Zdrave_maskulinity_studie_2_0.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/porozumet/Zdrave_maskulinity_studie_2_0.docx",
+      "format": "docx",
+      "kind": "publication",
+      "workshop": null,
+      "section": "porozumet",
+      "status": "published",
+      "bytes": 59381
+    },
+    {
+      "id": "porozumet-studie-pdf",
+      "title": "Zdravé maskulinity: mužství, společnost a role veřejných knihoven (studie 2.0, PDF)",
+      "file": "porozumet/Zdrave_maskulinity_studie_2_0.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/porozumet/Zdrave_maskulinity_studie_2_0.pdf",
+      "format": "pdf",
+      "kind": "publication",
+      "workshop": null,
+      "section": "porozumet",
+      "status": "published",
+      "bytes": 216526
+    },
+    {
+      "id": "proc-argumentacni-karty-docx",
+      "title": "10 PROČ – argumentační karty (DOCX)",
+      "file": "proc/Argumentacni_karty.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Argumentacni_karty.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 39686
+    },
+    {
+      "id": "proc-argumentacni-karty-pdf",
+      "title": "10 PROČ – argumentační karty (PDF)",
+      "file": "proc/Argumentacni_karty.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Argumentacni_karty.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 48839
+    },
+    {
+      "id": "proc-datove-karty-pdf",
+      "title": "Mužství v číslech – datové karty (PDF)",
+      "file": "proc/Datove_karty.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Datove_karty.pdf",
+      "format": "pdf",
+      "kind": "presentation",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 45366
+    },
+    {
+      "id": "proc-datove-karty-pptx",
+      "title": "Mužství v číslech – datové karty (PPTX)",
+      "file": "proc/Datove_karty.pptx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Datove_karty.pptx",
+      "format": "pptx",
+      "kind": "presentation",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 42178
+    },
+    {
+      "id": "proc-dilemata-docx",
+      "title": "Otázky bez snadných odpovědí – karty dilemat (DOCX)",
+      "file": "proc/Dilemata.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Dilemata.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 37488
+    },
+    {
+      "id": "proc-dilemata-pdf",
+      "title": "Otázky bez snadných odpovědí – karty dilemat (PDF)",
+      "file": "proc/Dilemata.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Dilemata.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 30980
+    },
+    {
+      "id": "proc-charta-a3-docx",
+      "title": "Charta MužFriendly (A3) (DOCX)",
+      "file": "proc/Charta_A3.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Charta_A3.docx",
+      "format": "docx",
+      "kind": "publication",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 36922
+    },
+    {
+      "id": "proc-charta-a3-pdf",
+      "title": "Charta MužFriendly (A3) (PDF)",
+      "file": "proc/Charta_A3.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Charta_A3.pdf",
+      "format": "pdf",
+      "kind": "publication",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 17654
+    },
+    {
+      "id": "proc-metodika-docx",
+      "title": "Koho naše knihovna nevidí? – metodika porady (DOCX)",
+      "file": "proc/Metodika.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Metodika.docx",
+      "format": "docx",
+      "kind": "team-guide",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 37241
+    },
+    {
+      "id": "proc-metodika-pdf",
+      "title": "Koho naše knihovna nevidí? – metodika porady (PDF)",
+      "file": "proc/Metodika.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Metodika.pdf",
+      "format": "pdf",
+      "kind": "team-guide",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 22825
+    },
+    {
+      "id": "proc-obsahovy-master-docx",
+      "title": "Proč MužFriendly? – úplný text (DOCX)",
+      "file": "proc/Obsahovy_master.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Obsahovy_master.docx",
+      "format": "docx",
+      "kind": "publication",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 45998
+    },
+    {
+      "id": "proc-obsahovy-master-pdf",
+      "title": "Proč MužFriendly? – úplný text (PDF)",
+      "file": "proc/Obsahovy_master.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Obsahovy_master.pdf",
+      "format": "pdf",
+      "kind": "publication",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 138226
+    },
+    {
+      "id": "proc-platno-a3-docx",
+      "title": "Z porady do praxe – plátno A3 (DOCX)",
+      "file": "proc/Platno_A3.docx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Platno_A3.docx",
+      "format": "docx",
+      "kind": "worksheet",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 36815
+    },
+    {
+      "id": "proc-platno-a3-pdf",
+      "title": "Z porady do praxe – plátno A3 (PDF)",
+      "file": "proc/Platno_A3.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Platno_A3.pdf",
+      "format": "pdf",
+      "kind": "worksheet",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 18020
+    },
+    {
+      "id": "proc-proc-muzfriendly-pdf",
+      "title": "Proč MužFriendly? – prezentace (PDF)",
+      "file": "proc/Proc_MuzFriendly.pdf",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Proc_MuzFriendly.pdf",
+      "format": "pdf",
+      "kind": "presentation",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 40788
+    },
+    {
+      "id": "proc-proc-muzfriendly-pptx",
+      "title": "Proč MužFriendly? – prezentace (PPTX)",
+      "file": "proc/Proc_MuzFriendly.pptx",
+      "url": "https://pskyrik.github.io/muzfriendly/downloads/proc/Proc_MuzFriendly.pptx",
+      "format": "pptx",
+      "kind": "presentation",
+      "workshop": null,
+      "section": "proc",
+      "status": "published",
+      "bytes": 41784
+    }
+  ]
+}

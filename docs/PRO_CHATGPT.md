@@ -1,6 +1,6 @@
 # MužFriendly knihovny: podklad pro ChatGPT
 
-_Stav k 2026-12-12: Porozumět, Navrhovat a Oslovovat jsou zveřejněné včetně bibliografie; Ověřovat je zveřejněný včetně bibliografie (BetterEvaluation čeká na ověření metadat). Dokument popisuje všechny demonstrátory, generátory a navazování Designového deníku._
+_Stav k 2026-12-12 (commit `19914ef`): všech sedm částí webu je zveřejněných, žádný obsah nečeká v revizi. Připravuje se rozšíření Nástrojovny; technické podklady, inventář a návrhy datových modelů jsou v `NASTROJOVNA_HANDOFF.md`._
 
 Připravuješ odborný obsah pro web „MužFriendly knihovny“. Web staví a spravuje Claude (Claude Code), obsah dodáváš ty, o obsahu a postupu rozhoduje tým projektu. Tento dokument popisuje, co na webu je, jakou terminologii používat, jaké zásady platí a v jakém formátu obsah předávat. Co máš připravit, ti zadám zvlášť.
 
@@ -30,6 +30,10 @@ Imaginace není klasická akademie, e-learning (LMS) ani certifikační program.
 
 Technické názvy složek a polí (`theory-cards`, `checklists`, `dilemmas`, `challenges`, `prototypes` …) zůstávají beze změny. Mění se jen veřejný text.
 
+Zavedené názvy částí sekce Inspirace a čítárna: **Biblioterapeutická čítárna**, **Knihovna pro knihovníky**, **Laboratoř inspirace**, **Kurátorské studio** s **Kurátorským plátnem** a **Atlasem péče**. Nástroje v Nástrojovně jsou **metodické nástroje**.
+
+Pracovní názvy plánovaných částí Nástrojovny (zatím neexistují, viz `NASTROJOVNA_HANDOFF.md`): **Průvodce změnou**, **Knihovna za 30 minut** (scénáře porad), **Knihovna za 30 dní** (čtyřtýdenní program), **sjednocené Zrcadlo knihovny**, **Metodická příručka MužFriendly**.
+
 ## Struktura čtyř workshopů (definitivní)
 
 | Interní ID | Veřejně | Název | Hlavní otázka | Výstup | Adresa |
@@ -56,13 +60,13 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 
 | | Oblast | Adresa | Stav |
 |---|---|---|---|
-| 01 | Proč MužFriendly? | /proc/ | zveřejněno včetně zdrojů (4 tiskoviny čekají na opravu) |
-| 02 | Porozumět maskulinitám | /porozumet/ | obsah integrovaný (balíček porozumet-v1), ve stavu review; čeká na schválení garanta. Mapování ID v MIGRACE_POROZUMET.md |
+| 01 | Proč MužFriendly? | /proc/ | zveřejněno včetně zdrojů a všech tiskovin |
+| 02 | Porozumět maskulinitám | /porozumet/ | zveřejněno: studie, průvodce oborem, glosář (50 hesel), dimenze, atlas, spory, Akademická knihovna. Mapování ID v MIGRACE_POROZUMET.md |
 | 03 | Hlasy mužů | /hlasy-muzu/ | hotovo: průzkumník 159 rozhovorů |
 | 04 | Imaginace | /imaginace/ | všechny čtyři workshopy zveřejněné |
-| 05 | Nástrojovna | /nastrojovna/ | 20 nástrojů a 8 možných budoucností s obsahem, Designový deník |
-| 06 | Inspirace a čítárna | /inspirace/ | obsah integrovaný ve větvi `inspirace/migrace-v1` (balíček inspirace-v1), ve stavu review. Mapování a migrace v MIGRACE_INSPIRACE.md |
-| 07 | O projektu | /projekt/ | struktura |
+| 05 | Nástrojovna | /nastrojovna/ | zveřejněno: 20 metodických nástrojů s interaktivním plátnem, 4 Zrcadla knihovny (40 otázek), 8 možných budoucností s demonstrátorem, Designový deník. Skutečné piloty zatím žádné. Rozšíření se připravuje (`NASTROJOVNA_HANDOFF.md`) |
+| 06 | Inspirace a čítárna | /inspirace/ | zveřejněno: čítárna (101 položek, 14 polic, 8 itinerářů), Knihovna pro knihovníky (14 programů), Laboratoř inspirace (13 projektů), Kurátorské studio. Mapování v MIGRACE_INSPIRACE.md |
+| 07 | O projektu | /projekt/ | základní text a kontakty |
 
 ### Stránka workshopu (vzor: Porozumět)
 
@@ -96,7 +100,8 @@ Anotace; 6 vzdělávacích cílů; 5 klíčových otázek; 6 perspektiv; 6 temat
   - Oslovovat: postoje, jazyk a mentální modely;
   - Ověřovat: předpoklady a otázky k ověření.
 - Doslovné výpovědi mužů do obsahu nepřidávej. Pokud je budeš chtít použít, navrhni je a tým je schválí; web je pak doplní z existujících anonymizovaných dat.
-- Nevymýšlej citace, autory, roky, DOI, ISBN ani URL. Pokud si údajem nejsi jistý, pole vynech a do `relevance` napiš „OVĚŘIT“.
+- Nevymýšlej citace, autory, roky, DOI, ISBN ani URL. Pokud si údajem nejsi jistý, pole vynech a nejistotu popiš v poznámce pro Claude (mimo balíček).
+- Do veřejných textů nepiš pracovní a ověřovací poznámky („ověřit“, „OVĚŘIT“, „neověřeno“, „čeká na kontrolu“). Tým 2026-12-12 rozhodl, že web žádné ověřovací příznaky nezobrazuje; stav ověření patří do interních polí (`verified`, `contentNoteChecked`, `languageStatus` …) a do poznámky pro Claude. Odborná omezení („přenos na muže 35+ zatím nedoložen“) a označení konceptů („ukázkový koncept“, „modelový příklad“) zůstávají: nejsou to pracovní poznámky.
 - Nevydávej fiktivní příklady za skutečnou praxi. Ukázkové příklady označ `claim: example` nebo slovem „modelový“. Postavy na kartách životních situací označ `fictional: true`.
 - Možné budoucnosti jsou koncepty k ověření (`validation: concept`), nikdy existující nebo pilotní služby.
 - Piš srozumitelně pro knihovnice a knihovníky veřejných knihoven, ne akademickým žargonem.
@@ -126,7 +131,7 @@ Anotace; 6 vzdělávacích cílů; 5 klíčových otázek; 6 perspektiv; 6 temat
 
 ### Výstup
 
-- Vrať balíček jako ZIP se složkou `imaginace-<slug>-v<verze>/` (např. `imaginace-navrhovat-v1/`), kde `<slug>` je `navrhovat`, `oslovovat` nebo `overovat`.
+- Vrať balíček jako ZIP se složkou `<oblast>-v<verze>/`, např. `nastrojovna-v1/`, `inspirace-v2/` nebo `imaginace-navrhovat-v3/`. Verze se zvyšuje s každou novou dodávkou téže oblasti.
 - Vždy začni souborem `manifest.json`: `{"package": "<název složky>", "version": "1", "description": "<co balíček obsahuje>"}`.
 - Pokud ZIP nejde, uveď každý soubor nadpisem s cestou (např. „### tools/mf02-1.md“) a pod ním celý obsah v bloku kódu.
 - Do balíčku patří jen soubory ve složkách níže. Poznámky pro Claude dej do samostatného souboru mimo balíček.
@@ -168,7 +173,8 @@ imaginace-navrhovat-v1/
 ### Existující ID a pracovní názvy
 
 - Workshopy: `mf01`, `mf02`, `mf03`, `mf04`.
-- Bibliografie (lze na ni odkazovat): `travnicek-2024`, `connell-1995`, `connell-messerschmidt-2005`, `wong-2017`, `lachman-2015`, `savolainen-1995`, `dcms-ipsos-2025`, `ideo-libraries`.
+- Bibliografie: 73 zveřejněných záznamů v `content/bibliography/` (ID = název souboru, např. `travnicek-2024`, `connell-1995`, `ifla-unesco-2022`, `galdas-2023`). Odkazuj jen na existující ID; seznam si vyžádej od Claude, pokud ho nemáš.
+- Nástrojovna: ID nástrojů, Zrcadel, možných budoucností a dokumentů ke stažení jsou v `inventar.json` balíčku podkladů k Nástrojovně.
 - Nástroje a možné budoucnosti zbývajících workshopů mají **schválené veřejné názvy** (`title`) a adresy (`urlSlug`). Používej je beze změny; ID se nemění:
 
 | ID | Veřejný název | urlSlug |
