@@ -1,0 +1,69 @@
+{
+  "title": "Zrcadlo knihovny: Jak se učíme?",
+  "summary": "Reflexe bez skóre.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "workshop": "mf04",
+  "items": [
+    {
+      "id": "c01",
+      "question": "Známe hodnotu služby očima účastníků.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Zeptejte se i lidí mimo službu."
+    },
+    {
+      "id": "c02",
+      "question": "Kritéria úspěchu tvoříme společně.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Vyjasněte vliv a neshody."
+    },
+    {
+      "id": "c03",
+      "question": "Máme explicitní teorii změny.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Popište mechanismy a předpoklady."
+    },
+    {
+      "id": "c04",
+      "question": "Rozlišujeme výstupy a výsledky.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Vyberte jeden ukazatel změny."
+    },
+    {
+      "id": "c05",
+      "question": "Sledujeme i bariéry a nezamýšlené důsledky.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Zahrňte zkušenosti nováčků."
+    },
+    {
+      "id": "c06",
+      "question": "Metody odpovídají otázkám.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Zvolte nejméně zatěžující metodu."
+    },
+    {
+      "id": "c07",
+      "question": "Chráníme soukromí a dobrovolnost.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Omezte data a stanovte výmaz."
+    },
+    {
+      "id": "c08",
+      "question": "Zvažujeme alternativní vysvětlení.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Hledejte protidůkazy."
+    },
+    {
+      "id": "c09",
+      "question": "Interpretujeme poznatky s účastníky.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Uspořádejte společnou reflexi."
+    },
+    {
+      "id": "c10",
+      "question": "Výsledky vedou k rozhodnutí.",
+      "hint": "Doložte příkladem.",
+      "recommendation": "Určete odpovědnost a termín."
+    }
+  ]
+}

@@ -360,8 +360,17 @@ const kits = defineCollection({
           label: z.string(),
           prompt: z.string().default(''),
           from: z
-            .object({ workshop: workshopId, field: z.string().optional(), fields: z.array(z.string()).min(1).optional(), confirm: z.boolean().default(false) })
-            .refine((f) => Boolean(f.field) !== Boolean(f.fields), { message: 'from: uveďte buď field, nebo fields' })
+            .object({
+              workshop: workshopId.optional(),
+              field: z.string().optional(),
+              fields: z.array(z.string()).min(1).optional(),
+              /** Pole z více kapitol: [{ workshop: 'mf02', field: 'p2' }, { workshop: 'mf03', field: 'p4' }]. */
+              sources: z.array(z.object({ workshop: workshopId, field: z.string() })).min(1).optional(),
+              confirm: z.boolean().default(false),
+            })
+            .refine((f) => (f.sources ? !f.workshop && !f.field && !f.fields : Boolean(f.workshop) && Boolean(f.field) !== Boolean(f.fields)), {
+              message: 'from: uveďte { workshop, field }, { workshop, fields } nebo { sources }',
+            })
             .optional(),
         }),
       )
@@ -394,6 +403,19 @@ const kits = defineCollection({
       )
       .default([]),
     /** Data interaktivních demonstrátorů Možných budoucností. */
+    /** Stavitel teorie změny: hypotetické výsledky s mechanismy, možnými důkazy a riziky; perspektivy aktérů. */
+    theoryOfChange: z
+      .object({
+        title: z.string().default('Stavitel teorie změny'),
+        intro: z.string().default(''),
+        outcomes: z
+          .array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), label: z.string(), mechanisms: z.array(z.string()).default([]), evidence: z.array(z.string()).default([]), risk: z.string().default('') }))
+          .min(1),
+        perspectives: z.array(z.string()).default([]),
+        journalField: z.string().optional(),
+        note: z.string().default(''),
+      })
+      .optional(),
     /** Překladač knihovničtiny: modelové dvojice institucionální formulace a formulace z pohledu uživatele. */
     translator: z
       .object({
@@ -408,7 +430,13 @@ const kits = defineCollection({
       .array(
         z.object({
           prototype: reference('prototypes'),
-          kind: z.enum(['listening', 'life-situations', 'service-explorer', 'campaign-explorer', 'outreach-explorer']),
+          kind: z.enum(['listening', 'life-situations', 'service-explorer', 'campaign-explorer', 'outreach-explorer', 'pulse-explorer', 'impact-map']),
+          /* pulse-explorer: metody zpětné vazby a náhled dobrovolných otázek; web nic nesbírá */
+          methods: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), label: z.string(), questions: z.array(z.string()).min(1) })).default([]),
+          /* impact-map: hypotetické výsledky s možnými důkazy a rizikem; uživatel doplní chybějící hlasy, alternativní vysvětlení a rozhodnutí */
+          examples: z
+            .array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), outcome: z.string(), evidence: z.array(z.string()).default([]), risk: z.string().default('') }))
+            .default([]),
           /* campaign-explorer: komunikační rámce × formáty sdělení, náhled plakátu, doplnění skutečných údajů */
           frames: z
             .array(

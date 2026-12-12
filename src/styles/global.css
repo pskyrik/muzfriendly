@@ -145,6 +145,7 @@ a:hover { text-decoration-thickness: 2px; }
   font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em;
   line-height: 1.4; white-space: nowrap;
 }
+p.badge { white-space: normal; max-width: 100%; }
 .badge--placeholder { color: var(--ink-3); border-style: dashed; }
 .badge--draft, .badge--review { color: var(--ink); border-style: dashed; }
 .badge--published { color: var(--muni-blue); }

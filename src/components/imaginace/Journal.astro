@@ -10,7 +10,7 @@ export interface JournalField {
   id: string;
   label: string;
   prompt?: string;
-  from?: { workshop: string; fields: string[]; confirm: boolean; chapterLabel: string; fieldLabels: string[] };
+  from?: { sources: { workshop: string; field: string; label: string }[]; confirm: boolean; chapterLabel: string; where: string };
 }
 export interface JournalChapter {
   ws: string;
@@ -86,12 +86,9 @@ const uid = `j${Math.random().toString(36).slice(2, 7)}`;
                 rows="4"
                 data-field={f.id}
                 data-label={f.label}
-                data-from-ws={f.from?.workshop}
-                data-from-fields={f.from?.fields.join(',')}
+                data-from={f.from ? JSON.stringify(f.from.sources) : undefined}
                 data-from-confirm={f.from?.confirm ? '' : undefined}
-                data-from-label={f.from?.chapterLabel}
-                data-from-question={f.from?.fieldLabels.join('“, „')}
-                data-from-questions={f.from?.fieldLabels.join('\u001f')}
+                data-from-where={f.from?.where}
                 aria-describedby={f.prompt ? `${uid}-${c.ws}-${f.id}-hint` : undefined}
               ></textarea>
             </li>
@@ -141,21 +138,19 @@ const uid = `j${Math.random().toString(36).slice(2, 7)}`;
     };
 
     const fromOf = (a: HTMLTextAreaElement) => ({
-      workshop: a.dataset.fromWs!,
-      fields: (a.dataset.fromFields ?? '').split(','),
-      labels: (a.dataset.fromQuestions ?? '').split('\u001f'),
+      sources: JSON.parse(a.dataset.from ?? '[]') as { workshop: string; field: string; label?: string }[],
       confirm: a.dataset.fromConfirm !== undefined,
     });
 
     const renderCarry = (a: HTMLTextAreaElement) => {
       const box = a.parentElement!.querySelector<HTMLElement>('[data-carry]');
-      if (!box || !a.dataset.fromWs) return;
+      if (!box || !a.dataset.from) return;
       const ws = wsOf(a);
       const from = fromOf(a);
       const j = active(store);
       const takeBtn = box.querySelector<HTMLButtonElement>('[data-take]')!;
       const keepBtn = box.querySelector<HTMLButtonElement>('[data-keep]')!;
-      const where = `kapitoly ${a.dataset.fromLabel} (pole „${a.dataset.fromQuestion}“)`;
+      const where = a.dataset.fromWhere ?? '';
       let st = carryState(j, ws, a.dataset.field!, from);
       if (st.kind === 'prefilled') {
         takeSource(store, ws, a.dataset.field!, from);

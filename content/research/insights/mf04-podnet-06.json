@@ -1,0 +1,26 @@
+{
+  "title": "Žádná nenaplněná potřeba",
+  "summary": "Respektujeme nezájem a možnost přispět bez tlaku?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "Žádná nenaplněná potřeba",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor záznamů, nikoli četnost tématu",
+    "source": "Hlasy mužů",
+    "method": "Pracovní reinterpretace dříve zpracovaných podnětů pro ověřování; navazuje na témata otázek: Co v životě chybí, Proč přijít bez knihy. Neformální projektové rozhovory, ne výzkum ani nové kódování."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf04"
+  ],
+  "tools": [
+    "mf04-1",
+    "mf04-2",
+    "mf04-3",
+    "mf04-4",
+    "mf04-5"
+  ],
+  "prototypes": []
+}

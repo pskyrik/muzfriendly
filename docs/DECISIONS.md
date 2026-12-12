@@ -38,6 +38,9 @@ Vzdělávací část se jmenuje **Imaginace** („Od představivosti ke změně.
 ## 2026-12-12 · Kolekce `kits` pro interaktivní prvky
 Karty, scénář facilitace, kapitola deníku, pole pláten a data demonstrátorů jednoho workshopu jsou v jednom souboru `content/kits/<workshop>.json`. Odborné objekty (nástroje, možné budoucnosti) tak zůstávají čitelné a interaktivní vrstva se dá doplnit nebo upravit odděleně. Komponenty jsou statické Astro skripty bez frameworku, data jen v localStorage, bez registrace.
 
+## 2026-12-12 · Integrace Ověřovat
+`journal[].from.sources` umožňuje převzít pole z více kapitol (Ověřovat: služba, hodnota a předpoklady z Navrhovat, sdělení z Oslovovat). Nové prvky `theoryOfChange`, `pulse-explorer` a `impact-map` vznikly z návrhu `extensions/mf04-interactions.json`; všechny příklady jsou označené jako hypotetické, bez skóre a predikcí, Puls knihovny nic nesbírá. Poslední workshop nemá `next`; místo odkazu na další workshop nabídne závěr cyklu s pěti principy a návratem k Porozumět. Konfigurace Astra čte obsah relativně ke svému souboru (dev server lze spustit z jiné složky).
+
 ## 2026-12-12 · Opakované věty a pracovní poznámky v obsahu
 Šablona možné budoucnosti nezobrazí blok, jehož text opakuje tezi nebo předchozí blok; stránka workshopu nezobrazí tezi, pokud je shodná s potřebou. `content:check` na shodná pole a na pracovní pokyny v `sample.method` upozorní. U Oslovovat Claude doplnil rozlišené `need`, `principle` a „Fungování“ výhradně z dat balíčku (podněty, varianty, rizika, otázky workshopu) na pokyn týmu.
 

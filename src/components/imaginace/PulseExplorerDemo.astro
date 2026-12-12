@@ -1,0 +1,86 @@
+---
+/**
+ * Demonstrátor `pulse-explorer`: volba metody zpětné vazby a náhled dobrovolných otázek.
+ * Náhled je záměrně neaktivní: web žádné odpovědi nesbírá ani neukládá. Uživatel si může
+ * otázky upravit a odnést (kopírovat, deník), aby je použil ve vlastní knihovně.
+ */
+interface Method { id: string; label: string; questions: string[] }
+interface Props { intro: string; methods: Method[]; note: string; workshop?: string; journalField?: string; journalHref?: string }
+const { intro, methods, note, workshop, journalField, journalHref } = Astro.props;
+const uid = `pu${Math.random().toString(36).slice(2, 7)}`;
+---
+<div class="ia pu" data-pu data-ws={journalField ? workshop : undefined} data-field={journalField}>
+  {intro && <p>{intro}</p>}
+  <fieldset class="pu__set no-print">
+    <legend class="ia-label">Metoda</legend>
+    <div class="pu__opts">
+      {methods.map((m, i) => (
+        <label class="ia-choice"><input type="radio" name={uid} value={m.id} checked={i === 0} data-m /><span>{m.label}</span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  {methods.map((m, i) => (
+    <section class="pu__panel" data-panel={m.id} hidden={i !== 0} aria-label={m.label}>
+      <p class="badge badge--example pu__badge">Hypotetický náhled – web odpovědi nesbírá</p>
+      <div class="pu__card" aria-hidden="true">
+        <p class="pu__card-title">{m.label}</p>
+        <p class="pu__card-lead">Dobrovolné a anonymní. Na jakoukoli otázku nemusíte odpovídat.</p>
+        <ol class="pu__q">
+          {m.questions.map((q) => <li><span>{q}</span><span class="pu__line"></span></li>)}
+        </ol>
+      </div>
+      <label class="pu__edit">
+        <span class="ia-label">Vaše otázky</span>
+        <span class="meta">Upravte otázky pro svou službu. Jedna otázka na řádek. Neptejte se na jméno, kontakt ani zdravotní stav.</span>
+        <textarea rows="4" data-q data-default={m.questions.join('\n')}>{m.questions.join('\n')}</textarea>
+      </label>
+    </section>
+  ))}
+
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat otázky</button>
+    {journalField && <button type="button" class="btn btn--primary" data-to-journal>Vložit do Designového deníku</button>}
+    {journalField && journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
+    <span class="meta" aria-live="polite" data-status></span>
+  </div>
+  {note && <p class="meta pu__note">{note}</p>}
+</div>
+
+<script>
+  import { copyText } from '../../scripts/local';
+  import { loadStore, appendField, active } from '../../scripts/journal';
+  document.querySelectorAll<HTMLElement>('[data-pu]').forEach((root) => {
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const current = () => panels.find((p) => p.dataset.panel === root.querySelector<HTMLInputElement>('[data-m]:checked')!.value) ?? panels[0];
+    root.querySelectorAll('[data-m]').forEach((r) => r.addEventListener('change', () => panels.forEach((p) => (p.hidden = p !== current()))));
+    const text = () => {
+      const p = current();
+      const qs = p.querySelector<HTMLTextAreaElement>('[data-q]')!.value.split('\n').map((l) => l.trim()).filter(Boolean);
+      return `### Zpětná vazba: ${p.getAttribute('aria-label')}\n${qs.map((q, i) => `${i + 1}. ${q}`).join('\n')}\n\n_Dobrovolné a anonymní, bez osobních údajů._`;
+    };
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text()));
+    root.querySelector('[data-to-journal]')?.addEventListener('click', () => {
+      const s = loadStore();
+      appendField(s, root.dataset.ws!, root.dataset.field!, text());
+      root.querySelector('[data-status]')!.textContent = `Vloženo do deníku „${active(s).name}“.`;
+    });
+  });
+</script>
+
+<style>
+  .pu__set { border: 0; padding: 0; margin: 0 0 1rem; }
+  .pu__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .pu__panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+  .pu__badge { grid-column: 1 / -1; justify-self: start; margin: 0; }
+  @media (max-width: 48rem) { .pu__panel { grid-template-columns: minmax(0, 1fr); } }
+  .pu__card { border: 2px solid var(--ink); padding: 1.25rem; background: var(--paper); }
+  .pu__card-title { margin: 0; font-weight: 700; font-size: var(--fs-l); }
+  .pu__card-lead { margin: 0.25rem 0 1rem; font-size: var(--fs-s); }
+  .pu__q { margin: 0; padding-left: 1.25rem; display: grid; gap: 1rem; }
+  .pu__q li { display: grid; gap: 0.5rem; }
+  .pu__line { display: block; height: 2.5rem; border-bottom: 1px dashed var(--ink); }
+  .pu__edit { display: grid; gap: 0.3rem; }
+  .pu__edit textarea { width: 100%; font: inherit; border: 1px solid var(--ink); padding: 0.5rem; }
+  .pu__note { margin-top: 1rem; max-width: 46rem; }
+</style>

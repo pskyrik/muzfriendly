@@ -19,6 +19,7 @@ import DiscussionCards from '../../components/imaginace/DiscussionCards.astro';
 import HmwGenerator from '../../components/imaginace/HmwGenerator.astro';
 import IdeaGenerator from '../../components/imaginace/IdeaGenerator.astro';
 import Translator from '../../components/imaginace/Translator.astro';
+import TheoryOfChangeBuilder from '../../components/imaginace/TheoryOfChangeBuilder.astro';
 
 import Journal from '../../components/imaginace/Journal.astro';
 import { allWorkshops, isVisible, claimLabel, toolPath, protoPath, resolvePath, journalChapters } from '../../lib/content';
@@ -312,6 +313,13 @@ const methodology = dl('methodology');
                 </div>
               )}
 
+              {kit?.data.theoryOfChange && (
+                <div class="block block--wide" id="teorie-zmeny">
+                  <h3 class="block__title">{kit.data.theoryOfChange.title}</h3>
+                  <TheoryOfChangeBuilder {...kit.data.theoryOfChange} workshop={entry.id} journalHref="#denik" />
+                </div>
+              )}
+
               {kit?.data.translator && (
                 <div class="block block--wide" id="prekladac">
                   <h3 class="block__title">{kit.data.translator.title}</h3>
@@ -378,7 +386,7 @@ const methodology = dl('methodology');
                 ) : <Placeholder source={src}><p>Malý experiment, který knihovna zkusí po workshopu.</p></Placeholder>}
               </div>
 
-              {(hmwField || !(kit?.data.ideaGenerator || kit?.data.translator)) && (
+              {(hmwField || !(kit?.data.ideaGenerator || kit?.data.translator || kit?.data.theoryOfChange)) && (
                 <div class="block block--wide" id="hmw">
                   <h3 class="block__title">Jak bychom mohli…? Generátor designové výzvy</h3>
                   <HmwGenerator workshop={hmwField ? entry.id : undefined} journalField={hmwField} journalHref="#denik" />
@@ -421,6 +429,21 @@ const methodology = dl('methodology');
                   </ul>
                 ) : <Placeholder source="centrální bibliografie"><p>Citace autor–rok s prokliknutím na úplný bibliografický záznam.</p></Placeholder>}
               </div>
+
+              {!next && w.number === '04' && (
+                <div class="cycle" id="novy-cyklus">
+                  <WorkshopMotif number="01" size="3rem" />
+                  <h3 class="cycle__title">Cyklus pokračuje</h3>
+                  <p>Imaginace nekončí certifikátem. Co jste ověřili, je výchozím bodem dalšího naslouchání: vraťte se k Porozumět s novými otázkami, nebo založte nový Designový deník pro další službu.</p>
+                  <ol class="cycle__principles">
+                    {['Nasloucháme', 'Spoluvytváříme', 'Experimentujeme', 'Ověřujeme', 'Učíme se'].map((p) => <li>{p}</li>)}
+                  </ol>
+                  <p class="cycle__links">
+                    <a class="btn btn--primary" href={wsHref('mf01')}>Zpět k Porozumět</a>
+                    <a class="btn" href={href('/imaginace/denik/')}>Designový deník a nový cyklus</a>
+                  </p>
+                </div>
+              )}
 
               {next && (
                 <a class="next" href={wsHref(next.id)} style={`--next:${next.data.accent}`}>
@@ -589,6 +612,13 @@ const methodology = dl('methodology');
 
   .dlist .row-link { grid-template-columns: 4rem minmax(0, 1fr) auto; }
 
+  .cycle { margin-top: 1rem; padding: 1.5rem; border: 2px solid var(--muni-blue); display: grid; gap: 0.75rem; }
+  .cycle__title { margin: 0; font-size: var(--fs-xl); }
+  .cycle p { margin: 0; max-width: 46rem; }
+  .cycle__principles { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; counter-reset: pr; }
+  .cycle__principles li { counter-increment: pr; padding: 0.5rem 0.9rem; background: var(--arts-blue-soft); color: var(--ink); font-weight: 700; }
+  .cycle__principles li::before { content: counter(pr) ' '; color: var(--muni-blue); font-family: var(--font-label); }
+  .cycle__links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .next { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-left: 10px solid var(--next); color: var(--ink); text-decoration: none; }
   .next:hover { background: var(--paper-2); }
   .next__verb { font-size: var(--fs-xl); font-weight: 700; color: var(--next); }

@@ -1,0 +1,26 @@
+{
+  "title": "Praktické aktivity",
+  "summary": "Co lidé dokázali využít mimo službu?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "Praktické aktivity",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor záznamů, nikoli četnost tématu",
+    "source": "Hlasy mužů",
+    "method": "Pracovní reinterpretace dříve zpracovaných podnětů; před zveřejněním ověřit vazbu na původní záznamy. Nejde o výzkum."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf04"
+  ],
+  "tools": [
+    "mf04-1",
+    "mf04-2",
+    "mf04-3",
+    "mf04-4",
+    "mf04-5"
+  ],
+  "prototypes": []
+}

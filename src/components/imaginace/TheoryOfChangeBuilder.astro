@@ -1,0 +1,149 @@
+---
+/**
+ * Stavitel teorie změny (kit.theoryOfChange): uživatel vybere hypotetický výsledek, předvyplněné
+ * mechanismy, možné důkazy a riziko upraví, doplní službu, předpoklad a hypotézu a zapíše
+ * perspektivy aktérů a neshody mezi nimi. Výstup zkopíruje nebo uloží do deníku.
+ * Žádné skóre, predikce ani výsledky: vše je předpoklad k ověření.
+ */
+interface Outcome { id: string; label: string; mechanisms: string[]; evidence: string[]; risk: string }
+interface Props { title: string; intro: string; outcomes: Outcome[]; perspectives: string[]; note: string; workshop?: string; journalField?: string; journalHref?: string }
+const { title, intro, outcomes, perspectives, note, workshop, journalField, journalHref } = Astro.props;
+const canWrite = Boolean(workshop && journalField);
+const uid = `toc${Math.random().toString(36).slice(2, 7)}`;
+const fields = [
+  { id: 'service', label: 'Služba', hint: 'Jakou službu ověřujete? (najdete ji v kapitole Navrhovat svého deníku)', rows: 2 },
+  { id: 'mechanism', label: 'Mechanismy', hint: 'Proč by služba k výsledku mohla vést? Jeden mechanismus na řádek.', rows: 3 },
+  { id: 'assumption', label: 'Předpoklad', hint: 'Co musí platit, aby mechanismus fungoval?', rows: 2 },
+  { id: 'evidence', label: 'Možné důkazy', hint: 'Podle čeho poznáte, že se změna děje? Jeden na řádek.', rows: 3 },
+  { id: 'risk', label: 'Riziko', hint: 'Co se může pokazit nebo koho může služba vyloučit?', rows: 2 },
+  { id: 'hypothesis', label: 'Hypotéza', hint: 'Pokud …, pak …, protože …', rows: 2 },
+];
+---
+<div class="ia toc" data-toc data-ws={canWrite ? workshop : undefined} data-field={canWrite ? journalField : undefined} data-title={title} data-outcomes={JSON.stringify(outcomes)}>
+  {intro && <p>{intro}</p>}
+  <fieldset class="toc__set no-print">
+    <legend class="ia-label">Výsledek, který chcete umožnit</legend>
+    <div class="toc__opts">
+      {outcomes.map((o, i) => (
+        <label class="ia-choice"><input type="radio" name={uid} value={o.id} checked={i === 0} data-outcome /><span>{o.label}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <p class="badge badge--example toc__badge">Hypotetický příklad k úpravě</p>
+
+  <ol class="toc__chain">
+    {fields.map((f) => (
+      <li class="toc__step">
+        <label for={`${uid}-${f.id}`} class="ia-label">{f.label}</label>
+        <span class="meta" id={`${uid}-${f.id}-h`}>{f.hint}</span>
+        <textarea id={`${uid}-${f.id}`} rows={f.rows} data-f={f.id} aria-describedby={`${uid}-${f.id}-h`}></textarea>
+      </li>
+    ))}
+  </ol>
+
+  {perspectives.length > 0 && (
+    <div class="toc__persp">
+      <h4 class="ia-label">Perspektivy aktérů</h4>
+      <p class="meta">Jak výsledek a úspěch vidí jednotliví aktéři? Kde se neshodnou?</p>
+      <div class="toc__pgrid">
+        {perspectives.map((p, i) => (
+          <label class="toc__p">
+            <span class="label">{p}</span>
+            <textarea rows="2" data-p={i} data-plabel={p}></textarea>
+          </label>
+        ))}
+      </div>
+      <label class="toc__p toc__p--wide">
+        <span class="ia-label">Neshody a otevřené otázky</span>
+        <textarea rows="2" data-f="disagreements"></textarea>
+      </label>
+    </div>
+  )}
+
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat teorii změny</button>
+    {canWrite && <button type="button" class="btn btn--primary" data-to-journal>Uložit do Designového deníku</button>}
+    {canWrite && journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
+    <span class="meta" aria-live="polite" data-status></span>
+  </div>
+  {note && <p class="meta toc__note">{note}</p>}
+</div>
+
+<script>
+  import { load, save, copyText } from '../../scripts/local';
+  import { loadStore, appendField, active } from '../../scripts/journal';
+  interface Outcome { id: string; label: string; mechanisms: string[]; evidence: string[]; risk: string }
+  document.querySelectorAll<HTMLElement>('[data-toc]').forEach((root) => {
+    const outcomes: Outcome[] = JSON.parse(root.dataset.outcomes!);
+    const key = `toc-${root.dataset.ws ?? 'x'}`;
+    const f = (id: string) => root.querySelector<HTMLTextAreaElement>(`[data-f="${id}"]`);
+    const persp = Array.from(root.querySelectorAll<HTMLTextAreaElement>('[data-p]'));
+    const all = Array.from(root.querySelectorAll<HTMLTextAreaElement>('textarea'));
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const outcome = () => outcomes.find((o) => o.id === root.querySelector<HTMLInputElement>('[data-outcome]:checked')!.value)!;
+    const prefillIds = ['mechanism', 'evidence', 'risk'];
+    let touched = new Set<string>();
+
+    const store = load<{ outcome?: string; values?: Record<string, string>; touched?: string[] }>(key, {});
+    if (store.outcome) root.querySelectorAll<HTMLInputElement>('[data-outcome]').forEach((r) => (r.checked = r.value === store.outcome));
+    touched = new Set(store.touched ?? []);
+    const persist = () => save(key, { outcome: outcome().id, touched: [...touched], values: Object.fromEntries(all.map((a, i) => [a.dataset.f ?? `p${a.dataset.p ?? i}`, a.value])) });
+    const fillExample = () => {
+      const o = outcome();
+      const ex: Record<string, string> = { mechanism: o.mechanisms.join('\n'), evidence: o.evidence.join('\n'), risk: o.risk };
+      for (const id of prefillIds) if (!touched.has(id)) f(id)!.value = ex[id];
+    };
+    if (store.values) all.forEach((a, i) => (a.value = store.values![a.dataset.f ?? `p${a.dataset.p ?? i}`] ?? ''));
+    else fillExample();
+
+    root.querySelectorAll('[data-outcome]').forEach((r) =>
+      r.addEventListener('change', () => {
+        const edited = prefillIds.filter((id) => touched.has(id));
+        if (edited.length && confirm('Nahradit i pole, která jste upravili, příkladem pro nový výsledek?')) touched = new Set([...touched].filter((t) => !prefillIds.includes(t)));
+        fillExample();
+        persist();
+      }),
+    );
+    all.forEach((a) => a.addEventListener('input', () => { if (a.dataset.f) touched.add(a.dataset.f); persist(); }));
+
+    const text = () => {
+      const lines = (id: string) => f(id)!.value.trim().split('\n').filter(Boolean).map((l) => `  - ${l}`).join('\n');
+      const parts = [
+        `### ${root.dataset.title}: ${outcome().label}`,
+        f('service')!.value.trim() && `- **Služba:** ${f('service')!.value.trim()}`,
+        `- **Výsledek:** ${outcome().label}`,
+        f('mechanism')!.value.trim() && `- **Mechanismy:**\n${lines('mechanism')}`,
+        f('assumption')!.value.trim() && `- **Předpoklad:** ${f('assumption')!.value.trim()}`,
+        f('evidence')!.value.trim() && `- **Možné důkazy:**\n${lines('evidence')}`,
+        f('risk')!.value.trim() && `- **Riziko:** ${f('risk')!.value.trim()}`,
+        f('hypothesis')!.value.trim() && `- **Hypotéza:** ${f('hypothesis')!.value.trim()}`,
+        ...persp.filter((p) => p.value.trim()).map((p) => `- **Perspektiva – ${p.dataset.plabel}:** ${p.value.trim()}`),
+        f('disagreements')?.value.trim() && `- **Neshody:** ${f('disagreements')!.value.trim()}`,
+        '_Hypotéza k ověření, ne výsledek._',
+      ];
+      return parts.filter(Boolean).join('\n');
+    };
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text()));
+    root.querySelector('[data-to-journal]')?.addEventListener('click', () => {
+      const s = loadStore();
+      appendField(s, root.dataset.ws!, root.dataset.field!, text());
+      status.textContent = `Uloženo do deníku „${active(s).name}“.`;
+    });
+  });
+</script>
+
+<style>
+  .toc__set { border: 0; padding: 0; margin: 0 0 1rem; }
+  .toc__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .toc__badge { margin: 0 0 1rem; }
+  .toc__chain { list-style: none; counter-reset: toc; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--gap); }
+  .toc__step { counter-increment: toc; display: grid; gap: 0.3rem; align-content: start; padding: 0.9rem; border-top: 4px solid var(--muni-blue); background: var(--paper-2); }
+  .toc__step > label::before { content: counter(toc, decimal-leading-zero) ' '; color: var(--muni-blue); font-family: var(--font-label); }
+  .toc textarea { width: 100%; font: inherit; border: 1px solid var(--ink); padding: 0.5rem; background: var(--paper); }
+  .toc__persp { margin-top: 1.5rem; }
+  .toc__persp > .meta { margin: 0.25rem 0 0.75rem; }
+  .toc__pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--gap); }
+  .toc__p { display: grid; gap: 0.3rem; align-content: start; padding: 0.75rem; background: var(--arts-blue-soft); color: var(--ink); }
+  .toc__p--wide { margin-top: var(--gap); background: var(--paper); border: 1px solid var(--line); }
+  .toc__note { margin-top: 1rem; max-width: 46rem; }
+</style>

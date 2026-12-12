@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import { readdirSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
 const BASE = '/muzfriendly';
 const PUBLIC_STATUSES = ['published', 'placeholder'];
@@ -25,8 +26,8 @@ const field = (text, name) => text.match(new RegExp(`^${name}:\\s*"?([^"\\n]+?)"
 function idRedirects(folder, prefix) {
   /** @type {Record<string, string>} */
   const out = {};
-  for (const f of readdirSync(`./content/${folder}`).filter((n) => n.endsWith('.md') && !n.startsWith('_'))) {
-    const text = readFileSync(`./content/${folder}/${f}`, 'utf8');
+  for (const f of readdirSync(join(ROOT, `content/${folder}`)).filter((n) => n.endsWith('.md') && !n.startsWith('_'))) {
+    const text = readFileSync(join(ROOT, `content/${folder}/${f}`), 'utf8');
     const id = f.replace(/\.md$/, '');
     const slug = field(text, 'urlSlug');
     const status = field(text, 'status') ?? 'placeholder';
@@ -49,7 +50,7 @@ const pruneUnpublishedDownloads = {
   hooks: {
     'astro:build:done': ({ dir, logger }) => {
       const dist = fileURLToPath(dir);
-      const recDir = './content/downloads';
+      const recDir = join(ROOT, 'content/downloads');
       let removed = 0;
       for (const f of readdirSync(recDir).filter((n) => n.endsWith('.json') && !n.startsWith('_'))) {
         const rec = JSON.parse(readFileSync(join(recDir, f), 'utf8'));

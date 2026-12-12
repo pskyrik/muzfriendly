@@ -83,6 +83,9 @@ Sdílené třídy v `global.css`: `.ia` (blok s horní linkou), `.ia-label` (dro
 | `ServiceExplorerDemo` | demonstrátor `service-explorer`: volba varianty (radio), schematický půdorys se stoly a ukazatel organizační náročnosti (`scale`), interaktivní časová osa programu (tlačítka s `aria-pressed`, výstup `aria-live`), perspektivy jako záložky WAI-ARIA (šipky, Home/End), bloky; kopírování a vložení do deníku. Při tisku se zobrazí všechny perspektivy. | – |
 | `CampaignExplorerDemo` | demonstrátor `campaign-explorer`: rámec × formát (radio), náhled plakátu (MUNI modrá, bílý text) / příspěvku / textu pro partnera, pole pro skutečné údaje, editovatelný text (před nahrazením upraveného textu se ptá) | – |
 | `OutreachExplorerDemo` | demonstrátor `outreach-explorer`: služba (select) × cesta oslovení (radio), řetěz knihovna → prostředník → kanál → pozvaný, editovatelná pozvánka s upozorněním po změně služby (`role=status`) | – |
+| `TheoryOfChangeBuilder` | Stavitel teorie změny: volba výsledku, řetěz šesti editovatelných polí, perspektivy aktérů a neshody; upravená pole přepíše jen po potvrzení | `mf-toc-<workshop>` |
+| `PulseExplorerDemo` | demonstrátor `pulse-explorer`: neaktivní náhled papírové karty (`aria-hidden`) a editovatelné otázky; žádný sběr odpovědí | – |
+| `ImpactMapDemo` | demonstrátor `impact-map`: výsledek → důkazy → chybějící hlasy → alternativní vysvětlení → rozhodnutí | – |
 | `Translator` | Překladač knihovničtiny: modelové dvojice (radio karty), vlastní varianta, kopírování a zápis do deníku | `mf-translator-<workshop>` |
 | `IdeaGenerator` | „Co kdyby…?“: karty kategorií (select s popiskem), losování kombinace, výměna jedné karty, vlastní nápad, kopírování a uložení do deníku | `mf-idea-<workshop>` |
 | `WorkshopMotif` | geometrický motiv workshopu (SVG) | – |
@@ -91,6 +94,10 @@ Sdílené třídy v `global.css`: `.ia` (blok s horní linkou), `.ia-label` (dro
 | `LifeSituationsDemo` | demonstrátor „Knihovna v životních změnách“: situace vs. klasické menu | – |
 
 Barvy jen z tokenů (MUNI modrá #0000DC, FF MU #4BC8FF, černá, bílá). Modelové a ukázkové prvky vždy nesou viditelný štítek. Veřejné rozhraní nezobrazuje interní kódy (MF01, MF01.1); workshop se označuje „01 / Porozumět“.
+
+Závěr posledního workshopu (`#novy-cyklus`): motiv 01, pět principů (Nasloucháme, Spoluvytváříme, Experimentujeme, Ověřujeme, Učíme se), návrat k Porozumět a odkaz na Designový deník. Žádný certifikát.
+
+`p.badge` (samostatný štítek v odstavci) se smí zalomit; štítky v řádcích zůstávají nezalomené.
 
 ## Přístupnost
 

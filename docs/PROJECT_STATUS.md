@@ -26,7 +26,18 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Odborná kontrola relevance všech zdrojů potvrzena týmem (2026-12-12)
 - [ ] Ověřit metadata Connell 1995, Trávníček 2024, DCMS/Ipsos 2025, IDEO (katalog / vydavatel)
 - [ ] Obsahová kontrola modelových nabídek v demonstrátoru Knihovna v životních změnách
-- [ ] Ověřovat od ChatGPT
+- [x] Ověřovat od ChatGPT (viz níže)
+
+## Imaginace: čtvrtý workshop (Ověřovat) – integrován, čeká na schválení
+
+- [x] Balíček `imaginace-overovat-v1` (45 objektů, 14 dokumentů) zařazen; doplněn `urlSlug`; schválený název „Plátno teorie změny“ místo „Plátno společné teorie změny“; `phase: evaluation` → `evaluate`; typ zdroje `website` → `web`
+- [x] Duplicitní `klin-2018` nahrazen existujícím `klinenberg-2018`; odkazy krátké a týmové cesty vedou na kotvy a nástroje
+- [x] Stavitel teorie změny, Puls knihovny (bez sběru dat), Mapa komunitního dopadu; deník p1 přebírá z mf02 a mf03 po potvrzení; závěr „Cyklus pokračuje“ s pěti principy
+- [x] Podněty: vazba na témata 159 záznamů ověřena, pracovní poznámka nahrazena popisem; možné budoucnosti: rozlišeny potřeba, princip a fungování
+- [x] Metadata: Hughes 2004 (doplněn podtitul), Mayne 2012, Sanders 2008, Topp 2015 (Crossref), Weiss 1995 (katalog), PLA (vydavatel)
+- [ ] BetterEvaluation: ověřit ručně (automatický přístup blokován)
+- [ ] WHO-5 a UCLA-3: před případným přidáním položek či skórování ověřit českou validaci a licenci (balíček je neobsahuje)
+- [ ] Odborná kontrola relevance zdrojů a schválení → `npm run content:publish -- imaginace-overovat-v1`
 
 ## Imaginace: třetí workshop (Oslovovat) ✅ zveřejněno
 

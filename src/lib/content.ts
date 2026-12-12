@@ -114,17 +114,27 @@ export async function journalChapters(only?: string) {
         href: wsHref(w.id, 'denik'),
         open: isVisible(w.data.status) && fields.length > 0,
         fields: fields.map((f) => {
-          const src = f.from ? workshops.find((x) => x.id === f.from!.workshop) : undefined;
-          const ids = f.from ? (f.from.fields ?? [f.from.field!]) : [];
-          const srcFields = ids.map((id) => kitOf(f.from!.workshop)?.data.journal.find((x) => x.id === id)).filter((x) => x !== undefined);
+          const pairs = !f.from ? [] : f.from.sources ?? (f.from.fields ?? [f.from.field!]).map((field) => ({ workshop: f.from!.workshop!, field }));
+          const resolved = pairs.map((s) => {
+            const w = workshops.find((x) => x.id === s.workshop);
+            const q = kitOf(s.workshop)?.data.journal.find((x) => x.id === s.field);
+            return w && q ? { workshop: s.workshop, field: s.field, chapter: wsLabel(w.data), label: q.label } : undefined;
+          });
+          const ok = f.from && resolved.length > 0 && resolved.every(Boolean);
+          const srcs = resolved.filter((x) => x !== undefined);
+          const chapters = [...new Set(srcs.map((s) => s.chapter))];
           return {
             id: f.id,
             label: f.label,
             prompt: f.prompt,
-            from:
-              f.from && src && srcFields.length === ids.length
-                ? { workshop: f.from.workshop, fields: ids, confirm: f.from.confirm, chapterLabel: wsLabel(src.data), fieldLabels: srcFields.map((x) => x.label) }
-                : undefined,
+            from: ok
+              ? {
+                  sources: srcs.map(({ workshop, field, label }) => ({ workshop, field, label })),
+                  confirm: f.from!.confirm,
+                  chapterLabel: chapters.join(' a '),
+                  where: `${chapters.length > 1 ? 'kapitol' : 'kapitoly'} ${chapters.join(' a ')} (pole „${srcs.map((s) => s.label).join('“, „')}“)`,
+                }
+              : undefined,
           };
         }),
       };

@@ -88,6 +88,8 @@ Pravidla:
 
 Poučení z balíčku Navrhovat v2: data mimo importní složku (např. `service-explorer.json`) se ručně převádějí do kitu a zapisují do DECISIONS.md; chybějící povinná pole (`urlSlug`) Claude doplní podle schválené tabulky a zaznamená v přehledu změn.
 
+Balíčky Oslovovat a Ověřovat obsahovaly složku `extensions/` s návrhem dat interakcí: Claude ji převádí do kitu a ze zařazeného balíčku odstraní. Sdílené zdroje, které už v repozitáři jsou ověřené, se z balíčku nepřebírají.
+
 ## Stavy
 
 | Publikační stav | Význam | Veřejný web |

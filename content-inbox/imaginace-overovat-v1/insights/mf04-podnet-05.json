@@ -1,0 +1,26 @@
+{
+  "title": "Soukromí",
+  "summary": "Byla zpětná vazba dobrovolná a bezpečná?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "Soukromí",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor záznamů, nikoli četnost tématu",
+    "source": "Hlasy mužů",
+    "method": "Pracovní reinterpretace dříve zpracovaných podnětů; před zveřejněním ověřit vazbu na původní záznamy. Nejde o výzkum."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf04"
+  ],
+  "tools": [
+    "mf04-1",
+    "mf04-2",
+    "mf04-3",
+    "mf04-4",
+    "mf04-5"
+  ],
+  "prototypes": []
+}

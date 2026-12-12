@@ -1,0 +1,527 @@
+{
+  "title": "Interaktivní podklady – Ověřovat",
+  "status": "review",
+  "updated": "2026-12-12",
+  "workshop": "mf04",
+  "situations": [
+    {
+      "id": "mf04-s01",
+      "title": "Knihovna a knihy",
+      "body": "Změnila se představa o nabídce knihovny?",
+      "fictional": true
+    },
+    {
+      "id": "mf04-s02",
+      "title": "Vnímaná nerelevance",
+      "body": "Kterou hodnotu lidé skutečně využili?",
+      "fictional": true
+    },
+    {
+      "id": "mf04-s03",
+      "title": "Omezený čas",
+      "body": "Kdo se kvůli času nezapojil nebo nevrátil?",
+      "fictional": true
+    },
+    {
+      "id": "mf04-s04",
+      "title": "Praktické aktivity",
+      "body": "Co lidé dokázali využít mimo službu?",
+      "fictional": true
+    },
+    {
+      "id": "mf04-s05",
+      "title": "Soukromí",
+      "body": "Byla zpětná vazba dobrovolná a bezpečná?",
+      "fictional": true
+    },
+    {
+      "id": "mf04-s06",
+      "title": "Žádná nenaplněná potřeba",
+      "body": "Respektujeme nezájem a možnost přispět bez tlaku?",
+      "fictional": true
+    }
+  ],
+  "discussion": [
+    {
+      "id": "mf04-d01",
+      "question": "Jakou změnu chceme umožnit?"
+    },
+    {
+      "id": "mf04-d02",
+      "question": "Kdo rozhoduje o úspěchu a kdo chybí?"
+    },
+    {
+      "id": "mf04-d03",
+      "question": "Proč by služba měla fungovat?"
+    },
+    {
+      "id": "mf04-d04",
+      "question": "Jak změnu ověříme a co ji může zpochybnit?"
+    },
+    {
+      "id": "mf04-d05",
+      "question": "Co uděláme, pokud se hypotéza nepotvrdí?"
+    }
+  ],
+  "facilitation": [
+    {
+      "time": "00:00–00:15",
+      "title": "Knihovna 2035",
+      "instructions": "5 min vlastní vize, 5 min dvojice, 5 min společná mapa.",
+      "slides": "1–5",
+      "output": "Knihovna 2035"
+    },
+    {
+      "time": "00:15–00:35",
+      "title": "Wellbeing",
+      "instructions": "10 min výklad, 10 min rozlišení hodnoty a klinického účinku.",
+      "slides": "6–9",
+      "output": "Wellbeing"
+    },
+    {
+      "time": "00:35–00:55",
+      "title": "Co-design a co-evaluation",
+      "instructions": "10 min perspektivy aktérů, 10 min dilema a dohoda o vlivu.",
+      "slides": "10–13",
+      "output": "Co-design a co-evaluation"
+    },
+    {
+      "time": "00:55–01:30",
+      "title": "Společná teorie změny",
+      "instructions": "5 min vize, 20 min plátno, 10 min kritika vazeb.",
+      "slides": "14–19",
+      "output": "Společná teorie změny",
+      "tool": "mf04-1"
+    },
+    {
+      "time": "01:30–01:45",
+      "title": "Přestávka",
+      "instructions": "Připravte mapy výsledků.",
+      "slides": "—",
+      "output": "Přestávka"
+    },
+    {
+      "time": "01:45–02:10",
+      "title": "Výsledky a ukazatele",
+      "instructions": "5 min výklad, 15 min mapa, 5 min neshody.",
+      "slides": "20–23",
+      "output": "Výsledky a ukazatele",
+      "tool": "mf04-2"
+    },
+    {
+      "time": "02:10–02:30",
+      "title": "Metody zpětné vazby",
+      "instructions": "10 min výběr metod, 10 min zkouška rozhovoru.",
+      "slides": "24–27",
+      "output": "Metody zpětné vazby",
+      "tool": "mf04-3"
+    },
+    {
+      "time": "02:30–02:55",
+      "title": "Plán evaluace",
+      "instructions": "15 min plán, 10 min kontrola etiky a proveditelnosti.",
+      "slides": "28–30",
+      "output": "Plán evaluace",
+      "tool": "mf04-4"
+    },
+    {
+      "time": "02:55–03:15",
+      "title": "Reflexe pilotu",
+      "instructions": "10 min modelový případ, 10 min kritický přítel.",
+      "slides": "31–33",
+      "output": "Reflexe pilotu",
+      "tool": "mf04-5"
+    },
+    {
+      "time": "03:15–03:30",
+      "title": "Deník a závazek",
+      "instructions": "5 min Zrcadlo, 5 min deník, 5 min dohoda.",
+      "slides": "34–36",
+      "output": "Deník a závazek"
+    }
+  ],
+  "journal": [
+    {
+      "id": "p1",
+      "label": "Výchozí služba",
+      "prompt": "Převezměte službu, hodnotu, předpoklady a komunikaci z předchozích kapitol; originály nepřepisujte.",
+      "from": {
+        "sources": [
+          {
+            "workshop": "mf02",
+            "field": "p2"
+          },
+          {
+            "workshop": "mf02",
+            "field": "p3"
+          },
+          {
+            "workshop": "mf02",
+            "field": "p6"
+          },
+          {
+            "workshop": "mf03",
+            "field": "p4"
+          }
+        ],
+        "confirm": true
+      }
+    },
+    {
+      "id": "p2",
+      "label": "Společná vize",
+      "prompt": "Čí perspektivy a kritéria jsme zahrnuli?"
+    },
+    {
+      "id": "p3",
+      "label": "Teorie změny",
+      "prompt": "Jaké mechanismy, předpoklady a rizika očekáváme?"
+    },
+    {
+      "id": "p4",
+      "label": "Ukazatele a metody",
+      "prompt": "Co, kdy a jak dobrovolně zjistíme?"
+    },
+    {
+      "id": "p5",
+      "label": "Poznatky a limity",
+      "prompt": "Co jsme zjistili, co nevíme a kdo chybí?"
+    },
+    {
+      "id": "p6",
+      "label": "Rozhodnutí",
+      "prompt": "Pokračovat, upravit či zastavit; kdo a kdy?"
+    }
+  ],
+  "canvases": [
+    {
+      "tool": "mf04-1",
+      "meta": "35 min • tým",
+      "instructions": "Začněte vizí, postupujte zpět. U každé vazby napište proč a co ji může vyvrátit.",
+      "fields": [
+        {
+          "label": "Žádoucí budoucnost",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Pro koho a čí hlas chybí",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Očekávané výsledky",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Mechanismy a předpoklady",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Aktivity, výstupy a zdroje",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Rizika a vnější vlivy",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Kritéria a důkazy",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Společné učení a rozhodnutí",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Dílna: opakovaný kontakt může podpořit sounáležitost, pokud se nováčci cítí vítáni."
+    },
+    {
+      "tool": "mf04-2",
+      "meta": "25 min • tým",
+      "instructions": "Vyberte nejvýše tři výsledky. Rozlišujte počty, zkušenosti a změny. Kritéria dohodněte před pilotem.",
+      "fields": [
+        {
+          "label": "Výsledek a perspektiva",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Ukazatel a jednotka",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Výchozí stav",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Zdroj a čas měření",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Kritérium úspěchu a neshoda",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Alternativní vysvětlení",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Nováček popíše, zda měl možnost přispět; sledujeme i odmítnutí a bariéry."
+    },
+    {
+      "tool": "mf04-3",
+      "meta": "20 min • tým",
+      "instructions": "Vyberte metodu podle otázky, nikoli podle dostupného dotazníku. Nabídněte možnost neodpovědět.",
+      "fields": [
+        {
+          "label": "Evaluační otázka",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Krátká reflexe",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Rozhovor",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Pozorování",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Případná standardizovaná škála",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Souhlas a minimalizace dat",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Co vám dnes pomohlo? Co vám bránilo? Co byste změnili?"
+    },
+    {
+      "tool": "mf04-4",
+      "meta": "25 min • tým",
+      "instructions": "Dohodněte před pilotem termíny, odpovědnost, způsob interpretace a pravidla pro změnu služby.",
+      "fields": [
+        {
+          "label": "Služba a otázka",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Koho zapojíme a jak",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Výchozí stav a časové body",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Metody a odpovědnost",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Ochrana dat a výmaz",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Rozhodovací pravidla",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Po čtyřech setkáních společně vyhodnotíme zkušenosti nováčků; bez jmen a diagnóz."
+    },
+    {
+      "tool": "mf04-5",
+      "meta": "20 min • tým",
+      "instructions": "Oddělte fakta od interpretace. Přizvěte účastníky k interpretaci; zaznamenejte nesouhlas.",
+      "fields": [
+        {
+          "label": "Co jsme očekávali",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Co jsme pozorovali",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Čí hlas chybí",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Co nás překvapilo a alternativy",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Rozhodnutí a zdůvodnění",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        },
+        {
+          "label": "Další krok a termín",
+          "prompt": "Zapište konkrétní dohodu, důkaz nebo nejistotu."
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Nováčci se nevracejí: zkoumáme čas, atmosféru i alternativní nabídku, nikoli jejich údajný nezájem."
+    }
+  ],
+  "theoryOfChange": {
+    "title": "Stavitel teorie změny",
+    "intro": "Vyberte výsledek, který chcete umožnit, a rozepište, proč by k němu služba mohla vést. Všechna pole můžete upravit.",
+    "outcomes": [
+      {
+        "id": "sounalezitost",
+        "label": "Sounáležitost",
+        "mechanisms": [
+          "Opakovaný kontakt",
+          "Přijetí",
+          "Sdílená činnost"
+        ],
+        "evidence": [
+          "Rozhovor s nováčky",
+          "Dobrovolné opakované návštěvy"
+        ],
+        "risk": "Uzavřená skupina"
+      },
+      {
+        "id": "kompetence",
+        "label": "Kompetence",
+        "mechanisms": [
+          "Praktické učení",
+          "Vzájemná pomoc",
+          "Bezpečí pro chybu"
+        ],
+        "evidence": [
+          "Ukázka dovednosti",
+          "Příklad využití"
+        ],
+        "risk": "Účast již zkušených lidí"
+      },
+      {
+        "id": "vztahy",
+        "label": "Vztahy",
+        "mechanisms": [
+          "Společný zájem",
+          "Pravidelná setkání",
+          "Vzájemnost"
+        ],
+        "evidence": [
+          "Rozhovor s odstupem",
+          "Pozorování spolupráce"
+        ],
+        "risk": "Kontakty zůstanou povrchní"
+      },
+      {
+        "id": "smysl",
+        "label": "Smysl",
+        "mechanisms": [
+          "Dobrovolné přispívání",
+          "Uznání",
+          "Viditelný výsledek"
+        ],
+        "evidence": [
+          "Příběh zkušenosti",
+          "Reflexe dobrovolníků"
+        ],
+        "risk": "Přetěžování aktivních lidí"
+      }
+    ],
+    "perspectives": [
+      "Knihovna",
+      "Účastníci",
+      "Neuživatelé",
+      "Partneři"
+    ],
+    "journalField": "p3",
+    "note": "Hypotetické příklady pro práci se službou, ne výsledky. Teorie změny je předpoklad k ověření, ne predikce ani skóre dopadu."
+  },
+  "demos": [
+    {
+      "prototype": "mf04-p1",
+      "kind": "pulse-explorer",
+      "intro": "Zvolte metodu a prohlédněte si, jak by mohly znít dobrovolné otázky. Web žádné odpovědi nesbírá ani neukládá.",
+      "journalField": "p4",
+      "methods": [
+        {
+          "id": "papir",
+          "label": "Papír",
+          "questions": [
+            "Co vám dnes pomohlo?",
+            "Co vám bránilo?",
+            "Co byste změnili?"
+          ]
+        },
+        {
+          "id": "rozhovor",
+          "label": "Rozhovor",
+          "questions": [
+            "Co pro vás mělo hodnotu?",
+            "Co chybělo?"
+          ]
+        },
+        {
+          "id": "reflexe-s-odstupem",
+          "label": "Reflexe s odstupem",
+          "questions": [
+            "Využil/a jste něco z programu?",
+            "Co se nezměnilo?"
+          ]
+        }
+      ],
+      "note": "Hypotetická ukázka. Odpovědi jsou dobrovolné a anonymní, bez osobních údajů. Nejde o diagnostiku ani měření wellbeingu standardizovaným nástrojem."
+    },
+    {
+      "prototype": "mf04-p2",
+      "kind": "impact-map",
+      "intro": "Vyberte hypotetický výsledek a doplňte, čím ho doložíte, čí hlas chybí, co jiného by změnu mohlo vysvětlit a co se rozhodnete udělat.",
+      "journalField": "p5",
+      "examples": [
+        {
+          "id": "sounalezitost",
+          "outcome": "Sounáležitost",
+          "evidence": [
+            "Rozhovor s nováčky",
+            "Dobrovolné opakované návštěvy"
+          ],
+          "risk": "Uzavřená skupina"
+        },
+        {
+          "id": "kompetence",
+          "outcome": "Kompetence",
+          "evidence": [
+            "Ukázka dovednosti",
+            "Příklad využití"
+          ],
+          "risk": "Účast již zkušených lidí"
+        },
+        {
+          "id": "vztahy",
+          "outcome": "Vztahy",
+          "evidence": [
+            "Rozhovor s odstupem",
+            "Pozorování spolupráce"
+          ],
+          "risk": "Kontakty zůstanou povrchní"
+        },
+        {
+          "id": "smysl",
+          "outcome": "Smysl",
+          "evidence": [
+            "Příběh zkušenosti",
+            "Reflexe dobrovolníků"
+          ],
+          "risk": "Přetěžování aktivních lidí"
+        }
+      ],
+      "note": "Hypotetické příklady, ne výsledky žádné služby. Mapa nepočítá skóre dopadu; slouží k rozhodnutí, co dál ověřit."
+    }
+  ]
+}

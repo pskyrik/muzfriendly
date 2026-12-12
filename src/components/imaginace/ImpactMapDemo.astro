@@ -1,0 +1,101 @@
+---
+/**
+ * Demonstrátor `impact-map`: hypotetický výsledek → možné důkazy → chybějící hlasy →
+ * alternativní vysvětlení → rozhodnutí. Příklady obsahují jen výsledek, důkazy a riziko;
+ * zbytek doplňuje uživatel. Žádné skóre, grafy dopadu ani fiktivní výsledky.
+ */
+interface Example { id: string; outcome: string; evidence: string[]; risk: string }
+interface Props { intro: string; examples: Example[]; note: string; workshop?: string; journalField?: string; journalHref?: string }
+const { intro, examples, note, workshop, journalField, journalHref } = Astro.props;
+const uid = `im${Math.random().toString(36).slice(2, 7)}`;
+const steps = [
+  { id: 'missing', label: 'Chybějící hlasy', hint: 'Kdo v datech chybí? Kdo nepřišel, odešel nebo nechtěl odpovídat?' },
+  { id: 'alternative', label: 'Alternativní vysvětlení', hint: 'Co jiného než služba mohlo změnu způsobit, nebo proč ji nevidíme?' },
+  { id: 'decision', label: 'Rozhodnutí', hint: 'Pokračovat, upravit, nebo zastavit? Kdo a do kdy?' },
+];
+---
+<div class="ia im" data-im data-ws={journalField ? workshop : undefined} data-field={journalField} data-examples={JSON.stringify(examples)}>
+  {intro && <p>{intro}</p>}
+  <fieldset class="im__set no-print">
+    <legend class="ia-label">Hypotetický výsledek</legend>
+    <div class="im__opts">
+      {examples.map((e, i) => (
+        <label class="ia-choice"><input type="radio" name={uid} value={e.id} checked={i === 0} data-ex /><span>{e.outcome}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <p class="badge badge--example im__badge">Hypotetický příklad, ne výsledek služby</p>
+
+  <ol class="im__map">
+    <li class="im__node im__node--given">
+      <p class="ia-label">Výsledek</p>
+      <p class="im__big" data-outcome></p>
+    </li>
+    <li class="im__node im__node--given">
+      <p class="ia-label">Možné důkazy</p>
+      <ul data-evidence></ul>
+      <p class="meta"><span class="label">Riziko</span> <span data-risk></span></p>
+    </li>
+    {steps.map((s) => (
+      <li class="im__node">
+        <label class="ia-label" for={`${uid}-${s.id}`}>{s.label}</label>
+        <span class="meta" id={`${uid}-${s.id}-h`}>{s.hint}</span>
+        <textarea id={`${uid}-${s.id}`} rows="3" data-s={s.id} data-slabel={s.label} aria-describedby={`${uid}-${s.id}-h`}></textarea>
+      </li>
+    ))}
+  </ol>
+
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat mapu</button>
+    {journalField && <button type="button" class="btn btn--primary" data-to-journal>Vložit do Designového deníku</button>}
+    {journalField && journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
+    <span class="meta" aria-live="polite" data-status></span>
+  </div>
+  {note && <p class="meta im__note">{note}</p>}
+</div>
+
+<script>
+  import { copyText } from '../../scripts/local';
+  import { loadStore, appendField, active } from '../../scripts/journal';
+  interface Example { id: string; outcome: string; evidence: string[]; risk: string }
+  document.querySelectorAll<HTMLElement>('[data-im]').forEach((root) => {
+    const ex: Example[] = JSON.parse(root.dataset.examples!);
+    const cur = () => ex.find((e) => e.id === root.querySelector<HTMLInputElement>('[data-ex]:checked')!.value)!;
+    const render = () => {
+      const e = cur();
+      root.querySelector('[data-outcome]')!.textContent = e.outcome;
+      const ul = root.querySelector('[data-evidence]')!;
+      ul.replaceChildren(...e.evidence.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+      root.querySelector('[data-risk]')!.textContent = e.risk;
+    };
+    root.querySelectorAll('[data-ex]').forEach((r) => r.addEventListener('change', render));
+    const text = () => {
+      const e = cur();
+      const own = Array.from(root.querySelectorAll<HTMLTextAreaElement>('[data-s]')).filter((t) => t.value.trim()).map((t) => `- **${t.dataset.slabel}:** ${t.value.trim()}`);
+      return [`### Mapa dopadu: ${e.outcome}`, `- **Možné důkazy:** ${e.evidence.join('; ')}`, `- **Riziko:** ${e.risk}`, ...own, '_Hypotetický příklad k ověření, ne výsledek._'].join('\n');
+    };
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (b) => copyText(b.currentTarget as HTMLButtonElement, text()));
+    root.querySelector('[data-to-journal]')?.addEventListener('click', () => {
+      const s = loadStore();
+      appendField(s, root.dataset.ws!, root.dataset.field!, text());
+      root.querySelector('[data-status]')!.textContent = `Vloženo do deníku „${active(s).name}“.`;
+    });
+    render();
+  });
+</script>
+
+<style>
+  .im__set { border: 0; padding: 0; margin: 0 0 1rem; }
+  .im__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .im__badge { margin: 0 0 1rem; }
+  .im__map { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+  @media (max-width: 64rem) { .im__map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { .im__map { grid-template-columns: minmax(0, 1fr); } }
+  .im__node { display: grid; gap: 0.4rem; align-content: start; padding: 0.9rem; border-top: 4px solid var(--ink); background: var(--paper-2); }
+  .im__node--given { border-top-color: var(--muni-blue); background: var(--arts-blue-soft); color: var(--ink); }
+  .im__node p { margin: 0; }
+  .im__node ul { margin: 0; padding-left: 1.1rem; }
+  .im__big { font-size: var(--fs-l); font-weight: 700; }
+  .im__node textarea { width: 100%; font: inherit; border: 1px solid var(--ink); padding: 0.5rem; background: var(--paper); }
+  .im__note { margin-top: 1rem; max-width: 46rem; }
+</style>

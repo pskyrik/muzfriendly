@@ -240,7 +240,8 @@ async function check(pkgName, { verifyDoi = false } = {}) {
     // 4d. Designový deník: přebírání z jiné kapitoly
     if (it.col.name === 'kits') {
       for (const [i, x] of (Array.isArray(d.journal) ? d.journal : []).entries()) {
-        if (x?.from && !all.workshops.has(x.from.workshop)) errors.push(`${it.rel}: „journal[${i}].from.workshop“ odkazuje na neexistující workshop ${x.from.workshop}.`);
+        const srcWs = x?.from ? (x.from.sources ?? [{ workshop: x.from.workshop }]).map((y) => y.workshop) : [];
+        for (const ws of srcWs) if (!all.workshops.has(ws)) errors.push(`${it.rel}: „journal[${i}].from“ odkazuje na neexistující workshop ${ws}.`);
       }
     }
 

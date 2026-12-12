@@ -1,25 +1,56 @@
 {
   "title": "Wellbeing, dopad a evaluace",
-  "summary": "",
-  "tags": [],
-  "status": "placeholder",
+  "summary": "Společná teorie změny, participativní evaluace a učení z pilotních služeb.",
+  "status": "review",
   "updated": "2026-12-12",
+  "tags": [],
   "code": "MF04",
   "number": "04",
   "verb": "Ověřovat",
   "mainQuestion": "Jak poznáme, že to má smysl?",
   "accent": "#0000DC",
-  "outcome": "Teorie změny a evaluační plán.",
+  "outcome": "Teorie změny, evaluační plán a rozhodnutí o dalším kroku.",
   "topics": [
-    "Wellbeing a zdravé maskulinity",
-    "Sociální vazby a sounáležitost",
-    "Profesní hranice knihovníka",
-    "Teorie změny",
-    "Evaluační metody",
-    "Organizační učení"
+    "Wellbeing a sociální infrastruktura",
+    "Co-design a co-evaluation",
+    "Společná teorie změny",
+    "Výsledky, důkazy a příspěvek",
+    "Metody měření wellbeingu",
+    "Učení a advokacie"
   ],
-  "goals": [],
-  "keyQuestions": [],
+  "goals": [
+    "Porozumět wellbeingu",
+    "Spoluvytvářet kritéria",
+    "Formulovat teorii změny",
+    "Rozlišovat výsledky a dopad",
+    "Volit etické metody",
+    "Učit se z pilotu"
+  ],
+  "keyQuestions": [
+    "Jakou změnu chceme umožnit?",
+    "Kdo rozhoduje o úspěchu a kdo chybí?",
+    "Proč by služba měla fungovat?",
+    "Jak změnu ověříme a co ji může zpochybnit?",
+    "Co uděláme, pokud se hypotéza nepotvrdí?"
+  ],
+  "dilemma": "mf04-dilema",
+  "theoryCards": [
+    "wellbeing-knihovna",
+    "participativni-evaluace",
+    "teorie-zmeny",
+    "evaluace-dukazy",
+    "mereni-wellbeingu",
+    "uceni-advokacie"
+  ],
+  "insights": [
+    "mf04-podnet-01",
+    "mf04-podnet-02",
+    "mf04-podnet-03",
+    "mf04-podnet-04",
+    "mf04-podnet-05",
+    "mf04-podnet-06"
+  ],
+  "glossary": [],
   "tools": [
     "mf04-1",
     "mf04-2",
@@ -31,9 +62,159 @@
     "mf04-p1",
     "mf04-p2"
   ],
+  "checklist": "mf04-checklist",
+  "challenge": "mf04-challenge",
+  "downloads": [
+    "mf04-overovat-pptx",
+    "mf04-overovat-pdf",
+    "mf04-pracovni-listy-a3-docx",
+    "mf04-pracovni-listy-a3-pdf",
+    "mf04-metodika-docx",
+    "mf04-metodika-pdf",
+    "mf04-karty-docx",
+    "mf04-karty-pdf",
+    "mf04-zrcadlo-docx",
+    "mf04-zrcadlo-pdf",
+    "mf04-designovy-denik-docx",
+    "mf04-designovy-denik-pdf",
+    "mf04-mozne-budoucnosti-docx",
+    "mf04-mozne-budoucnosti-pdf"
+  ],
+  "references": [
+    "sanders-2008",
+    "mayne-2012",
+    "topp-2015",
+    "hughes-2004",
+    "klinenberg-2018",
+    "weiss-1995",
+    "betterevaluation-participace",
+    "pla-data"
+  ],
   "paths": {
-    "full": [],
-    "self": [],
-    "team": []
+    "full": [
+      {
+        "label": "Knihovna 2035",
+        "minutes": 15,
+        "ref": "#uvod",
+        "note": "5 min vlastní vize, 5 min dvojice, 5 min společná mapa."
+      },
+      {
+        "label": "Wellbeing",
+        "minutes": 20,
+        "ref": "#perspektivy",
+        "note": "10 min výklad, 10 min rozlišení hodnoty a klinického účinku."
+      },
+      {
+        "label": "Co-design a co-evaluation",
+        "minutes": 20,
+        "ref": "#dilema",
+        "note": "10 min perspektivy aktérů, 10 min dilema a dohoda o vlivu."
+      },
+      {
+        "label": "Společná teorie změny",
+        "minutes": 35,
+        "ref": "/nastrojovna/mf04-1/",
+        "note": "5 min vize, 20 min plátno, 10 min kritika vazeb."
+      },
+      {
+        "label": "Přestávka",
+        "minutes": 15,
+        "ref": "#facilitace",
+        "note": "Připravte mapy výsledků."
+      },
+      {
+        "label": "Výsledky a ukazatele",
+        "minutes": 25,
+        "ref": "/nastrojovna/mf04-2/",
+        "note": "5 min výklad, 15 min mapa, 5 min neshody."
+      },
+      {
+        "label": "Metody zpětné vazby",
+        "minutes": 20,
+        "ref": "/nastrojovna/mf04-3/",
+        "note": "10 min výběr metod, 10 min zkouška rozhovoru."
+      },
+      {
+        "label": "Plán evaluace",
+        "minutes": 25,
+        "ref": "/nastrojovna/mf04-4/",
+        "note": "15 min plán, 10 min kontrola etiky a proveditelnosti."
+      },
+      {
+        "label": "Reflexe pilotu",
+        "minutes": 20,
+        "ref": "/nastrojovna/mf04-5/",
+        "note": "10 min modelový případ, 10 min kritický přítel."
+      },
+      {
+        "label": "Deník a závazek",
+        "minutes": 15,
+        "ref": "#denik",
+        "note": "5 min Zrcadlo, 5 min deník, 5 min dohoda."
+      }
+    ],
+    "self": [
+      {
+        "label": "Úvod",
+        "minutes": 5,
+        "ref": "#denik",
+        "note": "Převezměte službu."
+      },
+      {
+        "label": "Perspektivy",
+        "minutes": 15,
+        "ref": "#perspektivy",
+        "note": "Přečtěte karty."
+      },
+      {
+        "label": "Teorie změny",
+        "minutes": 20,
+        "ref": "/nastrojovna/mf04-1/",
+        "note": "Vyplňte plátno."
+      },
+      {
+        "label": "Ukazatele",
+        "minutes": 15,
+        "ref": "/nastrojovna/mf04-2/",
+        "note": "Vyberte výsledek a metodu."
+      },
+      {
+        "label": "Dohoda",
+        "minutes": 5,
+        "ref": "#denik",
+        "note": "Zapište další krok."
+      }
+    ],
+    "team": [
+      {
+        "label": "Vize",
+        "minutes": 5,
+        "ref": "#uvod",
+        "note": "Dohodněte výsledek."
+      },
+      {
+        "label": "Hypotéza",
+        "minutes": 10,
+        "ref": "/nastrojovna/mf04-1/",
+        "note": "Popište mechanismus."
+      },
+      {
+        "label": "Důkaz",
+        "minutes": 10,
+        "ref": "/nastrojovna/mf04-3/",
+        "note": "Vyberte metodu."
+      },
+      {
+        "label": "Dohoda",
+        "minutes": 5,
+        "ref": "#denik",
+        "note": "Určete termín a odpovědnost."
+      }
+    ]
+  },
+  "pathOutputs": {
+    "full": "Teorie změny a evaluační plán.",
+    "self": "Jedna hypotéza, ukazatel a další krok.",
+    "team": "Společná otázka a dohoda o ověření."
   }
 }

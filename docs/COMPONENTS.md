@@ -18,7 +18,7 @@
 
 ## Hotové (Imaginace, `src/components/imaginace/`)
 
-Mirror (Zrcadlo knihovny), SituationCards, DiscussionCards, Canvas (plátna nástrojů), Journal (Designový deník), HmwGenerator, ListeningDemo, LifeSituationsDemo, ServiceExplorerDemo, CampaignExplorerDemo, OutreachExplorerDemo, IdeaGenerator („Co kdyby…?“), Translator (Překladač knihovničtiny), WorkshopMotif. Popis, třídy a úložiště v [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#interaktivní-prvky-imaginace-srccomponentsimaginace). Sdílené funkce (localStorage, kopírování, stažení .md) v `src/scripts/local.ts`. Data čtou z kolekce `kits` (viz CONTENT_SCHEMA.md).
+Mirror (Zrcadlo knihovny), SituationCards, DiscussionCards, Canvas (plátna nástrojů), Journal (Designový deník), HmwGenerator, ListeningDemo, LifeSituationsDemo, ServiceExplorerDemo, CampaignExplorerDemo, OutreachExplorerDemo, IdeaGenerator („Co kdyby…?“), Translator (Překladač knihovničtiny), TheoryOfChangeBuilder, PulseExplorerDemo, ImpactMapDemo, WorkshopMotif. Popis, třídy a úložiště v [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#interaktivní-prvky-imaginace-srccomponentsimaginace). Sdílené funkce (localStorage, kopírování, stažení .md) v `src/scripts/local.ts`. Data čtou z kolekce `kits` (viz CONTENT_SCHEMA.md).
 
 ## Plánované
 

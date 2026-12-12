@@ -77,7 +77,7 @@ export function appendField(s: Store, ws: string, field: string, text: string): 
  * s otázkou zdroje jako nadpisem (`labels`), prázdná pole se vynechají.
  * `confirm` = prázdné pole se nepředvyplní samo, uživatel převzetí potvrdí.
  */
-export interface FromRef { workshop: string; fields: string[]; labels?: string[]; confirm?: boolean }
+export interface FromRef { sources: { workshop: string; field: string; label?: string }[]; confirm?: boolean }
 export type CarryState =
   | { kind: 'none' }
   | { kind: 'prefilled' } // pole je prázdné a zdroj ještě nebyl převzat → předvyplnit
@@ -86,10 +86,10 @@ export type CarryState =
 
 /** Text zdroje: jedno pole beze změny, více polí jako bloky „Otázka:\ntext“. */
 export function sourceText(j: Journal, from: FromRef): string {
-  const vals = from.fields.map((f) => (j.chapters[from.workshop]?.fields[f] ?? '').trim());
-  if (from.fields.length === 1) return vals[0];
+  const vals = from.sources.map((s) => (j.chapters[s.workshop]?.fields[s.field] ?? '').trim());
+  if (from.sources.length === 1) return vals[0];
   return vals
-    .map((v, i) => (v ? `${from.labels?.[i] ?? from.fields[i]}\n${v}` : ''))
+    .map((v, i) => (v ? `${from.sources[i].label ?? from.sources[i].field}\n${v}` : ''))
     .filter(Boolean)
     .join('\n\n');
 }
