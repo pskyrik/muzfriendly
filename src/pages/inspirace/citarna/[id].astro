@@ -60,8 +60,8 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
 
     {d.contentNote && (
       <section class="item__note" aria-labelledby="cn-h">
-        <h2 class="label" id="cn-h">Upozornění na obsah</h2>
-        <p>{d.contentNote}</p>
+        <h2 class="visually-hidden" id="cn-h">Upozornění na obsah</h2>
+        <p><strong>Upozornění na obsah:</strong> {d.contentNote}</p>
       </section>
     )}
 
@@ -114,9 +114,9 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
   .item__creator { font-size: var(--fs-l); color: var(--ink-2); margin-top: 0.5rem; }
   .item__badges { margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .item__summary { max-width: none; color: var(--ink); }
-  .item__q { padding: 1.5rem; background: var(--arts-blue-soft); }
+  .item__q { padding-top: 1rem; border-top: 1px solid var(--line); }
   .item__q .h3 { margin-top: 0.35rem; }
-  .item__note { padding: 1rem 1.25rem; border: 2px solid var(--ink); }
+  .item__note { padding: 0.75rem 0 0; border-top: 1px solid var(--line); background: none; }
   .item__facts { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 0.6rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
   .item__facts dt { font-weight: 700; }
   .item__facts dd { margin: 0; overflow-wrap: anywhere; }
@@ -126,7 +126,7 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
   .item__lib p { margin-top: 0.75rem; }
   .item__dev { border-left: 3px dashed var(--ink-3); padding-left: 0.75rem; }
   @media (max-width: 40rem) { .item__head { grid-template-columns: 1fr; } .item__facts { grid-template-columns: 1fr; } .item__facts dd { margin-bottom: 0.5rem; } }
-  @media print { .item__lib > :not(summary) { display: block; } .item__q { background: none; border: 1px solid var(--ink-3); } }
+  @media print { .item__lib > :not(summary) { display: block; } }
 </style>
 
 <script>import '../../../scripts/print-details';</script>

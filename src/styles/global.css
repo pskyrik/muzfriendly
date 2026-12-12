@@ -120,6 +120,7 @@ a:hover { text-decoration-thickness: 2px; }
 .prose h3 { font-size: 1.125rem; margin: 2em 0 0.5em; }
 .prose p, .prose ul, .prose ol { margin-bottom: 1.1em; }
 .prose ul, .prose ol { padding-left: 1.25em; }
+.prose a { overflow-wrap: anywhere; }
 .prose li { margin-bottom: 0.35em; }
 .prose blockquote { margin: 1.5em 0; padding-left: 1.25em; border-left: 3px solid var(--arts-blue); color: var(--ink-2); }
 .prose cite, .cite { font-style: normal; font-size: 0.9em; }

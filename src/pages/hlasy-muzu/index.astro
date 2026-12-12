@@ -28,8 +28,7 @@ const questions = [
       <div class="wrap">
         <p class="label hm-eyebrow"><span>03 /</span> Hlasy mužů</p>
         <h1 class="h1 hm-title">Hlasy mužů: co si myslí o knihovnách</h1>
-        <p class="lead hm-lead">159 rozhovorů, které vedli realizátoři projektu, zapojení knihovníci a studenti KISK s muži ve svém okolí. Vyberte otázku, klikněte na téma a čtěte, co muži v rozhovorech řekli. Citace si můžete připnout, okomentovat a sdílet s týmem.</p>
-        <p class="hm-notice"><strong>Nejde o výzkum.</strong> Rozhovory vznikly jako cvičení v kladení otázek, ne jako reprezentativní šetření. <a href="#jak-cist">Jak data číst</a></p>
+        <p class="lead hm-lead">159 rozhovorů, které vedli realizátoři projektu, zapojení knihovníci a studenti KISK s muži ve svém okolí. Vyberte otázku, klikněte na téma a čtěte, co muži v rozhovorech řekli. Citace si můžete připnout, okomentovat a sdílet s týmem. <strong>Nejde o reprezentativní výzkum:</strong> rozhovory vznikly jako cvičení v kladení otázek. <a href="#jak-cist">Jak data číst</a></p>
         <div class="hm-figs" id="figs"></div>
         <div class="hm-hbtns">
           <button class="btn btn--primary" id="rnd" type="button">Náhodný hlas</button>
@@ -261,13 +260,12 @@ addEventListener('hashchange',()=>{const h=location.hash.match(/otazka-(\d)/);if
   .hm-eyebrow span { color: var(--muni-blue); font-weight: 700; }
   .hm-title { max-width: 18ch; }
   .hm-lead { margin-top: 1.25rem; max-width: 44rem; }
-  .hm-notice { margin-top: 1.25rem; max-width: 44rem; padding: 0.75rem 1rem; background: var(--arts-blue-soft); border-left: 4px solid var(--arts-blue); font-size: var(--fs-s); }
   .hm-figs { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   .hm-figs b { display: block; font-size: var(--fs-xl); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
   .hm-figs span { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
   .hm-hbtns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
   .hm-hbtns .btn, .hm .hm-more, .hm-dlg .btn { min-height: 44px; }
-  #voice { display: none; margin-top: 1.5rem; max-width: 70ch; font-size: var(--fs-l); line-height: 1.4; border-left: 4px solid var(--muni-blue); padding: 0.25rem 0 0.25rem 1rem; }
+  #voice { display: none; margin-top: 1.5rem; max-width: 70ch; font-size: var(--fs-l); line-height: 1.4; border-left: 6px solid var(--arts-blue); padding: 0.25rem 0 0.25rem 1rem; }
   #voice small { display: block; color: var(--ink-3); font-size: var(--fs-s); margin-top: 0.5rem; }
 
   .hm-tabs { position: sticky; top: calc(4.25rem + 1px); z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); }
@@ -302,10 +300,10 @@ addEventListener('hashchange',()=>{const h=location.hash.match(/otazka-(\d)/);if
   .hm-th .ag span { flex: 1; text-align: center; padding: 1px 0; }
   .hm-aghead { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); margin: 0.25rem 0.75rem 0.75rem; }
   .hm-note { font-size: var(--fs-xs); color: var(--ink-3); margin: 0.75rem; }
-  .hm-gbox, .hm-team { background: var(--paper-2); padding: 1.25rem; border-top: 3px solid var(--ink); }
+  .hm-gbox, .hm-team { padding-top: 1rem; border-top: 1px solid var(--line); }
   .hm-gbox h3, .hm-team h3 { font-size: var(--fs-m); margin-bottom: 0.5rem; }
   .hm-gl { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
-  .hm-gres { background: var(--arts-blue-soft); padding: 0.75rem 1rem; margin: 0 0 1rem; font-size: var(--fs-s); }
+  .hm-gres { margin: 0 0 1rem; font-size: var(--fs-s); font-weight: 700; }
   .hm-noisebox { margin-top: 1.5rem; border-top: 1px dashed var(--ink-3); padding-top: 1rem; }
   .hm-noisebox h3 { font-size: var(--fs-s); margin: 0 0.75rem 0.5rem; }
   .hm-team { margin-top: 2rem; }

@@ -268,7 +268,7 @@ const part = t?.parts.find((p) => p.id === 'studio');
 <style>
   .st { padding-block: 1.5rem var(--section); display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
   .st > section, .st__field, .st__pickrow > * { min-width: 0; }
-  .st__privacy { padding: 1rem 1.25rem; border-left: 6px solid var(--muni-blue); background: var(--paper-2); max-width: 52rem; }
+  .st__privacy { padding: 0.75rem 0 0; border-top: 1px solid var(--line); background: none; max-width: 52rem; }
   .st > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .st__field { display: grid; gap: 0.35rem; max-width: 40rem; }
   .st input:not([type='checkbox']):not([type='file']), .st select, .st textarea { font: inherit; border: 1px solid var(--ink); padding: 0.6rem; min-height: 44px; background: var(--paper); max-width: 100%; width: 100%; }
@@ -290,7 +290,7 @@ const part = t?.parts.find((p) => p.id === 'studio');
   .st__import:focus-within { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
   .st__careg { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: var(--gap); }
   .st__careg li { display: grid; gap: 0.35rem; padding: 1rem; background: var(--arts-blue-soft); }
-  .st__notice { padding: 0.75rem 1rem; border: 2px solid var(--ink); max-width: 52rem; }
+  .st__notice { padding: 0.75rem 0 0; border-top: 1px solid var(--line); background: none; max-width: 52rem; font-weight: 700; }
   .st__form { display: grid; gap: 1rem; }
   .st__consent { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; max-width: 40rem; }
   .st__consent input { width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; }

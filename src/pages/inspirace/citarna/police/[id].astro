@@ -34,6 +34,6 @@ const programs = (await gatedVisible('programs')).filter((p) => p.data.shelf.id 
 <style>
   .shelf { padding-block: 2.5rem var(--section); display: grid; gap: 1.5rem; }
   .shelf > .label a { color: inherit; }
-  .shelf__q { padding: 1.5rem; background: var(--arts-blue-soft); max-width: 52rem; }
+  .shelf__q { padding-top: 1rem; border-top: 1px solid var(--line); max-width: 52rem; }
   .shelf__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--gap); padding: 0; }
 </style>

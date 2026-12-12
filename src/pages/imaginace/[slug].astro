@@ -540,7 +540,7 @@ const methodology = dl('methodology');
   .ws-toc a:hover { color: var(--muni-blue); }
   .ws-toc .label { color: var(--ink-3); margin-right: 0.4rem; }
   @media (max-width: 60rem) {
-    .ws-body { grid-template-columns: 1fr; }
+    .ws-body { grid-template-columns: minmax(0, 1fr); }
     .ws-toc { position: static; }
     .ws-toc ol { display: flex; flex-wrap: wrap; gap: 0 1.25rem; border: 0; }
     .ws-toc li { border: 0; }
@@ -578,9 +578,9 @@ const methodology = dl('methodology');
   .persp__claim { color: var(--ink-3); margin-bottom: 0.5rem; }
   .persp__title { font-size: var(--fs-l); margin-bottom: 0.75rem; }
   .persp__body { font-size: var(--fs-s); }
-  @media (max-width: 48rem) { .persp { grid-template-columns: 1fr; } }
+  @media (max-width: 48rem) { .persp { grid-template-columns: minmax(0, 1fr); } }
 
-  .voices-note { padding: 1rem 1.25rem; background: var(--arts-blue-soft); border-left: 4px solid var(--arts-blue); margin-bottom: 1.5rem; max-width: 46rem; }
+  .voices-note { padding: 0.75rem 0 0; border-top: 1px solid var(--line); background: none; margin-bottom: 1.5rem; max-width: 46rem; }
   .voices { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--gap); }
   .voices__item { padding: 1.25rem; border: 1px solid var(--line); }
   .voices__item .label { color: var(--ink-3); }

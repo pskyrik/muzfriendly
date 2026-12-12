@@ -30,7 +30,7 @@ Aktivace písem: nahraj WOFF2 do `public/fonts/`, odkomentuj `src/styles/fonts.c
 | `--ink-3` | #636363 | 6,0 : 1 | metadata |
 | `--muni-blue` | #0000DC | 10,3 : 1 | odkazy, focus, CTA |
 | `--arts-blue` | #4BC8FF | **1,9 : 1** | jen plochy s černým textem (11 : 1), nikdy text |
-| `--arts-blue-soft` | #DBF3FF | – | světlá plocha (poznámky, perspektivy); vždy s tmavým textem |
+| `--arts-blue-soft` | #DBF3FF | – | jeden výrazný pás na stránce, zvýraznění hledání; vždy s tmavým textem, ne pro poznámky |
 
 Používá se jen paleta FF MU: #0000DC, #4BC8FF, #000000, #FFFFFF (+ neutrální šedé pro metadata a linky). Původní individuální barvy workshopů (zelená, okrová, fialová) jsou zrušené (rozhodnutí týmu 2026-12-12).
 
@@ -61,6 +61,7 @@ Linka vlevo: zjištění modrá plná · postřehy z rozhovorů světle modrá s
 
 - 12sloupcová mřížka (`.grid`), max. šířka 88 rem, asymetrické kompozice (3 + 9).
 - Žádné zaoblené karty (`--radius: 0`). Struktura vzniká z linek (`.list-ruled`, `.rule`).
+- **Poznámky a upozornění** nemají výplň ani boční pruh: tenká linka nad textem (`border-top: 1px solid var(--line)`) a tučné úvodní slovo („Nejde o výzkum.“, „Upozornění na obsah:“). Krátké upozornění v hlavičce patří do úvodního odstavce. Levá linka je vyhrazena typům tvrzení (`Claim`) a citacím z rozhovorů, přerušovaný rámeček stavu Připravujeme. Světle modrá plocha je nejvýš jeden výrazný pás na stránku (např. „Zkuste to sami“) a zvýraznění hledaného slova.
 - Charakter částí: **editorial** (homepage, Proč), **studijní** (studie, glosář: úzká sazba + boční obsah), **nástrojový** (Nástrojovna: seznamy s filtry), **výzkumný** (Hlasy mužů: data s metodickým kontextem), **dílenský** (Imaginace: workshop jako pracovní plocha s interaktivními prvky).
 
 ## Stavy a typy obsahu
