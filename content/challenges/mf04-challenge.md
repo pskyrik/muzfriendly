@@ -1,7 +1,7 @@
 ---
 title: Jedna služba. Jedna hypotéza. Jeden cyklus učení.
 summary: Participativní pilot a reflexe.
-status: review
+status: published
 updated: '2026-12-12'
 workshop: mf04
 weeks: 4

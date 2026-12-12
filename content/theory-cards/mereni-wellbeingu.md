@@ -4,7 +4,7 @@ summary: 'Začněte nejméně zatěžující metodou: krátká dobrovolná refle
   nebo pozorování. WHO-5 měří subjektivní wellbeing za poslední dva týdny; třípoložková
   UCLA škála zachycuje osamělost. Nejsou diagnostikou ani měřítkem zdravé maskulinity.
   Před použitím ověřte českou validaci, znění, licenci a skórování; neměňte položky.'
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

@@ -3,7 +3,7 @@ title: Co-design a co-evaluation
 summary: Zapojte uživatele i neuživatele do formulování výsledků, volby metod a interpretace.
   Předem vyjasněte, co mohou skutečně ovlivnit, nabídněte dobrovolnou účast a zaznamenejte
   neshodu.
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

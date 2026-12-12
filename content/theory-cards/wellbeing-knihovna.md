@@ -3,7 +3,7 @@ title: Wellbeing a sociální infrastruktura
 summary: Knihovna může vytvářet podmínky pro učení, vztahy, autonomii a smysluplnou
   činnost. Nejde o léčbu ani automatické zlepšení duševního zdraví. Samota a osamělost
   nejsou totéž; ne každý chce více kontaktů.
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:
