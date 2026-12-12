@@ -10,11 +10,13 @@
   "container": "Health Promotion International",
   "type": "article",
   "verified": true,
-  "status": "review",
+  "status": "published",
   "language": "en",
-  "relevance": "Před publikací ověřit obsahovou oporu.",
+  "relevance": "",
   "doi": "10.1093/heapro/daae104",
   "url": "https://doi.org/10.1093/heapro/daae104",
   "metadataSource": "crossref",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "relevanceApproved": true,
+  "relevanceChecked": "2026-12-12"
 }

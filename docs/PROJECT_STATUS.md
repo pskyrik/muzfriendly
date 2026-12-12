@@ -28,7 +28,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [ ] Obsahová kontrola modelových nabídek v demonstrátoru Knihovna v životních změnách
 - [ ] Ověřovat od ChatGPT
 
-## Imaginace: třetí workshop (Oslovovat) ✅ zveřejněno (bez 3 nových zdrojů)
+## Imaginace: třetí workshop (Oslovovat) ✅ zveřejněno
 
 - [x] Balíček `imaginace-oslovovat-v1` (41 objektů, 14 dokumentů) zařazen; doplněn `urlSlug` u 7 souborů; přepsáno 8 zástupných souborů
 - [x] Sdílené zdroje `galdas-2023` a `dcms-ipsos-2025` z balíčku vyřazeny (ponechány ověřené záznamy z repozitáře; u DCMS opraven název podle gov.uk)
@@ -36,7 +36,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Bibliografie: Duthie 2024 (doplněni 4 autoři), Entman 1993, Michie 2011 ověřeny přes Crossref
 - [x] Možné budoucnosti: rozlišeny `need`, `principle` a „Fungování“ (dříve stejná věta jako teze; formulace Claude z dat balíčku, k obsahové kontrole); šablona skrývá opakované věty
 - [x] Podněty: vazba na témata kódování 159 záznamů ověřena, `sample.method` přepsán z pracovního pokynu na popis vazby
-- [ ] Odborná kontrola relevance 3 nových zdrojů (`relevanceApproved`)
+- [x] Relevance 3 nových zdrojů potvrzena týmem, bibliografie zveřejněna (2026-12-12)
 - [x] Zveřejněno i s dokumenty (2026-12-12)
 
 ## Imaginace: druhý workshop (Navrhovat) ✅ zveřejněno

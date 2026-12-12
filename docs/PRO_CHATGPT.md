@@ -1,6 +1,6 @@
 # MužFriendly knihovny: podklad pro ChatGPT
 
-_Stav k 2026-12-12: Porozumět a Navrhovat jsou zveřejněné včetně bibliografie; Oslovovat je zveřejněný (tři nové zdroje čekají na kontrolu relevance). Dokument obsahuje schéma všech demonstrátorů, generátorů a navazování Designového deníku pro přípravu Ověřovat._
+_Stav k 2026-12-12: Porozumět a Navrhovat jsou zveřejněné včetně bibliografie; Oslovovat je zveřejněný včetně bibliografie. Dokument obsahuje schéma všech demonstrátorů, generátorů a navazování Designového deníku pro přípravu Ověřovat._
 
 Připravuješ odborný obsah pro web „MužFriendly knihovny“. Web staví a spravuje Claude (Claude Code), obsah dodáváš ty, o obsahu a postupu rozhoduje tým projektu. Tento dokument popisuje, co na webu je, jakou terminologii používat, jaké zásady platí a v jakém formátu obsah předávat. Co máš připravit, ti zadám zvlášť.
 
