@@ -38,6 +38,9 @@ Vzdělávací část se jmenuje **Imaginace** („Od představivosti ke změně.
 ## 2026-12-12 · Kolekce `kits` pro interaktivní prvky
 Karty, scénář facilitace, kapitola deníku, pole pláten a data demonstrátorů jednoho workshopu jsou v jednom souboru `content/kits/<workshop>.json`. Odborné objekty (nástroje, možné budoucnosti) tak zůstávají čitelné a interaktivní vrstva se dá doplnit nebo upravit odděleně. Komponenty jsou statické Astro skripty bez frameworku, data jen v localStorage, bez registrace.
 
+## 2026-12-12 · Opakované věty a pracovní poznámky v obsahu
+Šablona možné budoucnosti nezobrazí blok, jehož text opakuje tezi nebo předchozí blok; stránka workshopu nezobrazí tezi, pokud je shodná s potřebou. `content:check` na shodná pole a na pracovní pokyny v `sample.method` upozorní. U Oslovovat Claude doplnil rozlišené `need`, `principle` a „Fungování“ výhradně z dat balíčku (podněty, varianty, rizika, otázky workshopu) na pokyn týmu.
+
 ## 2026-12-12 · Integrace Oslovovat: rozšíření deníku a nové interakce
 `journal[].from` umí více polí jedné kapitoly (`fields`) a převzetí po potvrzení (`confirm`); zpětně kompatibilní s `{ workshop, field }`. Převzetí z více polí skládá text s otázkami zdroje jako nadpisy. Nové typy `campaign-explorer` a `outreach-explorer` a klíč `translator` vznikly z návrhu `extensions/mf03-interactions.json` (složka sama do repozitáře nepatří). Demonstrátory nikdy nepřepíší text upravený uživatelem bez potvrzení. Sdílené zdroje se z balíčků nepřebírají, pokud už jsou v repozitáři ověřené.
 

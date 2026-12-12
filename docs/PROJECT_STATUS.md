@@ -34,6 +34,8 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Sdílené zdroje `galdas-2023` a `dcms-ipsos-2025` z balíčku vyřazeny (ponechány ověřené záznamy z repozitáře; u DCMS opraven název podle gov.uk)
 - [x] `extensions/mf03-interactions.json` převeden do kitu: `campaign-explorer`, `outreach-explorer`, `translator`; deník: p1 přebírá mf02 p1–p3 až po potvrzení
 - [x] Bibliografie: Duthie 2024 (doplněni 4 autoři), Entman 1993, Michie 2011 ověřeny přes Crossref
+- [x] Možné budoucnosti: rozlišeny `need`, `principle` a „Fungování“ (dříve stejná věta jako teze; formulace Claude z dat balíčku, k obsahové kontrole); šablona skrývá opakované věty
+- [x] Podněty: vazba na témata kódování 159 záznamů ověřena, `sample.method` přepsán z pracovního pokynu na popis vazby
 - [ ] Odborná kontrola relevance 3 nových zdrojů (`relevanceApproved`)
 - [ ] Schválení obsahu týmem → `npm run content:publish -- imaginace-oslovovat-v1`
 

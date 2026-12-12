@@ -153,6 +153,8 @@ imaginace-navrhovat-v1/
 - Existující zástupné soubory nástrojů a možných budoucností balíček záměrně přepíše. Zachovej v nich `title` a `urlSlug` z tabulky níže.
 - Všechna data patří do importní složky, včetně demonstrátorů a generátorů v `kits/<id>.json`. Nové typy, které schéma ještě nezná, popiš v poznámce pro Claude; data k nim dej do kitu pod navrženým klíčem a Claude rozšíří schéma.
 - Navrhovat i Oslovovat opakovaly tytéž chyby, kterým se vyhni: v nástrojích a možných budoucnostech chyběl povinný `urlSlug` a data interakcí ležela mimo kit (`service-explorer.json`, `extensions/`, `journalPrefill`). Složka `extensions/` není povolená a balíček s ní neprojde kontrolou. Data patří přímo do `kits/<id>.json` pod klíče popsané níže, převzetí do deníku do `journal[].from`.
+- U možných budoucností musí `thesis` (teze konceptu), `need` (výchozí potřeba: co dnes chybí nebo nefunguje), `principle` (jak služba potřebu řeší) a odstavec „Fungování“ v těle říkat různé věci. Oslovovat měl ve všech stejnou větu; web opakování skryje a kontrola na něj upozorní.
+- `insights[].sample.method` je veřejný popis, z čeho podnět vychází (např. na které otázky průzkumníku Hlasy mužů navazuje), ne pracovní pokyn typu „před zveřejněním ověřit“.
 - Sdílené zdroje, které už v repozitáři jsou (např. `galdas-2023`, `dcms-ipsos-2025`), do balíčku znovu nedávej: přepsal bys ověřený a zveřejněný záznam. Stačí na ně odkázat ID ve workshopu. Pokud v nich vidíš chybu, popiš ji v poznámce pro Claude.
 
 ### Existující ID a pracovní názvy

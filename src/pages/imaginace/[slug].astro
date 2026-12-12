@@ -348,7 +348,7 @@ const methodology = dl('methodology');
                       <span class="proto__badges"><span class="badge badge--example">Ukázkový koncept</span><StatusBadge validation={p.data.validation} /></span>
                       <span class="proto__title">{p.data.title}</span>
                       {p.data.need && <span><span class="label">Potřeba</span> {p.data.need}</span>}
-                      {p.data.thesis && <span class="meta">{p.data.thesis}</span>}
+                      {p.data.thesis && p.data.thesis.trim() !== (p.data.need ?? '').trim() && <span class="meta">{p.data.thesis}</span>}
                       <span class="proto__go">Vyzkoušet demonstrátor →</span>
                     </a>
                   ))}

@@ -202,6 +202,12 @@ async function check(pkgName, { verifyDoi = false } = {}) {
     if (d.status !== undefined && !STATUSES.includes(d.status)) errors.push(`${it.rel}: neplatný stav „${d.status}“ (${STATUSES.join(', ')}).`);
     if (d.status === 'published') warnings.push(`${it.rel}: přichází rovnou jako „published“. Doporučený stav pro nový obsah je „review“.`);
     if (it.col.ext === '.md' && !it.body.trim() && d.status !== 'placeholder') warnings.push(`${it.rel}: prázdné tělo textu.`);
+    if (it.col.name === 'prototypes') {
+      const keys = ['summary', 'thesis', 'need', 'principle'].filter((k) => typeof d[k] === 'string' && d[k].trim());
+      const dup = keys.filter((k, i) => keys.findIndex((x) => d[x].trim() === d[k].trim()) !== i);
+      if (dup.length) warnings.push(`${it.rel}: pole ${dup.join(', ')} opakují stejnou větu jako jiné pole (summary/thesis/need/principle mají říkat různé věci: teze, výchozí potřeba, princip). Web opakování skryje.`);
+    }
+    if (it.col.name === 'insights' && /před zveřejněním|ověřit/i.test(d.sample?.method ?? '')) warnings.push(`${it.rel}: sample.method obsahuje pracovní pokyn („ověřit…“); do dat patří popis, z čeho podnět vychází.`);
 
     // 4. vazby
     for (const [field, target] of Object.entries(REFS[it.col.name] ?? {})) {

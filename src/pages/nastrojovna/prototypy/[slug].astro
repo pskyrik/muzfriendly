@@ -26,13 +26,22 @@ const kit = (await getCollection('kits')).find((k) => k.data.workshop.id === ws.
 const demo = kit?.data.demos.find((d) => d.prototype.id === entry.id);
 const interviewTool = tools.find((t) => /rozhovor/i.test(t.data.title));
 const text = (v: string) => v || '';
+// Stejná věta se na stránce zobrazí jen jednou: blok, který opakuje tezi nebo předchozí blok, se vynechá.
+const norm = (v: string) => v.trim().replace(/\s+/g, ' ').toLowerCase();
+const seen = new Set([norm(p.thesis ?? '')].filter(Boolean));
 const blocks = [
   { t: 'Výchozí potřeba', v: text(p.need) },
   { t: 'Potenciální uživatelé', v: text(p.users) },
   { t: 'Princip služby', v: text(p.principle) },
   { t: 'Realizační náročnost', v: p.effort ?? '' },
   { t: 'Návrh validačního experimentu', v: text(p.experiment) },
-];
+].filter((b) => {
+  if (!b.v) return true;
+  const k = norm(b.v);
+  if (seen.has(k)) return false;
+  seen.add(k);
+  return true;
+});
 ---
 <BaseLayout title={`${p.title} – Možné budoucnosti`} description={p.thesis || p.summary} accent={ws.data.accent}>
   <article class="wrap proto" style={`--accent:${ws.data.accent}`}>
