@@ -1,0 +1,155 @@
+---
+/**
+ * 10 PROČ: karty argumentů s výběrem nejvýše tří, vlastním zdůvodněním pro místní knihovnu,
+ * kopírováním a tiskem výběru. Export vždy obsahuje typ tvrzení, hranice argumentu a úplné zdroje.
+ * Nic se neukládá; nejde o hodnocení knihovny.
+ */
+import { claimLabel } from '../../lib/content';
+interface Arg { id: string; order: number; title: string; claims: string[]; body: string; example: string; limit: string; question: string; sources: { short: string; full: string }[] }
+interface Props { args: Arg[]; max?: number }
+const { args, max = 3 } = Astro.props;
+---
+<div class="ap" data-ap data-max={max}>
+  <p class="meta ap__hint no-print" aria-live="polite" data-count>Vybráno 0 z {max}. Vyberte argumenty, které jsou pro vaši knihovnu nejdůležitější.</p>
+  <ol class="ap__grid">
+    {args.map((a) => (
+      <li class="ap__card" data-card={a.id} data-export={JSON.stringify({ title: a.title, claims: a.claims.map((c) => claimLabel[c]), body: a.body, example: a.example, limit: a.limit, question: a.question, sources: a.sources.map((s) => s.full) })}>
+        <div class="ap__top">
+          <span class="label ap__no">{String(a.order).padStart(2, '0')}</span>
+          <span class="ap__claims">{a.claims.map((c) => <span class={`ap__claim ap__claim--${c}`}>{claimLabel[c]}</span>)}</span>
+        </div>
+        <h3 class="ap__title" id={`ap-${a.id}`}>{a.title}</h3>
+        <p class="ap__body">{a.body}</p>
+        <dl class="ap__dl">
+          <div><dt class="label">Modelový příklad</dt><dd>{a.example}</dd></div>
+          <div><dt class="label">Hranice argumentu</dt><dd>{a.limit}</dd></div>
+          <div><dt class="label">Otázka pro tým</dt><dd>{a.question}</dd></div>
+        </dl>
+        {a.sources.length > 0 && <p class="meta ap__src">Zdroje: {a.sources.map((s, i) => <>{i > 0 && '; '}<span title={s.full}>{s.short}</span></>)}</p>}
+        <label class="ap__pick no-print">
+          <input type="checkbox" data-pick aria-describedby={`ap-${a.id}`} />
+          <span>Vybrat do našich tří PROČ</span>
+        </label>
+      </li>
+    ))}
+  </ol>
+
+  <section class="ap__sel" aria-labelledby="ap-sel-title" data-sel hidden>
+    <h3 class="h3" id="ap-sel-title">Naše tři PROČ</h3>
+    <p class="meta">Ke každému vybranému argumentu napište, proč je důležitý právě u vás. Text zůstane jen v této stránce (neukládá se).</p>
+    <ol class="ap__reasons" data-reasons></ol>
+    <div class="ia-actions">
+      <button type="button" class="btn btn--primary" data-copy>Kopírovat výběr</button>
+      <button type="button" class="btn" data-print>Vytisknout výběr</button>
+      <button type="button" class="btn" data-clear>Zrušit výběr</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  import { copyText, printSheet } from '../../scripts/local';
+  interface Ex { title: string; claims: string[]; body: string; example: string; limit: string; question: string; sources: string[] }
+  document.querySelectorAll<HTMLElement>('[data-ap]').forEach((root) => {
+    const max = Number(root.dataset.max ?? 3);
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-card]'));
+    const sel = root.querySelector<HTMLElement>('[data-sel]')!;
+    const list = root.querySelector<HTMLOListElement>('[data-reasons]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const reasons = new Map<string, string>();
+    const picked = () => cards.filter((c) => c.querySelector<HTMLInputElement>('[data-pick]')!.checked);
+    const ex = (c: HTMLElement) => JSON.parse(c.dataset.export!) as Ex;
+
+    const render = () => {
+      const p = picked();
+      cards.forEach((c) => {
+        const box = c.querySelector<HTMLInputElement>('[data-pick]')!;
+        box.disabled = !box.checked && p.length >= max;
+        c.classList.toggle('is-picked', box.checked);
+      });
+      count.textContent = p.length >= max
+        ? `Vybráno ${p.length} z ${max}. Chcete-li vybrat jiný argument, nejdřív některý odeberte.`
+        : `Vybráno ${p.length} z ${max}.`;
+      sel.hidden = p.length === 0;
+      list.replaceChildren(...p.map((c) => {
+        const id = c.dataset.card!;
+        const li = document.createElement('li');
+        const lab = document.createElement('label');
+        lab.className = 'ia-label';
+        lab.htmlFor = `ap-r-${id}`;
+        lab.textContent = `Proč je „${ex(c).title.replace(/\.$/, '')}“ důležité u nás?`;
+        const ta = document.createElement('textarea');
+        ta.id = `ap-r-${id}`;
+        ta.rows = 3;
+        ta.value = reasons.get(id) ?? '';
+        ta.addEventListener('input', () => reasons.set(id, ta.value));
+        li.append(lab, ta);
+        return li;
+      }));
+    };
+
+    const text = () => {
+      const parts = picked().map((c, i) => {
+        const e = ex(c);
+        const own = (reasons.get(c.dataset.card!) ?? '').trim();
+        return [
+          `## ${i + 1}. ${e.title}`,
+          `Typ tvrzení: ${e.claims.join(', ')}`,
+          `Argument: ${e.body}`,
+          `Proč u nás: ${own || '—'}`,
+          `Modelový příklad: ${e.example}`,
+          `Hranice argumentu: ${e.limit}`,
+          `Otázka pro tým: ${e.question}`,
+          e.sources.length ? `Zdroje:\n${e.sources.map((s) => `- ${s}`).join('\n')}` : '',
+        ].filter(Boolean).join('\n');
+      });
+      return `# Naše tři PROČ\n\n${parts.join('\n\n')}\n\nVýběr argumentů slouží k diskusi v týmu, nejde o hodnocení knihovny.`;
+    };
+
+    root.addEventListener('change', (e) => { if ((e.target as HTMLElement).matches('[data-pick]')) render(); });
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text()));
+    root.querySelector('[data-clear]')!.addEventListener('click', () => {
+      cards.forEach((c) => (c.querySelector<HTMLInputElement>('[data-pick]')!.checked = false));
+      reasons.clear();
+      render();
+    });
+    root.querySelector('[data-print]')!.addEventListener('click', () => printSheet(text()));
+    render();
+  });
+</script>
+
+<style>
+  .ap__hint { margin-bottom: 1rem; }
+  .ap__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--gap); }
+  .ap__card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem; border: 1px solid var(--line-soft); border-top: 4px solid var(--ink); background: var(--paper); }
+  .ap__card.is-picked { border-color: var(--muni-blue); border-top-color: var(--muni-blue); box-shadow: inset 0 0 0 1px var(--muni-blue); }
+  .ap__top { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+  .ap__no { color: var(--ink-3); }
+  .ap__claims { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .ap__claim { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.4rem; border: 1px solid var(--ink-3); color: var(--ink-2); }
+  .ap__claim--normative { border-color: var(--muni-blue); color: var(--muni-blue); }
+  .ap__claim--hypothesis { border-style: dashed; }
+  .ap__title { margin: 0; font-size: var(--fs-l); line-height: 1.2; }
+  .ap__body { margin: 0; }
+  .ap__dl { margin: 0; display: grid; gap: 0.5rem; font-size: var(--fs-s); }
+  .ap__dl dt { color: var(--ink-3); }
+  .ap__dl dd { margin: 0.15rem 0 0; }
+  .ap__src { margin: 0; }
+  .ap__pick { position: relative; display: flex; margin-top: auto; padding-top: 0.5rem; }
+  .ap__pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .ap__pick span { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--ink); font-weight: 700; }
+  .ap__pick span::before { content: '+ '; white-space: pre; }
+  .ap__pick input:checked + span { background: var(--muni-blue); border-color: var(--muni-blue); color: #fff; }
+  .ap__pick input:checked + span::before { content: '✓ '; }
+  .ap__pick input:disabled + span { border-style: dashed; color: var(--ink-3); cursor: not-allowed; }
+  .ap__pick input:disabled { cursor: not-allowed; }
+  .ap__pick input:focus-visible + span { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .ap__sel { margin-top: 2rem; padding: 1.5rem; background: var(--paper-2); border-left: 6px solid var(--muni-blue); }
+  .ap__reasons { margin: 1rem 0 0; padding-left: 1.25rem; display: grid; gap: 1rem; }
+  .ap__reasons li { display: grid; gap: 0.35rem; }
+  .ap__reasons :global(textarea) { width: 100%; font: inherit; padding: 0.6rem; border: 1px solid var(--ink-3); background: var(--paper); }
+  @media print {
+    .ap__card { break-inside: avoid; }
+    .ap__sel { display: none; }
+  }
+</style>

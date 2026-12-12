@@ -1,0 +1,50 @@
+{
+  "title": "Maskulinní normy",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 9,
+  "claim": "finding",
+  "population": "Metaanalýza, 78 vzorků, 19 453 osob",
+  "period": "publikováno 2017",
+  "table": {
+    "caption": "Konformita s konkrétními maskulinními normami a ukazatele duševního zdraví",
+    "columns": [
+      "Norma",
+      "Souvislost"
+    ],
+    "rows": [
+      {
+        "label": "Self-reliance",
+        "cells": [
+          "nepříznivá"
+        ]
+      },
+      {
+        "label": "Power over women",
+        "cells": [
+          "nepříznivá"
+        ]
+      },
+      {
+        "label": "Playboy",
+        "cells": [
+          "nepříznivá"
+        ]
+      },
+      {
+        "label": "Primacy of work",
+        "cells": [
+          "bez významné souvislosti"
+        ]
+      }
+    ]
+  },
+  "bars": false,
+  "interpretation": "Rozlišovat konkrétní normy.",
+  "limit": "Asociace, nikoli kauzalita.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v abstraktu článku (PubMed 27869454).",
+  "references": [
+    "wong-2017"
+  ]
+}

@@ -56,7 +56,7 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 
 | | Oblast | Adresa | Stav |
 |---|---|---|---|
-| 01 | Proč MužFriendly? | /proc/ | struktura, bez obsahu |
+| 01 | Proč MužFriendly? | /proc/ | obsah integrovaný (balíček proc-v1), ve stavu review |
 | 02 | Porozumět maskulinitám | /porozumet/ | struktura pro studie, glosář a bibliografii |
 | 03 | Hlasy mužů | /hlasy-muzu/ | hotovo: průzkumník 159 rozhovorů |
 | 04 | Imaginace | /imaginace/ | všechny čtyři workshopy zveřejněné |
@@ -108,6 +108,12 @@ Anotace; 6 vzdělávacích cílů; 5 klíčových otázek; 6 perspektiv; 6 temat
 - Web používá pro workshopy tyto motivy: 01 Porozumět – čočka (kruhy), 02 Navrhovat – skládané čtverce, 03 Oslovovat – vlny signálu, 04 Ověřovat – trojúhelník s měřítkem. Dokumenty je mohou převzít, nemusí.
 - Dokumenty musí být univerzálně použitelné v knihovnách. **Nepřidávej** opakující se hlavičky a patičky, technické identifikátory (MF01 …), označení pracovní verze ani institucionální loga. Logo MUNI ARTS je jen v prezentaci.
 - Názvy souborů mohou interní kód obsahovat (`MF02_Metodika.pdf`), ale `title` v záznamu ke stažení ne („Metodika facilitace (PDF)“).
+
+### Poučení z balíčku Proč MužFriendly? (v1)
+
+- Tiskové materiály musí odpovídat ověřeným datům. Když se údaj ve webu opraví nebo vypustí, je potřeba dodat i opravené PDF/DOCX/PPTX; Claude je neumí přegenerovat.
+- Do tiskovin nepatří interní ID zdrojů (`IFLA2022;DCMS2025`), pracovní poznámky („Ověřit…“) ani zbytky Markdownu (`## Plátno`).
+- Údaj, který citovaný zdroj neobsahuje (např. velikost vzorku `N=2010`, pokud ji článek neuvádí), se nezveřejní, ani když je pravděpodobně správný; uveďte zdroj, kde je.
 
 ## Publikační proces
 
@@ -207,7 +213,15 @@ Nástroje prvního workshopu: mf01-1 Mapa předpokladů a evidence, mf01-2 Mapa 
   - Dvě oddělené kontroly: **správnost metadat** (`verified`, `checked`, `metadataSource`: `crossref` | `katalog` | `vydavatel` | `jiny`) a **odborná kontrola relevance** týmem (`relevanceApproved`, `relevanceChecked`). Obě nastavuje až tým nebo Claude po ověření; ChatGPT posílá `false`. Zdroj se zveřejní, až jsou splněny obě.
   - Publikace bez DOI se ověřují v knihovních katalozích (např. Národní knihovna ČR, WorldCat) nebo u původního vydavatele. Vždy uveď `container` (časopis, sborník) a u knih `publisher` a `isbn`, pokud je znáš jistě.
 - **`downloads/<id>.json`**: `title` (bez interních kódů), `status`, `updated`, `file` („imaginace/navrhovat/MF02_Metodika.pdf“, cesta uvnitř `assets/`), `format` (pdf|docx|pptx|xlsx|odt|zip|png), `kind` (presentation|methodology|self-study|team-guide|worksheet|passport|publication|report; `passport` = Designový deník), `workshop`.
-- **`glossary/<id>.md`**, **`case-studies/<id>.md`**, **`books/<id>.json`**, **`resources/<id>.json`**, **`studies/<id>.md`**, **`why/<id>.md`**: podle potřeby; formát na požádání upřesní Claude.
+- **Sekce Proč MužFriendly?** (balíček `proc-v1`, vzor pro budoucí úpravy):
+  - `why/<id>.md` (10 PROČ): `title`, `order`, `claim`, `claims[]`, `example` (modelový příklad), `limit` (hranice argumentu), `question` (otázka pro tým), `references[]`; tělo = argument.
+  - `evidence/<id>.json` (Mužství v číslech): `title`, `order`, `population`, `period`, `table { caption, columns[], rows[{label, cells[]}] }`, `bars` (jen podíly v % se stejným jmenovatelem v kartě), `interpretation`, `limit`, `sourceCheck` (kde a kdy ověřeno), `references[]`. **Každé číslo musí být doslova v citovaném primárním zdroji**; co v něm není, se nezveřejní. Karty se nesčítají ani neporovnávají mezi sebou.
+  - `objections/<id>.json` (námitky): `title` (otázka), `order`, `answer`, `references[]`.
+  - `perspectives/<id>.md` (společenský kontext): `title`, `order`, `claim`, `question`, `references[]`; tělo = text.
+  - `dilemmas/proc-dilema-NN.json`: jako dilemata workshopů, navíc `followup` a `order`, `workshops: []`.
+  - `sections/proc.json`: `manifest`, `definition` (s `pairs[{is, isNot}]`), `intersectionality`, `charter`, `theoryOfChange` (`stages`, `groups`, `caveat`), `methodology`, `team` (`steps`, `canvas`, `next[{when, workshop}]`).
+  - Dokumenty sekce: `downloads/*.json` s `section: "proc"` (bez `workshop`).
+- **`glossary/<id>.md`**, **`case-studies/<id>.md`**, **`books/<id>.json`**, **`resources/<id>.json`**, **`studies/<id>.md`**: podle potřeby; formát na požádání upřesní Claude.
 
 ### Typ tvrzení (pole `claim`)
 
@@ -218,6 +232,10 @@ Nástroje prvního workshopu: mf01-1 Mapa předpokladů a evidence, mf01-2 Mapa 
 - `hypothesis`: pracovní hypotéza
 - `recommendation`: doporučení pro praxi
 - `example`: ukázkový koncept
+- `normative`: normativní argument (hodnotové stanovisko, např. z manifestu IFLA–UNESCO)
+- `method`: metodologický princip
+
+Argument může mít více typů (`claims`, např. `[finding, normative]`); `claim` je pak ten hlavní.
 
 ### Podklady pro interaktivní prvky: `kits/<id-workshopu>.json`
 

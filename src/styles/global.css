@@ -172,6 +172,8 @@ p.badge { white-space: normal; max-width: 100%; }
 .claim--hypothesis { --claim-color: var(--claim-hypothesis); border-left-style: dashed; }
 .claim--recommendation { --claim-color: var(--claim-recommendation); border-left: 6px double var(--claim-color); }
 .claim--example { --claim-color: var(--claim-example); border-left-style: dotted; }
+.claim--normative { --claim-color: var(--muni-blue); border-left: 6px double var(--claim-color); }
+.claim--method { --claim-color: var(--ink); border-left-style: dashed; }
 
 /* --- Seznamy s linkami (místo karet) --- */
 .list-ruled { list-style: none; border-top: 1px solid var(--line); }
@@ -196,6 +198,15 @@ p.badge { white-space: normal; max-width: 100%; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 /* --- Tisk --- */
+.print-sheet-root { display: none; }
+@media print {
+  html.print-sheet body > *:not(.print-sheet-root) { display: none !important; }
+  html.print-sheet .print-sheet-root { display: block; }
+  .print-sheet-root h2 { font-size: 18pt; margin: 0 0 0.75rem; }
+  .print-sheet-root h3 { font-size: 13pt; margin: 1.25rem 0 0.35rem; break-after: avoid; }
+  .print-sheet-root p, .print-sheet-root li { margin: 0.15rem 0; }
+  .print-sheet-root ul { padding-left: 1.2rem; }
+}
 @media print {
   .site-header, .site-footer nav, .no-print, .skip-link { display: none !important; }
   body { font-size: 11pt; }

@@ -49,7 +49,7 @@ Motiv je dekorativní (`aria-hidden`), význam nese text. Používá se na přeh
 
 ### Typy tvrzení bez závislosti na barvě
 
-Linka vlevo: zjištění modrá plná · postřehy z rozhovorů světle modrá silná · koncept černá plná · syntéza světle modrá · hypotéza modrá čárkovaná · doporučení černá dvojitá · ukázka modrá tečkovaná. Vždy s textovým popiskem.
+Linka vlevo: zjištění modrá plná · postřehy z rozhovorů světle modrá silná · koncept černá plná · syntéza světle modrá · hypotéza modrá čárkovaná · doporučení černá dvojitá · ukázka modrá tečkovaná · normativní argument modrá dvojitá · metodologický princip černá čárkovaná. Vždy s textovým popiskem.
 
 ## Typografie
 
@@ -98,6 +98,17 @@ Barvy jen z tokenů (MUNI modrá #0000DC, FF MU #4BC8FF, černá, bílá). Model
 Závěr posledního workshopu (`#novy-cyklus`): motiv 01, pět principů (Nasloucháme, Spoluvytváříme, Experimentujeme, Ověřujeme, Učíme se), návrat k Porozumět a odkaz na Designový deník. Žádný certifikát.
 
 `p.badge` (samostatný štítek v odstavci) se smí zalomit; štítky v řádcích zůstávají nezalomené.
+
+## Sekce Proč MužFriendly? (`src/components/proc/`)
+
+| Komponenta | Co dělá | Úložiště |
+|---|---|---|
+| `ArgumentPicker` | karty 10 PROČ (typ tvrzení, modelový příklad, hranice, otázka, zdroje); výběr nejvýše tří, vlastní zdůvodnění, kopie a tisk výběru vč. úplných zdrojů a hranic | žádné |
+| `EvidenceCards` | datové karty: pruhy jen u podílů se stejným jmenovatelem, tabulka vždy v DOM (přepínač graf/tabulka), omezení vždy viditelné, kopie karty vč. omezení a zdroje; v tisku jen tabulky | žádné |
+| `DilemmaDeck` | karty dilemat: předchozí/další/náhodná, odkrytí obou perspektiv, „zobrazit všechna“; bez JS a v tisku vše pod sebou; žádné hlasování ani skóre | žádné |
+| `Canvas` s `consent` | plátno porady; ukládá do prohlížeče až po zaškrtnutí souhlasu, odškrtnutí data smaže | `mf-proc-porada` (jen po souhlasu) |
+
+Námitky jsou nativní `<details>` s tlačítkem „Rozbalit všechny“; při tisku se rozbalí. Charta je černá plocha se světle modrými linkami (v tisku na bílé). Teorie změny je řetězec šesti kroků s čárkovanými šipkami (= předpoklad) a skrytým textovým vysvětlením. Tisk jednotlivého výstupu: `printSheet()` v `src/scripts/local.ts` vytiskne jen zadaný text (třída `print-sheet` na `<html>`).
 
 ## Přístupnost
 

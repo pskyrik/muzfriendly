@@ -41,6 +41,10 @@ const COLLECTIONS = {
   downloads: { dir: 'downloads', ext: '.json', name: 'downloads' },
   studies: { dir: 'studies', ext: '.md', name: 'studies' },
   why: { dir: 'why', ext: '.md', name: 'arguments' },
+  evidence: { dir: 'evidence', ext: '.json', name: 'evidence' },
+  objections: { dir: 'objections', ext: '.json', name: 'objections' },
+  perspectives: { dir: 'perspectives', ext: '.md', name: 'perspectives' },
+  sections: { dir: 'sections', ext: '.json', name: 'sections' },
   kits: { dir: 'kits', ext: '.json', name: 'kits' },
 };
 
@@ -57,6 +61,9 @@ const REQUIRED = {
   downloads: [...BASE_REQUIRED, 'file', 'format', 'kind'],
   visualizations: [...BASE_REQUIRED, 'kind', 'sample', 'rows'],
   arguments: [...BASE_REQUIRED, 'order'],
+  evidence: [...BASE_REQUIRED, 'order', 'population', 'period', 'table', 'interpretation', 'limit', 'references'],
+  objections: [...BASE_REQUIRED, 'order', 'answer'],
+  perspectives: [...BASE_REQUIRED, 'order'],
   kits: [...BASE_REQUIRED, 'workshop'],
 };
 
@@ -78,6 +85,9 @@ const REFS = {
   downloads: { workshop: 'workshops' },
   studies: { pdf: 'downloads', references: 'references' },
   arguments: { references: 'references' },
+  evidence: { references: 'references' },
+  objections: { references: 'references' },
+  perspectives: { references: 'references' },
   kits: { workshop: 'workshops' },
 };
 

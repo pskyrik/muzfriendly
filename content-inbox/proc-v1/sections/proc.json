@@ -1,0 +1,227 @@
+{
+  "title": "Proč MužFriendly?",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "manifest": {
+    "title": "Knihovna pro všechny. I pro ty, kteří do ní dnes nechodí.",
+    "claim": "normative",
+    "paragraphs": [
+      "Veřejné knihovny umožňují přístup ke znalostem, kultuře, vzdělávání, setkávání i občanskému životu. Být knihovnou pro všechny však neznamená automaticky být knihovnou, kterou všichni vnímají jako dostupnou a relevantní.",
+      "Někteří lidé knihovnu pravidelně navštěvují, jiní ji znají pouze jako místo půjčování knih. Další v ní nenacházejí důvod, proč překročit její práh. Může jít o rozdílné zkušenosti, časové možnosti, informační potřeby nebo představy o tom, komu je knihovna určena.",
+      "Jednou ze skupin, jejichž vztahu ke knihovnám chceme lépe porozumět, jsou muži ve středním a vyšším věku. Muži nejsou homogenní skupinou. Někteří procházejí náročnými životními změnami, jiní hledají prostor pro učení, odpočinek, vztahy či smysluplnou činnost. Další nepotřebují zvláštní podporu, ale mohou nabídnout zkušenosti ostatním.",
+      "Nejde o knihovny pouze pro muže, soutěž mezi potřebami mužů a žen ani hledání jediné správné podoby mužství. Jde o schopnost veřejných institucí naslouchat lidem, které dosud možná dostatečně neoslovovaly, a společně s nimi vytvářet nové možnosti. Univerzální dostupnost není hotový stav. Je to průběžná práce."
+    ],
+    "references": [
+      "ifla-unesco-2022"
+    ],
+    "pledge": "Nechceme pouze vytvářet lepší knihovnické služby pro muže. Chceme společně s muži vytvářet lepší knihovny pro společnost."
+  },
+  "definition": {
+    "title": "Co je a co není MužFriendly",
+    "claim": "synthesis",
+    "paragraphs": [
+      "MužFriendly je rozvíjený přístup k participativnímu a genderově citlivému designu veřejných služeb. Knihovna poznává rozmanité potřeby mužů, reflektuje bariéry a společně s lidmi vytváří příležitosti pro poznávání, rozvoj, vztahy, péči a komunitní participaci. Nejde o certifikaci ani povinné služby výhradně pro muže."
+    ],
+    "pairs": [
+      {
+        "is": "Genderová citlivost",
+        "isNot": "segregace"
+      },
+      {
+        "is": "Pluralita",
+        "isNot": "jediný ideál"
+      },
+      {
+        "is": "Participace",
+        "isNot": "paternalismus"
+      },
+      {
+        "is": "Podpora wellbeingu",
+        "isNot": "terapie"
+      },
+      {
+        "is": "Spravedlivá dostupnost",
+        "isNot": "soutěž o privilegia"
+      },
+      {
+        "is": "Experimentování",
+        "isNot": "povinná specializace"
+      },
+      {
+        "is": "Institucionální učení",
+        "isNot": "nálepka"
+      }
+    ],
+    "friendly": "Označení Friendly je analogií k family-friendly, age-friendly, dementia-friendly, autism-friendly a LGBTQ+-friendly přístupům. Mají odlišnou historii i institucionalizaci; nejde o tvrzení, že MužFriendly je rovnocenný certifikační systém.",
+    "references": []
+  },
+  "intersectionality": {
+    "title": "Intersekcionalita a autonomie",
+    "claim": "concept",
+    "paragraphs": [
+      "Gender se prolíná se strukturami nerovností, sociálním postavením, zdravotním stavem a životní situací (Crenshaw, 1989). Samotná kategorie muž nestačí k návrhu služby. Člověk má právo knihovnu nevyužívat. Cílem je rozšiřování skutečných možností, nikoli maximalizace návštěvnosti."
+    ],
+    "references": [
+      "crenshaw-1989"
+    ]
+  },
+  "charter": {
+    "title": "Charta MužFriendly",
+    "lead": "Veřejné služby tvoříme společně.",
+    "principles": [
+      {
+        "name": "Nasloucháme",
+        "text": "Nevycházíme pouze z vlastních představ."
+      },
+      {
+        "name": "Spoluvytváříme",
+        "text": "Lidé nejsou jen příjemci služeb."
+      },
+      {
+        "name": "Experimentujeme",
+        "text": "První řešení nemusí být správné."
+      },
+      {
+        "name": "Ověřujeme",
+        "text": "Zajímá nás skutečná hodnota."
+      },
+      {
+        "name": "Učíme se",
+        "text": "Poznatky proměňujeme v další rozvoj knihovny."
+      }
+    ]
+  },
+  "theoryOfChange": {
+    "title": "Teorie změny projektu",
+    "claim": "hypothesis",
+    "stages": [
+      {
+        "label": "Východisko",
+        "text": "Rozdílná účast a nedostatečné poznání některých potřeb a bariér."
+      },
+      {
+        "label": "Aktivity",
+        "text": "Odborné poznatky, Imaginace, nástroje, rozhovory, mentoring a pilotní služby."
+      },
+      {
+        "label": "Mechanismy",
+        "text": "Kritická reflexe, změna perspektivy, participace, kompetence a experimentování."
+      },
+      {
+        "label": "Krátkodobé výsledky",
+        "text": "Lepší poznání potřeb a schopnost navrhovat a ověřovat služby."
+      },
+      {
+        "label": "Střednědobé výsledky",
+        "text": "Dostupnější služby a nové možnosti účasti, spolutvorby, učení a kontaktu."
+      },
+      {
+        "label": "Vize",
+        "text": "Knihovny přispívající ke kvalitě života a spravedlivější dostupnosti."
+      }
+    ],
+    "groups": [
+      {
+        "label": "Předpoklady",
+        "items": [
+          "Kapacity",
+          "Relevance",
+          "Zájem o participaci",
+          "Podpora vedení"
+        ]
+      },
+      {
+        "label": "Vnější vlivy",
+        "items": [
+          "Místní infrastruktura",
+          "Práce",
+          "Demografie",
+          "Financování"
+        ]
+      },
+      {
+        "label": "Rizika",
+        "items": [
+          "Stereotypizace",
+          "Stigma",
+          "Přetížení",
+          "Vytlačování jiných potřeb"
+        ]
+      },
+      {
+        "label": "Ověřování",
+        "items": [
+          "Kompetence knihovníků",
+          "Změny praxe",
+          "Zkušenosti účastníků pilotů",
+          "Skutečný vliv spolutvůrců",
+          "Udržitelnost"
+        ]
+      }
+    ],
+    "caveat": "Šipky jsou hypotézy, nikoli prokázaná kauzalita. Z teorie změny nelze vyvozovat plošný pokles osamělosti, sebevražednosti ani zdravotních nerovností."
+  },
+  "methodology": {
+    "title": "Jak pracujeme s odbornými poznatky",
+    "claim": "method",
+    "paragraphs": [
+      "Rozlišujeme empirická zjištění, teoretické koncepty, profesní hodnoty a designové hypotézy. Poznatky mimo knihovnictví používáme jako inspiraci k ověřování. Nemáme dostatečnou reprezentativní evidenci o potřebách českých mužů 35+ ve vztahu ke knihovnám. Naše neformální rozhovory jsou podněty k učení, nikoli reprezentativní výzkum. Nechceme dokazovat správnost projektu za každou cenu; chceme zkoumat jeho předpoklady."
+    ],
+    "references": []
+  },
+  "team": {
+    "title": "Koho naše knihovna nevidí?",
+    "meta": "30 minut · 3–20 osob · facilitátor · argumentační karty, dilemata a A3 plátno",
+    "steps": [
+      {
+        "time": "00–05 min",
+        "text": "Kdo u nás chybí? Rozlišujte pozorování a domněnky."
+      },
+      {
+        "time": "05–10 min",
+        "text": "Každý vybere jedno PROČ a vysvětlí místní relevanci."
+      },
+      {
+        "time": "10–20 min",
+        "text": "Vyberte dilema, hledejte důvody pro obě perspektivy a podmínky jejich platnosti."
+      },
+      {
+        "time": "20–25 min",
+        "text": "Co potřebujeme zjistit před návrhem nebo úpravou jedné služby?"
+      },
+      {
+        "time": "25–30 min",
+        "text": "Vyberte otázku, způsob ověření, odpovědnou osobu a termín reflexe."
+      }
+    ],
+    "output": "jedna otázka a jeden konkrétní krok. Ne certifikace.",
+    "canvasTitle": "Z porady do praxe",
+    "canvas": [
+      "Koho naše knihovna možná nevidí?",
+      "Co o těchto lidech skutečně víme?",
+      "Jaké jsou naše domněnky?",
+      "Co potřebujeme zjistit?",
+      "Jaký první malý krok uděláme?",
+      "Kdo a do kdy jej udělá?"
+    ],
+    "next": [
+      {
+        "when": "Neznáme potřeby",
+        "workshop": "mf01"
+      },
+      {
+        "when": "Neznáme řešení",
+        "workshop": "mf02"
+      },
+      {
+        "when": "Nedaří se oslovovat",
+        "workshop": "mf03"
+      },
+      {
+        "when": "Neznáme hodnotu",
+        "workshop": "mf04"
+      }
+    ]
+  }
+}

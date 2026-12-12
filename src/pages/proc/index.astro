@@ -1,71 +1,401 @@
 ---
-import { render } from 'astro:content';
+/**
+ * 01 Proč MužFriendly? Obsah: content/sections/proc.json (manifest, vymezení, charta, teorie změny,
+ * metodologie, porada), content/perspectives, content/evidence, content/why, content/objections,
+ * content/dilemmas (bez vazby na workshop) a dokumenty s `section: proc`.
+ * Každý blok má zástupný text, dokud jeho obsah není zveřejněný.
+ */
+import { getEntry, getEntries, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import Claim from '../../components/Claim.astro';
-import { visible } from '../../lib/content';
+import StatusBadge from '../../components/StatusBadge.astro';
+import Canvas from '../../components/imaginace/Canvas.astro';
+import WorkshopMotif from '../../components/imaginace/WorkshopMotif.astro';
+import ArgumentPicker from '../../components/proc/ArgumentPicker.astro';
+import EvidenceCards from '../../components/proc/EvidenceCards.astro';
+import DilemmaDeck from '../../components/proc/DilemmaDeck.astro';
+import { visible, isVisible, citation, shortCite, claimLabel } from '../../lib/content';
+import { href, wsHref, wsLabel } from '../../lib/site';
 
-const args = (await visible('arguments')).sort((a, b) => a.data.order - b.data.order);
-const rendered = await Promise.all(args.map(async (a) => ({ a, C: (await render(a)).Content })));
-const dilemmas = (await visible('dilemmas')).filter((d) => d.data.perspectiveA);
+type RefLike = { id: string; collection: 'references' };
+/** Zdroje, které se smějí zobrazit (v produkci jen zveřejněné záznamy). */
+const refs = async (list: RefLike[] = []) => (await getEntries(list)).filter((r) => r && isVisible(r.data.status));
+const src = async (list: RefLike[] = []) => (await refs(list)).map((r) => ({ short: shortCite(r), full: citation(r), id: r.id }));
+
+const entry = await getEntry('sections', 'proc');
+const s = entry && isVisible(entry.data.status) ? entry.data : undefined;
+
+const persp = (await visible('perspectives')).sort((a, b) => a.data.order - b.data.order);
+const perspectives = await Promise.all(persp.map(async (p) => ({ p, C: (await render(p)).Content, sources: await src(p.data.references) })));
+
+const evidence = await Promise.all((await visible('evidence')).sort((a, b) => a.data.order - b.data.order).map(async (e) => ({
+  id: e.id, order: e.data.order, title: e.data.title, population: e.data.population, period: e.data.period, table: e.data.table,
+  bars: e.data.bars, interpretation: e.data.interpretation, limit: e.data.limit, sourceCheck: e.data.sourceCheck, sources: await src(e.data.references),
+})));
+
+const args = await Promise.all((await visible('arguments')).sort((a, b) => a.data.order - b.data.order).map(async (a) => ({
+  id: a.id, order: a.data.order, title: a.data.title, claims: a.data.claims.length ? a.data.claims : [a.data.claim],
+  body: (a.body ?? '').trim(), example: a.data.example, limit: a.data.limit, question: a.data.question, sources: await src(a.data.references),
+})));
+
+const objections = await Promise.all((await visible('objections')).sort((a, b) => a.data.order - b.data.order).map(async (o) => ({ o, sources: await src(o.data.references) })));
+const dilemmas = (await visible('dilemmas')).filter((d) => d.data.workshops.length === 0 && d.data.perspectiveA).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
+  .map((d) => ({ id: d.id, title: d.data.title, question: d.data.question, perspectiveA: d.data.perspectiveA, perspectiveB: d.data.perspectiveB, followup: d.data.followup }));
+const downloads = (await visible('downloads')).filter((d) => d.data.section === 'proc');
+const dlKind = (k: string) => downloads.filter((d) => d.data.kind === k);
+
+const teamNext = s ? await Promise.all(s.team.next.map(async (n) => ({ when: n.when, ws: (await getEntry(n.workshop))! }))) : [];
+const sectionSources = s ? await src([...s.manifest.references, ...s.intersectionality.references, ...s.methodology.references]) : [];
+
+/** Úplný seznam zdrojů sekce (deduplikovaný), seřazený podle autora. */
+const allRefIds = new Map<string, { short: string; full: string; id: string }>();
+for (const list of [sectionSources, ...perspectives.map((p) => p.sources), ...evidence.map((e) => e.sources), ...args.map((a) => a.sources), ...objections.map((o) => o.sources)])
+  for (const r of list) allRefIds.set(r.id, r);
+const bibliography = [...allRefIds.values()].sort((a, b) => a.full.localeCompare(b.full, 'cs'));
+
+const toc = [
+  ['manifest', 'Manifest'], ['kontext', 'Společenský kontext'], ['v-cislech', 'Mužství v číslech'], ['argumenty', '10 PROČ'],
+  ['co-je', 'Co je a co není'], ['namitky', 'Námitky'], ['dilemata', 'Dilemata'], ['porada', 'Na poradě'],
+  ['charta', 'Charta'], ['teorie-zmeny', 'Teorie změny'], ['zdroje', 'Metodologie a zdroje'],
+];
+const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 'voices'] as const;
 ---
-<BaseLayout title="Proč MužFriendly?" description="Proč se v knihovnách zabývat muži 35+. Argumenty, námitky a otázky bez snadných odpovědí.">
+<BaseLayout title="Proč MužFriendly?" description="Proč se v knihovnách zabývat muži 35+: manifest, odborný kontext, data, argumenty, námitky, dilemata a podklady pro poradu týmu.">
   <PageHead no="01" eyebrow="Proč MužFriendly?" title="Proč se tím vůbec zabývat?"
-    lead="Pro knihovnu, která chce být pro všechny. Kontext, argumenty a otázky, se kterými můžete otevřít téma ve svém týmu." />
+    lead="Pro knihovnu, která chce být pro všechny. Kontext, data, argumenty a otázky, se kterými můžete otevřít téma ve svém týmu." />
 
-  <section class="section"><div class="wrap">
-    <SectionHead no="Kontext" title="Společenský kontext" />
-    <div class="cols">
-      <Placeholder source="balíček Proč MužFriendly"><p>Proč se zabývat muži 35+: stručný kontext s odkazy na ověřené zdroje.</p></Placeholder>
-      <div>
-        <h3 class="h3">Co je a co není MužFriendly knihovna</h3>
-        <p style="margin-top:1rem">MužFriendly knihovna je knihovna, která systematicky zkoumá potřeby a bariéry různých skupin mužů a vytváří služby společně s nimi.</p>
-        <p>Neusiluje o knihovnu jen pro muže ani o prosazování jedné „správné“ podoby mužství.</p>
+  <nav class="wrap proc-toc no-print" aria-label="Obsah stránky">
+    <ol>{toc.map(([id, l], i) => <li><a href={`#${id}`}><span class="label">{String(i + 1).padStart(2, '0')}</span> {l}</a></li>)}</ol>
+  </nav>
+
+  <!-- Manifest -->
+  <section class="section manifest" aria-labelledby="manifest"><div class="wrap">
+    {s ? (
+      <div class="manifest__grid">
+        <p class="label manifest__no">Manifest {entry && <StatusBadge status={entry.data.status} />}</p>
+        <div>
+          <h2 class="manifest__title" id="manifest">{s.manifest.title}</h2>
+          <div class="manifest__text">{s.manifest.paragraphs.map((p) => <p>{p}</p>)}</div>
+          {s.manifest.pledge && <p class="manifest__pledge">{s.manifest.pledge}</p>}
+          <p class="meta">{claimLabel[s.manifest.claim ?? 'normative']}{sectionSources.length > 0 && <> · Viz {sectionSources.filter((r) => s.manifest.references.some((x) => x.id === r.id)).map((r) => r.short).join('; ')}</>}</p>
+        </div>
       </div>
-    </div>
+    ) : (<><SectionHead no="Manifest" title="Knihovna pro všechny" id="manifest" /><Placeholder source="balíček Proč MužFriendly"><p>Manifest Knihovna pro všechny.</p></Placeholder></>)}
   </div></section>
 
-  <section class="section" id="argumenty"><div class="wrap">
-    <SectionHead no="10 PROČ" title="Deset argumentů" lead="Argumentační karty, ze kterých si vyberete podklad pro poradu. Výběr a tisk karet přijde ve 2. fázi." />
-    {rendered.length ? (
-      <ol class="args">
-        {rendered.map(({ a, C }) => (
-          <li class="arg"><span class="label">{String(a.data.order).padStart(2, '0')}</span><h3 class="h3">{a.data.title}</h3><Claim type={a.data.claim}><C /></Claim></li>
+  <!-- Společenský kontext -->
+  <section class="section" aria-labelledby="kontext"><div class="wrap">
+    <SectionHead no="Kontext" title="Společnost v proměně" id="kontext" lead="Šest odborných perspektiv. U každé rozlišujeme, zda jde o výzkumné zjištění, nebo teoretický koncept, a nabízíme otázku pro vaši knihovnu." />
+    {perspectives.length ? (
+      <ol class="persp">
+        {perspectives.map(({ p, C, sources }) => (
+          <li class="persp__item">
+            <span class="label persp__no">{String(p.data.order).padStart(2, '0')}</span>
+            <div>
+              <h3 class="h3">{p.data.title} <StatusBadge status={p.data.status} /></h3>
+              <Claim type={p.data.claim}><C /></Claim>
+              {p.data.question && <p class="persp__q"><span class="label">Otázka pro knihovnu</span> {p.data.question}</p>}
+              {sources.length > 0 && <p class="meta">Zdroje: {sources.map((r, i) => <>{i > 0 && '; '}<span title={r.full}>{r.short}</span></>)}</p>}
+            </div>
+          </li>
         ))}
       </ol>
-    ) : <Placeholder source="balíček 10 PROČ"><p>Deset samostatných argumentačních karet.</p></Placeholder>}
+    ) : <Placeholder source="balíček Proč MužFriendly"><p>Šest odborných perspektiv společenského kontextu.</p></Placeholder>}
   </div></section>
 
-  <section class="section"><div class="wrap cols">
-    <div>
-      <SectionHead no="Námitky" title="Časté otázky a námitky" />
-      <Placeholder source="balíček Proč MužFriendly"><p>Odpovědi na otázky typu „Proč zrovna muži?“ nebo „Nediskriminujeme tím ostatní?“.</p></Placeholder>
-    </div>
-    <div>
-      <SectionHead no="Dilemata" title="Otázky bez snadných odpovědí" />
-      {dilemmas.length ? dilemmas.map((d) => <div class="dilemma"><p><strong>{d.data.title}</strong></p><p>{d.data.question}</p></div>)
-        : <Placeholder source="balíček Proč MužFriendly"><p>Dvě perspektivy a otevřená otázka k reflexi, bez „správné“ odpovědi.</p></Placeholder>}
-    </div>
+  <!-- Mužství v číslech -->
+  <section class="section surface-paper2" aria-labelledby="v-cislech"><div class="wrap">
+    <SectionHead no="Data" title="Mužství v číslech" id="v-cislech" lead="Každá karta má vlastní populaci, období a ukazatel. Karty mezi sebou nesčítejte ani neporovnávejte; čísla ukazují rozdíly, ne jejich příčiny." />
+    {evidence.length ? <EvidenceCards cards={evidence} /> : <Placeholder source="balíček Proč MužFriendly"><p>Datové karty s populací, obdobím, interpretací, omezením a zdrojem.</p></Placeholder>}
   </div></section>
 
-  <section class="section surface-paper2" id="porada"><div class="wrap">
-    <SectionHead no="30 minut" title="Otevřete téma na poradě" lead="Diskusní karty, Zrcadlo knihovny, krátká týmová aktivita a tisknutelný pracovní list." />
-    <Placeholder source="balíček Proč MužFriendly" id="team-activity"><p>Interaktivní týmová aktivita a diskusní karty (2. fáze). Tisknutelný pracovní list bude v sekci Ke stažení.</p></Placeholder>
+  <!-- 10 PROČ -->
+  <section class="section" aria-labelledby="argumenty"><div class="wrap">
+    <SectionHead no="10 PROČ" title="Deset argumentů" id="argumenty" lead="Každý argument uvádí typ tvrzení, modelový příklad, své hranice a zdroje. Vyberte až tři, které jsou pro vaši knihovnu nejdůležitější, a připište proč." />
+    {args.length ? <ArgumentPicker args={args} /> : <Placeholder source="balíček 10 PROČ"><p>Deset samostatných argumentačních karet.</p></Placeholder>}
   </div></section>
 
-  <section class="section"><div class="wrap">
-    <SectionHead no="Výzkumy" title="Odkazy na relevantní výzkumy" />
-    <Placeholder source="centrální bibliografie"><p>Výběr ověřených studií s úplnými bibliografickými záznamy.</p></Placeholder>
+  <!-- Co je a co není -->
+  <section class="section surface-paper2" aria-labelledby="co-je"><div class="wrap">
+    <SectionHead no="Vymezení" title="Co je a co není MužFriendly" id="co-je" />
+    {s ? (
+      <div class="def">
+        <div class="def__text">
+          {s.definition.paragraphs.map((p) => <p class="def__lead">{p}</p>)}
+          <p class="meta">{s.definition.friendly}</p>
+        </div>
+        <table class="def__pairs">
+          <caption class="visually-hidden">Co MužFriendly je a co není</caption>
+          <thead><tr><th scope="col">Je</th><th scope="col">Není</th></tr></thead>
+          <tbody>{s.definition.pairs.map((x) => <tr><th scope="row">{x.is}</th><td>{x.isNot}</td></tr>)}</tbody>
+        </table>
+        <div class="def__inter">
+          <h3 class="h3">{s.intersectionality.title}</h3>
+          <Claim type={s.intersectionality.claim ?? 'concept'}>{s.intersectionality.paragraphs.map((p) => <p>{p}</p>)}</Claim>
+        </div>
+      </div>
+    ) : <Placeholder source="balíček Proč MužFriendly"><p>Vymezení přístupu MužFriendly.</p></Placeholder>}
+  </div></section>
+
+  <!-- Námitky -->
+  <section class="section" aria-labelledby="namitky"><div class="wrap">
+    <SectionHead no="Námitky" title="Pojďme o tom mluvit" id="namitky" lead="Patnáct otázek, které v týmu nebo od veřejnosti pravděpodobně zazní, a krátké odpovědi k další diskusi." />
+    {objections.length ? (
+      <div class="obj" data-obj>
+        <div class="obj__tools no-print"><button type="button" class="btn" data-obj-all aria-pressed="false">Rozbalit všechny odpovědi</button></div>
+        <ol class="obj__list">
+          {objections.map(({ o, sources }) => (
+            <li>
+              <details class="obj__item">
+                <summary><span class="label obj__no">{String(o.data.order).padStart(2, '0')}</span><span class="obj__q">{o.data.title}</span></summary>
+                <div class="obj__a">
+                  <p>{o.data.answer}</p>
+                  {sources.length > 0 && <p class="meta">Zdroje: {sources.map((r, i) => <>{i > 0 && '; '}<span title={r.full}>{r.short}</span></>)}</p>}
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ) : <Placeholder source="balíček Proč MužFriendly"><p>Odpovědi na otázky typu „Proč zrovna muži?“.</p></Placeholder>}
+  </div></section>
+
+  <!-- Dilemata -->
+  <section class="section surface-paper2" aria-labelledby="dilemata"><div class="wrap">
+    <SectionHead no="Dilemata" title="Otázky bez snadných odpovědí" id="dilemata" lead="Osm diskusních karet se dvěma oprávněnými perspektivami. Slouží k rozhovoru, ne k hlasování." />
+    {dilemmas.length ? <DilemmaDeck items={dilemmas} /> : <Placeholder source="balíček Proč MužFriendly"><p>Dvě perspektivy a otevřená otázka k reflexi.</p></Placeholder>}
+  </div></section>
+
+  <!-- Porada -->
+  <section class="section" aria-labelledby="porada"><div class="wrap">
+    <SectionHead no="30 minut" title="Otevřete téma na poradě" id="porada" lead={s ? s.team.title : 'Krátká týmová aktivita a tisknutelné plátno.'} />
+    {s ? (
+      <>
+        <div class="team">
+          <div>
+            <p class="label team__meta">{s.team.meta}</p>
+            <ol class="team__steps">{s.team.steps.map((st) => <li><span class="label">{st.time}</span><span>{st.text}</span></li>)}</ol>
+            <p class="team__out"><strong>Výstup:</strong> {s.team.output}</p>
+          </div>
+          <div class="team__next">
+            <h3 class="h3">Kam pokračovat</h3>
+            <ul>
+              {teamNext.map((n) => (
+                <li><a class="team__ws" href={wsHref(n.ws.id)} style={`--ws:${n.ws.data.accent}`}>
+                  <WorkshopMotif number={n.ws.data.number} size="2.25rem" />
+                  <span><span class="meta">{n.when}</span><span class="team__ws-name">{wsLabel(n.ws.data)}</span></span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <h3 class="h3 team__canvas-title">{s.team.canvasTitle}</h3>
+        <Canvas storageKey="proc-porada" title={s.team.canvasTitle} fields={s.team.canvas.map((c) => ({ label: c }))} fileName="z-porady-do-praxe.md" consent />
+        {(dlKind('worksheet').length + dlKind('team-guide').length) > 0 && (
+          <ul class="dl no-print">
+            {[...dlKind('team-guide'), ...dlKind('worksheet')].map((d) => <li><a class="row-link" href={href(`/downloads/${d.data.file}`)} download><span class="label">{d.data.format}</span><span class="row-link__title">{d.data.title}</span></a></li>)}
+          </ul>
+        )}
+      </>
+    ) : <Placeholder source="balíček Proč MužFriendly" id="team-activity"><p>Krátká týmová aktivita a tisknutelné plátno.</p></Placeholder>}
+  </div></section>
+
+  <!-- Charta -->
+  <section class="section surface-ink charter" aria-labelledby="charta"><div class="wrap">
+    {s ? (
+      <>
+        <p class="label charter__no">{s.charter.title}</p>
+        <h2 class="charter__lead" id="charta">{s.charter.lead}</h2>
+        <ol class="charter__list">
+          {s.charter.principles.map((p, i) => <li><span class="label">{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><span>{p.text}</span></li>)}
+        </ol>
+        <p class="charter__note">Charta popisuje způsob práce, ne certifikaci. Knihovna se k ní může hlásit bez značky.</p>
+      </>
+    ) : (<><h2 class="h2" id="charta">Charta MužFriendly</h2><Placeholder source="balíček Proč MužFriendly"><p>Pět principů spolupráce.</p></Placeholder></>)}
+  </div></section>
+
+  <!-- Teorie změny -->
+  <section class="section" aria-labelledby="teorie-zmeny"><div class="wrap">
+    <SectionHead no="Teorie změny" title={s ? s.theoryOfChange.title : 'Teorie změny projektu'} id="teorie-zmeny" lead="Jak předpokládáme, že projekt může přispět ke změně. Každá vazba mezi kroky je předpoklad, který ověřujeme." />
+    {s ? (
+      <>
+        <Claim type={s.theoryOfChange.claim}><p>{s.theoryOfChange.caveat}</p></Claim>
+        <ol class="toc-chain" aria-label="Řetězec teorie změny">
+          {s.theoryOfChange.stages.map((st, i) => (
+            <li class="toc-chain__step">
+              <span class="label">{String(i + 1).padStart(2, '0')} · {st.label}</span>
+              <p>{st.text}</p>
+              {i < s.theoryOfChange.stages.length - 1 && <span class="toc-chain__arrow" aria-hidden="true">→</span>}
+            </li>
+          ))}
+        </ol>
+        <p class="visually-hidden">Šipky mezi kroky znamenají předpokládanou, neověřenou souvislost.</p>
+        <div class="toc-groups">
+          {s.theoryOfChange.groups.map((g) => <div class="toc-groups__g"><h3 class="label">{g.label}</h3><ul>{g.items.map((x) => <li>{x}</li>)}</ul></div>)}
+        </div>
+      </>
+    ) : <Placeholder source="balíček Proč MužFriendly"><p>Teorie změny projektu jako přístupný text a schéma.</p></Placeholder>}
+  </div></section>
+
+  <!-- Metodologie a zdroje -->
+  <section class="section surface-paper2" aria-labelledby="zdroje"><div class="wrap">
+    <SectionHead no="Transparentnost" title="Jak pracujeme s odbornými poznatky" id="zdroje" />
+    {s ? (
+      <div class="method">
+        <div>
+          <Claim type={s.methodology.claim ?? 'method'}>{s.methodology.paragraphs.map((p) => <p>{p}</p>)}</Claim>
+          <h3 class="h3 method__h">Typy tvrzení na této stránce</h3>
+          <ul class="method__legend">{claimLegend.map((c) => <li class={`claim claim--${c}`}><span class="label claim__label">{claimLabel[c]}</span></li>)}</ul>
+          <p class="meta">Rozhovory projektu (159 neformálních rozhovorů s muži) jsou podněty k učení, nikoli reprezentativní výzkum. Na této stránce z nich nepocházejí žádná čísla.</p>
+          {evidence.length > 0 && (
+            <details class="method__checks">
+              <summary>Ověření údajů v datových kartách</summary>
+              <ul>{evidence.map((e) => <li><strong>{e.title}:</strong> {e.sourceCheck}</li>)}</ul>
+            </details>
+          )}
+        </div>
+        <div>
+          <h3 class="h3 method__h">Odborné zdroje</h3>
+          {bibliography.length ? <ol class="method__bib">{bibliography.map((r) => <li>{r.full}</li>)}</ol>
+            : <Placeholder source="centrální bibliografie"><p>Úplné bibliografické záznamy.</p></Placeholder>}
+          {downloads.length > 0 && (
+            <>
+              <h3 class="h3 method__h">Ke stažení</h3>
+              <ul class="dl">{downloads.map((d) => <li><a class="row-link" href={href(`/downloads/${d.data.file}`)} download><span class="label">{d.data.format}</span><span class="row-link__title">{d.data.title}</span></a></li>)}</ul>
+            </>
+          )}
+        </div>
+      </div>
+    ) : <Placeholder source="centrální bibliografie"><p>Metodologická poznámka a výběr ověřených studií.</p></Placeholder>}
   </div></section>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-obj]').forEach((root) => {
+    const items = Array.from(root.querySelectorAll<HTMLDetailsElement>('details'));
+    const btn = root.querySelector<HTMLButtonElement>('[data-obj-all]')!;
+    const sync = () => {
+      const open = items.every((d) => d.open);
+      btn.setAttribute('aria-pressed', String(open));
+      btn.textContent = open ? 'Sbalit všechny odpovědi' : 'Rozbalit všechny odpovědi';
+    };
+    btn.addEventListener('click', () => { const open = !items.every((d) => d.open); items.forEach((d) => (d.open = open)); sync(); });
+    items.forEach((d) => d.addEventListener('toggle', sync));
+    let before: boolean[] = [];
+    window.addEventListener('beforeprint', () => { before = items.map((d) => d.open); items.forEach((d) => (d.open = true)); });
+    window.addEventListener('afterprint', () => items.forEach((d, i) => (d.open = before[i] ?? false)));
+  });
+  document.querySelectorAll<HTMLDetailsElement>('.method__checks').forEach((d) => {
+    window.addEventListener('beforeprint', () => (d.open = true));
+  });
+</script>
+
 <style>
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 1rem + 4vw, 5rem); }
-  .cols :global(.section-head) { grid-template-columns: 1fr; }
-  .cols :global(.section-head h2) { grid-column: 1; }
-  @media (max-width: 48rem) { .cols { grid-template-columns: 1fr; } }
-  .args { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-  .arg { padding: 1.5rem 1.5rem 1.5rem 0; border-bottom: 1px solid var(--line); }
-  .dilemma { border-top: 1px solid var(--line); padding-top: 1rem; margin-bottom: 1rem; }
+  .proc-toc { padding-bottom: 1.5rem; }
+  .proc-toc ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .proc-toc a { display: inline-flex; gap: 0.4rem; align-items: baseline; min-height: 44px; align-items: center; color: var(--ink); text-decoration: none; font-size: var(--fs-s); }
+  .proc-toc a:hover { color: var(--muni-blue); text-decoration: underline; }
+  .proc-toc .label { color: var(--ink-3); }
+
+  .manifest__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gap); }
+  .manifest__no { color: var(--ink-3); padding-top: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+  .manifest__title { font-size: var(--fs-2xl); line-height: 1.05; max-width: 18ch; margin: 0 0 2rem; }
+  .manifest__text { columns: 2 20rem; column-gap: var(--gap); }
+  .manifest__text p { margin: 0 0 1rem; break-inside: avoid; }
+  .manifest__pledge { margin: 2rem 0 1rem; padding: 1.5rem 0 0; border-top: 4px solid var(--muni-blue); font-size: var(--fs-l); font-weight: 700; max-width: 44rem; }
+  @media (max-width: 48rem) { .manifest__grid { grid-template-columns: 1fr; } }
+
+  .persp { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 1rem + 3vw, 4rem) var(--gap); }
+  @media (max-width: 56rem) { .persp { grid-template-columns: minmax(0, 1fr); } }
+  .persp__item { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .persp__no { color: var(--ink-3); padding-top: 0.3rem; }
+  .persp__item .h3 { margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .persp__item :global(.claim) { margin: 1rem 0; }
+  .persp__q { margin: 0 0 0.5rem; padding: 0.75rem 1rem; background: var(--arts-blue-soft); }
+  .persp__q .label { display: block; color: var(--ink-2); margin-bottom: 0.2rem; }
+
+  .def { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 4rem) var(--gap); }
+  .def__lead { font-size: var(--fs-l); line-height: 1.4; margin-top: 0; }
+  .def__pairs { width: 100%; border-collapse: collapse; align-self: start; }
+  .def__pairs th, .def__pairs td { text-align: left; padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--line-soft); }
+  .def__pairs thead th { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 2px solid var(--ink); }
+  .def__pairs tbody th { font-weight: 700; }
+  .def__pairs td { color: var(--ink-2); }
+  .def__inter { grid-column: 1 / -1; max-width: 48rem; }
+  @media (max-width: 48rem) { .def { grid-template-columns: minmax(0, 1fr); } }
+
+  .obj__tools { margin-bottom: 1rem; }
+  .obj__list { list-style: none; padding: 0; margin: 0; columns: 2 26rem; column-gap: var(--gap); }
+  .obj__list li { break-inside: avoid; }
+  .obj__item { border-top: 1px solid var(--line); }
+  .obj__item summary { display: flex; gap: 0.75rem; align-items: baseline; padding: 0.9rem 0; min-height: 44px; cursor: pointer; list-style: none; font-weight: 700; }
+  .obj__item summary::-webkit-details-marker { display: none; }
+  .obj__item summary::after { content: '+'; margin-left: auto; font-weight: 400; font-size: var(--fs-l); line-height: 1; }
+  .obj__item[open] summary::after { content: '–'; }
+  .obj__item summary:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .obj__no { color: var(--ink-3); font-weight: 400; }
+  .obj__a { padding: 0 0 1rem 2.4rem; }
+  .obj__a p { margin: 0 0 0.4rem; }
+
+  .team { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 1rem + 3vw, 4rem); }
+  @media (max-width: 56rem) { .team { grid-template-columns: minmax(0, 1fr); } }
+  .team__meta { color: var(--ink-3); margin: 0 0 1rem; }
+  .team__steps { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .team__steps li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line-soft); }
+  .team__steps .label { color: var(--muni-blue); padding-top: 0.2rem; }
+  .team__out { margin-top: 1rem; }
+  .team__next ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.5rem; }
+  .team__ws { display: flex; gap: 0.9rem; align-items: center; padding: 0.75rem 1rem; border: 1px solid var(--line-soft); border-left: 6px solid var(--ws, var(--ink)); color: var(--ink); text-decoration: none; }
+  .team__ws:hover { background: var(--paper-2); }
+  .team__ws > span { display: grid; }
+  .team__ws-name { font-weight: 700; }
+  .team__canvas-title { margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0; }
+  .dl { list-style: none; padding: 0; margin: 1.5rem 0 0; border-top: 1px solid var(--line); }
+
+  .charter__no { color: var(--arts-blue); margin: 0; }
+  .charter__lead { font-size: var(--fs-2xl); line-height: 1.05; margin: 0.75rem 0 2.5rem; max-width: 20ch; }
+  .charter__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+  @media (max-width: 64rem) { .charter__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 36rem) { .charter__list { grid-template-columns: 1fr; } }
+  .charter__list li { display: grid; gap: 0.4rem; align-content: start; border-top: 2px solid var(--arts-blue); padding-top: 0.9rem; }
+  .charter__list .label { color: var(--arts-blue); }
+  .charter__list strong { font-size: var(--fs-l); }
+  .charter__note { margin: 2.5rem 0 0; max-width: 40rem; color: var(--paper); opacity: 0.85; }
+
+  .toc-chain { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.75rem; }
+  @media (max-width: 72rem) { .toc-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); } .toc-chain__step:nth-child(3n) .toc-chain__arrow { display: none; } }
+  @media (max-width: 40rem) { .toc-chain { grid-template-columns: 1fr; } }
+  .toc-chain__step { position: relative; padding: 1rem; background: var(--paper-2); border-top: 4px solid var(--muni-blue); }
+  .toc-chain__step:last-child { background: var(--arts-blue-soft); }
+  .toc-chain__step .label { color: var(--ink-2); }
+  .toc-chain__step p { margin: 0.5rem 0 0; }
+  .toc-chain__arrow { position: absolute; right: -1.45rem; top: 50%; transform: translateY(-50%); font-size: var(--fs-l); color: var(--muni-blue); border-bottom: 2px dashed var(--muni-blue); line-height: 1; }
+  @media (max-width: 40rem) { .toc-chain__arrow { right: auto; left: 1rem; top: auto; bottom: -1.6rem; transform: rotate(90deg); } }
+  .toc-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--gap); margin-top: 2.5rem; }
+  .toc-groups__g { border-top: 1px solid var(--line); padding-top: 0.75rem; }
+  .toc-groups__g h3 { color: var(--ink-3); margin: 0 0 0.5rem; }
+  .toc-groups__g ul { margin: 0; padding-left: 1.1rem; }
+
+  .method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 4rem); }
+  @media (max-width: 56rem) { .method { grid-template-columns: minmax(0, 1fr); } }
+  .method__h { margin: 2rem 0 0.75rem; }
+  .method > div > .method__h:first-child { margin-top: 0; }
+  .method__legend { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 0 1rem; }
+  .method__legend .claim { margin: 0.4rem 0; }
+  .method__checks { margin-top: 1rem; }
+  .method__checks summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+  .method__checks ul { font-size: var(--fs-s); padding-left: 1.1rem; }
+  .method__bib { margin: 0; padding-left: 1.4rem; font-size: var(--fs-s); display: grid; gap: 0.5rem; overflow-wrap: anywhere; }
+
+  @media print {
+    .proc-toc { display: none; }
+    .surface-ink { background: none; color: var(--ink); }
+    .charter__no, .charter__list .label, .charter__note { color: var(--ink); }
+    .toc-chain { grid-template-columns: repeat(3, 1fr); }
+    .toc-chain__arrow { display: none; }
+    .obj__list, .manifest__text { columns: 1; }
+  }
 </style>

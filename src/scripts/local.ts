@@ -59,3 +59,31 @@ export function randomIndex(length: number, current: number): number {
   while (i === current) i = Math.floor(Math.random() * length);
   return i;
 }
+
+/**
+ * Vytiskne jen zadaný text (Markdown-light: `# `, `## `, `- `, odstavce) jako samostatný list.
+ * List se přidá přímo do <body>; tiskové CSS v global.css skryje zbytek stránky.
+ */
+export function printSheet(markdown: string): void {
+  document.querySelector('.print-sheet-root')?.remove();
+  const sheet = document.createElement('div');
+  sheet.className = 'print-sheet-root';
+  let ul: HTMLUListElement | null = null;
+  for (const line of markdown.split('\n')) {
+    if (!line.trim()) { ul = null; continue; }
+    let el: HTMLElement;
+    if (line.startsWith('- ')) {
+      if (!ul) { ul = document.createElement('ul'); sheet.append(ul); }
+      el = document.createElement('li'); el.textContent = line.slice(2); ul.append(el); continue;
+    }
+    ul = null;
+    if (line.startsWith('## ')) { el = document.createElement('h3'); el.textContent = line.slice(3); }
+    else if (line.startsWith('# ')) { el = document.createElement('h2'); el.textContent = line.slice(2); }
+    else { el = document.createElement('p'); el.textContent = line; }
+    sheet.append(el);
+  }
+  document.body.append(sheet);
+  document.documentElement.classList.add('print-sheet');
+  window.addEventListener('afterprint', () => { document.documentElement.classList.remove('print-sheet'); sheet.remove(); }, { once: true });
+  window.print();
+}

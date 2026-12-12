@@ -20,6 +20,10 @@
 
 Mirror (Zrcadlo knihovny), SituationCards, DiscussionCards, Canvas (plátna nástrojů), Journal (Designový deník), HmwGenerator, ListeningDemo, LifeSituationsDemo, ServiceExplorerDemo, CampaignExplorerDemo, OutreachExplorerDemo, IdeaGenerator („Co kdyby…?“), Translator (Překladač knihovničtiny), TheoryOfChangeBuilder, PulseExplorerDemo, ImpactMapDemo, WorkshopMotif. Popis, třídy a úložiště v [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#interaktivní-prvky-imaginace-srccomponentsimaginace). Sdílené funkce (localStorage, kopírování, stažení .md) v `src/scripts/local.ts`. Data čtou z kolekce `kits` (viz CONTENT_SCHEMA.md).
 
+## Hotové (sekce Proč MužFriendly?, `src/components/proc/`)
+
+ArgumentPicker (10 PROČ s výběrem tří), EvidenceCards (Mužství v číslech), DilemmaDeck (Otázky bez snadných odpovědí). Opakovaně použité: Canvas (s volbou `consent`), Claim, SectionHead, PageHead, Placeholder, StatusBadge, WorkshopMotif. Citace: `citation()` a `shortCite()` v `src/lib/content.ts`.
+
 ## Plánované
 
 - **Argumentační karty 10 PROČ**: výběr, seskupení, tisk.

@@ -1,0 +1,38 @@
+{
+  "title": "Úmrtí v důsledku sebevraždy",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 6,
+  "claim": "finding",
+  "population": "ČR",
+  "period": "2020–2024",
+  "table": {
+    "caption": "Průměrný roční počet zemřelých sebevraždou",
+    "columns": [
+      "Skupina",
+      "Počet ročně"
+    ],
+    "rows": [
+      {
+        "label": "Muži",
+        "cells": [
+          "1 057"
+        ]
+      },
+      {
+        "label": "Ženy",
+        "cells": [
+          "255"
+        ]
+      }
+    ]
+  },
+  "bars": false,
+  "interpretation": "Poměr absolutních počtů 4,1 : 1.",
+  "limit": "Nejde o standardizovanou míru ani prevalenci depresí.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v analýze ČSÚ Sebevraždy (průměr let 2020–2024, poměr 4,1 : 1).",
+  "references": [
+    "csu-sebevrazdy"
+  ]
+}

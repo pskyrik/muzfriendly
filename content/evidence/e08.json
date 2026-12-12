@@ -1,0 +1,44 @@
+{
+  "title": "Sociální vztahy a úmrtnost",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 8,
+  "claim": "finding",
+  "population": "Metaanalýza mezinárodních studií",
+  "period": "studie 1980–2014, publikováno 2015",
+  "table": {
+    "caption": "Vážené průměrné poměry šancí úmrtí (studie s kontrolou zkreslujících proměnných)",
+    "columns": [
+      "Ukazatel",
+      "OR"
+    ],
+    "rows": [
+      {
+        "label": "Sociální izolace",
+        "cells": [
+          "1,29"
+        ]
+      },
+      {
+        "label": "Osamělost",
+        "cells": [
+          "1,26"
+        ]
+      },
+      {
+        "label": "Život o samotě",
+        "cells": [
+          "1,32"
+        ]
+      }
+    ]
+  },
+  "bars": false,
+  "interpretation": "Statistické asociace.",
+  "limit": "OR není relativní riziko ani pravděpodobnost; neprokazuje účinek intervence.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v abstraktu článku (PubMed 25910392).",
+  "references": [
+    "holt-lunstad-2015"
+  ]
+}

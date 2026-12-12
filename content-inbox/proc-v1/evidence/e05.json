@@ -1,0 +1,38 @@
+{
+  "title": "Naděje dožití při narození",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 5,
+  "claim": "finding",
+  "population": "ČR",
+  "period": "2025",
+  "table": {
+    "caption": "Naděje dožití při narození (roky)",
+    "columns": [
+      "Skupina",
+      "Roky"
+    ],
+    "rows": [
+      {
+        "label": "Muži",
+        "cells": [
+          "77,49"
+        ]
+      },
+      {
+        "label": "Ženy",
+        "cells": [
+          "83,19"
+        ]
+      }
+    ]
+  },
+  "bars": false,
+  "interpretation": "Rozdíl 5,70 roku.",
+  "limit": "Periodický ukazatel, komplexní příčiny.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 na stránce ČSÚ Zemřelí, naděje dožití, příčiny smrti.",
+  "references": [
+    "csu-nadeje-doziti"
+  ]
+}

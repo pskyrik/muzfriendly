@@ -2,13 +2,15 @@
   "authors": [
     "BetterEvaluation"
   ],
-  "title": "Participatory Evaluation",
+  "title": "Participatory evaluation",
   "type": "web",
-  "verified": false,
+  "verified": true,
   "status": "review",
   "language": "en",
   "url": "https://www.betterevaluation.org/methods-approaches/approaches/participatory-evaluation",
-  "relevance": "Ověřit aktuální dostupnost a podmínky použití.",
+  "relevance": "Před publikací ověřit odbornou relevanci a podmínky použití.",
   "year": "n.d.",
-  "publisher": "BetterEvaluation"
+  "publisher": "BetterEvaluation",
+  "metadataSource": "vydavatel",
+  "checked": "2026-12-12"
 }

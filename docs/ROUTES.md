@@ -7,7 +7,7 @@ Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve ve�
 | URL | Stránka | Zdroj obsahu |
 |---|---|---|
 | `/` | Homepage | workshops, caseStudies, books, Hlasy mužů |
-| `/proc/` | 01 Proč MužFriendly? (`#argumenty`, otázky bez snadných odpovědí, porada `#porada`) | arguments, dilemmas |
+| `/proc/` | 01 Proč MužFriendly? (`#manifest`, `#kontext`, `#v-cislech`, `#argumenty`, `#co-je`, `#namitky`, `#dilemata`, `#porada`, `#charta`, `#teorie-zmeny`, `#zdroje`) | sections, perspectives, evidence, arguments, objections, dilemmas, downloads (`section: proc`) |
 | `/porozumet/` | 02 Porozumět maskulinitám | studies, glossary, references |
 | `/porozumet/studie/<id>/` | Odborná studie | studies |
 | `/porozumet/glosar/` + `/<id>/` | Glosář | glossary |

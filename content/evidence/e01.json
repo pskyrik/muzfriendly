@@ -1,0 +1,44 @@
+{
+  "title": "Návštěva veřejné knihovny",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 1,
+  "claim": "finding",
+  "population": "ČR, obyvatelé 15+",
+  "period": "2023",
+  "table": {
+    "caption": "Podíl lidí, kteří za rok alespoň jednou navštívili veřejnou knihovnu",
+    "columns": [
+      "Skupina",
+      "Podíl"
+    ],
+    "rows": [
+      {
+        "label": "Muži",
+        "cells": [
+          "22 %"
+        ]
+      },
+      {
+        "label": "Ženy",
+        "cells": [
+          "34 %"
+        ]
+      },
+      {
+        "label": "Celkem",
+        "cells": [
+          "28 %"
+        ]
+      }
+    ]
+  },
+  "bars": true,
+  "interpretation": "Rozdíl 12 procentních bodů.",
+  "limit": "Nejde o všechny formy využití ani specificky 35+.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v textu článku na webu vydavatele (Knihovna: knihovnická revue 2024/2).",
+  "references": [
+    "travnicek-2024"
+  ]
+}

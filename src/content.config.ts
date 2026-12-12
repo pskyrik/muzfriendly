@@ -23,7 +23,7 @@ export const publicationStatus = z.enum(['draft', 'placeholder', 'review', 'publ
 export const validationStatus = z.enum(['concept', 'prototype', 'tested', 'pilot', 'operational']);
 
 /** Typ obsahového tvrzení – decentně vizuálně odlišeno. */
-export const claimType = z.enum(['finding', 'voices', 'concept', 'synthesis', 'hypothesis', 'recommendation', 'example']);
+export const claimType = z.enum(['finding', 'voices', 'concept', 'synthesis', 'hypothesis', 'recommendation', 'example', 'normative', 'method']);
 
 const workshopId = z.enum(['mf01', 'mf02', 'mf03', 'mf04']);
 
@@ -188,6 +188,10 @@ const dilemmas = defineCollection({
     perspectiveA: z.string().default(''),
     perspectiveB: z.string().default(''),
     question: z.string().default(''),
+    /** Otázka k další diskusi (karty dilemat v sekci Proč MužFriendly?). */
+    followup: z.string().default(''),
+    /** Pořadí v balíčku dilemat sekce; dilemata workshopů ho nemají. */
+    order: z.number().int().optional(),
     workshops: z.array(reference('workshops')).default([]),
   }),
 });
@@ -314,6 +318,8 @@ const downloads = defineCollection({
     format: z.enum(['pdf', 'docx', 'pptx', 'xlsx', 'odt', 'zip', 'png']),
     kind: z.enum(['presentation', 'methodology', 'self-study', 'team-guide', 'worksheet', 'passport', 'publication', 'report']),
     workshop: reference('workshops').optional(),
+    /** Dokument sekce webu mimo workshopy (např. Proč MužFriendly?). */
+    section: z.enum(['proc']).optional(),
   }),
 });
 
@@ -506,7 +512,80 @@ const kits = defineCollection({
 /** Argumenty „10 PROČ“. Markdown. */
 const arguments_ = defineCollection({
   loader: md('why'),
-  schema: z.object({ ...base, order: z.number().int(), claim: claimType.default('synthesis'), references: z.array(reference('references')).default([]) }),
+  schema: z.object({
+    ...base,
+    order: z.number().int(),
+    /** Hlavní typ tvrzení; `claims` uvádí všechny typy, pokud je argument smíšený (např. empirický a normativní). */
+    claim: claimType.default('synthesis'),
+    claims: z.array(claimType).default([]),
+    example: z.string().default(''),
+    limit: z.string().default(''),
+    question: z.string().default(''),
+    references: z.array(reference('references')).default([]),
+  }),
+});
+
+/** Datové karty „Mužství v číslech“. JSON. Hodnoty jen z ověřeného primárního zdroje; každá karta má vlastní jmenovatel. */
+const evidence = defineCollection({
+  loader: json('evidence'),
+  schema: z.object({
+    ...base,
+    order: z.number().int(),
+    claim: claimType.default('finding'),
+    population: z.string(),
+    period: z.string(),
+    /** Tabulková podoba hodnot (zároveň tabulková alternativa ke grafu). */
+    table: z.object({ caption: z.string(), columns: z.array(z.string()).min(1), rows: z.array(z.object({ label: z.string(), cells: z.array(z.string()) })).min(1) }),
+    /** Vodorovné pruhy jen u podílů se stejným jmenovatelem v rámci karty. */
+    bars: z.boolean().default(false),
+    interpretation: z.string(),
+    limit: z.string(),
+    /** Kde a kdy byl údaj ověřen proti primárnímu zdroji (zobrazuje se v metodologické poznámce). */
+    sourceCheck: z.string().default(''),
+    references: z.array(reference('references')).min(1),
+  }),
+});
+
+/** Námitky „Pojďme o tom mluvit“. JSON. */
+const objections = defineCollection({
+  loader: json('objections'),
+  schema: z.object({ ...base, order: z.number().int(), answer: z.string(), references: z.array(reference('references')).default([]) }),
+});
+
+/** Odborné perspektivy společenského kontextu. Markdown. */
+const perspectives = defineCollection({
+  loader: md('perspectives'),
+  schema: z.object({ ...base, order: z.number().int(), claim: claimType.default('concept'), question: z.string().default(''), references: z.array(reference('references')).default([]) }),
+});
+
+/** Strukturované texty sekce (manifest, vymezení, charta, teorie změny, metodologie, týmová aktivita). JSON, jeden soubor na sekci. */
+const textBlock = z.object({ title: z.string(), claim: claimType.optional(), paragraphs: z.array(z.string()).default([]), references: z.array(reference('references')).default([]) });
+const sections = defineCollection({
+  loader: json('sections'),
+  schema: z.object({
+    ...base,
+    manifest: textBlock.extend({ pledge: z.string().default('') }),
+    definition: textBlock.extend({ pairs: z.array(z.object({ is: z.string(), isNot: z.string() })).default([]), friendly: z.string().default('') }),
+    intersectionality: textBlock,
+    charter: z.object({ title: z.string(), lead: z.string().default(''), principles: z.array(z.object({ name: z.string(), text: z.string() })).min(1) }),
+    theoryOfChange: z.object({
+      title: z.string(),
+      claim: claimType.default('hypothesis'),
+      stages: z.array(z.object({ label: z.string(), text: z.string() })).min(1),
+      groups: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).default([]),
+      caveat: z.string().default(''),
+    }),
+    methodology: textBlock,
+    team: z.object({
+      title: z.string(),
+      meta: z.string().default(''),
+      steps: z.array(z.object({ time: z.string(), text: z.string() })).default([]),
+      output: z.string().default(''),
+      canvasTitle: z.string().default('Plátno'),
+      canvas: z.array(z.string()).min(1),
+      next: z.array(z.object({ when: z.string(), workshop: reference('workshops') })).default([]),
+    }),
+  }),
 });
 
 export const collections = {
@@ -528,5 +607,9 @@ export const collections = {
   downloads,
   studies,
   arguments: arguments_,
+  evidence,
+  objections,
+  perspectives,
+  sections,
   kits,
 };

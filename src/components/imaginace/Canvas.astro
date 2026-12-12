@@ -14,11 +14,13 @@ interface Props {
   compact?: boolean;
   /** Text tlačítka pro smazání. */
   resetLabel?: string;
+  /** Ukládat do prohlížeče až po výslovném souhlasu (zaškrtávací pole). */
+  consent?: boolean;
 }
-const { storageKey, title, fields, fileName, compact = false, resetLabel = 'Vymazat' } = Astro.props;
+const { storageKey, title, fields, fileName, compact = false, resetLabel = 'Vymazat', consent = false } = Astro.props;
 const fid = (f: Field, i: number) => f.id ?? `f${i + 1}`;
 ---
-<form class="ia canvas" data-canvas={storageKey} data-title={title} data-file={fileName} onsubmit="return false">
+<form class="ia canvas" data-canvas={storageKey} data-consent={consent ? '' : undefined} data-title={title} data-file={fileName} onsubmit="return false">
   <ol class="canvas__fields">
     {fields.map((f, i) => (
       <li class="canvas__field">
@@ -41,7 +43,11 @@ const fid = (f: Field, i: number) => f.id ?? `f${i + 1}`;
     <button type="button" class="btn" data-reset>{resetLabel}</button>
     <span class="meta" aria-live="polite" data-saved></span>
   </div>
-  <p class="meta ia-privacy">Ukládá se průběžně jen ve vašem prohlížeči. Nezapisujte jména ani jiné identifikující údaje.</p>
+  {consent ? (
+    <p class="meta ia-privacy no-print"><label class="canvas__consent"><input type="checkbox" data-consent-box /> Uložit rozpracované plátno v tomto prohlížeči</label> Bez zaškrtnutí se nic neukládá a po zavření stránky text zmizí. Nezapisujte jména ani jiné osobní údaje.</p>
+  ) : (
+    <p class="meta ia-privacy">Ukládá se průběžně jen ve vašem prohlížeči. Nezapisujte jména ani jiné identifikující údaje.</p>
+  )}
 </form>
 
 <script>
@@ -51,7 +57,14 @@ const fid = (f: Field, i: number) => f.id ?? `f${i + 1}`;
     const title = root.dataset.title ?? '';
     const areas = Array.from(root.querySelectorAll<HTMLTextAreaElement>('[data-field]'));
     const saved = root.querySelector<HTMLElement>('[data-saved]')!;
+    const consentBox = root.querySelector<HTMLInputElement>('[data-consent-box]');
+    const mayStore = () => !consentBox || consentBox.checked;
     let state = load<Record<string, string>>(key, {});
+    if (consentBox) consentBox.checked = localStorage.getItem('mf-' + key) !== null;
+    consentBox?.addEventListener('change', () => {
+      if (consentBox.checked) { save(key, state); saved.textContent = 'Uloženo v prohlížeči'; }
+      else { remove(key); saved.textContent = 'Z prohlížeče odstraněno'; }
+    });
     let t: number | undefined;
     const fill = () => areas.forEach((a) => (a.value = state[a.dataset.field!] ?? ''));
     const text = () =>
@@ -61,6 +74,7 @@ const fid = (f: Field, i: number) => f.id ?? `f${i + 1}`;
       const a = e.target as HTMLTextAreaElement;
       if (!a.dataset.field) return;
       state[a.dataset.field] = a.value;
+      if (!mayStore()) return;
       save(key, state);
       clearTimeout(t);
       t = window.setTimeout(() => (saved.textContent = 'Uloženo v prohlížeči'), 400);
@@ -88,6 +102,8 @@ const fid = (f: Field, i: number) => f.id ?? `f${i + 1}`;
   .canvas__fields { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--gap); }
   .canvas__field { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem; border: 1px solid var(--line); border-top: 3px solid var(--ink); background: var(--paper); }
   .canvas__label { font-weight: 700; }
+  .canvas__consent { display: inline-flex; gap: 0.4rem; align-items: center; margin-right: 0.5rem; color: var(--ink); font-weight: 700; }
+  .canvas__consent input { width: 1.1rem; height: 1.1rem; accent-color: var(--muni-blue); }
   .canvas__field .meta { margin: 0; }
   .canvas__field textarea { width: 100%; flex: 1; min-height: 5.5rem; margin-top: 0.25rem; padding: 0.6rem; border: 1px solid var(--ink-3); border-radius: 0; font: inherit; font-size: var(--fs-s); background: var(--paper); resize: vertical; }
   @media print {

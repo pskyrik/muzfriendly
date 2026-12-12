@@ -1,0 +1,38 @@
+{
+  "title": "Návštěvnost podle věku",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 2,
+  "claim": "finding",
+  "population": "ČR, obyvatelé 15+, obě pohlaví",
+  "period": "2023",
+  "table": {
+    "caption": "Podíl lidí, kteří za rok navštívili veřejnou knihovnu: věková skupina s nejvyšší a nejnižší hodnotou",
+    "columns": [
+      "Věk",
+      "Podíl"
+    ],
+    "rows": [
+      {
+        "label": "15–24 let",
+        "cells": [
+          "52 %"
+        ]
+      },
+      {
+        "label": "55–64 let",
+        "cells": [
+          "22 %"
+        ]
+      }
+    ]
+  },
+  "bars": true,
+  "interpretation": "Účast se liší podle věku.",
+  "limit": "Nelze kombinovat s genderovými podíly.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v textu článku na webu vydavatele (Knihovna: knihovnická revue 2024/2).",
+  "references": [
+    "travnicek-2024"
+  ]
+}

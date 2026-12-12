@@ -1,0 +1,38 @@
+{
+  "title": "Průměr přečtených knih",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 3,
+  "claim": "finding",
+  "population": "ČR, obyvatelé 15+",
+  "period": "2023",
+  "table": {
+    "caption": "Průměrný počet přečtených knih za rok",
+    "columns": [
+      "Skupina",
+      "Knih za rok"
+    ],
+    "rows": [
+      {
+        "label": "Muži",
+        "cells": [
+          "6,8"
+        ]
+      },
+      {
+        "label": "Ženy",
+        "cells": [
+          "12,6"
+        ]
+      }
+    ]
+  },
+  "bars": false,
+  "interpretation": "Rozdíl v knižním čtenářství.",
+  "limit": "Průměr nezachycuje individuální rozmanitost.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v textu článku na webu vydavatele (Knihovna: knihovnická revue 2024/2).",
+  "references": [
+    "travnicek-2024"
+  ]
+}

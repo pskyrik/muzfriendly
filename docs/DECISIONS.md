@@ -38,6 +38,13 @@ Vzdělávací část se jmenuje **Imaginace** („Od představivosti ke změně.
 ## 2026-12-12 · Kolekce `kits` pro interaktivní prvky
 Karty, scénář facilitace, kapitola deníku, pole pláten a data demonstrátorů jednoho workshopu jsou v jednom souboru `content/kits/<workshop>.json`. Odborné objekty (nástroje, možné budoucnosti) tak zůstávají čitelné a interaktivní vrstva se dá doplnit nebo upravit odděleně. Komponenty jsou statické Astro skripty bez frameworku, data jen v localStorage, bez registrace.
 
+## 2026-12-12 · Integrace sekce Proč MužFriendly?
+Neutrální přenosové schéma balíčku (cards, evidence, faq, dilemmas, master.md, team.md) je namapované na nové kolekce `evidence`, `objections`, `perspectives` a `sections` a na rozšířené `arguments` a `dilemmas`. ID z balíčku zůstala (why-01…10, e01…11, faq-01…15; dilemata jako proc-dilema-01…08, aby nekolidovala s dilematy workshopů). Zdroje deduplikované podle DOI/URL na existující záznamy (12 sdílených). Typy tvrzení rozšířeny o `normative` a `method`, aby šlo rozlišit empirická zjištění, teorii, normativní argumenty, hypotézy a metodologii (ACADEMIC_GATE).
+
+Ověření dat proti primárním zdrojům (12. 12. 2026): e01–e04 a e11 v článku Trávníček 2024 (web vydavatele), e05 a e06 na stránkách ČSÚ, e10 v článku ČSÚ o AES 2022, e07–e09 v abstraktech (Crossref, PubMed). Vypuštěno: velikost vzorku „N=2010“ (článek ji neuvádí) a hodnota „neformální vzdělávání celkem muži 41 %, ženy 38 %“ (citovaný článek ČSÚ ji neuvádí, uvádí jen celkových 40 %). Pracovní poznámka u e11 nahrazena přesným zněním ukazatele ze zdroje. U metaanalýz je místo „období“ uveden rok publikace (a u Holt-Lunstad období zahrnutých studií). Pruhy jen u podílů se stejným jmenovatelem; e10 je jen tabulka, protože řádek „jen pracující“ má jiný jmenovatel.
+
+Tiskoviny balíčku nejdou upravit bez zdrojových souborů, proto se dokumenty s neověřenými údaji nebo vadami nezveřejní, dokud nepřijdou opravené. Plátno porady ukládá do prohlížeče až po souhlasu (`Canvas consent`).
+
 ## 2026-12-12 · Integrace Ověřovat
 `journal[].from.sources` umožňuje převzít pole z více kapitol (Ověřovat: služba, hodnota a předpoklady z Navrhovat, sdělení z Oslovovat). Nové prvky `theoryOfChange`, `pulse-explorer` a `impact-map` vznikly z návrhu `extensions/mf04-interactions.json`; všechny příklady jsou označené jako hypotetické, bez skóre a predikcí, Puls knihovny nic nesbírá. Poslední workshop nemá `next`; místo odkazu na další workshop nabídne závěr cyklu s pěti principy a návratem k Porozumět. Konfigurace Astra čte obsah relativně ke svému souboru (dev server lze spustit z jiné složky).
 

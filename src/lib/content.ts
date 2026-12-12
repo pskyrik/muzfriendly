@@ -14,6 +14,23 @@ export function isVisible(status: string | undefined): boolean {
   return (PUBLIC_STATUSES as readonly string[]).includes(status ?? 'placeholder');
 }
 
+/** Úplná citace bibliografického záznamu jako prostý text (pro export a tisk). */
+export function citation(r: { data: { authors: string[]; year: number | string; title: string; container?: string; publisher?: string; doi?: string; url?: string } }): string {
+  const d = r.data;
+  const where = d.container ?? d.publisher;
+  const link = d.doi ? `https://doi.org/${d.doi}` : d.url;
+  const end = /[.?!]$/.test(d.title) ? '' : '.';
+  return `${d.authors.join(', ')} (${d.year === 'n.d.' ? 'b. d.' : d.year}). ${d.title}${end}${where ? ` ${where}.` : ''}${link ? ` ${link}` : ''}`;
+}
+
+/** Krátká citace autor–rok. */
+export function shortCite(r: { data: { authors: string[]; year: number | string } }): string {
+  const a = r.data.authors;
+  const surname = (n: string) => (n.includes(' ') && !/[úÚ]řad|Office|Institute|IFLA|UNESCO|DCMS|Ipsos/.test(n) ? n.split(' ').slice(-1)[0] : n);
+  const who = a.length > 2 ? `${surname(a[0])} et al.` : a.map(surname).join(' a ');
+  return `${who} (${r.data.year === 'n.d.' ? 'b. d.' : r.data.year})`;
+}
+
 export async function visible<C extends CollectionKey>(name: C) {
   const all = await getCollection(name);
   return all.filter((e) => isVisible((e.data as { status?: string }).status));
@@ -51,6 +68,8 @@ export const claimLabel: Record<string, string> = {
   hypothesis: 'Pracovní hypotéza',
   recommendation: 'Doporučení pro praxi',
   example: 'Ukázkový koncept',
+  normative: 'Normativní argument',
+  method: 'Metodologický princip',
 };
 
 export const bookCategories: Record<string, string> = {

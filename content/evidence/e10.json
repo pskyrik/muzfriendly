@@ -1,0 +1,48 @@
+{
+  "title": "Neformální vzdělávání",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 10,
+  "claim": "finding",
+  "population": "ČR, 18–69 let; řádek „jen pracující“ má jiný jmenovatel",
+  "period": "2022",
+  "table": {
+    "caption": "Účast na neformálním vzdělávání podle důvodu",
+    "columns": [
+      "Ukazatel",
+      "Muži",
+      "Ženy"
+    ],
+    "rows": [
+      {
+        "label": "Z pracovních důvodů (všichni 18–69 let)",
+        "cells": [
+          "38 %",
+          "31 %"
+        ]
+      },
+      {
+        "label": "Z pracovních důvodů (jen pracující)",
+        "cells": [
+          "48 %",
+          "48 %"
+        ]
+      },
+      {
+        "label": "Ze soukromých důvodů (všichni 18–69 let)",
+        "cells": [
+          "6 %",
+          "10 %"
+        ]
+      }
+    ]
+  },
+  "bars": false,
+  "interpretation": "Pracovní rozdíl mizí mezi pracujícími.",
+  "limit": "Neodvozovat nižší motivaci mužů.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v článku ČSÚ (Statistika&My) o šetření AES 2022. Údaj „celkem muži 41 %, ženy 38 %“ z podkladu citovaný zdroj neuvádí, proto se nezveřejňuje.",
+  "references": [
+    "csu-aes-2022"
+  ]
+}

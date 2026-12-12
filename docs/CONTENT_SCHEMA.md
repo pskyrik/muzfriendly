@@ -39,7 +39,11 @@ Sloupec „Veřejný název“ je označení v rozhraní webu. Technické názvy
 | Reference (`references`) | bibliografický záznam | `bibliography/` | JSON | authors, year, title, type, container, publisher, doi, isbn, url, language, relevance, **verified** + checked + metadataSource (kontrola metadat), **relevanceApproved** + relevanceChecked (odborná kontrola relevance), status (výchozí `review`) |
 | DownloadAsset (`downloads`) | dokument ke stažení | `downloads/` | JSON | file (cesta v `public/downloads/`), format, kind → workshop |
 | Study (`studies`) | odborná studie | `studies/` | MD | authors → pdf (download), references |
-| Argument 10 PROČ (`arguments`) | argument „Proč“ | `why/` | MD | order, claim → references |
+| Argument 10 PROČ (`arguments`) | argument „Proč“ | `why/` | MD | order, claim, claims[], example, limit, question → references |
+| Datová karta (`evidence`) | Mužství v číslech | `evidence/` | JSON | order, population, period, table, bars, interpretation, limit, sourceCheck → references |
+| Námitka (`objections`) | Pojďme o tom mluvit | `objections/` | JSON | order, answer → references |
+| Perspektiva (`perspectives`) | společenský kontext sekce Proč | `perspectives/` | MD | order, claim, question → references |
+| Texty sekce (`sections`) | manifest, vymezení, charta, teorie změny, metodologie, porada | `sections/<sekce>.json` | JSON | viz PRO_CHATGPT.md |
 | Kit (`kits`) | podklady pro interaktivní prvky workshopu | `kits/` | JSON | situations, discussion, facilitation, journal, canvases, demos → workshop, tools, prototypes (viz níže) |
 
 ### Studijní cesty (`workshops.paths`, `workshops.pathOutputs`)
@@ -134,7 +138,9 @@ Jedno průběžně rozvíjené portfolio služby. Uživatel může mít více sa
 
 ### Typ tvrzení (`claim`)
 
-`voices` (postřeh z rozhovorů s muži) · `finding` (zjištění z publikovaného výzkumu, jen s ověřeným zdrojem) · `concept` · `synthesis` · `hypothesis` · `recommendation` · `example`.
+`voices` (postřeh z rozhovorů s muži) · `finding` (zjištění z publikovaného výzkumu, jen s ověřeným zdrojem) · `concept` · `synthesis` · `hypothesis` · `recommendation` · `example` · `normative` (normativní argument) · `method` (metodologický princip).
+
+Dilemata mají navíc `followup` a `order` (dilemata sekce Proč, `workshops: []`). Dokumenty ke stažení mohou mít místo `workshop` pole `section: proc`.
 
 ## Publikační filtr
 

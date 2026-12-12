@@ -1,0 +1,48 @@
+{
+  "title": "Asociace se čtením",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 4,
+  "claim": "finding",
+  "population": "ČR, obyvatelé 15+",
+  "period": "2023",
+  "table": {
+    "caption": "S čím si lidé spojují čtení",
+    "columns": [
+      "Funkce čtení",
+      "Muži",
+      "Ženy"
+    ],
+    "rows": [
+      {
+        "label": "Získávání informací",
+        "cells": [
+          "81 %",
+          "70 %"
+        ]
+      },
+      {
+        "label": "Vzdělávání",
+        "cells": [
+          "65 %",
+          "60 %"
+        ]
+      },
+      {
+        "label": "Zábava",
+        "cells": [
+          "60 %",
+          "74 %"
+        ]
+      }
+    ]
+  },
+  "bars": true,
+  "interpretation": "Různé funkce čtení.",
+  "limit": "Asociace nejsou chování ani výlučné odpovědi.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v textu článku na webu vydavatele (Knihovna: knihovnická revue 2024/2).",
+  "references": [
+    "travnicek-2024"
+  ]
+}

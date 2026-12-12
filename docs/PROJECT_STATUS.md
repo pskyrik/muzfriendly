@@ -18,6 +18,18 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] content-inbox: kontrola, import s rollbackem, publikace; vzorový balíček
 - [x] Dokumentace + prompt pro ChatGPT
 
+## 01 Proč MužFriendly? – integrováno, čeká na schválení
+
+- [x] Balíček `MuzFriendly_Proc_Claude_v1` převeden z neutrálního schématu do kolekcí (`content-inbox/proc-v1`, 78 objektů, 16 dokumentů), vše ve stavu review
+- [x] Nové kolekce `evidence`, `objections`, `perspectives`, `sections`; rozšířené `arguments` a `dilemmas`; typy tvrzení `normative` a `method`
+- [x] Výběr tří argumentů, datové karty s tabulkou, rozbalovací námitky, balíček dilemat, plátno porady se souhlasem s uložením, charta, teorie změny, metodologie a seznam zdrojů
+- [x] Údaje 11 datových karet ověřeny proti primárním zdrojům (Trávníček 2024, ČSÚ ×3, Maes 2019, Holt-Lunstad 2015, Wong 2017); vypuštěno: „N=2010“ (e01, e11) a „celkem muži 41 %, ženy 38 %“ (e10) – citované zdroje je neuvádějí
+- [x] Metadata 11 nových zdrojů ověřena (Crossref, vydavatel); 12 zdrojů sdílených s Imaginací (už zveřejněné); Trávníček 2024: zpřesněn název časopisu
+- [ ] Odborná kontrola relevance 11 nových zdrojů
+- [ ] Tiskoviny k opravě (zůstávají v review): Datové karty a Obsahový master (neověřené údaje, pracovní poznámka), Prezentace (zdroje jako interní ID), Metodika (zbytek Markdownu „## Plátno“)
+- [ ] Zveřejnění: `npm run content:publish -- proc-v1` (pak ručně vrátit do review dokumenty k opravě)
+- [ ] Kandidátské zdroje z ACADEMIC_GATE (4 DOI z let 2024–2026) a capability approach – nezapracováno, čeká na rozhodnutí
+
 ## Imaginace: první workshop (Porozumět) ✅ zveřejněno
 
 - [x] Balíček `imaginace-porozumet-v4` zveřejněn (35 objektů, 12 dokumentů); 4 zdroje s ověřenými metadaty zveřejněny

@@ -1,0 +1,41 @@
+{
+  "title": "Různé formy čtenářství",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 11,
+  "claim": "finding",
+  "population": "ČR, obyvatelé 15+",
+  "period": "2023",
+  "table": {
+    "caption": "Různé formy čtenářství",
+    "columns": [
+      "Ukazatel",
+      "Muži",
+      "Ženy"
+    ],
+    "rows": [
+      {
+        "label": "Přečetli za rok alespoň jednu knihu",
+        "cells": [
+          "68 %",
+          "77 %"
+        ]
+      },
+      {
+        "label": "Pravidelně čtou časopisy (tištěné i elektronické)",
+        "cells": [
+          "46 %",
+          "48 %"
+        ]
+      }
+    ]
+  },
+  "bars": true,
+  "interpretation": "Muži nejsou homogenní skupina nečtenářů.",
+  "limit": "Čtení knih a časopisů jsou různé ukazatele. Časopisy zahrnují tištěné i elektronické; podíly jsou z populace 15+ daného pohlaví.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v textu článku na webu vydavatele (Knihovna: knihovnická revue 2024/2).",
+  "references": [
+    "travnicek-2024"
+  ]
+}

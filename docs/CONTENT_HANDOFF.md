@@ -112,6 +112,8 @@ Stav ověření služby (`validation`, jen prototypy a piloty) je jiná věc: `c
 - Publikace bez DOI se ověřují v knihovních katalozích (NK ČR, WorldCat) nebo u původního vydavatele.
 - `--verify-doi` porovná DOI s Crossrefem. Upozornění „název neodpovídá“ vzniká i tehdy, když Crossref vede podtitul zvlášť; ověř ručně.
 
+- Datové karty (`evidence`) mají vlastní kontrolu: každé číslo se porovná s primárním zdrojem a do `sourceCheck` se zapíše kde a kdy. Údaj, který zdroj neobsahuje, se vypustí (ne odhadne) a důvod se zapíše do DECISIONS.md.
+
 ## Soubory ke stažení a publikace
 
 Dokumenty jsou součástí společného ZIP balíčku. Import je uloží do `public/downloads/`. Produkční build (`npm run build`) po sestavení odstraní z `dist/downloads/` každý soubor, jehož záznam v `content/downloads/` není `published` ani `placeholder` (integrace v `astro.config.mjs`). Ve vývojovém náhledu jsou dostupné všechny. `content:publish` přepne obsah i záznamy dokumentů najednou, takže se obsah a dokumenty zveřejní společně.

@@ -1,0 +1,131 @@
+---
+/**
+ * Mužství v číslech: datové karty. Každá karta stojí samostatně (vlastní populace, období a jmenovatel);
+ * karty se mezi sebou nesčítají ani neporovnávají. Pruhy jen u podílů (%) se stejným jmenovatelem v kartě;
+ * tabulka je vždy v DOM jako přístupná alternativa. Kopie a tisk karty vždy obsahují omezení a zdroj.
+ */
+interface Card {
+  id: string; order: number; title: string; population: string; period: string;
+  table: { caption: string; columns: string[]; rows: { label: string; cells: string[] }[] };
+  bars: boolean; interpretation: string; limit: string; sourceCheck: string; sources: { short: string; full: string }[];
+}
+interface Props { cards: Card[] }
+const { cards } = Astro.props;
+const pct = (v: string) => { const m = v.match(/^([\d,]+)\s*%$/); return m ? Number(m[1].replace(',', '.')) : null; };
+---
+<ol class="ev">
+  {cards.map((c) => {
+    const multi = c.table.columns.length > 2;
+    const exportText = [
+      `## ${c.title}`,
+      `Populace: ${c.population}`,
+      `Období: ${c.period}`,
+      `${c.table.caption}:`,
+      ...c.table.rows.map((r) => `- ${r.label}: ${r.cells.map((v, i) => (multi ? `${c.table.columns[i + 1]} ${v}` : v)).join(', ')}`),
+      `Interpretace: ${c.interpretation}`,
+      `Omezení: ${c.limit}`,
+      `Zdroj: ${c.sources.map((s) => s.full).join('; ')}`,
+    ].join('\n');
+    return (
+      <li class="ev__card" data-ev data-export={exportText}>
+        <p class="label ev__meta"><span>{c.population}</span><span>{c.period}</span></p>
+        <h3 class="ev__title" id={`ev-${c.id}`}>{c.title}</h3>
+
+        {c.bars && (
+          <div class="ev__bars" data-view="bars" aria-hidden="true">
+            {multi && <p class="ev__legend">{c.table.columns.slice(1).map((col, i) => <span class={`ev__key ev__key--${i}`}>{col}</span>)}</p>}
+            {c.table.rows.map((r) => (
+              <div class="ev__row">
+                <span class="ev__label">{r.label}</span>
+                <span class="ev__vals">
+                  {r.cells.map((v, i) => (
+                    <span class="ev__bar">
+                      <span class={`ev__fill ev__fill--${i}`} style={`width:${pct(v) ?? 0}%`}></span>
+                      <span class="ev__num">{v}</span>
+                    </span>
+                  ))}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div class="ev__tablewrap" data-view="table" hidden={c.bars}>
+          <table class="ev__table">
+            <caption>{c.table.caption}</caption>
+            <thead><tr>{c.table.columns.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>{c.table.rows.map((r) => <tr><th scope="row">{r.label}</th>{r.cells.map((v) => <td>{v}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        {c.bars && <p class="meta ev__cap" data-cap>{c.table.caption}</p>}
+
+        <p class="ev__interp">{c.interpretation}</p>
+        <p class="ev__limit"><span class="label">Omezení</span> {c.limit}</p>
+        <p class="meta ev__src">Zdroj: {c.sources.map((s, i) => <>{i > 0 && '; '}<span title={s.full}>{s.short}</span></>)}</p>
+
+        <div class="ev__actions no-print">
+          {c.bars && <button type="button" class="ev__btn" data-toggle aria-pressed="false" aria-describedby={`ev-${c.id}`}>Zobrazit tabulku</button>}
+          <button type="button" class="ev__btn" data-copy aria-describedby={`ev-${c.id}`}>Kopírovat kartu</button>
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<script>
+  import { copyText } from '../../scripts/local';
+  document.querySelectorAll<HTMLElement>('[data-ev]').forEach((card) => {
+    const t = card.querySelector<HTMLButtonElement>('[data-toggle]');
+    t?.addEventListener('click', () => {
+      const table = t.getAttribute('aria-pressed') !== 'true';
+      t.setAttribute('aria-pressed', String(table));
+      t.textContent = table ? 'Zobrazit graf' : 'Zobrazit tabulku';
+      card.querySelector<HTMLElement>('[data-view="bars"]')!.hidden = table;
+      card.querySelector<HTMLElement>('[data-view="table"]')!.hidden = !table;
+      card.querySelector<HTMLElement>('[data-cap]')!.hidden = table;
+    });
+    card.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) =>
+      copyText(e.currentTarget as HTMLButtonElement, card.dataset.export!),
+    );
+  });
+</script>
+
+<style>
+  .ev { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--gap); }
+  .ev__card { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.25rem; background: var(--paper); border: 1px solid var(--line-soft); border-top: 4px solid var(--muni-blue); }
+  .ev__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; color: var(--ink-3); margin: 0; }
+  .ev__meta span + span::before { content: '· '; }
+  .ev__title { margin: 0; font-size: var(--fs-l); line-height: 1.2; }
+  .ev__legend { display: flex; gap: 0.75rem; margin: 0 0 0.25rem; font-size: var(--fs-xs); }
+  .ev__key::before { content: ''; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.3rem; vertical-align: -0.1rem; }
+  .ev__key--0::before, .ev__fill--0 { background: var(--muni-blue); }
+  .ev__key--1::before, .ev__fill--1 { background: var(--arts-blue); }
+  .ev__bars { display: grid; gap: 0.6rem; }
+  .ev__row { display: grid; gap: 0.25rem; }
+  .ev__label { font-size: var(--fs-s); }
+  .ev__vals { display: grid; gap: 0.2rem; }
+  .ev__bar { position: relative; display: block; height: 1.6rem; background: var(--paper-2); }
+  .ev__fill { position: absolute; inset: 0 auto 0 0; }
+  .ev__num { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: var(--fs-s); }
+  .ev__cap { margin: 0; }
+  .ev__table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
+  .ev__table caption { text-align: left; color: var(--ink-3); padding-bottom: 0.35rem; }
+  .ev__table th, .ev__table td { text-align: left; padding: 0.35rem 0.5rem 0.35rem 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  .ev__table thead th { font-weight: 700; border-bottom-color: var(--ink); }
+  .ev__table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ev__table tbody th { font-weight: 400; }
+  .ev__interp { margin: 0; font-weight: 700; }
+  .ev__limit { margin: 0; padding: 0.6rem 0.75rem; background: var(--paper-2); font-size: var(--fs-s); }
+  .ev__limit .label { display: block; color: var(--ink-3); margin-bottom: 0.15rem; }
+  .ev__src { margin: 0; }
+  .ev__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.25rem; }
+  .ev__btn { min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--ink); background: var(--paper); font: inherit; font-size: var(--fs-s); cursor: pointer; }
+  .ev__btn:hover { background: var(--ink); color: var(--paper); }
+  .ev__btn:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  @media print {
+    .ev__card { break-inside: avoid; border-top-width: 2px; }
+    .ev__bars, .ev__cap { display: none !important; }
+    .ev__tablewrap { display: block !important; }
+    .ev__fill--1 { border: 1px solid var(--ink-3); }
+  }
+</style>

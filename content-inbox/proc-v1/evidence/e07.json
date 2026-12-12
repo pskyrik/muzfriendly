@@ -1,0 +1,44 @@
+{
+  "title": "Gender a osamělost",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "order": 7,
+  "claim": "finding",
+  "population": "Metaanalýza mezinárodních studií, 399 798 osob",
+  "period": "publikováno 2019",
+  "table": {
+    "caption": "Metaanalýza genderových rozdílů v osamělosti",
+    "columns": [
+      "Ukazatel",
+      "Hodnota"
+    ],
+    "rows": [
+      {
+        "label": "Počet velikostí efektu",
+        "cells": [
+          "751"
+        ]
+      },
+      {
+        "label": "Počet osob",
+        "cells": [
+          "399 798"
+        ]
+      },
+      {
+        "label": "Celkový rozdíl (Hedgesovo g)",
+        "cells": [
+          "0,07"
+        ]
+      }
+    ]
+  },
+  "bars": false,
+  "interpretation": "Velmi malý celkový rozdíl.",
+  "limit": "Nezobecňovat na každou skupinu.",
+  "sourceCheck": "Ověřeno 12. 12. 2026 v abstraktu článku (Crossref).",
+  "references": [
+    "maes-2019"
+  ]
+}
