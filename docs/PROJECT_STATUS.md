@@ -18,6 +18,17 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] content-inbox: kontrola, import s rollbackem, publikace; vzorový balíček
 - [x] Dokumentace + prompt pro ChatGPT
 
+## 06 Inspirace a čítárna – integrováno ve větvi `inspirace/migrace-v1`, čeká na redakci
+
+- [x] Migrace schématu: `culture` místo `books` a `resources`, nové `shelves`, `itineraries`, `programs`, `inspiration`; rozšířené `caseStudies` ([MIGRACE_INSPIRACE.md](MIGRACE_INSPIRACE.md))
+- [x] Balíček `inspirace-v1` importován (151 objektů): 101 položek, 14 polic, 8 itinerářů, 14 programů, 13 projektů; vše review
+- [x] Rozcestník, čítárna s kombinovaným filtrem, detail položky, police, itineráře, knihovna pro knihovníky, laboratoř, Kurátorské studio (localStorage, A3, JSON), Atlas péče, lokální návrh nominace
+- [x] Ověřeno: odkazy, 37 českých či anglických vydání v katalogu knihovny.cz, 6 epizod Radia Wave (název, pořad, datum, délka), dostupnost webů projektů
+- [ ] Redakce: kurátorské interpretace (`curationApproved`), upozornění na citlivý obsah na celých dílech, poslech celých epizod
+- [ ] Doplnit u `pending`: vydání a lokalizaci filmů, seriálů a her, 6 knih bez katalogového záznamu, pořady Pochlap se a Balanc
+- [ ] Petr Škyřík: příjemce a způsob zpracování nominací (pak externí formulář se správcem, účelem a uchováním)
+- [ ] Opravit kurátorské plátno A3 v PDF (chybí diakritika) nebo ponechat jen tisk ze studia
+
 ## 02 Porozumět maskulinitám – integrováno, čeká na schválení garanta
 
 - [x] Balíček `MuzFriendly_Porozumet_Maskulinitam_Claude_v1` převeden (`content-inbox/porozumet-v1`, 122 objektů, 2 dokumenty); mapování ID v [MIGRACE_POROZUMET.md](MIGRACE_POROZUMET.md)

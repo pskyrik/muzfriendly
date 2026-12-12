@@ -1,0 +1,29 @@
+{
+  "title": "Jiná perspektiva",
+  "summary": "Vyberte příběh člověka s odlišnou zkušeností, než je vaše.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "muzstvi-jinak"
+  ],
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "odpovednost-a-respekt"
+  ],
+  "question": "Pojmenujte jednu otázku, ne závěr o celé skupině.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

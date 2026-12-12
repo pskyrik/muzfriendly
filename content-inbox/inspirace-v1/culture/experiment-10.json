@@ -1,0 +1,29 @@
+{
+  "title": "Večer bez výkonu",
+  "summary": "Vyhraďte si dostupný čas na činnost bez měřitelného cíle.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "zivot-neni-jen-prace"
+  ],
+  "dimensions": [
+    "smysl-a-rozvoj",
+    "pece-o-sebe-a-zdravi"
+  ],
+  "question": "Všimněte si, zda vám tento čas vyhovoval.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

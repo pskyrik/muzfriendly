@@ -1,0 +1,29 @@
+{
+  "title": "Slovník emocí",
+  "summary": "Vyberte běžnou situaci a pojmenujte pocit i potřebu bez hodnocení druhých.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "co-citim-a-co-s-tim"
+  ],
+  "dimensions": [
+    "emocni-kompetence",
+    "sebepoznani-a-autenticita"
+  ],
+  "question": "Zkuste jednu větu v první osobě.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

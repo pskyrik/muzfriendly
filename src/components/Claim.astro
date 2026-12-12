@@ -1,7 +1,7 @@
 ---
 /** Odlišení typu obsahového tvrzení (výzkumné zjištění, postřeh z rozhovorů, koncept, syntéza, hypotéza, doporučení, ukázka). */
 import { claimLabel } from '../lib/content';
-interface Props { type: 'finding' | 'voices' | 'concept' | 'synthesis' | 'hypothesis' | 'recommendation' | 'example' | 'normative' | 'method' }
+interface Props { type: 'finding' | 'voices' | 'concept' | 'synthesis' | 'hypothesis' | 'recommendation' | 'example' | 'normative' | 'method' | 'interpretation' }
 const { type } = Astro.props;
 ---
 <div class={`claim claim--${type}`}>

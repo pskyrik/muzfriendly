@@ -1,0 +1,35 @@
+{
+  "title": "Srdcerváči",
+  "summary": "Komiks o queer dospívání a respektujících vztazích, vhodný i pro rodiče.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Alice Oseman",
+  "shelves": [
+    "muzstvi-jinak"
+  ],
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "odpovednost-a-respekt"
+  ],
+  "question": "Jak může dospělý podpořit mladého člověka?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Mužství jinak“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak může dospělý podpořit mladého člověka? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "CooBoo",
+    "year": "2026",
+    "isbn": "978-80-267-4309-5",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkchot.351446",
+    "note": "Údaj o vydání: 1. vydání. Řada komiksových svazků; katalog potvrzuje česká vydání (uvedena Kniha šestá). Pro polici doporučit první svazek."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

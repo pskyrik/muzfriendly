@@ -1,0 +1,35 @@
+{
+  "title": "Odvaha nebýt silný",
+  "summary": "Jak pojmenovat pocity bez hodnocení?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "shelf": "co-citim-a-co-s-tim",
+  "steps": [
+    {
+      "week": 1,
+      "item": "vule-ke-zmene-book",
+      "prompt": "Jaké emoce se učíme skrývat?",
+      "optional": true
+    },
+    {
+      "week": 2,
+      "item": "aftersun-film",
+      "prompt": "Co může zůstat nevysloveno?",
+      "optional": true
+    },
+    {
+      "week": 3,
+      "item": "muzsky-prostor-muzi-a-emoce",
+      "prompt": "Jak pojmenovat potřebu podpory?",
+      "optional": true
+    },
+    {
+      "week": 4,
+      "item": "experiment-2",
+      "prompt": "Zkuste jednu větu v první osobě.",
+      "optional": true
+    }
+  ],
+  "closingQuestion": "Jak pojmenovat pocity bez hodnocení?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+}

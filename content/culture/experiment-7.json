@@ -1,0 +1,29 @@
+{
+  "title": "Pauza před konfliktem",
+  "summary": "V klidné situaci promyslete, jak včas ukončit eskalující rozhovor.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "sila-bez-ublizovani"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "emocni-kompetence"
+  ],
+  "question": "Domluvte bezpečný návrat k tématu; při násilí vyhledejte specializovanou pomoc.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

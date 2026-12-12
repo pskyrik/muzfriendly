@@ -1,0 +1,35 @@
+{
+  "title": "Kluk v sukních",
+  "summary": "Dětská literatura otevírá otázku genderových očekávání a přijetí.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "David Walliams",
+  "shelves": [
+    "jakymi-muzi-budou-nasi-synove"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "flexibilita-identity"
+  ],
+  "question": "Jak reagovat na zájem dítěte mimo stereotyp?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Jakými muži budou naši synové?“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak reagovat na zájem dítěte mimo stereotyp? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Argo",
+    "year": "2013",
+    "isbn": "978-80-257-0839-2",
+    "catalogueUrl": "https://www.knihovny.cz/Record/okpb.843218",
+    "note": "Údaj o vydání: Vydání první."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

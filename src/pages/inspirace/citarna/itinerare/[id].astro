@@ -1,0 +1,46 @@
+---
+/** Kulturní itinerář: /inspirace/citarna/itinerare/<id>/. Zveřejní se jen se zveřejněnými položkami. */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../../components/StatusBadge.astro';
+import { isVisible } from '../../../../lib/content';
+import { gatedVisible, kindLabel, languageLabel, itemPath, shelfPath } from '../../../../lib/inspirace';
+import { href } from '../../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await gatedVisible('itineraries')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const t = entry.data;
+const shelf = await getEntry(t.shelf);
+const steps = await Promise.all(t.steps.map(async (s) => ({ ...s, entry: await getEntry(s.item) })));
+const shelfOk = shelf && isVisible(shelf.data.status);
+---
+<BaseLayout title={`${t.title} – kulturní itinerář`} description={t.closingQuestion}>
+  <article class="wrap itin">
+    <p class="label"><a href={href('/inspirace/citarna/#itinerare')}>Čítárna / Itineráře</a></p>
+    <h1 class="h1">{t.title}</h1>
+    <StatusBadge status={t.status} />
+    {shelfOk && <p>Police: <a href={href(shelfPath(shelf.id))}>{shelf.data.title}</a></p>}
+    <ol class="itin__steps">
+      {steps.map((s) => s.entry && (
+        <li>
+          <span class="label">{s.week}. týden{s.optional && ' · volitelné'}</span>
+          <a class="itin__item" href={href(itemPath(s.entry.id))}>{s.entry.data.title}</a>
+          <span class="meta">{kindLabel[s.entry.data.kind]}{s.entry.data.creator && ` · ${s.entry.data.creator}`} · {languageLabel[s.entry.data.languageStatus]}</span>
+          <p>{s.prompt}</p>
+        </li>
+      ))}
+    </ol>
+    {t.closingQuestion && <section class="itin__q"><h2 class="label">Na závěr</h2><p class="h3">{t.closingQuestion}</p></section>}
+    {t.note && <p class="meta">{t.note}</p>}
+  </article>
+</BaseLayout>
+<style>
+  .itin { padding-block: 2.5rem var(--section); display: grid; gap: 1.25rem; max-width: 52rem; }
+  .itin > .label a { color: inherit; }
+  .itin__steps { list-style: none; padding: 0; border-top: 1px solid var(--line); counter-reset: none; }
+  .itin__steps li { display: grid; gap: 0.3rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line-soft); }
+  .itin__item { font-size: var(--fs-l); font-weight: 700; }
+  .itin__q { padding: 1.5rem; background: var(--arts-blue-soft); }
+</style>

@@ -1,0 +1,35 @@
+{
+  "title": "Malý princ",
+  "summary": "Příběh přátelství a odpovědnosti nabízí jazyk pro křehkost.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Antoine de Saint-Exupéry",
+  "shelves": [
+    "co-citim-a-co-s-tim"
+  ],
+  "dimensions": [
+    "emocni-kompetence",
+    "sebepoznani-a-autenticita"
+  ],
+  "question": "Co se ztrácí, když vše měříme užitkem?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Co cítím a co s tím?“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co se ztrácí, když vše měříme užitkem? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Euromedia Group",
+    "year": "2025",
+    "isbn": "978-80-284-0405-5",
+    "catalogueUrl": "https://www.knihovny.cz/Record/nkp.NKC01-003669609",
+    "note": "Údaj o vydání: Vydání druhé v Euromedia Group. Slovenské vydání ze stejného katalogu vynecháno."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

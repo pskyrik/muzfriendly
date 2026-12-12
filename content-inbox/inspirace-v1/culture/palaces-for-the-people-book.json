@@ -1,0 +1,31 @@
+{
+  "title": "Palaces for the People",
+  "summary": "Sociální infrastruktura a veřejná místa.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Eric Klinenberg",
+  "shelves": [],
+  "dimensions": [],
+  "question": "Jaké kontakty umožňuje knihovna?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Využijte jako podklad pro profesní reflexi, nikoli jako univerzální návod.",
+  "audiences": [
+    "librarians"
+  ],
+  "edition": {
+    "publisher": "Vintage",
+    "year": "2020",
+    "isbn": "978-1-784-70751-4",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mzk.MZK01-001789315",
+    "note": "Údaj o vydání: First published."
+  },
+  "languageStatus": "unverified",
+  "reference": "klinenberg-2018",
+  "metadataStatus": "catalogue",
+  "verificationNote": "V katalogu nalezeno vydání pod anglickým názvem; české vydání neověřeno. Dílo je zároveň odborným zdrojem v bibliografii (klinenberg-2018)."
+}

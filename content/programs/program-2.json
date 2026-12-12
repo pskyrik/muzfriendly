@@ -1,0 +1,38 @@
+{
+  "title": "Co cítím a co s tím?",
+  "summary": "Návrh setkání na 60 minut k polici „Co cítím a co s tím?“.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "shelf": "co-citim-a-co-s-tim",
+  "items": [
+    "vule-ke-zmene-book",
+    "nenasilna-komunikace-rec-zivota-book",
+    "maly-princ-book"
+  ],
+  "minutes": 60,
+  "steps": [
+    {
+      "minutes": 5,
+      "instruction": "Přivítání, dobrovolnost, pravidla respektu."
+    },
+    {
+      "minutes": 15,
+      "instruction": "Představte vybrané dílo nebo legálně dostupnou krátkou ukázku; bez povinné přípravy."
+    },
+    {
+      "minutes": 20,
+      "instruction": "Jak pojmenovat pocity bez hodnocení? Diskutujte nejprve o postavách nebo argumentech."
+    },
+    {
+      "minutes": 10,
+      "instruction": "Nabídněte alternativní perspektivu a možnost nesouhlasit."
+    },
+    {
+      "minutes": 10,
+      "instruction": "Představte dobrovolný experiment a anonymní zpětnou vazbu."
+    }
+  ],
+  "experiment": "experiment-2",
+  "evaluation": "Co bylo relevantní? Co chybělo? Co změnit? Bez sběru citlivých údajů.",
+  "validation": "concept"
+}

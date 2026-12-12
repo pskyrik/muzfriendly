@@ -1,0 +1,8 @@
+{
+  "package": "inspirace-v1",
+  "version": "1",
+  "description": "Sekce 06 Inspirace a čítárna: kulturní položky, police, itineráře, programy, projekty a texty sekce (převod z neutrálního kontraktu)",
+  "source": "MuzFriendly_Inspirace_Claude_v1.zip (inspirace-claude-v1)",
+  "created": "2026-12-12",
+  "note": "Převedeno skriptem z neutrálního kontraktu data/*.json; vše ve stavu review. Soubory assets nepřevzaty."
+}

@@ -1,0 +1,151 @@
+---
+/**
+ * Biblioterapeutická čítárna: kulturní položky (kolekce culture), tematické police a itineráře.
+ * Filtr kombinuje téma (polici), médium, publikum a jazyk; bez JS se zobrazí vše.
+ * Počet ukazuje jen skutečně zveřejněné položky.
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import CultureCard from '../../../components/inspirace/CultureCard.astro';
+import { visible, isVisible } from '../../../lib/content';
+import { kindLabel, audienceLabel, languageGroupLabel, shelfPath, itineraryPath, gatedVisible } from '../../../lib/inspirace';
+import { href } from '../../../lib/site';
+
+const texts = await getEntry('inspiration', 'inspirace');
+const part = texts && isVisible(texts.data.status) ? texts.data.parts.find((p) => p.id === 'citarna') : undefined;
+const items = (await visible('culture')).filter((i) => i.data.status !== 'placeholder' && i.data.audiences.includes('public')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
+const published = items.filter((i) => i.data.status === 'published').length;
+const shelves = (await gatedVisible('shelves')).sort((a, b) => a.data.order - b.data.order);
+const itineraries = await gatedVisible('itineraries');
+const kinds = Object.keys(kindLabel).filter((k) => items.some((i) => i.data.kind === k));
+const langs = Object.keys(languageGroupLabel);
+const isDev = import.meta.env.DEV;
+---
+<BaseLayout title="Biblioterapeutická čítárna" description="Knihy, filmy, seriály, hry, podcasty a dobrovolné experimenty podle životních témat.">
+  <PageHead no="06" eyebrow="Inspirace / Čítárna" title="Biblioterapeutická čítárna" lead={part?.lead ?? 'Kurátorovaný výběr knih, filmů, her a podcastů podle životních témat.'} />
+
+  <section class="wrap cit" aria-labelledby="cit-count">
+    <p class="cit__count" id="cit-count">
+      <strong>{published}</strong> {published === 1 ? 'zveřejněná položka' : published >= 2 && published <= 4 ? 'zveřejněné položky' : 'zveřejněných položek'}
+      {isDev && items.length > published && <span class="meta"> · ve vývojovém náhledu navíc {items.length - published} v revizi (na webu se nezobrazí)</span>}
+    </p>
+
+    {items.length === 0 ? (
+      <Placeholder source="balíček Inspirace"><p>Položky čítárny procházejí redakční kontrolou metadat, dostupnosti v češtině a citlivého obsahu. Zveřejníme je postupně.</p></Placeholder>
+    ) : (
+      <>
+        <form class="cit__filter no-print" data-cit-filter hidden aria-label="Filtr čítárny" onsubmit="return false">
+          <div class="cit__f">
+            <label for="f-shelf">Téma</label>
+            <select id="f-shelf" name="police"><option value="">Všechna témata</option>{shelves.map((s) => <option value={s.id}>{s.data.title}</option>)}</select>
+          </div>
+          <div class="cit__f">
+            <label for="f-kind">Médium</label>
+            <select id="f-kind" name="medium"><option value="">Všechna média</option>{kinds.map((k) => <option value={k}>{kindLabel[k]}</option>)}</select>
+          </div>
+          <div class="cit__f">
+            <label for="f-aud">Publikum</label>
+            <select id="f-aud" name="publikum"><option value="">Všichni</option>{Object.entries(audienceLabel).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+          </div>
+          <div class="cit__f">
+            <label for="f-lang">Jazyk</label>
+            <select id="f-lang" name="jazyk"><option value="">Všechny</option>{langs.map((k) => <option value={k}>{languageGroupLabel[k]}</option>)}</select>
+          </div>
+          <button type="button" class="btn" data-reset>Zrušit filtr</button>
+          <p class="meta cit__live" role="status" aria-live="polite" data-live></p>
+        </form>
+        <h2 class="visually-hidden">Položky čítárny</h2>
+        <ul class="cit__grid" data-cit-grid>
+          {items.map((i) => <CultureCard item={i} />)}
+        </ul>
+        <p class="meta" data-empty hidden>Této kombinaci neodpovídá žádná položka. Zkuste filtr rozšířit.</p>
+        <p class="meta cit__legend">● česky ověřeno (původně české dílo nebo české vydání v katalogu) · ○ dostupnost v češtině neověřena: dílo může existovat jen v jiném jazyce.</p>
+      </>
+    )}
+  </section>
+
+  {shelves.length > 0 && (
+    <section class="wrap section" id="police" aria-labelledby="police-h">
+      <h2 class="h2" id="police-h">Tematické police</h2>
+      <ol class="cit__shelves">
+        {shelves.map((s) => (
+          <li><a class="row-link" href={href(shelfPath(s.id))}><span class="label">{s.data.code.replace('s', '')}</span><span class="row-link__title">{s.data.title}</span><span class="meta">{s.data.subtitle}. {s.data.question}</span></a></li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {itineraries.length > 0 && (
+    <section class="wrap section" id="itinerare" aria-labelledby="itin-h">
+      <h2 class="h2" id="itin-h">Kulturní itineráře</h2>
+      <p class="lead">Několik týdnů s díly k jednomu tématu. Pořadí je volitelné, nic nemusíte sdílet ani dokončit.</p>
+      <ul class="list-ruled">
+        {itineraries.map((t) => <li><a class="row-link" href={href(itineraryPath(t.id))}><span class="label">{t.data.steps.length} týdny</span><span class="row-link__title">{t.data.title}</span><span class="meta">{t.data.closingQuestion}</span></a></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section class="wrap section cit__more">
+    <details>
+      <summary class="h3">Pro knihovníky: jak s čítárnou pracovat</summary>
+      <p>Čítárna nabízí kulturní inspiraci, ne léčbu ani hodnocení. Anotace jsou kurátorské interpretace, ne empirické důkazy. Před použitím ověřte dostupnost, licence pro veřejné promítání či čtení ukázek a upozornění na citlivý obsah.</p>
+      <p><a href={href('/inspirace/zdroje/#metodika')}>Metodika kulturního kurátorství</a> · <a href={href('/inspirace/zdroje/#programy')}>Programy pro knihovny</a> · <a href={href('/inspirace/studio/')}>Kurátorské studio</a></p>
+    </details>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-cit-filter]');
+  const grid = document.querySelector<HTMLElement>('[data-cit-grid]');
+  if (form && grid) {
+    form.hidden = false;
+    const cards = [...grid.querySelectorAll<HTMLElement>('.cc')];
+    const live = form.querySelector<HTMLElement>('[data-live]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const sel = (n: string) => form.querySelector<HTMLSelectElement>(`[name="${n}"]`)!;
+    const keys = ['police', 'medium', 'publikum', 'jazyk'] as const;
+    const params = new URLSearchParams(location.search);
+    keys.forEach((k) => { const v = params.get(k); if (v && [...sel(k).options].some((o) => o.value === v)) sel(k).value = v; });
+    const apply = () => {
+      const [shelf, kind, aud, lang] = keys.map((k) => sel(k).value);
+      let n = 0;
+      for (const c of cards) {
+        const ok = (!shelf || c.dataset.shelves!.split(' ').includes(shelf)) && (!kind || c.dataset.kind === kind) && (!aud || c.dataset.aud!.split(' ').includes(aud)) && (!lang || c.dataset.lang === lang);
+        c.hidden = !ok; if (ok) n++;
+      }
+      empty.hidden = n > 0;
+      live.textContent = n === cards.length ? `Zobrazeno všech ${n} položek.` : `Zobrazeno ${n} z ${cards.length} položek.`;
+      const q = new URLSearchParams(); keys.forEach((k) => sel(k).value && q.set(k, sel(k).value));
+      history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+    };
+    form.addEventListener('change', apply);
+    form.querySelector('[data-reset]')!.addEventListener('click', () => { keys.forEach((k) => (sel(k).value = '')); apply(); });
+    window.addEventListener('beforeprint', () => cards.forEach((c) => (c.hidden = false)));
+    window.addEventListener('afterprint', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .cit { padding-block: 2rem 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .cit__count { font-size: var(--fs-l); }
+  .cit__filter { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; padding: 1.25rem; border: 1px solid var(--ink); }
+  .cit__filter[hidden] { display: none; }
+  .cit__f { display: grid; gap: 0.3rem; min-width: 0; flex: 1 1 12rem; }
+  .cit__f label { font-weight: 700; font-size: var(--fs-s); }
+  .cit__f select { width: 100%; min-width: 0; min-height: 44px; padding: 0 0.6rem; border: 1px solid var(--ink); background: var(--paper); font: inherit; max-width: 100%; }
+  .cit__filter .btn { min-height: 44px; }
+  .cit__live { flex-basis: 100%; }
+  .cit__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--gap); padding: 0; }
+  .cit__grid :global(.cc[hidden]) { display: none; }
+  .cit__shelves { list-style: none; padding: 0; border-top: 1px solid var(--line); columns: 2 22rem; column-gap: var(--gap); }
+  .cit__shelves li { break-inside: avoid; border-bottom: 1px solid var(--line-soft); }
+  .cit__more summary { cursor: pointer; padding-block: 0.75rem; }
+  .cit__more details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-bottom: 0.75rem; }
+  .cit__more p { margin-top: 0.75rem; max-width: var(--measure); }
+  @media print { .cit__grid { grid-template-columns: repeat(3, 1fr); } details > :not(summary) { display: block; } }
+</style>
+
+<script>import '../../../scripts/print-details';</script>

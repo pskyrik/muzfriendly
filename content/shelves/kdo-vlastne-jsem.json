@@ -1,0 +1,22 @@
+{
+  "title": "Kdo vlastně jsem?",
+  "summary": "Identita a autenticita",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "s01",
+  "order": 1,
+  "subtitle": "Identita a autenticita",
+  "question": "Která očekávání mi dávají smysl?",
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "flexibilita-identity"
+  ],
+  "items": [
+    "pro-muze-book",
+    "promeny-maskulinit-book",
+    "narcis-a-goldmund-book",
+    "billy-elliot-film",
+    "disco-elysium-game",
+    "experiment-1"
+  ]
+}

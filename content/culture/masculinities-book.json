@@ -1,0 +1,31 @@
+{
+  "title": "Masculinities",
+  "summary": "Základní sociologický rámec plurality maskulinit.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Raewyn Connell",
+  "shelves": [],
+  "dimensions": [],
+  "question": "Jak se v institucích projevují hierarchie?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Využijte jako podklad pro profesní reflexi, nikoli jako univerzální návod.",
+  "audiences": [
+    "librarians"
+  ],
+  "edition": {
+    "publisher": "University of California Press",
+    "year": "2005",
+    "isbn": "0520246985",
+    "catalogueUrl": "https://www.knihovny.cz/Record/upol.UpolUsCat*m0167634",
+    "note": "Údaj o vydání: 2nd ed.."
+  },
+  "languageStatus": "unverified",
+  "reference": "connell-1995",
+  "metadataStatus": "catalogue",
+  "verificationNote": "V katalogu nalezeno vydání pod anglickým názvem; české vydání neověřeno. Dílo je zároveň odborným zdrojem v bibliografii (connell-1995)."
+}

@@ -68,21 +68,11 @@ export const claimLabel: Record<string, string> = {
   hypothesis: 'Pracovní hypotéza',
   recommendation: 'Doporučení pro praxi',
   example: 'Ukázkový koncept',
+  interpretation: 'Kurátorská interpretace',
   normative: 'Normativní argument',
   method: 'Metodologický princip',
 };
 
-export const bookCategories: Record<string, string> = {
-  identita: 'Mužství a identita',
-  otcovstvi: 'Otcovství a péče',
-  pratelstvi: 'Přátelství a osamělost',
-  emoce: 'Emoce a duševní zdraví',
-  vztahy: 'Partnerství a vztahy',
-  zmeny: 'Životní změny',
-  prace: 'Práce, výkon a smysl',
-  uceni: 'Učení a osobní rozvoj',
-  beletrie: 'Beletrie a reflexe životních zkušeností',
-};
 
 /* ------------------------------------------------------------------ */
 /* Veřejné adresy nástrojů a možných budoucností                       */

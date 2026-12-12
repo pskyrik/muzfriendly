@@ -1,0 +1,34 @@
+{
+  "title": "Mužský prostor: Muži a emoce (pilotní díl)",
+  "summary": "Rozhovor o emocích a mužství.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "podcast-episode",
+  "creator": "Nikola Kotalová a Adéla Klingelová; hosté z Ligy otevřených mužů",
+  "shelves": [
+    "co-citim-a-co-s-tim"
+  ],
+  "dimensions": [
+    "emocni-kompetence",
+    "sebepoznani-a-autenticita"
+  ],
+  "question": "Jak pojmenovat potřebu podpory?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte dobrovolný poslech a diskusi nad uvedenou otázkou. Předem poslechněte celou epizodu.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "sourceUrl": "https://www.ilom.cz/muzsky-prostor-muzi-a-emoce/",
+  "sourceLabel": "Liga otevřených mužů",
+  "languageStatus": "cs",
+  "episode": {
+    "show": "Mužský prostor"
+  },
+  "metadataStatus": "source-linked",
+  "verificationNote": "Stránka LOM (článek z 3. 6. 2022) představuje pilotní díl podcastu na téma muži a emoce; přesné datum vydání epizody a délka neuvedeny. Celý obsah neposlechnut. Sloučeno s položkou „Mužský prostor“ ze seznamu pořadů pro knihovníky (stejná adresa)."
+}

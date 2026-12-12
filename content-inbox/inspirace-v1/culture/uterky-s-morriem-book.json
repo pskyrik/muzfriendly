@@ -1,0 +1,35 @@
+{
+  "title": "Úterky s Morriem",
+  "summary": "Rozhovory o stárnutí, vztazích a konečnosti.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Mitch Albom",
+  "shelves": [
+    "umeni-starnout"
+  ],
+  "dimensions": [
+    "flexibilita-identity",
+    "smysl-a-rozvoj"
+  ],
+  "question": "Co bych chtěl předat dál?",
+  "contentNote": "Nemoc, smrt.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Umění stárnout“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co bych chtěl předat dál? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Rybka Publishers",
+    "year": "2012",
+    "isbn": "978-80-87067-46-8",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkfpr.126507",
+    "note": "Údaj o vydání: Vyd. 2.."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

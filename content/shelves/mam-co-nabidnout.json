@@ -1,0 +1,21 @@
+{
+  "title": "Mám co nabídnout",
+  "summary": "Komunita a zkušenosti",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "s11",
+  "order": 11,
+  "subtitle": "Komunita a zkušenosti",
+  "question": "Co mohu předat dobrovolně?",
+  "dimensions": [
+    "komunita-a-sounalezitost",
+    "smysl-a-rozvoj"
+  ],
+  "items": [
+    "muz-ktery-sazel-stromy-book",
+    "tovarna-na-absolutno-book",
+    "stazista-film",
+    "dorfromantik-game",
+    "experiment-11"
+  ]
+}

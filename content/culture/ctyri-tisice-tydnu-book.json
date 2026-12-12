@@ -1,0 +1,37 @@
+{
+  "title": "Čtyři tisíce týdnů",
+  "summary": "Kritika nekonečné produktivity otevírá otázku hodnoty omezeného času.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Oliver Burkeman",
+  "shelves": [
+    "zivot-neni-jen-prace"
+  ],
+  "dimensions": [
+    "smysl-a-rozvoj",
+    "pece-o-sebe-a-zdravi"
+  ],
+  "question": "Co nemusí být produktivní?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Život není jen práce“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co nemusí být produktivní? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "sourceUrl": "https://www.melvil.cz/kniha-ctyri-tisice-tydnu/",
+  "sourceLabel": "Melvil",
+  "edition": {
+    "publisher": "Jan Melvil Publishing",
+    "year": "2022",
+    "isbn": "978-80-7555-160-3",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkplzen.691482",
+    "note": "Údaj o vydání: Vydání první."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

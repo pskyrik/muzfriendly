@@ -10,7 +10,7 @@ import voicesData from '../../public/data/hlasy-muzu.json';
 const voices = voicesData as { q: { id: string; text: string; short: string }[]; r: unknown[] };
 
 const workshops = await allWorkshops();
-const books = (await visible('books')).filter((b) => b.data.status === 'published').slice(0, 4);
+const books = (await visible('culture')).filter((b) => b.data.status === 'published' && b.data.audiences.includes('public')).slice(0, 4);
 const cases = (await visible('caseStudies')).filter((c) => c.data.status === 'published').slice(0, 3);
 
 const actions = [
@@ -123,6 +123,7 @@ const actions = [
     <div class="wrap grid split">
       <div class="split__a">
         <SectionHead no="05 / Inspirace" title="Příklady praxe a ukázkové služby" />
+        {cases.length > 0 && <ul class="list-ruled">{cases.map((c) => <li><a class="row-link" href={href(`/inspirace/praxe/${c.id}/`)}><span class="label">{c.data.country}</span><span class="row-link__title">{c.data.title}</span></a></li>)}</ul>}
         {cases.length === 0 ? (
           <Placeholder source="databáze případových studií"><p>České a zahraniční příklady praxe (např. komunitní dílny, programy pro otce, čtenářské skupiny). Možné budoucnosti (ukázkové koncepty) budou vždy odlišené od skutečných pilotních služeb.</p></Placeholder>
         ) : null}
@@ -132,8 +133,10 @@ const actions = [
       <div class="split__b">
         <SectionHead no="06 / Čítárna" title="Biblioterapeutická čítárna" />
         {books.length === 0 ? (
-          <Placeholder source="kurátorovaný výběr knih"><p>Kurátorovaná kolekce knih pro muže a o mužích v devíti tematických okruzích.</p></Placeholder>
-        ) : null}
+          <Placeholder source="kurátorovaný výběr"><p>Knihy, filmy, seriály, hry a podcasty ve čtrnácti tematických policích, s kurátorskou otázkou ke každému dílu.</p></Placeholder>
+        ) : (
+          <ul class="list-ruled">{books.map((b) => <li><a class="row-link" href={href(`/inspirace/citarna/${b.id}/`)}><span class="row-link__title">{b.data.title}</span>{b.data.creator && <span class="meta">{b.data.creator}</span>}</a></li>)}</ul>
+        )}
         <p style="margin-top:1.5rem"><a href={href('/inspirace/citarna/')}>Do čítárny →</a></p>
       </div>
     </div>

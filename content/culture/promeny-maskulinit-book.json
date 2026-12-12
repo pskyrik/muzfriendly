@@ -1,0 +1,36 @@
+{
+  "title": "Proměny maskulinit",
+  "summary": "Antologie spojuje umělecké, osobní a odborné perspektivy.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Kateřina Olivová a Darina Alster (eds.)",
+  "shelves": [
+    "kdo-vlastne-jsem"
+  ],
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "flexibilita-identity"
+  ],
+  "question": "Která perspektiva mi dosud chyběla?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Kdo vlastně jsem?“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Která perspektiva mi dosud chyběla? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "edition": {
+    "publisher": "Akademie výtvarných umění v Praze",
+    "year": "2025",
+    "isbn": "978-80-88366-51-5",
+    "catalogueUrl": "https://www.knihovny.cz/Record/kkvy.3608326",
+    "note": "Katalog uvádí jako autorku Darinu Alster; editorky podle návrhu Kateřina Olivová a Darina Alster – ověřit v tiráži."
+  },
+  "languageStatus": "cs",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Odkaz https://avu.cz/publikace/promeny-maskulinit při kontrole 2026-12-12 nevrátil stránku (HTTP 404); odstraněn."
+}

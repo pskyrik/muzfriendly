@@ -1,0 +1,23 @@
+{
+  "title": "Mužství jinak",
+  "summary": "Pluralita zkušeností",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "s14",
+  "order": 14,
+  "subtitle": "Pluralita zkušeností",
+  "question": "Čí perspektiva nám chybí?",
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "odpovednost-a-respekt"
+  ],
+  "items": [
+    "na-zemi-jsme-na-okamzik-nadherni-book",
+    "srdcervaci-book",
+    "giovanniho-pokoj-book",
+    "moonlight-film",
+    "nedotknutelni-film",
+    "tell-me-why-game",
+    "experiment-14"
+  ]
+}

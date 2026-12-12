@@ -1,0 +1,23 @@
+{
+  "title": "Domov tvoříme společně",
+  "summary": "Péče a domácnost",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "s05",
+  "order": 5,
+  "subtitle": "Péče a domácnost",
+  "question": "Kdo plánuje a kdo vykonává péči?",
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "vztahy-a-vzajemnost"
+  ],
+  "items": [
+    "v-pasti-pohlavi-book",
+    "fair-play-book",
+    "druha-smena-book",
+    "kramerova-versus-kramer-film",
+    "overcooked-2-game",
+    "v-pasti-pohlavi-jsme-uvizli-vsichni",
+    "experiment-5"
+  ]
+}

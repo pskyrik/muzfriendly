@@ -1,0 +1,35 @@
+{
+  "title": "Stařec a moře",
+  "summary": "Vytrvalost i závislost na okolí otevírají ambivalentní otázku mužské důstojnosti.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Ernest Hemingway",
+  "shelves": [
+    "umeni-starnout"
+  ],
+  "dimensions": [
+    "flexibilita-identity",
+    "smysl-a-rozvoj"
+  ],
+  "question": "Kdy vytrvat a kdy přijmout pomoc?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Umění stárnout“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Kdy vytrvat a kdy přijmout pomoc? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Odeon",
+    "year": "2015",
+    "isbn": "978-80-207-1621-7",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkjh.1079743",
+    "note": "Údaj o vydání: V tomto překladu vydání první."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Táta, kterým chci být",
+  "summary": "Co si mají děti pamatovat?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "shelf": "byt-tatou",
+  "steps": [
+    {
+      "week": 1,
+      "item": "co-by-muj-syn-mel-vedet-o-svete-book",
+      "prompt": "Co chci dítěti předat?",
+      "optional": true
+    },
+    {
+      "week": 2,
+      "item": "tohle-je-nas-svet-film",
+      "prompt": "Kdy má dítě právo nesouhlasit?",
+      "optional": true
+    },
+    {
+      "week": 3,
+      "item": "tatu-nikdy-nepoznal-po-triceti-letech-ho-vyrazil-hledat",
+      "prompt": "Jaké vztahy formují naše představy o rodičovství?",
+      "optional": true
+    },
+    {
+      "week": 4,
+      "item": "experiment-4",
+      "prompt": "Nechte dítě vybrat a na konci se zeptejte, co se mu líbilo.",
+      "optional": true
+    }
+  ],
+  "closingQuestion": "Co si mají děti pamatovat?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+}

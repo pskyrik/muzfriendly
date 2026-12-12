@@ -1,35 +1,133 @@
 ---
+/**
+ * Knihovna pro knihovníky: četba, pořady a epizody pro profesní reflexi, programy pro knihovny (návrhy)
+ * a metodika kulturního kurátorství (rozbalovací vrstva). Odborné zdroje vedou do Porozumět maskulinitám.
+ */
+import { getEntries, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import Placeholder from '../../components/Placeholder.astro';
-import { visible } from '../../lib/content';
-const resources = await visible('resources');
-const kinds: Record<string, string> = { study: 'Odborná studie', book: 'Kniha', podcast: 'Podcast', interview: 'Rozhovor', video: 'Video', methodology: 'Metodika', organisation: 'Organizace', web: 'Web' };
+import StatusBadge from '../../components/StatusBadge.astro';
+import { visible, isVisible, citation } from '../../lib/content';
+import { kindLabel, languageLabel, itemPath, shelfPath, gatedVisible } from '../../lib/inspirace';
+import { href } from '../../lib/site';
+
+const texts = await getEntry('inspiration', 'inspirace');
+const t = texts && isVisible(texts.data.status) ? texts.data : undefined;
+const part = t?.parts.find((p) => p.id === 'zdroje');
+const all = (await visible('culture')).filter((i) => i.data.status !== 'placeholder');
+const lib = all.filter((i) => i.data.audiences.includes('librarians'));
+const reading = lib.filter((i) => ['book', 'article'].includes(i.data.kind)).sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
+const audio = all.filter((i) => i.data.kind === 'podcast-series' || i.data.kind === 'podcast-episode').sort((a, b) => (a.data.kind === b.data.kind ? a.data.title.localeCompare(b.data.title, 'cs') : a.data.kind === 'podcast-series' ? -1 : 1));
+const published = [...new Set([...reading, ...audio])].filter((i) => i.data.status === 'published').length;
+const programs = await Promise.all((await gatedVisible('programs')).sort((a, b) => Number(a.id.split('-')[1]) - Number(b.id.split('-')[1])).map(async (p) => ({
+  p, shelf: await getEntry(p.data.shelf), items: (await getEntries(p.data.items)).filter((i) => isVisible(i.data.status)), exp: p.data.experiment ? await getEntry(p.data.experiment) : undefined,
+})));
+const support = t ? (await Promise.all(t.methodology.support.map(async (s) => ({ ...s, r: await getEntry(s.reference) })))).filter((s) => s.r && isVisible(s.r.data.status)) : [];
+const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()}`;
 ---
-<BaseLayout title="Další zdroje" description="Databáze studií, podcastů, videí, metodik a organizací.">
-  <PageHead no="06" eyebrow="Inspirace / Zdroje" title="Další zdroje" lead="Studie, knihy, podcasty, rozhovory, videa, metodiky a organizace. Přednostně české zdroje." />
-  <section class="wrap" style="padding-block:2.5rem var(--section)">
-    {resources.length ? (
-      <>
-        <form class="res__filters no-print" aria-label="Filtrovat zdroje">
-          <label>Typ <select name="kind"><option value="">Všechny typy</option>{Object.entries(kinds).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
-          <label>Jazyk <select name="lang"><option value="">Všechny jazyky</option><option value="cs">čeština</option><option value="en">angličtina</option></select></label>
-        </form>
-        <ul class="list-ruled" data-res>{resources.map((r) => <li data-kind={r.data.kind} data-lang={r.data.language}><div class="row-link"><span class="label">{kinds[r.data.kind]}</span><span>{r.data.url ? <a href={r.data.url}>{r.data.title}</a> : r.data.title}<span class="meta" style="display:block">{r.data.summary}</span></span><span class="label">{r.data.language}</span></div></li>)}</ul>
-      </>
-    ) : <Placeholder source="balíček Zdroje"><p>Filtrovatelná databáze podle typu zdroje, jazyka a tématu.</p></Placeholder>}
+<BaseLayout title="Knihovna pro knihovníky" description="Četba, pořady, programy a metodika kulturního kurátorství pro knihovny.">
+  <PageHead no="06" eyebrow="Inspirace / Zdroje" title={part?.title ?? 'Knihovna pro knihovníky'} lead={part?.lead ?? 'Odborná a popularizační četba, podcasty a texty pro profesní reflexi.'} />
+
+  <section class="wrap zd">
+    <p class="zd__count"><strong>{published}</strong> zveřejněných titulů a pořadů · odborné studie najdete v <a href={href('/porozumet/knihovna/')}>Akademické knihovně</a> sekce Porozumět maskulinitám.</p>
+
+    <section aria-labelledby="cteni-h">
+      <h2 class="h2" id="cteni-h">Četba a texty</h2>
+      {reading.length ? (
+        <ul class="list-ruled">
+          {reading.map((i) => (
+            <li class="zd__row">
+              <a class="zd__title" href={href(itemPath(i.id))}>{i.data.title}</a>
+              <span class="meta">{kindLabel[i.data.kind]}{i.data.creator && ` · ${i.data.creator}`} · {languageLabel[i.data.languageStatus]}</span>
+              {i.data.libraryTip && <p>{i.data.libraryTip}</p>}
+              <StatusBadge status={i.data.status} />
+            </li>
+          ))}
+        </ul>
+      ) : <Placeholder source="balíček Inspirace"><p>Výběr četby pro knihovníky prochází kontrolou metadat.</p></Placeholder>}
+    </section>
+
+    <section aria-labelledby="poslech-h">
+      <h2 class="h2" id="poslech-h">Pořady a epizody</h2>
+      {audio.length ? (
+        <ul class="list-ruled">
+          {audio.map((i) => (
+            <li class="zd__row">
+              <a class="zd__title" href={href(itemPath(i.id))}>{i.data.title}</a>
+              <span class="meta">{kindLabel[i.data.kind]}{i.data.episode && ` · ${i.data.episode.show}`}{i.data.episode?.published && ` · ${fmtDate(i.data.episode.published)}`}{i.data.episode?.minutes && ` · ${i.data.episode.minutes} min`}</span>
+              {i.data.summary && <p>{i.data.summary}</p>}
+              <StatusBadge status={i.data.status} />
+            </li>
+          ))}
+        </ul>
+      ) : <Placeholder source="balíček Inspirace"><p>Pořady a epizody procházejí kontrolou názvu, data, délky a obsahu.</p></Placeholder>}
+    </section>
+
+    <section id="programy" aria-labelledby="prog-h">
+      <h2 class="h2" id="prog-h">Programy pro knihovny</h2>
+      <p class="lead">Návrhy setkání ke každé polici. Jde o koncepty k vyzkoušení, ne o ověřené pilotní programy.</p>
+      {programs.length ? (
+        <div class="zd__progs">
+          {programs.map(({ p, shelf, items, exp }) => (
+            <details class="zd__prog" id={p.id}>
+              <summary><span class="label">{p.data.minutes} min · návrh</span> <span class="zd__ptitle">{p.data.title}</span></summary>
+              <StatusBadge status={p.data.status} validation={p.data.validation} />
+              {shelf && isVisible(shelf.data.status) && <p>Police: <a href={href(shelfPath(shelf.id))}>{shelf.data.title}</a></p>}
+              <table class="zd__steps">
+                <caption class="visually-hidden">Průběh setkání {p.data.title}</caption>
+                <thead><tr><th scope="col">Minuty</th><th scope="col">Krok</th></tr></thead>
+                <tbody>{p.data.steps.map((s) => <tr><td>{s.minutes}</td><td>{s.instruction}</td></tr>)}</tbody>
+              </table>
+              {items.length > 0 && <p><span class="label">Díla</span><br />{items.map((i, k) => <>{k > 0 && ' · '}<a href={href(itemPath(i.id))}>{i.data.title}</a></>)}</p>}
+              {exp && isVisible(exp.data.status) && <p><span class="label">Dobrovolný experiment</span><br /><a href={href(itemPath(exp.id))}>{exp.data.title}</a></p>}
+              {p.data.evaluation && <p><span class="label">Zpětná vazba</span><br />{p.data.evaluation}</p>}
+            </details>
+          ))}
+        </div>
+      ) : <Placeholder source="balíček Inspirace"><p>Programy zveřejníme spolu s položkami, na které odkazují.</p></Placeholder>}
+    </section>
+
+    {t && (
+      <section id="metodika" aria-labelledby="met-h">
+        <h2 class="h2" id="met-h">{t.methodology.title}</h2>
+        <p class="zd__intro">{t.methodology.intro}</p>
+        <details class="zd__met">
+          <summary>Postup v sedmi krocích a odborná opora</summary>
+          <ol class="zd__metsteps">{t.methodology.steps.map((s) => <li>{s}</li>)}</ol>
+          {support.length > 0 && (
+            <>
+              <h3 class="h3">Odborná opora</h3>
+              <ul class="zd__support">{support.map((s) => <li><a href={href(`/porozumet/bibliografie/#${s.r!.id}`)}>{citation(s.r!)}</a><br /><span class="meta">{s.note}</span></li>)}</ul>
+            </>
+          )}
+          {t.methodology.caveat && <p class="meta">{t.methodology.caveat}</p>}
+        </details>
+      </section>
+    )}
   </section>
 </BaseLayout>
-<script>
-  const form = document.querySelector<HTMLFormElement>('.res__filters');
-  const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-res] > li'));
-  form?.addEventListener('change', () => {
-    const f = new FormData(form); const k = String(f.get('kind')); const l = String(f.get('lang'));
-    items.forEach((li) => { li.hidden = !((!k || li.dataset.kind === k) && (!l || li.dataset.lang === l)); });
-  });
-</script>
 <style>
-  .res__filters { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
-  .res__filters label { display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; }
-  .res__filters select { font-family: var(--font-text); font-size: var(--fs-s); padding: 0.55rem; border: 1px solid var(--ink); border-radius: 0; min-width: 12rem; text-transform: none; letter-spacing: 0; }
+  .zd { padding-block: 2rem var(--section); display: grid; gap: 3.5rem; }
+  .zd > section { display: grid; gap: 1rem; }
+  .zd__count { font-size: var(--fs-l); max-width: 52rem; }
+  .zd__row { display: grid; gap: 0.3rem; padding-block: 1rem; justify-items: start; }
+  .zd__row p { max-width: var(--measure); }
+  .zd__title { font-weight: 700; font-size: var(--fs-m); }
+  .zd__progs { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .zd__prog { border-bottom: 1px solid var(--line-soft); padding-block: 0.25rem; }
+  .zd__prog > :not(summary) { margin-block: 0.75rem; }
+  .zd__prog summary, .zd__met summary { cursor: pointer; min-height: 44px; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+  .zd__ptitle { font-weight: 700; }
+  .zd__steps { border-collapse: collapse; width: 100%; max-width: 52rem; }
+  .zd__steps th, .zd__steps td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--line-soft); }
+  .zd__steps td:first-child { width: 5rem; font-variant-numeric: tabular-nums; }
+  .zd__intro { max-width: var(--measure); }
+  .zd__met { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 0.5rem; }
+  .zd__met > :not(summary) { margin-block: 0.75rem; max-width: var(--measure); }
+  .zd__metsteps { padding-left: 1.5rem; display: grid; gap: 0.5rem; }
+  .zd__support { padding-left: 1.2rem; display: grid; gap: 0.75rem; overflow-wrap: anywhere; }
+  @media print { details > :not(summary) { display: block; } .zd__prog { break-inside: avoid; } }
 </style>
+
+<script>import '../../scripts/print-details';</script>

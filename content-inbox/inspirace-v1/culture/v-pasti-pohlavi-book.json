@@ -1,0 +1,38 @@
+{
+  "title": "V pasti pohlaví",
+  "summary": "Český kontext genderových rolí a nerovného rozdělení péče.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Silvie Lauder",
+  "shelves": [
+    "domov-tvorime-spolecne"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "vztahy-a-vzajemnost"
+  ],
+  "question": "Kdo nese odpovědnost za plánování?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Domov tvoříme společně“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Kdo nese odpovědnost za plánování? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "sourceUrl": "https://www.hostbrno.cz/v-pasti-pohlavi",
+  "sourceLabel": "Host",
+  "edition": {
+    "publisher": "Host",
+    "year": "2023",
+    "isbn": "9788027515905",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkneratovice.72026",
+    "note": "Údaj o vydání: První vydání."
+  },
+  "languageStatus": "cs",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Manchester by the Sea",
+  "summary": "Truchlení bez jednoduchého vykoupení zpochybňuje povinnost vše překonat.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "film",
+  "creator": "Kenneth Lonergan",
+  "shelves": [
+    "kdyz-se-zivot-zmeni"
+  ],
+  "dimensions": [
+    "flexibilita-identity",
+    "sebepoznani-a-autenticita"
+  ],
+  "question": "Jak být nablízku bez vnucování řešení?",
+  "contentNote": "Smrt dětí, sebevražedné jednání.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Když se život změní“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak být nablízku bez vnucování řešení? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele. Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

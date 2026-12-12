@@ -1,0 +1,35 @@
+{
+  "title": "Dobrý život",
+  "summary": "Popularizace dlouhodobého výzkumu vztahů; ne univerzální recept.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Robert Waldinger a Marc Schulz",
+  "shelves": [
+    "mit-nekoho-komu-zavolam"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "komunita-a-sounalezitost"
+  ],
+  "question": "Který vztah bych chtěl udržovat?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Mít někoho, komu zavolám“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Který vztah bych chtěl udržovat? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Euromedia Group",
+    "year": "2023",
+    "isbn": "978-80-242-9404-9",
+    "catalogueUrl": "https://www.knihovny.cz/Record/kkvy.2636820",
+    "note": "Údaj o vydání: První vydání."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

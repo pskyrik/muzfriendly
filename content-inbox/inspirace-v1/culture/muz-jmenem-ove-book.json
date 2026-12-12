@@ -1,0 +1,37 @@
+{
+  "title": "Muž jménem Ove",
+  "summary": "Sousedské vztahy narušují izolaci člověka po ztrátě.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Fredrik Backman",
+  "shelves": [
+    "mit-nekoho-komu-zavolam"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "komunita-a-sounalezitost"
+  ],
+  "question": "Jak může vzniknout kontakt bez nucení?",
+  "contentNote": "Truchlení, sebevražedné jednání.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Mít někoho, komu zavolám“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak může vzniknout kontakt bez nucení? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "sourceUrl": "https://www.hostbrno.cz/muz-jmenem-ove-brozovana",
+  "sourceLabel": "Host",
+  "edition": {
+    "publisher": "Host",
+    "year": "2023",
+    "isbn": "978-80-275-1544-8",
+    "catalogueUrl": "https://www.knihovny.cz/Record/nkp.NKC01-003497797",
+    "note": "Údaj o vydání: Třetí, brožované vydání."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

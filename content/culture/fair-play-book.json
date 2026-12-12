@@ -1,0 +1,28 @@
+{
+  "title": "Fair Play",
+  "summary": "Praktický rámec pro rozdělení odpovědnosti v domácnosti; české vydání ověřit.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Eve Rodsky",
+  "shelves": [
+    "domov-tvorime-spolecne"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "vztahy-a-vzajemnost"
+  ],
+  "question": "Co znamená převzít úkol od začátku do konce?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Domov tvoříme společně“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co znamená převzít úkol od začátku do konce? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "V katalogu knihovny.cz se české vydání nepodařilo jednoznačně dohledat (shoda názvu, autora a roku); ověřit ručně."
+}

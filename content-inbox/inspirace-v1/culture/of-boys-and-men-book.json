@@ -1,0 +1,30 @@
+{
+  "title": "Of Boys and Men",
+  "summary": "Americká perspektiva vzdělávání, práce a rodiny.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Richard V. Reeves",
+  "shelves": [],
+  "dimensions": [],
+  "question": "Co nelze přenést do ČR?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Využijte jako podklad pro profesní reflexi, nikoli jako univerzální návod.",
+  "audiences": [
+    "librarians"
+  ],
+  "edition": {
+    "publisher": "Swift",
+    "year": "2022",
+    "isbn": "978-1-80075-054-8",
+    "catalogueUrl": "https://www.knihovny.cz/Record/caslin.SKC01-009794819",
+    "note": "Údaj o vydání: First published."
+  },
+  "languageStatus": "unverified",
+  "metadataStatus": "catalogue",
+  "verificationNote": "V katalogu nalezeno vydání pod anglickým názvem; české vydání neověřeno."
+}

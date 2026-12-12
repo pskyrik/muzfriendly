@@ -1,0 +1,35 @@
+{
+  "title": "Walden aneb Život v lesích",
+  "summary": "Historická reflexe jednoduchosti a autonomie; diskutovat i materiální podmínky.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Henry David Thoreau",
+  "shelves": [
+    "zivot-neni-jen-prace"
+  ],
+  "dimensions": [
+    "smysl-a-rozvoj",
+    "pece-o-sebe-a-zdravi"
+  ],
+  "question": "Co potřebuji a co pouze očekávám?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Život není jen práce“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co potřebuji a co pouze očekávám? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Leda",
+    "year": "2019",
+    "isbn": "978-80-7335-610-1",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkfm.594118",
+    "note": "Údaj o vydání: V nakladatelství Leda vydání druhé."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

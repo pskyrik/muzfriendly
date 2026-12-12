@@ -1,0 +1,28 @@
+{
+  "title": "Příběh Alvina Straighta",
+  "summary": "Cesta starého muže k bratrovi otevírá téma smíření.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "film",
+  "creator": "David Lynch",
+  "shelves": [
+    "umeni-starnout"
+  ],
+  "dimensions": [
+    "flexibilita-identity",
+    "smysl-a-rozvoj"
+  ],
+  "question": "Co může znamenat udělat první krok?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Umění stárnout“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co může znamenat udělat první krok? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+}

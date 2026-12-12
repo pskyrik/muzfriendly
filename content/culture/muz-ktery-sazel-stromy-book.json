@@ -1,0 +1,35 @@
+{
+  "title": "Muž, který sázel stromy",
+  "summary": "Fikce o dlouhodobé péči o prostředí bez potřeby slávy.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Jean Giono",
+  "shelves": [
+    "mam-co-nabidnout"
+  ],
+  "dimensions": [
+    "komunita-a-sounalezitost",
+    "smysl-a-rozvoj"
+  ],
+  "question": "Co lze dělat pro druhé bez okamžité odměny?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Mám co nabídnout“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co lze dělat pro druhé bez okamžité odměny? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Vyšehrad",
+    "year": "2025",
+    "isbn": "978-80-267-3215-0",
+    "catalogueUrl": "https://www.knihovny.cz/Record/nkp.NKC01-003708246",
+    "note": "Údaj o vydání: Vydání osmnácté, ve Vyšehradu deváté."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

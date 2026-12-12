@@ -6,7 +6,7 @@ Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve ve�
 
 | URL | Stránka | Zdroj obsahu |
 |---|---|---|
-| `/` | Homepage | workshops, caseStudies, books, Hlasy mužů |
+| `/` | Homepage | workshops, caseStudies, culture, Hlasy mužů |
 | `/proc/` | 01 Proč MužFriendly? (`#manifest`, `#kontext`, `#v-cislech`, `#argumenty`, `#co-je`, `#namitky`, `#dilemata`, `#porada`, `#charta`, `#teorie-zmeny`, `#zdroje`) | sections, perspectives, evidence, arguments, objections, dilemmas, downloads (`section: proc`) |
 | `/porozumet/` | 02 Porozumět maskulinitám (`#uvod`, `#poznatky`, `#definice`, `#studie`, `#dimenze` + `#dim-<slug>`, `#atlas` + `#atlas-n01`/`#atlas-e01`, `#spory` + `#spor-<slug>`, `#mosty`, `#metodologie`) | overviews, dimensions, atlas, debates, studies, glossary, annotations |
 | `/porozumet/studie/<id>/` | Odborná studie (`zdrave-maskulinity`, kotvy `#kapitola-1` … `#kapitola-9`) a průvodce oborem (`muzska-studia`) | studies |
@@ -24,7 +24,14 @@ Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve ve�
 | `/nastrojovna/<urlSlug>/` | Detail nástroje s interaktivním plátnem `#platno`, např. `/nastrojovna/platno-navrhu-sluzby/` | tools, kits (`canvases`) |
 | `/nastrojovna/prototypy/<urlSlug>/` | Možná budoucnost s demonstrátorem, např. `/nastrojovna/prototypy/dilna-dobrych-veci/` | prototypes, kits (`demos`) |
 | `/nastrojovna/piloty/<id>/` | Skutečná pilotní služba | pilots |
-| `/inspirace/` | 06 Inspirace a čítárna (`/praxe/`, `/citarna/`, `/zdroje/`) | caseStudies, books, resources |
+| `/inspirace/` | 06 Inspirace a čítárna: rozcestník | inspiration, culture, caseStudies |
+| `/inspirace/citarna/` | Čítárna (`?police=&medium=&publikum=&jazyk=`, `#police`, `#itinerare`) | culture, shelves, itineraries |
+| `/inspirace/citarna/<id>/` | Detail kulturní položky (ID z content/culture) | culture |
+| `/inspirace/citarna/police/<slug>/` | Tematická police | shelves |
+| `/inspirace/citarna/itinerare/<id>/` | Kulturní itinerář | itineraries |
+| `/inspirace/zdroje/` | Knihovna pro knihovníky (`#programy`, `#program-N`, `#metodika`) | culture, programs, inspiration |
+| `/inspirace/praxe/` + `/<id>/` | Laboratoř inspirace (`#experimenty`) | caseStudies, culture |
+| `/inspirace/studio/` | Kurátorské studio, Atlas péče, návrh nominace (jen localStorage) | culture, inspiration |
 | `/projekt/` | 07 O projektu | statický text |
 | `/ke-stazeni/` | Všechny dokumenty | downloads |
 | `/downloads/…` | Soubory ke stažení, např. `/downloads/imaginace/porozumet/MF01_Metodika.pdf` | `public/downloads/` |

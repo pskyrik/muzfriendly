@@ -1,0 +1,35 @@
+{
+  "title": "Jak se hádat a nezničit vztah",
+  "summary": "Jak respektovat odlišné potřeby?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "shelf": "byt-spolu",
+  "steps": [
+    {
+      "week": 1,
+      "item": "umeni-milovat-book",
+      "prompt": "Jak se liší péče od kontroly?",
+      "optional": true
+    },
+    {
+      "week": 2,
+      "item": "manzelska-historie-film",
+      "prompt": "Jak se mění příběh při změně perspektivy?",
+      "optional": true
+    },
+    {
+      "week": 3,
+      "item": "drzme-se-pevne-book",
+      "prompt": "Jak sdělit potřebu blízkosti bez obviňování?",
+      "optional": true
+    },
+    {
+      "week": 4,
+      "item": "experiment-6",
+      "prompt": "Respektujte odmítnutí a nesnažte se vynutit rozhovor.",
+      "optional": true
+    }
+  ],
+  "closingQuestion": "Jak respektovat odlišné potřeby?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Péče není pomoc někomu jinému",
+  "summary": "Kdo plánuje a kdo vykonává péči?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "shelf": "domov-tvorime-spolecne",
+  "steps": [
+    {
+      "week": 1,
+      "item": "v-pasti-pohlavi-book",
+      "prompt": "Kdo nese odpovědnost za plánování?",
+      "optional": true
+    },
+    {
+      "week": 2,
+      "item": "kramerova-versus-kramer-film",
+      "prompt": "Co se o péči učíme praxí?",
+      "optional": true
+    },
+    {
+      "week": 3,
+      "item": "v-pasti-pohlavi-jsme-uvizli-vsichni",
+      "prompt": "Které role nám pomáhají a které nás omezují?",
+      "optional": true
+    },
+    {
+      "week": 4,
+      "item": "experiment-5",
+      "prompt": "Domluvte jednu spravedlivější změnu a později ji společně zhodnoťte.",
+      "optional": true
+    }
+  ],
+  "closingQuestion": "Kdo plánuje a kdo vykonává péči?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+}

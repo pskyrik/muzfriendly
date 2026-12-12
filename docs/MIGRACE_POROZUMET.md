@@ -177,4 +177,4 @@ PDF a DOCX studie obsahují původní znění (audioknihy, „2016–2024“), p
 
 - `glossary`: + code, english, limitation, library, origin, projectSource, theoryCards (vazba na perspektivy Imaginace).
 - `studies`: + docx, kind (study | guide), note, chapters[{id, title}].
-- nové kolekce `dimensions`, `debates`, `atlas`, `annotations`, `overviews`; `downloads.section` + `porozumet`; sdílený enum `bookCategory`.
+- nové kolekce `dimensions`, `debates`, `atlas`, `annotations`, `overviews`; `downloads.section` + `porozumet`; sdílený enum `bookCategory` (pozdější migrace Inspirace ho nahradila policemi, viz MIGRACE_INSPIRACE.md).

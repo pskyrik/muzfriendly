@@ -1,0 +1,29 @@
+{
+  "title": "Mapa podpory",
+  "summary": "Vyhledejte důvěryhodné kontakty na odborné a komunitní služby.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "nemusim-vsechno-zvladnout-sam"
+  ],
+  "dimensions": [
+    "pece-o-sebe-a-zdravi",
+    "vztahy-a-vzajemnost"
+  ],
+  "question": "Uložte si kontakt, který byste v případě potřeby mohli využít.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

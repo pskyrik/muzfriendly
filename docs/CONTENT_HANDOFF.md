@@ -43,8 +43,11 @@ content-inbox/mf01-v1/
   prototypes/*.md
   pilots/*.md
   case-studies/*.md
-  books/*.json
-  resources/*.json
+  culture/*.json          kulturní položky Inspirace (kniha, film, seriál, hra, podcast, text, experiment)
+  shelves/*.json          police čítárny
+  itineraries/*.json      kulturní itineráře
+  programs/*.json         programy pro knihovny (koncepty)
+  inspiration/*.json      texty sekce Inspirace a podklady pro Studio
   references/*.json
   downloads/*.json
   studies/*.md

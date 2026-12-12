@@ -13,7 +13,7 @@ import StatusBadge from '../../components/StatusBadge.astro';
 import Claim from '../../components/Claim.astro';
 import DimensionWheel from '../../components/porozumet/DimensionWheel.astro';
 import ConceptAtlas from '../../components/porozumet/ConceptAtlas.astro';
-import { visible, isVisible, citation, shortCite, claimLabel, bookCategories } from '../../lib/content';
+import { visible, isVisible, citation, shortCite, claimLabel } from '../../lib/content';
 import { href } from '../../lib/site';
 
 type RefLike = { id: string; collection: 'references' };
@@ -30,10 +30,11 @@ const terms = await visible('glossary');
 const refsAll = await visible('references');
 const annotations = await visible('annotations');
 
+const shelvesAll = (await visible('shelves')).sort((a, b) => a.data.order - b.data.order);
 const dims = await Promise.all((await visible('dimensions')).sort((a, b) => a.data.order - b.data.order).map(async (d) => ({
   id: d.id, code: d.data.code, title: d.data.title, definition: d.data.definition, example: d.data.example, question: d.data.question,
   frame: d.data.frame, limitation: d.data.limitation, sources: await src(d.data.references),
-  reading: d.data.readingRoom.map((k) => ({ href: href(`/inspirace/citarna/#${k}`), label: bookCategories[k] })),
+  reading: shelvesAll.filter((sh) => sh.data.dimensions.some((x) => x.id === d.id)).map((sh) => ({ href: href(`/inspirace/citarna/police/${sh.id}/`), label: sh.data.title })),
 })));
 
 const atlasEntry = await getEntry('atlas', 'porozumet');

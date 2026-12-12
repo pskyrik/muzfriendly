@@ -1,0 +1,29 @@
+{
+  "title": "Co můžu předat?",
+  "summary": "Vyberte dovednost, kterou byste chtěli dobrovolně sdílet.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "mam-co-nabidnout"
+  ],
+  "dimensions": [
+    "komunita-a-sounalezitost",
+    "smysl-a-rozvoj"
+  ],
+  "question": "Zeptejte se druhých, zda o ni stojí, a respektujte odpověď.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

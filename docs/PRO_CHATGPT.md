@@ -61,7 +61,7 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 | 03 | Hlasy mužů | /hlasy-muzu/ | hotovo: průzkumník 159 rozhovorů |
 | 04 | Imaginace | /imaginace/ | všechny čtyři workshopy zveřejněné |
 | 05 | Nástrojovna | /nastrojovna/ | 20 nástrojů a 8 možných budoucností s obsahem, Designový deník |
-| 06 | Inspirace a čítárna | /inspirace/ | struktura |
+| 06 | Inspirace a čítárna | /inspirace/ | obsah integrovaný ve větvi `inspirace/migrace-v1` (balíček inspirace-v1), ve stavu review. Mapování a migrace v MIGRACE_INSPIRACE.md |
 | 07 | O projektu | /projekt/ | struktura |
 
 ### Stránka workshopu (vzor: Porozumět)
@@ -221,7 +221,12 @@ Nástroje prvního workshopu: mf01-1 Mapa předpokladů a evidence, mf01-2 Mapa 
   - `dilemmas/proc-dilema-NN.json`: jako dilemata workshopů, navíc `followup` a `order`, `workshops: []`.
   - `sections/proc.json`: `manifest`, `definition` (s `pairs[{is, isNot}]`), `intersectionality`, `charter`, `theoryOfChange` (`stages`, `groups`, `caveat`), `methodology`, `team` (`steps`, `canvas`, `next[{when, workshop}]`).
   - Dokumenty sekce: `downloads/*.json` s `section: "proc"` (bez `workshop`).
-- **`glossary/<id>.md`**, **`case-studies/<id>.md`**, **`books/<id>.json`**, **`resources/<id>.json`**, **`studies/<id>.md`**: podle potřeby; formát na požádání upřesní Claude.
+- **Inspirace a čítárna** (formát podle balíčku `inspirace-v1`):
+  - `culture/<id>.json`: kulturní položka. `kind` (book, film, series, game, podcast-episode, podcast-series, article, experiment), `creator`, `summary` (kurátorská interpretace), `question`, `contentNote`, `shelves[]`, `dimensions[]` (ID dimenzí), `audiences[]` (public, librarians), `sourceUrl`, `metadataStatus` (original, pending, source-linked, catalogue), `languageStatus` (cs, cs-edition, unverified, not-cs), volitelně `edition`, `episode`, `reference`. **Nevymýšlejte vydání, ISBN, lokalizaci ani délku epizody**: neověřené nechte `pending` / `unverified`. `source-linked` znamená jen připojený zdroj.
+  - `shelves/<slug>.json` (`code` s01…, `order`, `question`, `dimensions[]`, `items[]`), `itineraries/<id>.json` (`shelf`, `steps[{week, item, prompt, optional}]`), `programs/<id>.json` (`shelf`, `items[]`, `minutes`, `steps[{minutes, instruction}]`, `experiment`, `evaluation`; vždy koncept).
+  - `case-studies/<id>.md`: projekt Laboratoře (`country`, `url`, `transfer`, `evidence`).
+  - Police, itinerář ani program nelze zveřejnit, dokud nejsou zveřejněné všechny jeho položky (build skončí chybou).
+- **`glossary/<id>.md`**, **`studies/<id>.md`**: podle potřeby; formát na požádání upřesní Claude.
 
 ### Typ tvrzení (pole `claim`)
 

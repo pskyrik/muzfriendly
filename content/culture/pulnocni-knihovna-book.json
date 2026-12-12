@@ -1,0 +1,35 @@
+{
+  "title": "Půlnoční knihovna",
+  "summary": "Fikce o alternativních životech a lítosti.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Matt Haig",
+  "shelves": [
+    "kdyz-se-zivot-zmeni"
+  ],
+  "dimensions": [
+    "flexibilita-identity",
+    "sebepoznani-a-autenticita"
+  ],
+  "question": "Jaké možnosti přehlížím?",
+  "contentNote": "Sebevražedné myšlenky.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Když se život změní“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jaké možnosti přehlížím? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Dobrovský s.r.o.",
+    "year": "2022",
+    "isbn": "978-80-277-0246-6",
+    "catalogueUrl": "https://www.knihovny.cz/Record/vkol.SVK01-001374645",
+    "note": ""
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

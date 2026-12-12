@@ -1,0 +1,28 @@
+{
+  "title": "Billy Elliot",
+  "summary": "Tanec narušuje očekávání rodiny i okolí; proměňuje se také otec.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "film",
+  "creator": "Stephen Daldry",
+  "shelves": [
+    "kdo-vlastne-jsem"
+  ],
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "flexibilita-identity"
+  ],
+  "question": "Kdy jsem někoho podpořil navzdory očekáváním okolí?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Kdo vlastně jsem?“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Kdy jsem někoho podpořil navzdory očekáváním okolí? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+}

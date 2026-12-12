@@ -1,16 +1,66 @@
 ---
+/**
+ * Laboratoř inspirace: projekty s přenositelnými principy (kolekce caseStudies) a dobrovolné experimenty.
+ * Nejde o katalog prokázaných účinků ani o pilotní služby projektu.
+ */
+import { getEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Placeholder from '../../../components/Placeholder.astro';
-import { visible } from '../../../lib/content';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { visible, isVisible } from '../../../lib/content';
+import { itemPath } from '../../../lib/inspirace';
 import { href } from '../../../lib/site';
-const cases = await visible('caseStudies');
+const texts = await getEntry('inspiration', 'inspirace');
+const part = texts && isVisible(texts.data.status) ? texts.data.parts.find((p) => p.id === 'praxe') : undefined;
+const cases = (await visible('caseStudies')).filter((c) => c.data.status !== 'placeholder');
+const order = ['ČR', 'ČR/SR', 'UK', 'Mezinárodní'];
+const groups = [...new Set(cases.map((c) => c.data.country))].sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99).map((country) => ({ country, items: cases.filter((c) => c.data.country === country) }));
+const experiments = (await visible('culture')).filter((i) => i.data.kind === 'experiment' && i.data.status !== 'placeholder').sort((a, b) => Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]));
+const published = cases.filter((c) => c.data.status === 'published').length;
 ---
-<BaseLayout title="Příklady praxe" description="Databáze českých a zahraničních případových studií.">
-  <PageHead no="06" eyebrow="Inspirace / Příklady praxe" title="Příklady praxe" lead="České a zahraniční případové studie. Každá uvádí zdroj a organizaci." />
-  <section class="wrap" style="padding-block:2.5rem var(--section)">
-    {cases.length ? (
-      <ul class="list-ruled">{cases.map((c) => <li><a class="row-link" href={href(`/inspirace/praxe/${c.id}/`)}><span class="label">{c.data.country}</span><span class="row-link__title">{c.data.title}</span><span class="meta">{c.data.organisation}</span></a></li>)}</ul>
-    ) : <Placeholder source="balíček Případové studie"><p>Například Men's Sheds, programy přátelské k otcům, komunitní dílny, čtenářské skupiny a knihovnické wellbeing programy, vždy s ověřeným zdrojem.</p></Placeholder>}
+<BaseLayout title="Laboratoř inspirace" description="Projekty a přenositelné principy pro knihovny, dobrovolné experimenty a Kurátorské studio.">
+  <PageHead no="06" eyebrow="Inspirace / Laboratoř" title={part?.title ?? 'Laboratoř inspirace'} lead={part?.lead ?? 'České a zahraniční projekty a přenositelné principy.'} />
+  <section class="wrap lab">
+    <p class="lab__count"><strong>{published}</strong> zveřejněných projektů. Uvádíme, co lze přenést, a zvlášť, co je a není doloženo. Žádný z projektů není pilotem MužFriendly.</p>
+    {cases.length ? groups.map((g) => (
+      <section aria-labelledby={`lab-${g.country}`}>
+        <h2 class="h3" id={`lab-${g.country}`}>{g.country}</h2>
+        <ul class="list-ruled">
+          {g.items.map((c) => (
+            <li class="lab__row">
+              <a class="lab__title" href={href(`/inspirace/praxe/${c.id}/`)}>{c.data.title}</a>
+              {c.data.transfer && <p><span class="label">Co přenést</span> {c.data.transfer}</p>}
+              {c.data.evidence && <p class="meta"><span class="label">Doloženost</span> {c.data.evidence}</p>}
+              <StatusBadge status={c.data.status} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )) : <Placeholder source="balíček Inspirace"><p>Projekty procházejí kontrolou odkazů a aktuální činnosti.</p></Placeholder>}
+
+    {experiments.length > 0 && (
+      <section id="experimenty" aria-labelledby="exp-h">
+        <h2 class="h2" id="exp-h">Dobrovolné experimenty</h2>
+        <p class="lead">Malé podněty k vyzkoušení po přečtení nebo zhlédnutí. Vlastní návrhy projektu, ne ověřené intervence.</p>
+        <ol class="lab__exp">{experiments.map((e) => <li><a href={href(itemPath(e.id))}>{e.data.title}</a>{e.data.summary && <span class="meta"> – {e.data.summary}</span>}</li>)}</ol>
+      </section>
+    )}
+
+    <section class="lab__studio surface-paper2" aria-labelledby="studio-h">
+      <h2 class="h2" id="studio-h">Kurátorské studio</h2>
+      <p>Sestavte vlastní kolekci, vyplňte plátno a vytiskněte je na A3. Atlas péče a návrh nominace díla jsou tamtéž. Vše zůstává jen ve vašem prohlížeči.</p>
+      <p><a class="btn btn--primary" href={href('/inspirace/studio/')}>Otevřít studio <span class="arrow" aria-hidden="true">→</span></a></p>
+    </section>
   </section>
 </BaseLayout>
+<style>
+  .lab { padding-block: 2rem var(--section); display: grid; gap: 3rem; }
+  .lab > section { display: grid; gap: 1rem; }
+  .lab__count { font-size: var(--fs-l); max-width: 52rem; }
+  .lab__row { display: grid; gap: 0.4rem; padding-block: 1.1rem; justify-items: start; }
+  .lab__row p { max-width: var(--measure); }
+  .lab__title { font-weight: 700; font-size: var(--fs-m); }
+  .lab__exp { padding-left: 1.5rem; display: grid; gap: 0.6rem; columns: 2 22rem; }
+  .lab__studio { padding: 2rem; }
+</style>

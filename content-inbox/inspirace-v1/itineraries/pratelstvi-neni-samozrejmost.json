@@ -1,0 +1,35 @@
+{
+  "title": "Přátelství není samozřejmost",
+  "summary": "Které vztahy chci rozvíjet?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "shelf": "mit-nekoho-komu-zavolam",
+  "steps": [
+    {
+      "week": 1,
+      "item": "muz-jmenem-ove-book",
+      "prompt": "Jak může vzniknout kontakt bez nucení?",
+      "optional": true
+    },
+    {
+      "week": 2,
+      "item": "vily-z-inisherinu-film",
+      "prompt": "Jak respektovat hranice druhého?",
+      "optional": true
+    },
+    {
+      "week": 3,
+      "item": "dobry-zivot-book",
+      "prompt": "Který vztah bych chtěl udržovat?",
+      "optional": true
+    },
+    {
+      "week": 4,
+      "item": "experiment-3",
+      "prompt": "Pokud chcete, nabídněte jednomu konkrétní společný čas.",
+      "optional": true
+    }
+  ],
+  "closingQuestion": "Které vztahy chci rozvíjet?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+}

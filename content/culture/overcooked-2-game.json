@@ -1,0 +1,28 @@
+{
+  "title": "Overcooked! 2",
+  "summary": "Kooperativní vaření umožňuje pozorovat koordinaci a plánování.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "game",
+  "creator": "Ghost Town Games",
+  "shelves": [
+    "domov-tvorime-spolecne"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "vztahy-a-vzajemnost"
+  ],
+  "question": "Kdo si všímá práce, která ještě není hotová?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Domov tvoříme společně“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Kdo si všímá práce, která ještě není hotová? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+}

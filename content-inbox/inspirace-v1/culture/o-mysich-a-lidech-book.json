@@ -1,0 +1,35 @@
+{
+  "title": "O myších a lidech",
+  "summary": "Přátelství a závislost na druhých v prostředí nejisté práce.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "John Steinbeck",
+  "shelves": [
+    "mit-nekoho-komu-zavolam"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "komunita-a-sounalezitost"
+  ],
+  "question": "Jaké podmínky umožňují vzájemnost?",
+  "contentNote": "Násilí, diskriminace.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Mít někoho, komu zavolám“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jaké podmínky umožňují vzájemnost? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Alpress",
+    "year": "2023",
+    "isbn": "978-80-7218-497-2",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkmost.1092629",
+    "note": "Údaj o vydání: Dotisk 1. vydání."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

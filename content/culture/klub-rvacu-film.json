@@ -1,0 +1,28 @@
+{
+  "title": "Klub rváčů",
+  "summary": "Filmová adaptace otevírá spor o přitažlivost destruktivních vzorů.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "film",
+  "creator": "David Fincher",
+  "shelves": [
+    "sila-bez-ublizovani"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "emocni-kompetence"
+  ],
+  "question": "Co film kritizuje a co může publikum obdivovat?",
+  "contentNote": "Násilí, sebepoškozování.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Síla bez ubližování“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co film kritizuje a co může publikum obdivovat? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele. Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

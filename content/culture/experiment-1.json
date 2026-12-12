@@ -1,0 +1,29 @@
+{
+  "title": "Mapa očekávání",
+  "summary": "Napište dvě očekávání, která vám vyhovují, a dvě, která chcete přehodnotit.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "kdo-vlastne-jsem"
+  ],
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "flexibilita-identity"
+  ],
+  "question": "Vyberte jedno malé rozhodnutí, které je ve vaší moci.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

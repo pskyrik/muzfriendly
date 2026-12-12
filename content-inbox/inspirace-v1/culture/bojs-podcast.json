@@ -1,0 +1,25 @@
+{
+  "title": "Bojs",
+  "summary": "Pořad Kryštofa Šimka, rozhovory o mužství a mužských zkušenostech; navazuje na Pochlap se.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "podcast-series",
+  "creator": "Radio Wave (Český rozhlas)",
+  "shelves": [],
+  "dimensions": [],
+  "question": "",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "",
+  "audiences": [
+    "librarians"
+  ],
+  "sourceUrl": "https://wave.rozhlas.cz/bojs-8442399/o-poradu",
+  "sourceLabel": "Radio Wave (Český rozhlas)",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "verificationNote": "Stránka pořadu ověřena; vybírat konkrétní epizody, celý pořad neposlechnut."
+}

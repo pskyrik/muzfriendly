@@ -23,12 +23,10 @@ export const publicationStatus = z.enum(['draft', 'placeholder', 'review', 'publ
 export const validationStatus = z.enum(['concept', 'prototype', 'tested', 'pilot', 'operational']);
 
 /** Typ obsahového tvrzení – decentně vizuálně odlišeno. */
-export const claimType = z.enum(['finding', 'voices', 'concept', 'synthesis', 'hypothesis', 'recommendation', 'example', 'normative', 'method']);
+export const claimType = z.enum(['finding', 'voices', 'concept', 'synthesis', 'hypothesis', 'recommendation', 'example', 'normative', 'method', 'interpretation']);
 
 const workshopId = z.enum(['mf01', 'mf02', 'mf03', 'mf04']);
 
-/** Kategorie Biblioterapeutické čítárny (popisky v src/lib/content.ts, bookCategories). */
-export const bookCategory = z.enum(['identita', 'otcovstvi', 'pratelstvi', 'emoce', 'vztahy', 'zmeny', 'prace', 'uceni', 'beletrie']);
 
 /** Pole, která má každá entita. */
 const base = {
@@ -258,34 +256,141 @@ const caseStudies = defineCollection({
     country: z.string().default(''),
     organisation: z.string().default(''),
     url: z.url().optional(),
+    /** Co lze přenést do české knihovny (princip, ne doložený účinek). */
+    transfer: z.string().default(''),
+    /** Co je a není doloženo. */
+    evidence: z.string().default(''),
+    /** Kontrola odkazu: pending-link-check = nezkontrolováno, link-checked = stránka dostupná a odpovídá, unreachable = nedostupná. */
+    linkStatus: z.enum(['pending-link-check', 'link-checked', 'unreachable']).default('pending-link-check'),
+    /** Co víme o aktuální činnosti a kdy bylo ověřeno; prázdné = neověřeno. */
+    activity: z.string().default(''),
+    checked: z.coerce.date().optional(),
     concepts: z.array(reference('glossary')).default([]),
     references: z.array(reference('references')).default([]),
   }),
 });
 
-/** Kniha v Biblioterapeutické čítárně. JSON. */
-const books = defineCollection({
-  loader: json('reading-room'),
+/* ------------------------------------------------------------------ */
+/* Inspirace a čítárna (sekce 06)                                       */
+/* ------------------------------------------------------------------ */
+
+/** Médium kulturní položky. */
+export const cultureKind = z.enum(['book', 'film', 'series', 'game', 'podcast-episode', 'podcast-series', 'article', 'experiment']);
+
+/**
+ * Stav metadat: original = vlastní podnět projektu; pending = bez ověřeného zdroje;
+ * source-linked = připojen zdroj (nakladatel, distributor, vysílatel), ne úplná kontrola;
+ * catalogue = vydání ověřeno v knihovním katalogu.
+ */
+export const metadataStatus = z.enum(['original', 'pending', 'source-linked', 'catalogue']);
+
+/**
+ * Jazyk a dostupnost: cs = původně česky; cs-edition = české vydání ověřené v katalogu nebo na stránce českého nakladatele;
+ * unverified = lokalizace neověřena (nikdy neprezentovat jako česky dostupné); not-cs = ověřeno, že české vydání není.
+ */
+export const languageStatus = z.enum(['cs', 'cs-edition', 'unverified', 'not-cs']);
+
+/**
+ * Kulturní položka Inspirace: kniha, film, seriál, hra, epizoda podcastu, pořad, článek nebo dobrovolný experiment.
+ * Nahrazuje dřívější kolekce books (reading-room) a resources (obě byly prázdné). JSON.
+ * summary = kurátorská interpretace, ne empirický důkaz.
+ */
+const culture = defineCollection({
+  loader: json('culture'),
   schema: z.object({
     ...base,
-    authors: z.array(z.string()).default([]),
+    kind: cultureKind,
+    creator: z.string().default(''),
     year: z.number().int().optional(),
-    isbn: z.string().optional(),
-    publisher: z.string().optional(),
-    category: bookCategory,
+    shelves: z.array(reference('shelves')).default([]),
+    dimensions: z.array(reference('dimensions')).default([]),
+    question: z.string().default(''),
+    /** Upozornění na citlivý obsah; contentNoteChecked = ověřeno redakcí na celém díle. */
+    contentNote: z.string().default(''),
+    contentNoteChecked: z.boolean().default(false),
+    sourceUrl: z.url().optional(),
+    sourceLabel: z.string().default(''),
+    metadataStatus,
+    languageStatus,
+    /** Ověřené vydání (jen z katalogu nebo od vydavatele). */
+    edition: z.object({ publisher: z.string().default(''), year: z.string().default(''), isbn: z.string().default(''), catalogueUrl: z.url().optional(), note: z.string().default('') }).optional(),
+    /** Epizoda podcastu: pořad, datum vydání a délka podle stránky vysílatele. */
+    episode: z.object({ show: z.string(), published: z.coerce.date().optional(), minutes: z.number().int().optional() }).optional(),
+    /** Celé dílo zhlédnuto, přečteno nebo poslechnuto redakcí. */
+    fullContentReviewed: z.boolean().default(false),
+    audiences: z.array(z.enum(['public', 'librarians'])).default(['public']),
+    claim: claimType.default('interpretation'),
+    /** Redakce schválila kurátorskou interpretaci (samostatně od metadat). */
+    curationApproved: z.boolean().default(false),
+    libraryTip: z.string().default(''),
+    /** Odborný záznam v bibliografii, pokud dílo slouží i jako zdroj (deduplikace). */
+    reference: reference('references').optional(),
+    /** Poznámka k ověření (co se ověřilo, co chybí). */
+    verificationNote: z.string().default(''),
+  }),
+});
+
+/** Texty sekce Inspirace: úvod, tři části, metodika kurátorství a podklady pro Studio. JSON (content/inspiration/inspirace.json). */
+const inspiration = defineCollection({
+  loader: json('inspiration'),
+  schema: z.object({
+    ...base,
+    motto: z.string().default(''),
+    lead: z.array(z.string()).default([]),
+    parts: z.array(z.object({ id: z.enum(['citarna', 'zdroje', 'praxe', 'studio']), title: z.string(), lead: z.string() })).default([]),
+    methodology: z.object({
+      title: z.string(),
+      intro: z.string().default(''),
+      steps: z.array(z.string()).default([]),
+      support: z.array(z.object({ reference: reference('references'), note: z.string() })).default([]),
+      caveat: z.string().default(''),
+    }),
+    studio: z.object({
+      fields: z.array(z.object({ id: z.string(), label: z.string(), prompt: z.string() })).length(8),
+      care: z.array(z.string()).length(6),
+      nomination: z.object({ notice: z.string() }),
+    }),
+  }),
+});
+
+/** Tematická police čítárny. JSON, ID = čitelný slug. */
+const shelves = defineCollection({
+  loader: json('shelves'),
+  schema: z.object({
+    ...base,
+    code: z.string().regex(/^s\d{2}$/),
+    order: z.number().int(),
+    subtitle: z.string().default(''),
+    question: z.string().default(''),
+    dimensions: z.array(reference('dimensions')).default([]),
+    items: z.array(reference('culture')).default([]),
+  }),
+});
+
+/** Kulturní itinerář: volitelné kroky po týdnech. JSON. */
+const itineraries = defineCollection({
+  loader: json('itineraries'),
+  schema: z.object({
+    ...base,
+    shelf: reference('shelves'),
+    steps: z.array(z.object({ week: z.number().int(), item: reference('culture'), prompt: z.string(), optional: z.boolean().default(true) })).min(1),
+    closingQuestion: z.string().default(''),
     note: z.string().default(''),
   }),
 });
 
-/** Další zdroj (podcast, video, metodika, organizace…). JSON. */
-const resources = defineCollection({
-  loader: json('resources'),
+/** Program pro knihovnu (návrh setkání). Vždy koncept, dokud se neověří v praxi. JSON. */
+const programs = defineCollection({
+  loader: json('programs'),
   schema: z.object({
     ...base,
-    kind: z.enum(['study', 'book', 'podcast', 'interview', 'video', 'methodology', 'organisation', 'web']),
-    language: z.string().default('cs'),
-    url: z.url().optional(),
-    reference: reference('references').optional(),
+    shelf: reference('shelves'),
+    items: z.array(reference('culture')).default([]),
+    minutes: z.number().int(),
+    steps: z.array(z.object({ minutes: z.number().int(), instruction: z.string() })).min(1),
+    experiment: reference('culture').optional(),
+    evaluation: z.string().default(''),
+    validation: validationStatus.default('concept'),
   }),
 });
 
@@ -359,8 +464,6 @@ const dimensions = defineCollection({
     question: z.string().default(''),
     frame: z.string().default(''),
     limitation: z.string().default(''),
-    /** Kategorie Biblioterapeutické čítárny, kam dimenze vede. */
-    readingRoom: z.array(bookCategory).default([]),
     references: z.array(reference('references')).default([]),
   }),
 });
@@ -711,8 +814,11 @@ export const collections = {
   prototypes,
   pilots,
   caseStudies,
-  books,
-  resources,
+  culture,
+  shelves,
+  itineraries,
+  programs,
+  inspiration,
   references,
   downloads,
   studies,

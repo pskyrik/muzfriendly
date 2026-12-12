@@ -1,0 +1,35 @@
+{
+  "title": "Giovanniho pokoj",
+  "summary": "Literární reflexe touhy, studu a společenského tlaku.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "James Baldwin",
+  "shelves": [
+    "muzstvi-jinak"
+  ],
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "odpovednost-a-respekt"
+  ],
+  "question": "Jak očekávání okolí ovlivňují intimitu?",
+  "contentNote": "Diskriminace, smrt.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Mužství jinak“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak očekávání okolí ovlivňují intimitu? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Odeon",
+    "year": "2026",
+    "isbn": "978-80-207-2314-7",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkjicin.019ff488-f74d-7879-9395-a9c51c801caa",
+    "note": "Údaj o vydání: Vydání první."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Den vedený dítětem",
+  "summary": "Domluvte s dítětem bezpečný čas, rozpočet a možnosti společné aktivity.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "byt-tatou"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "odpovednost-a-respekt"
+  ],
+  "question": "Nechte dítě vybrat a na konci se zeptejte, co se mu líbilo.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

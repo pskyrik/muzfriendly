@@ -1,0 +1,28 @@
+{
+  "title": "Bluey",
+  "summary": "Hravé rodičovství nabízí prostor pro společné sledování a reflexi.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "series",
+  "creator": "Joe Brumm",
+  "shelves": [
+    "byt-tatou"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "odpovednost-a-respekt"
+  ],
+  "question": "Jak nechat dítě spolurozhodovat?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Být tátou“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak nechat dítě spolurozhodovat? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+}

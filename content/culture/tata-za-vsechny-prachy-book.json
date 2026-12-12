@@ -1,0 +1,35 @@
+{
+  "title": "Táta za všechny prachy",
+  "summary": "Dětský příběh umožňuje společně přemýšlet o nedokonalém otci.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "David Walliams",
+  "shelves": [
+    "byt-tatou"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "odpovednost-a-respekt"
+  ],
+  "question": "Co oceňujeme na společném čase?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Být tátou“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co oceňujeme na společném čase? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Argo",
+    "year": "2018",
+    "isbn": "978-80-257-2578-8",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkklimkovice.30318",
+    "note": "Údaj o vydání: Vydání první."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

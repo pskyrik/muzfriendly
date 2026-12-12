@@ -1,0 +1,28 @@
+{
+  "title": "Unravel Two",
+  "summary": "Kooperativní překážky umožňují zkoumat koordinaci a vzájemnou pomoc.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "game",
+  "creator": "Coldwood Interactive",
+  "shelves": [
+    "mit-nekoho-komu-zavolam"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "komunita-a-sounalezitost"
+  ],
+  "question": "Kdy je lepší požádat o spolupráci?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Mít někoho, komu zavolám“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Kdy je lepší požádat o spolupráci? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+}

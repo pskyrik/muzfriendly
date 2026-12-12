@@ -1,0 +1,112 @@
+{
+  "title": "Inspirace a čítárna",
+  "summary": "Příběhy, které rozšiřují možnosti mužství.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "motto": "Příběhy, které rozšiřují možnosti mužství.",
+  "lead": [
+    "Neexistuje jediný příběh o tom, jak být mužem. Knihy, filmy, hry a podcasty umožňují poznávat odlišné zkušenosti a promýšlet vlastní vztahy.",
+    "Biblioterapeutická čítárna MužFriendly volně navazuje na tradici projektu BiblioHelp.cz, nikoli na jeho oficiální obnovení. Nabízí kulturní inspiraci, nikoli léčbu ani hodnocení mužství. Některá díla jsou pozitivní inspirací, jiná kritickým zrcadlem. Výběr je otevřený všem, s důrazem na zkušenosti mužů 35+."
+  ],
+  "parts": [
+    {
+      "id": "citarna",
+      "title": "Biblioterapeutická čítárna",
+      "lead": "Vyberte životní téma, médium nebo kulturní itinerář. Nemusíte nic sdílet ani dokončit. U každé položky najdete kurátorskou interpretaci, otázku a případně upozornění na citlivý obsah. Knihovníci mohou otevřít další metodickou vrstvu."
+    },
+    {
+      "id": "zdroje",
+      "title": "Knihovna pro knihovníky",
+      "lead": "Odborná a popularizační četba, podcasty a texty pro profesní reflexi. Akademické zdroje zůstávají propojené se sekcí Porozumět maskulinitám."
+    },
+    {
+      "id": "praxe",
+      "title": "Laboratoř inspirace",
+      "lead": "Projekty a přenositelné principy, nikoli katalog prokázaných účinků. Vytvořte vlastní kolekci nebo navrhněte další dílo."
+    },
+    {
+      "id": "studio",
+      "title": "Kurátorské studio",
+      "lead": "Sestavte kolekci z publikovaných položek, vyplňte osm polí plátna a vytiskněte ji na A3. Vše zůstává jen ve vašem prohlížeči."
+    }
+  ],
+  "methodology": {
+    "title": "Metodika kulturního kurátorství",
+    "intro": "Cíl: vytvářet dostupné kolekce podle životních situací, nikoli diagnostikovat uživatele. Rozlišujte klinickou biblioterapii, podpůrnou četbu, kreativní práci s příběhy a kulturní exploraci. Knihovna bez odpovídající odbornosti neposkytuje terapii. Výzkum společného čtení nelze přenášet na účinek jednotlivých filmů či her.",
+    "steps": [
+      "Naslouchejte místním lidem a zvolte téma, které je relevantní; nikoho nenutíte identifikovat se s kategorií mužství.",
+      "Vyberte odlišné perspektivy, včetně kritických zrcadel. Zkontrolujte celé dílo, metadata, jazyk, přístupnost a citlivý obsah.",
+      "Napište vlastní anotaci, otázku a zdůvodnění relevance. Nezaměňujte interpretaci za empirický důkaz.",
+      "Zvolte formát: police, klub, poslech, itinerář. Ověřte licence na veřejné promítání, čtení ukázek a hraní; běžná výpůjčka licenci nenahrazuje.",
+      "Facilitujte diskusi nejprve o díle, nikoli o soukromí účastníků. Umožněte odejít, mlčet či nesouhlasit. Nepořizujte citlivé záznamy.",
+      "Nabídněte dobrovolný experiment. Při akutním ohrožení volejte 112/155; při potřebě odborné podpory odkažte na aktuálně ověřené služby. Při násilí neorganizujte párovou mediaci.",
+      "Zeptejte se na relevanci, dostupnost a chybějící perspektivy. Nevyvozujte zdravotní účinky ze spokojenosti. Upravte kolekci společně s uživateli."
+    ],
+    "support": [
+      {
+        "reference": "jarvholm-2025",
+        "note": "Mapuje výzkum facilitovaného společného čtení, nikoli účinnost jednotlivých děl."
+      },
+      {
+        "reference": "milani-2025",
+        "note": "Populace starších dospělých, omezená přenositelnost."
+      }
+    ],
+    "caveat": "Projektový rámec: Zdravé maskulinity 2.0, narativní přehled; osm dimenzí není validovaná škála."
+  },
+  "studio": {
+    "fields": [
+      {
+        "id": "zivotni-situace",
+        "label": "Životní situace",
+        "prompt": "Jakou zkušenost otevíráme a kdo ji pomohl vybrat?"
+      },
+      {
+        "id": "perspektivy",
+        "label": "Perspektivy",
+        "prompt": "Které pohledy se doplňují nebo střetávají?"
+      },
+      {
+        "id": "kulturni-dila",
+        "label": "Kulturní díla",
+        "prompt": "Jaké položky jsou dostupné a ověřené?"
+      },
+      {
+        "id": "reflexe",
+        "label": "Reflexe",
+        "prompt": "Jaké otevřené otázky nabídneme?"
+      },
+      {
+        "id": "zkusenost",
+        "label": "Zkušenost",
+        "prompt": "Co mohou lidé dobrovolně vyzkoušet?"
+      },
+      {
+        "id": "zpristupneni",
+        "label": "Zpřístupnění",
+        "prompt": "Jak zajistíme jazyk, přístupnost a dostupnost?"
+      },
+      {
+        "id": "etika",
+        "label": "Etika",
+        "prompt": "Jak ošetříme citlivý obsah, soukromí a licence?"
+      },
+      {
+        "id": "uceni",
+        "label": "Učení",
+        "prompt": "Jak získáme zpětnou vazbu a upravíme kolekci?"
+      }
+    ],
+    "care": [
+      "Péče o sebe",
+      "Péče o blízké",
+      "Péče o vztahy",
+      "Péče o komunitu",
+      "Péče o prostředí",
+      "Přijímání péče"
+    ],
+    "nomination": {
+      "notice": "Nevkládejte osobní příběhy, zdravotní údaje ani údaje třetích osob. Nominace není automaticky publikována."
+    }
+  }
+}

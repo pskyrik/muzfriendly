@@ -1,0 +1,35 @@
+{
+  "title": "Druhá polovina života",
+  "summary": "Jaké nové role jsou možné?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "shelf": "umeni-starnout",
+  "steps": [
+    {
+      "week": 1,
+      "item": "starec-a-more-book",
+      "prompt": "Kdy vytrvat a kdy přijmout pomoc?",
+      "optional": true
+    },
+    {
+      "week": 2,
+      "item": "pribeh-alvina-straighta-film",
+      "prompt": "Co může znamenat udělat první krok?",
+      "optional": true
+    },
+    {
+      "week": 3,
+      "item": "uterky-s-morriem-book",
+      "prompt": "Co bych chtěl předat dál?",
+      "optional": true
+    },
+    {
+      "week": 4,
+      "item": "experiment-12",
+      "prompt": "Dopis nemusíte nikomu ukazovat.",
+      "optional": true
+    }
+  ],
+  "closingQuestion": "Jaké nové role jsou možné?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+}

@@ -1,0 +1,315 @@
+---
+/**
+ * Kurátorské studio: vlastní kolekce ze zveřejněných položek, plátno o osmi polích (tisk A3, kopie, JSON export/import),
+ * Atlas péče (šest oblastí, bez skóre, soukromé poznámky) a lokální návrh nominace.
+ * Vše jen v prohlížeči (localStorage, prefix „mf-“); nic se neodesílá. GitHub Pages nemá backend.
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import { visible, isVisible } from '../../../lib/content';
+import { kindLabel, languageLabel, cultureKinds } from '../../../lib/inspirace';
+
+const texts = await getEntry('inspiration', 'inspirace');
+const t = texts && isVisible(texts.data.status) ? texts.data : undefined;
+// Na webu jen zveřejněné položky; ve vývojovém náhledu i položky v revizi.
+const items = (await visible('culture')).filter((i) => i.data.status === 'published' || (import.meta.env.DEV && i.data.status !== 'placeholder'))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'))
+  .map((i) => ({ id: i.id, title: i.data.title, kind: i.data.kind, creator: i.data.creator, lang: languageLabel[i.data.languageStatus] }));
+const byKind = cultureKinds.map((k) => ({ k, label: kindLabel[k], items: items.filter((i) => i.kind === k) })).filter((g) => g.items.length);
+const fields = t?.studio.fields ?? [];
+const care = t?.studio.care ?? [];
+const notice = t?.studio.nomination.notice ?? 'Nevkládejte osobní příběhy, zdravotní údaje ani údaje třetích osob.';
+const part = t?.parts.find((p) => p.id === 'studio');
+---
+<BaseLayout title="Kurátorské studio" description="Sestavte kolekci, vyplňte kurátorské plátno a vytiskněte je na A3. Vše zůstává jen ve vašem prohlížeči.">
+  <PageHead no="06" eyebrow="Inspirace / Studio" title={part?.title ?? 'Kurátorské studio'} lead={part?.lead ?? 'Kolekce, plátno, atlas péče a návrh nominace. Jen ve vašem prohlížeči.'} />
+
+  {!t ? (
+    <div class="wrap st"><Placeholder source="balíček Inspirace"><p>Kurátorské studio zpřístupníme spolu s čítárnou. Umožní sestavit vlastní kolekci, vyplnit kurátorské plátno a vytisknout je na A3; vše zůstane jen ve vašem prohlížeči.</p></Placeholder></div>
+  ) : (
+  <div class="wrap st">
+    <p class="st__privacy no-print"><strong>Soukromí:</strong> vše, co tu vyplníte, se ukládá jen v tomto prohlížeči (localStorage). Nic se neodesílá na server a nic nevidíme. Na sdíleném počítači data na konci smažte.</p>
+
+    <section class="st__sheet" aria-labelledby="col-h" data-studio data-items={JSON.stringify(items)}>
+      <h2 class="h2 no-print" id="col-h">1 · Moje kolekce</h2>
+      <noscript><p class="meta">Studio potřebuje JavaScript. Obsah čítárny je dostupný i bez něj.</p></noscript>
+      <div class="st__field">
+        <label for="col-title" class="ia-label">Název kolekce</label>
+        <input id="col-title" type="text" maxlength="120" autocomplete="off" data-title />
+      </div>
+      <p class="st__print-title print-only" data-print-title></p>
+
+      <div class="st__picker no-print">
+        {items.length ? (
+          <>
+            <label for="col-pick" class="ia-label">Přidat položku z čítárny</label>
+            <div class="st__pickrow">
+              <select id="col-pick" data-pick>
+                <option value="">Vyberte dílo nebo experiment…</option>
+                {byKind.map((g) => <optgroup label={g.label}>{g.items.map((i) => <option value={i.id}>{i.title}{i.creator && ` – ${i.creator}`}</option>)}</optgroup>)}
+              </select>
+              <button type="button" class="btn" data-add>Přidat do kolekce</button>
+            </div>
+            <p class="meta">Nabídka obsahuje {items.length} {import.meta.env.DEV ? 'položek (vývojový náhled včetně revize)' : 'zveřejněných položek'}.</p>
+          </>
+        ) : <p class="meta">Zatím nejsou zveřejněné žádné položky čítárny. Plátno můžete vyplnit i bez nich; nabídka se naplní s první zveřejněnou položkou.</p>}
+      </div>
+
+      <h3 class="label">Položky kolekce</h3>
+      <ol class="st__list" data-list aria-live="polite"></ol>
+      <p class="meta" data-list-empty>Kolekce je prázdná.</p>
+
+      <h3 class="h3 st__canvas-h">Kurátorské plátno</h3>
+      <ol class="st__canvas">
+        {fields.map((f, i) => (
+          <li class="st__cell">
+            <label for={`pl-${f.id}`} class="ia-label"><span class="label">{String(i + 1).padStart(2, '0')}</span> {f.label}</label>
+            <p class="meta" id={`pl-${f.id}-hint`}>{f.prompt}</p>
+            <textarea id={`pl-${f.id}`} rows="4" maxlength="2000" data-field={f.id} aria-describedby={`pl-${f.id}-hint`}></textarea>
+          </li>
+        ))}
+      </ol>
+
+      <div class="ia-actions no-print">
+        <button type="button" class="btn btn--primary" data-print>Vytisknout na A3</button>
+        <button type="button" class="btn" data-copy>Kopírovat jako text</button>
+        <button type="button" class="btn" data-export>Stáhnout JSON</button>
+        <label class="btn st__import">Nahrát JSON<input type="file" accept="application/json,.json" data-import class="visually-hidden" /></label>
+        <button type="button" class="btn" data-clear>Vymazat kolekci</button>
+      </div>
+      <p class="meta no-print" role="status" aria-live="polite" data-msg></p>
+    </section>
+
+    <section class="st__care no-print" aria-labelledby="care-h" data-care>
+      <h2 class="h2" id="care-h">2 · Atlas péče</h2>
+      <p class="lead">Šest oblastí péče k zamyšlení. Nic se nehodnotí ani nesčítá. Poznámky jsou nepovinné a soukromé.</p>
+      <ul class="st__careg">
+        {care.map((c, i) => (
+          <li>
+            <label for={`care-${i}`} class="ia-label">{c}</label>
+            <textarea id={`care-${i}`} rows="3" maxlength="1000" data-care-field={String(i)} placeholder="Nepovinné"></textarea>
+          </li>
+        ))}
+      </ul>
+      <div class="ia-actions"><button type="button" class="btn" data-care-clear>Vymazat atlas péče</button></div>
+      <p class="meta" role="status" aria-live="polite" data-care-msg></p>
+    </section>
+
+    <section class="st__nom no-print" aria-labelledby="nom-h">
+      <h2 class="h2" id="nom-h">3 · Navrhnout dílo do čítárny</h2>
+      <p>Odesílání nominací zatím není spuštěné: příjemce a způsob zpracování ještě schvalujeme. Návrh si proto můžete jen <strong>uložit do svého zařízení</strong>. Nic se nikam neodešle. Správce, účel a dobu uchování zveřejníme, než odesílání spustíme.</p>
+      <p class="st__notice">{notice}</p>
+      <form class="st__form" data-nom novalidate>
+        <div class="st__field"><label for="nom-title" class="ia-label">Název díla <span aria-hidden="true">*</span></label><input id="nom-title" name="title" required maxlength="200" autocomplete="off" /></div>
+        <div class="st__field"><label for="nom-creator" class="ia-label">Autor, režie nebo tvůrce</label><input id="nom-creator" name="creator" maxlength="200" autocomplete="off" /></div>
+        <div class="st__field"><label for="nom-kind" class="ia-label">Médium</label>
+          <select id="nom-kind" name="kind">{cultureKinds.filter((k) => k !== 'experiment').map((k) => <option value={k}>{kindLabel[k]}</option>)}</select></div>
+        <div class="st__field"><label for="nom-url" class="ia-label">Odkaz na oficiální zdroj nebo katalog</label><input id="nom-url" name="sourceUrl" type="url" maxlength="500" inputmode="url" autocomplete="off" aria-describedby="nom-url-hint" /><p class="meta" id="nom-url-hint">Nepovinné. Nakladatel, distributor nebo záznam v knihovním katalogu.</p></div>
+        <div class="st__field"><label for="nom-reason" class="ia-label">Proč dílo doporučujete <span aria-hidden="true">*</span></label><textarea id="nom-reason" name="reason" rows="4" required maxlength="1500" aria-describedby="nom-reason-hint"></textarea><p class="meta" id="nom-reason-hint">Pište o díle, ne o sobě nebo jiných lidech.</p></div>
+        <div class="st__field"><label for="nom-contact" class="ia-label">Kontakt</label><input id="nom-contact" name="contactOptional" maxlength="200" autocomplete="off" aria-describedby="nom-contact-hint" /><p class="meta" id="nom-contact-hint">Nepovinné. Uloží se jen do vašeho souboru; vyplňte, jen pokud chcete, abychom se vám po odeslání ozvali.</p></div>
+        <div class="st__consent"><input type="checkbox" id="nom-consent" name="consent" required /><label for="nom-consent">Rozumím, že návrh se nikam neodesílá, ukládá se jen do mého zařízení a že neobsahuje osobní příběhy, zdravotní údaje ani údaje třetích osob. <span aria-hidden="true">*</span></label></div>
+        <p class="meta"><span aria-hidden="true">*</span> povinné</p>
+        <div class="ia-actions"><button type="submit" class="btn btn--primary">Stáhnout návrh (neodesláno)</button></div>
+        <p class="st__nommsg" role="status" aria-live="polite" data-nom-msg></p>
+      </form>
+    </section>
+  </div>
+  )}
+</BaseLayout>
+
+<script>
+  import { load, save, remove, copyText, downloadJson } from '../../../scripts/local';
+  type Item = { id: string; title: string; kind: string; creator: string; lang: string };
+  type State = { version: 1; title: string; items: string[]; fields: Record<string, string> };
+  const KEY = 'studio-v1', CARE = 'pece-v1';
+  const root = document.querySelector<HTMLElement>('[data-studio]');
+  if (root) initStudio(root);
+  function initStudio(root: HTMLElement) {
+  const catalog: Item[] = JSON.parse(root.dataset.items || '[]');
+  const byId = new Map(catalog.map((i) => [i.id, i]));
+  const $ = <T extends Element>(s: string, r: ParentNode = root) => r.querySelector<T>(s)!;
+  const titleEl = $<HTMLInputElement>('[data-title]');
+  const listEl = $<HTMLOListElement>('[data-list]');
+  const emptyEl = $<HTMLElement>('[data-list-empty]');
+  const msg = $<HTMLElement>('[data-msg]');
+  const fieldEls = [...root.querySelectorAll<HTMLTextAreaElement>('[data-field]')];
+  const blank = (): State => ({ version: 1, title: '', items: [], fields: {} });
+  let st: State = load<State>(KEY, blank());
+  if (!Array.isArray(st.items)) st = blank();
+  st.items = st.items.filter((id) => byId.has(id));
+
+  const persist = () => save(KEY, st);
+  const say = (t: string) => { msg.textContent = t; };
+  function renderList(focusId?: string, focusAct?: string) {
+    listEl.innerHTML = '';
+    st.items.forEach((id, i) => {
+      const it = byId.get(id)!;
+      const li = document.createElement('li');
+      li.className = 'st__li';
+      const name = document.createElement('span');
+      name.className = 'st__liname';
+      name.textContent = it.title;
+      const meta = document.createElement('span');
+      meta.className = 'meta';
+      meta.textContent = [it.creator, it.lang].filter(Boolean).join(' · ');
+      const acts = document.createElement('span');
+      acts.className = 'st__liacts no-print';
+      const mk = (label: string, act: string, disabled: boolean) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn st__mini'; b.textContent = label; b.dataset.act = act; b.dataset.id = id; b.disabled = disabled;
+        b.setAttribute('aria-label', `${label}: ${it.title}`);
+        return b;
+      };
+      acts.append(mk('Nahoru', 'up', i === 0), mk('Dolů', 'down', i === st.items.length - 1), mk('Odebrat', 'remove', false));
+      li.append(name, meta, acts);
+      listEl.append(li);
+    });
+    emptyEl.hidden = st.items.length > 0;
+    if (focusId && focusAct) {
+      const b = listEl.querySelector<HTMLButtonElement>(`[data-id="${CSS.escape(focusId)}"][data-act="${focusAct}"]`);
+      (b && !b.disabled ? b : listEl.querySelector<HTMLButtonElement>(`[data-id="${CSS.escape(focusId)}"]:not([disabled])`) ?? titleEl).focus();
+    }
+  }
+  function renderAll() {
+    titleEl.value = st.title;
+    $<HTMLElement>('[data-print-title]').textContent = st.title || 'Kurátorská kolekce';
+    fieldEls.forEach((f) => (f.value = st.fields[f.dataset.field!] ?? ''));
+    renderList();
+  }
+  titleEl.addEventListener('input', () => { st.title = titleEl.value; $<HTMLElement>('[data-print-title]').textContent = st.title || 'Kurátorská kolekce'; persist(); });
+  fieldEls.forEach((f) => f.addEventListener('input', () => { st.fields[f.dataset.field!] = f.value; persist(); }));
+
+  const pick = root.querySelector<HTMLSelectElement>('[data-pick]');
+  root.querySelector('[data-add]')?.addEventListener('click', () => {
+    const id = pick?.value;
+    if (!id) { say('Nejprve vyberte položku.'); pick?.focus(); return; }
+    if (st.items.includes(id)) { say(`„${byId.get(id)!.title}“ už v kolekci je.`); return; }
+    st.items.push(id); persist(); renderList(); say(`Přidáno: ${byId.get(id)!.title}.`);
+  });
+  listEl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-act]');
+    if (!b) return;
+    const id = b.dataset.id!, i = st.items.indexOf(id), act = b.dataset.act!;
+    if (act === 'remove') { st.items.splice(i, 1); persist(); const next = st.items[i] ?? st.items[i - 1]; renderList(next, 'remove'); if (!next) titleEl.focus(); say(`Odebráno: ${byId.get(id)!.title}.`); return; }
+    const j = act === 'up' ? i - 1 : i + 1;
+    if (j < 0 || j >= st.items.length) return;
+    [st.items[i], st.items[j]] = [st.items[j], st.items[i]];
+    persist(); renderList(id, act); say(`${byId.get(id)!.title}: pozice ${j + 1} z ${st.items.length}.`);
+  });
+
+  const asText = () => {
+    const lines = [`# ${st.title || 'Kurátorská kolekce'}`, '', '## Položky'];
+    st.items.forEach((id, i) => { const it = byId.get(id)!; lines.push(`${i + 1}. ${it.title}${it.creator ? ` – ${it.creator}` : ''}`); });
+    if (!st.items.length) lines.push('(zatím žádné)');
+    fieldEls.forEach((f) => { const label = root.querySelector(`label[for="${f.id}"]`)!.textContent!.trim(); lines.push('', `## ${label}`, st.fields[f.dataset.field!]?.trim() || '–'); });
+    return lines.join('\n');
+  };
+  $('[data-print]').addEventListener('click', () => window.print());
+  $<HTMLButtonElement>('[data-copy]').addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, asText()));
+  $('[data-export]').addEventListener('click', () => { downloadJson('muzfriendly-kolekce.json', { ...st, exported: new Date().toISOString().slice(0, 10) }); say('Soubor JSON je stažený do vašeho zařízení.'); });
+  $<HTMLInputElement>('[data-import]').addEventListener('change', async (e) => {
+    const input = e.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 200_000) throw new Error('soubor je příliš velký');
+      const data = JSON.parse(await file.text());
+      if (!data || data.version !== 1 || !Array.isArray(data.items)) throw new Error('nejde o soubor kolekce MužFriendly');
+      const ids = [...new Set(data.items.filter((x: unknown) => typeof x === 'string'))] as string[];
+      const known = ids.filter((id) => byId.has(id));
+      const fields: Record<string, string> = {};
+      fieldEls.forEach((f) => { const v = data.fields?.[f.dataset.field!]; if (typeof v === 'string') fields[f.dataset.field!] = v.slice(0, 2000); });
+      st = { version: 1, title: typeof data.title === 'string' ? data.title.slice(0, 120) : '', items: known, fields };
+      persist(); renderAll();
+      const pl = (n: number) => (n === 1 ? 'položka' : n >= 2 && n <= 4 ? 'položky' : 'položek');
+      say(`Kolekce nahrána: ${known.length} ${pl(known.length)}.${ids.length > known.length ? ` Vynechané položky, které v čítárně nejsou zveřejněné: ${ids.length - known.length}.` : ''}`);
+    } catch (err) { say(`Soubor se nepodařilo nahrát: ${(err as Error).message}.`); }
+  });
+  $('[data-clear]').addEventListener('click', () => {
+    if (!confirm('Opravdu vymazat název, položky i plátno této kolekce z prohlížeče?')) return;
+    st = blank(); remove(KEY); renderAll(); say('Kolekce je vymazaná.'); titleEl.focus();
+  });
+  renderAll();
+
+  // Atlas péče
+  const care = document.querySelector<HTMLElement>('[data-care]')!;
+  const careEls = [...care.querySelectorAll<HTMLTextAreaElement>('[data-care-field]')];
+  let notes = load<Record<string, string>>(CARE, {});
+  careEls.forEach((c) => { c.value = notes[c.dataset.careField!] ?? ''; c.addEventListener('input', () => { notes[c.dataset.careField!] = c.value; save(CARE, notes); }); });
+  care.querySelector('[data-care-clear]')!.addEventListener('click', () => {
+    if (!confirm('Opravdu vymazat všechny poznámky atlasu péče z prohlížeče?')) return;
+    notes = {}; remove(CARE); careEls.forEach((c) => (c.value = '')); care.querySelector<HTMLElement>('[data-care-msg]')!.textContent = 'Poznámky atlasu péče jsou vymazané.';
+  });
+
+  // Návrh nominace: jen lokální soubor, nic se neodesílá a neukládá.
+  const nom = document.querySelector<HTMLFormElement>('[data-nom]')!;
+  const nomMsg = nom.querySelector<HTMLElement>('[data-nom-msg]')!;
+  nom.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(nom);
+    const get = (k: string) => String(f.get(k) ?? '').trim();
+    const missing = [!get('title') && 'název díla', !get('reason') && 'zdůvodnění', !f.get('consent') && 'potvrzení'].filter(Boolean);
+    const url = nom.querySelector<HTMLInputElement>('#nom-url')!;
+    if (url.value && !url.checkValidity()) missing.push('platný odkaz (začíná https://)');
+    if (missing.length) { nomMsg.textContent = `Doplňte: ${missing.join(', ')}.`; (nom.querySelector<HTMLElement>(':invalid') ?? nom.querySelector<HTMLElement>('#nom-title'))!.focus(); return; }
+    downloadJson('muzfriendly-navrh-nominace-NEODESLANO.json', {
+      stav: 'NEODESLÁNO – návrh uložený jen v tomto zařízení',
+      vytvoreno: new Date().toISOString().slice(0, 10),
+      title: get('title'), creator: get('creator'), kind: get('kind'), sourceUrl: get('sourceUrl'), reason: get('reason'), contactOptional: get('contactOptional'),
+    });
+    nomMsg.textContent = 'Návrh je stažený do vašeho zařízení jako soubor. Nic nebylo odesláno.';
+  });
+  }
+</script>
+
+<style>
+  .st { padding-block: 1.5rem var(--section); display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .st > section, .st__field, .st__pickrow > * { min-width: 0; }
+  .st__privacy { padding: 1rem 1.25rem; border-left: 6px solid var(--muni-blue); background: var(--paper-2); max-width: 52rem; }
+  .st > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .st__field { display: grid; gap: 0.35rem; max-width: 40rem; }
+  .st input:not([type='checkbox']):not([type='file']), .st select, .st textarea { font: inherit; border: 1px solid var(--ink); padding: 0.6rem; min-height: 44px; background: var(--paper); max-width: 100%; width: 100%; }
+  .st textarea { resize: vertical; }
+  .st :focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .st__pickrow { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .st__pickrow select { flex: 1 1 18rem; width: 100%; min-width: 0; text-overflow: ellipsis; }
+  .st__pickrow .btn, .st .btn { min-height: 44px; }
+  .st__list { padding-left: 1.75rem; display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 52rem; }
+  .st__li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding-block: 0.75rem; border-bottom: 1px solid var(--line-soft); }
+  .st__liname { font-weight: 700; }
+  .st__li .meta { grid-column: 1; }
+  .st__liacts { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+  .st__mini { padding: 0 0.75rem; font-size: var(--fs-s); }
+  .st__mini[disabled] { opacity: 0.4; cursor: not-allowed; }
+  .st__canvas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: var(--gap); }
+  .st__cell { display: grid; gap: 0.35rem; align-content: start; padding: 1rem; border: 1px solid var(--ink); }
+  .st__import { cursor: pointer; position: relative; }
+  .st__import:focus-within { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .st__careg { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: var(--gap); }
+  .st__careg li { display: grid; gap: 0.35rem; padding: 1rem; background: var(--arts-blue-soft); }
+  .st__notice { padding: 0.75rem 1rem; border: 2px solid var(--ink); max-width: 52rem; }
+  .st__form { display: grid; gap: 1rem; }
+  .st__consent { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; max-width: 40rem; }
+  .st__consent input { width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; }
+  .st__nommsg { font-weight: 700; }
+  .print-only { display: none; }
+  @media (max-width: 40rem) { .st__li { grid-template-columns: 1fr; } .st__liacts { grid-column: 1; grid-row: auto; } }
+  @media print {
+    .print-only { display: block; }
+    .st { padding: 0; gap: 0; }
+    .st__sheet .st__field, .st__sheet > .label { display: none; }
+    .st__print-title { font-size: 22pt; font-weight: 700; margin-bottom: 6mm; }
+    .st__list { columns: 2; border: none; margin-bottom: 6mm; }
+    .st__li { grid-template-columns: 1fr; break-inside: avoid; padding-block: 1.5mm; }
+    .st__canvas { grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+    .st__cell { min-height: 95mm; border-color: #000; break-inside: avoid; }
+    .st__cell textarea { border: none; padding: 0; min-height: 60mm; resize: none; }
+    [data-list-empty] { display: none; }
+  }
+</style>
+<style is:global>
+  @page { size: A3 landscape; margin: 12mm; }
+</style>

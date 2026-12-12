@@ -1,0 +1,31 @@
+{
+  "title": "Audit domácnosti",
+  "summary": "Se souhlasem členů domácnosti zmapujte práci včetně plánování a připomínání.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly – podnět inspirovaný Férovou domácností",
+  "shelves": [
+    "domov-tvorime-spolecne"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "vztahy-a-vzajemnost"
+  ],
+  "question": "Domluvte jednu spravedlivější změnu a později ji společně zhodnoťte.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "sourceUrl": "https://ferovadomacnost.cz/audit",
+  "sourceLabel": "Férová domácnost",
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

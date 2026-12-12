@@ -35,8 +35,11 @@ const COLLECTIONS = {
   prototypes: { dir: 'prototypes', ext: '.md', name: 'prototypes' },
   pilots: { dir: 'pilots', ext: '.md', name: 'pilots' },
   'case-studies': { dir: 'case-studies', ext: '.md', name: 'caseStudies' },
-  books: { dir: 'reading-room', ext: '.json', name: 'books' },
-  resources: { dir: 'resources', ext: '.json', name: 'resources' },
+  culture: { dir: 'culture', ext: '.json', name: 'culture' },
+  shelves: { dir: 'shelves', ext: '.json', name: 'shelves' },
+  itineraries: { dir: 'itineraries', ext: '.json', name: 'itineraries' },
+  programs: { dir: 'programs', ext: '.json', name: 'programs' },
+  inspiration: { dir: 'inspiration', ext: '.json', name: 'inspiration' },
   references: { dir: 'bibliography', ext: '.json', name: 'references' },
   downloads: { dir: 'downloads', ext: '.json', name: 'downloads' },
   studies: { dir: 'studies', ext: '.md', name: 'studies' },
@@ -60,8 +63,11 @@ const REQUIRED = {
   tools: [...BASE_REQUIRED, 'code', 'workshop', 'urlSlug'],
   prototypes: [...BASE_REQUIRED, 'code', 'workshop', 'urlSlug'],
   pilots: [...BASE_REQUIRED, 'library'],
-  books: [...BASE_REQUIRED, 'category'],
-  resources: [...BASE_REQUIRED, 'kind'],
+  culture: [...BASE_REQUIRED, 'kind', 'metadataStatus', 'languageStatus'],
+  shelves: [...BASE_REQUIRED, 'code', 'order'],
+  itineraries: [...BASE_REQUIRED, 'shelf', 'steps'],
+  programs: [...BASE_REQUIRED, 'shelf', 'minutes', 'steps'],
+  inspiration: [...BASE_REQUIRED, 'methodology', 'studio'],
   references: ['authors', 'year', 'title', 'type'],
   downloads: [...BASE_REQUIRED, 'file', 'format', 'kind'],
   visualizations: [...BASE_REQUIRED, 'kind', 'sample', 'rows'],
@@ -91,7 +97,10 @@ const REFS = {
   prototypes: { workshop: 'workshops', tools: 'tools', insights: 'insights' },
   pilots: { prototype: 'prototypes', tools: 'tools' },
   caseStudies: { concepts: 'glossary', references: 'references' },
-  resources: { reference: 'references' },
+  culture: { shelves: 'shelves', dimensions: 'dimensions', reference: 'references' },
+  shelves: { dimensions: 'dimensions', items: 'culture' },
+  itineraries: { shelf: 'shelves' },
+  programs: { shelf: 'shelves', items: 'culture', experiment: 'culture' },
   downloads: { workshop: 'workshops' },
   studies: { pdf: 'downloads', docx: 'downloads', references: 'references' },
   dimensions: { references: 'references' },
@@ -249,6 +258,13 @@ async function check(pkgName, { verifyDoi = false } = {}) {
         for (const [i, x] of (Array.isArray(d[arr]) ? d[arr] : []).entries()) {
           if (x?.[field] !== undefined && !all[target].has(x[field])) errors.push(`${it.rel}: „${arr}[${i}].${field}“ odkazuje na neexistující ${target}/${x[field]}.`);
         }
+      }
+    }
+
+    // 4b'. vnořené vazby itinerářů
+    if (it.col.name === 'itineraries') {
+      for (const [i, x] of (Array.isArray(d.steps) ? d.steps : []).entries()) {
+        if (!all.culture.has(x?.item)) errors.push(`${it.rel}: „steps[${i}].item“ odkazuje na neexistující culture/${x?.item}.`);
       }
     }
 

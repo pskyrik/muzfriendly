@@ -1,0 +1,29 @@
+{
+  "title": "Jeden rozhovor jinak",
+  "summary": "V bezpečném vztahu se zeptejte, zda druhý chce naslouchání nebo radu.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "byt-spolu"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "emocni-kompetence"
+  ],
+  "question": "Respektujte odmítnutí a nesnažte se vynutit rozhovor.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

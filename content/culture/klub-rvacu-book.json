@@ -1,0 +1,35 @@
+{
+  "title": "Klub rváčů",
+  "summary": "Satira odcizení a destruktivní identity; riziko romantizace násilí.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Chuck Palahniuk",
+  "shelves": [
+    "sila-bez-ublizovani"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "emocni-kompetence"
+  ],
+  "question": "Jak se kritika konzumu mění v kontrolu druhých?",
+  "contentNote": "Násilí, sebepoškozování.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Síla bez ubližování“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak se kritika konzumu mění v kontrolu druhých? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Odeon",
+    "year": "2015",
+    "isbn": "978-80-207-1674-3",
+    "catalogueUrl": "https://www.knihovny.cz/Record/svkkl.KlUsCat*1105442",
+    "note": "Údaj o vydání: V tomto překladu vydání druhé."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

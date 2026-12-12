@@ -1,0 +1,29 @@
+{
+  "title": "Kapitola, kterou začínám",
+  "summary": "Pojmenujte jednu změněnou roli a jednu možnost, která se otevírá.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "kdyz-se-zivot-zmeni"
+  ],
+  "dimensions": [
+    "flexibilita-identity",
+    "sebepoznani-a-autenticita"
+  ],
+  "question": "Vyberte malý vratný krok; není nutné hledat pozitivum ve ztrátě.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

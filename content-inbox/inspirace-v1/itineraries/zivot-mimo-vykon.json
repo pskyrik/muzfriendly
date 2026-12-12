@@ -1,0 +1,35 @@
+{
+  "title": "Život mimo výkon",
+  "summary": "Co má hodnotu bez výkonu?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "shelf": "zivot-neni-jen-prace",
+  "steps": [
+    {
+      "week": 1,
+      "item": "ctyri-tisice-tydnu-book",
+      "prompt": "Co nemusí být produktivní?",
+      "optional": true
+    },
+    {
+      "week": 2,
+      "item": "dokonale-dny-film",
+      "prompt": "Co tvoří dobrý den?",
+      "optional": true
+    },
+    {
+      "week": 3,
+      "item": "po-dvaceti-letech-v-managementu-znovu-hledam-kdo-vlastne-jsem",
+      "prompt": "Jak se mění identita mimo práci?",
+      "optional": true
+    },
+    {
+      "week": 4,
+      "item": "experiment-10",
+      "prompt": "Všimněte si, zda vám tento čas vyhovoval.",
+      "optional": true
+    }
+  ],
+  "closingQuestion": "Co má hodnotu bez výkonu?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+}

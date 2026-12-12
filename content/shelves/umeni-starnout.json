@@ -1,0 +1,22 @@
+{
+  "title": "Umění stárnout",
+  "summary": "Stárnutí a konečnost",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "s12",
+  "order": 12,
+  "subtitle": "Stárnutí a konečnost",
+  "question": "Jaké nové role jsou možné?",
+  "dimensions": [
+    "flexibilita-identity",
+    "smysl-a-rozvoj"
+  ],
+  "items": [
+    "starec-a-more-book",
+    "uterky-s-morriem-book",
+    "stolety-starik-ktery-vylezl-z-okna-a-zmizel-book",
+    "pribeh-alvina-straighta-film",
+    "zit-film",
+    "experiment-12"
+  ]
+}

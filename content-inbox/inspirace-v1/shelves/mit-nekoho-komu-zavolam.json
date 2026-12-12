@@ -1,0 +1,22 @@
+{
+  "title": "Mít někoho, komu zavolám",
+  "summary": "Přátelství a osamělost",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "s03",
+  "order": 3,
+  "subtitle": "Přátelství a osamělost",
+  "question": "Které vztahy chci rozvíjet?",
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "komunita-a-sounalezitost"
+  ],
+  "items": [
+    "muz-jmenem-ove-book",
+    "dobry-zivot-book",
+    "o-mysich-a-lidech-book",
+    "vily-z-inisherinu-film",
+    "unravel-two-game",
+    "experiment-3"
+  ]
+}

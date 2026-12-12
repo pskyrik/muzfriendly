@@ -1,32 +1,37 @@
 ---
-/** Šablona případové studie. */
+/** Projekt v Laboratoři inspirace (kolekce caseStudies): /inspirace/praxe/<id>/. */
 import { getEntries, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
-import { visible } from '../../../lib/content';
+import { visible, isVisible, citation } from '../../../lib/content';
 import { href } from '../../../lib/site';
 export async function getStaticPaths() {
-  return (await visible('caseStudies')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  return (await visible('caseStudies')).filter((e) => e.data.status !== 'placeholder').map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const c = entry.data;
-const concepts = await getEntries(c.concepts);
-const refs = await getEntries(c.references);
+const concepts = (await getEntries(c.concepts)).filter((g) => isVisible(g.data.status));
+const refs = (await getEntries(c.references)).filter((r) => isVisible(r.data.status));
 const { Content } = await render(entry);
+const fmt = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()}`;
 ---
 <BaseLayout title={c.title} description={c.summary}>
   <article class="wrap case">
-    <p class="label"><a href={href('/inspirace/praxe/')}>Příklady praxe</a> / {c.country}</p>
+    <p class="label"><a href={href('/inspirace/praxe/')}>Laboratoř inspirace</a> / {c.country}</p>
     <h1 class="h1">{c.title}</h1>
-    <p class="meta">{c.organisation}{c.url && <> · <a href={c.url}>web organizace</a></>}</p>
+    <p class="meta">{c.organisation !== c.title && c.organisation}{c.url && <a href={c.url}>web projektu</a>}</p>
     <StatusBadge status={c.status} />
-    {c.summary && <p class="lead">{c.summary}</p>}
+    {c.transfer && <section><h2 class="label">Co lze přenést do knihovny</h2><p class="lead">{c.transfer}</p></section>}
+    {c.evidence && <section class="case__ev"><h2 class="label">Co je a není doloženo</h2><p>{c.evidence}</p></section>}
+    {c.activity && <p class="meta"><span class="label">Aktuální činnost</span> {c.activity}{c.checked && ` (kontrola ${fmt(c.checked)})`}</p>}
     <div class="prose"><Content /></div>
     {concepts.length > 0 && <p><span class="label">Související pojmy</span><br />{concepts.map((g, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/glosar/${g.id}/`)}>{g.data.title}</a></>)}</p>}
-    {refs.length > 0 && <ul class="meta">{refs.map((r) => <li>{r.data.authors.join(', ')} ({r.data.year}). <em>{r.data.title}</em>.</li>)}</ul>}
+    {refs.length > 0 && <ul class="meta">{refs.map((r) => <li><a href={href(`/porozumet/bibliografie/#${r.id}`)}>{citation(r)}</a></li>)}</ul>}
+    <p class="meta">Příklad z jiné organizace, ne pilot projektu MužFriendly.</p>
   </article>
 </BaseLayout>
 <style>
   .case { padding-block: 2.5rem var(--section); display: grid; gap: 1.25rem; max-width: 52rem; }
   .case > p:first-child a { color: inherit; }
+  .case__ev { border-left: 3px dashed var(--ink); padding-left: 1rem; }
 </style>

@@ -1,0 +1,35 @@
+{
+  "title": "Co zůstane po mně",
+  "summary": "Co mohu předat dobrovolně?",
+  "status": "review",
+  "updated": "2026-12-12",
+  "shelf": "mam-co-nabidnout",
+  "steps": [
+    {
+      "week": 1,
+      "item": "muz-ktery-sazel-stromy-book",
+      "prompt": "Co lze dělat pro druhé bez okamžité odměny?",
+      "optional": true
+    },
+    {
+      "week": 2,
+      "item": "stazista-film",
+      "prompt": "Co se mohou generace naučit navzájem?",
+      "optional": true
+    },
+    {
+      "week": 3,
+      "item": "tovarna-na-absolutno-book",
+      "prompt": "Jak zvažovat dopad vlastních nápadů?",
+      "optional": true
+    },
+    {
+      "week": 4,
+      "item": "experiment-11",
+      "prompt": "Zeptejte se druhých, zda o ni stojí, a respektujte odpověď.",
+      "optional": true
+    }
+  ],
+  "closingQuestion": "Co mohu předat dobrovolně?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+}

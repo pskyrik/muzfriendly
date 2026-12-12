@@ -1,0 +1,35 @@
+{
+  "title": "Umění milovat",
+  "summary": "Filozofická úvaha o lásce jako praxi, ne pouze pocitu.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Erich Fromm",
+  "shelves": [
+    "byt-spolu"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "emocni-kompetence"
+  ],
+  "question": "Jak se liší péče od kontroly?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Být spolu“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak se liší péče od kontroly? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Portál",
+    "year": "2015",
+    "isbn": "978-80-262-0806-8",
+    "catalogueUrl": "https://www.knihovny.cz/Record/kvkl.LiUsCat*0515079",
+    "note": "Údaj o vydání: Vyd. 11., V Portále 1.."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

@@ -87,3 +87,16 @@ export function printSheet(markdown: string): void {
   window.addEventListener('afterprint', () => { document.documentElement.classList.remove('print-sheet'); sheet.remove(); }, { once: true });
   window.print();
 }
+
+/** Stáhne data jako soubor JSON. */
+export function downloadJson(filename: string, data: unknown): void {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' }));
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 0);
+}

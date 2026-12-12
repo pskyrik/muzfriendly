@@ -1,0 +1,23 @@
+{
+  "title": "Co cítím a co s tím?",
+  "summary": "Emoce a zranitelnost",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "s02",
+  "order": 2,
+  "subtitle": "Emoce a zranitelnost",
+  "question": "Jak pojmenovat pocity bez hodnocení?",
+  "dimensions": [
+    "emocni-kompetence",
+    "sebepoznani-a-autenticita"
+  ],
+  "items": [
+    "vule-ke-zmene-book",
+    "nenasilna-komunikace-rec-zivota-book",
+    "maly-princ-book",
+    "aftersun-film",
+    "ted-lasso-series",
+    "muzsky-prostor-muzi-a-emoce",
+    "experiment-2"
+  ]
+}

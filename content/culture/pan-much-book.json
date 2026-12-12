@@ -1,0 +1,35 @@
+{
+  "title": "Pán much",
+  "summary": "Příběh moci a skupinových hierarchií slouží jako kritické zrcadlo.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "William Golding",
+  "shelves": [
+    "sila-bez-ublizovani"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "emocni-kompetence"
+  ],
+  "question": "Jak skupina legitimizuje ubližování?",
+  "contentNote": "Násilí na dětech.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Síla bez ubližování“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak skupina legitimizuje ubližování? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Maťa",
+    "year": "2021",
+    "isbn": "978-80-7287-272-5",
+    "catalogueUrl": "https://www.knihovny.cz/Record/nkp.NKC01-003384020",
+    "note": "Údaj o vydání: Vydání sedmé."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

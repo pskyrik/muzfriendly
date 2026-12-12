@@ -1,0 +1,38 @@
+{
+  "title": "Pro muže",
+  "summary": "Rozhovory otevírají různé zkušenosti s očekáváními vůči mužům.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Václav Rouček",
+  "shelves": [
+    "kdo-vlastne-jsem"
+  ],
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "flexibilita-identity"
+  ],
+  "question": "Které očekávání bych chtěl přehodnotit?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Kdo vlastně jsem?“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Které očekávání bych chtěl přehodnotit? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "sourceUrl": "https://www.academiaknihy.cz/kniha/pro-muze/",
+  "sourceLabel": "Academia",
+  "edition": {
+    "publisher": "Nastole",
+    "year": "2026",
+    "isbn": "978-80-7448-719-4",
+    "catalogueUrl": "https://www.knihovny.cz/Record/kbbb.1607399",
+    "note": "Údaj o vydání: 1. vydání. Katalog uvádí nakladatele Nastole (2026), odkaz vede na stránku Academia; ověřit vztah obou vydání."
+  },
+  "languageStatus": "cs",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

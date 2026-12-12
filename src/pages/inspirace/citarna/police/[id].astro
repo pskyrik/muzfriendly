@@ -1,0 +1,39 @@
+---
+/** Tematická police čítárny: /inspirace/citarna/police/<slug>/. Zveřejní se jen se zveřejněnými položkami. */
+import { getEntries } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../../components/StatusBadge.astro';
+import CultureCard from '../../../../components/inspirace/CultureCard.astro';
+import { isVisible } from '../../../../lib/content';
+import { gatedVisible, itineraryPath, programAnchor } from '../../../../lib/inspirace';
+import { href } from '../../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await gatedVisible('shelves')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const s = entry.data;
+const items = (await getEntries(s.items)).filter((i) => isVisible(i.data.status));
+const dims = (await getEntries(s.dimensions)).filter((x) => isVisible(x.data.status)).sort((a, b) => a.data.order - b.data.order);
+const itineraries = (await gatedVisible('itineraries')).filter((t) => t.data.shelf.id === entry.id);
+const programs = (await gatedVisible('programs')).filter((p) => p.data.shelf.id === entry.id);
+---
+<BaseLayout title={`${s.title} – police čítárny`} description={`${s.subtitle}. ${s.question}`}>
+  <article class="wrap shelf">
+    <p class="label"><a href={href('/inspirace/citarna/#police')}>Čítárna / Tematické police</a> / {s.code.replace('s', '')}</p>
+    <h1 class="h1">{s.title}</h1>
+    <p class="lead">{s.subtitle}</p>
+    <StatusBadge status={s.status} />
+    <section class="shelf__q" aria-labelledby="sq"><h2 class="label" id="sq">Otázka police</h2><p class="h3">{s.question}</p></section>
+    <ul class="shelf__grid" aria-label={`Položky police ${s.title}`}>{items.map((i) => <CultureCard item={i} headingLevel="h2" />)}</ul>
+    {dims.length > 0 && <p><span class="label">Dimenze zdravých maskulinit</span><br />{dims.map((x, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/#dim-${x.id}`)}>{x.data.title}</a></>)}</p>}
+    {itineraries.length > 0 && <p><span class="label">Itinerář</span><br />{itineraries.map((t, i) => <>{i > 0 && ' · '}<a href={href(itineraryPath(t.id))}>{t.data.title}</a></>)}</p>}
+    {programs.length > 0 && <p><span class="label">Program pro knihovny</span><br />{programs.map((p, i) => <>{i > 0 && ' · '}<a href={href(programAnchor(p.id))}>{p.data.title} ({p.data.minutes} min, návrh)</a></>)}</p>}
+  </article>
+</BaseLayout>
+<style>
+  .shelf { padding-block: 2.5rem var(--section); display: grid; gap: 1.5rem; }
+  .shelf > .label a { color: inherit; }
+  .shelf__q { padding: 1.5rem; background: var(--arts-blue-soft); max-width: 52rem; }
+  .shelf__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--gap); padding: 0; }
+</style>

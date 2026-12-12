@@ -1,0 +1,31 @@
+{
+  "title": "Vůle ke změně",
+  "summary": "Feministická esej propojuje mužské emoce, lásku a patriarchální normy.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "bell hooks",
+  "shelves": [
+    "co-citim-a-co-s-tim"
+  ],
+  "dimensions": [
+    "emocni-kompetence",
+    "sebepoznani-a-autenticita"
+  ],
+  "question": "Jaké emoce se učíme skrývat?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Co cítím a co s tím?“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jaké emoce se učíme skrývat? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "sourceUrl": "https://knihy.artmap.cz/vule-ke-zmene/",
+  "sourceLabel": "Artmap",
+  "languageStatus": "cs-edition",
+  "metadataStatus": "source-linked",
+  "verificationNote": "České vydání doloženo stránkou nakladatele; v katalogu knihovny.cz nenalezeno, údaje o vydání doplnit."
+}

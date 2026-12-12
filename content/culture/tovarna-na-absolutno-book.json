@@ -1,0 +1,35 @@
+{
+  "title": "Továrna na absolutno",
+  "summary": "Satira technického pokroku a nezamýšlených důsledků jednání.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Karel Čapek",
+  "shelves": [
+    "mam-co-nabidnout"
+  ],
+  "dimensions": [
+    "komunita-a-sounalezitost",
+    "smysl-a-rozvoj"
+  ],
+  "question": "Jak zvažovat dopad vlastních nápadů?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Mám co nabídnout“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Jak zvažovat dopad vlastních nápadů? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Saga Egmont",
+    "year": "2022",
+    "isbn": "9788728428283",
+    "catalogueUrl": "https://www.knihovny.cz/Record/vkol.SVK01-001473683",
+    "note": ""
+  },
+  "languageStatus": "cs",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

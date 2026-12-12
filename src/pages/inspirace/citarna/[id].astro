@@ -1,0 +1,137 @@
+---
+/** Detail kulturní položky: stabilní adresa /inspirace/citarna/<id>/ (ID souboru v content/culture). */
+import { getEntries, getEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import Claim from '../../../components/Claim.astro';
+import { visible, isVisible, citation } from '../../../lib/content';
+import { kindLabel, kindMotif, languageLabel, metadataLabel, audienceLabel, shelfPath, itineraryPath, programAnchor, gatedVisible } from '../../../lib/inspirace';
+import { href } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await visible('culture')).filter((e) => e.data.status !== 'placeholder').map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const isDev = import.meta.env.DEV;
+const shelves = (await gatedVisible('shelves')).filter((s) => s.data.items.some((r) => r.id === entry.id) || d.shelves.some((r) => r.id === s.id)).sort((a, b) => a.data.order - b.data.order);
+const itineraries = (await gatedVisible('itineraries')).filter((t) => t.data.steps.some((s) => s.item.id === entry.id));
+const programs = (await gatedVisible('programs')).filter((p) => p.data.items.some((r) => r.id === entry.id) || p.data.experiment?.id === entry.id);
+const dims = (await getEntries(d.dimensions)).filter((x) => isVisible(x.data.status)).sort((a, b) => a.data.order - b.data.order);
+const ref = d.reference ? await getEntry(d.reference) : undefined;
+const refVisible = ref && isVisible(ref.data.status) ? ref : undefined;
+const motif = kindMotif[d.kind];
+const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()}`;
+---
+<BaseLayout title={d.title} description={d.summary || `${kindLabel[d.kind]} v Biblioterapeutické čítárně MužFriendly.`}>
+  <article class="wrap item">
+    <p class="label"><a href={href('/inspirace/citarna/')}>Čítárna</a> / {kindLabel[d.kind]}</p>
+    <header class="item__head">
+      <svg class={`item__motif item__motif--${motif}`} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        {motif === 'square' && <rect x="8" y="8" width="32" height="32" />}
+        {motif === 'circle' && <circle cx="24" cy="24" r="16" />}
+        {motif === 'circles' && <><circle cx="17" cy="24" r="11" /><circle cx="31" cy="24" r="11" class="alt" /></>}
+        {motif === 'triangle' && <polygon points="24,7 42,40 6,40" />}
+        {motif === 'wave' && <path d="M4 24 Q 12 8 20 24 T 36 24 T 52 24" class="stroke" />}
+        {motif === 'lines' && <><rect x="8" y="10" width="32" height="5" /><rect x="8" y="21" width="32" height="5" /><rect x="8" y="32" width="20" height="5" /></>}
+        {motif === 'cross' && <><rect x="20" y="6" width="8" height="36" /><rect x="6" y="20" width="36" height="8" /></>}
+      </svg>
+      <div>
+        <h1 class="h1 item__title">{d.title}</h1>
+        {d.creator && <p class="item__creator">{d.creator}</p>}
+        <p class="item__badges"><span class="badge">{kindLabel[d.kind]}</span> <StatusBadge status={d.status} /></p>
+      </div>
+    </header>
+
+    {d.summary && (
+      <Claim type={d.claim}>
+        <p class="lead item__summary">{d.summary}</p>
+        {d.claim === 'interpretation' && <p class="meta">Kurátorský výklad, ne empirický důkaz o účinku díla.</p>}
+        {d.claim === 'example' && <p class="meta">Podnět projektu MužFriendly k dobrovolnému vyzkoušení, ne ověřená intervence.</p>}
+      </Claim>
+    )}
+    {isDev && !d.curationApproved && <p class="item__dev meta">Vývojový náhled: kurátorská interpretace čeká na schválení redakce.</p>}
+
+    {d.question && (
+      <section class="item__q" aria-labelledby="q-h">
+        <h2 class="label" id="q-h">Otázka k zamyšlení</h2>
+        <p class="h3">{d.question}</p>
+        <p class="meta">Nemusíte nic sdílet ani dokončit.</p>
+      </section>
+    )}
+
+    {d.contentNote && (
+      <section class="item__note" aria-labelledby="cn-h">
+        <h2 class="label" id="cn-h">Upozornění na obsah</h2>
+        <p>{d.contentNote}</p>
+        {!d.contentNoteChecked && <p class="meta">Upozornění vychází z kurátorského návrhu; redakce ho na celém díle zatím neověřila.</p>}
+      </section>
+    )}
+
+    <dl class="item__facts">
+      <dt>Médium</dt><dd>{kindLabel[d.kind]}</dd>
+      <dt>Jazyk a dostupnost</dt><dd>{languageLabel[d.languageStatus]}{d.languageStatus === 'unverified' && <span class="meta"> – dílo může být dostupné jen v jiném jazyce.</span>}</dd>
+      {d.edition && (
+        <>
+          <dt>Vydání</dt>
+          <dd>{[d.edition.publisher, d.edition.year].filter(Boolean).join(', ')}{d.edition.isbn && `, ISBN ${d.edition.isbn}`}{d.edition.catalogueUrl && <> · <a href={d.edition.catalogueUrl}>záznam v katalogu knihovny.cz</a></>}</dd>
+        </>
+      )}
+      {d.episode && (
+        <>
+          <dt>Pořad</dt>
+          <dd>{d.episode.show}{d.episode.published && `, ${fmtDate(d.episode.published)}`}{d.episode.minutes && `, ${d.episode.minutes} min`}</dd>
+        </>
+      )}
+      {d.sourceUrl && (<><dt>Zdroj</dt><dd><a href={d.sourceUrl}>{d.sourceLabel || 'stránka díla'}</a></dd></>)}
+      <dt>Ověření</dt><dd>{metadataLabel[d.metadataStatus]}{!d.fullContentReviewed && d.kind !== 'experiment' && <span class="meta"> · celé dílo redakce zatím neprošla</span>}</dd>
+      <dt>Publikum</dt><dd>{d.audiences.map((a) => audienceLabel[a]).join(', ')}</dd>
+      {refVisible && (<><dt>Odborný zdroj</dt><dd><a href={href(`/porozumet/bibliografie/#${refVisible.id}`)}>{citation(refVisible)}</a></dd></>)}
+    </dl>
+
+    {(shelves.length > 0 || itineraries.length > 0 || dims.length > 0 || programs.length > 0) && (
+      <nav class="item__links" aria-label="Souvislosti">
+        {shelves.length > 0 && <p><span class="label">Police</span><br />{shelves.map((s, i) => <>{i > 0 && ' · '}<a href={href(shelfPath(s.id))}>{s.data.title}</a></>)}</p>}
+        {itineraries.length > 0 && <p><span class="label">Itineráře</span><br />{itineraries.map((t, i) => <>{i > 0 && ' · '}<a href={href(itineraryPath(t.id))}>{t.data.title}</a></>)}</p>}
+        {dims.length > 0 && <p><span class="label">Dimenze zdravých maskulinit</span><br />{dims.map((x, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/#dim-${x.id}`)}>{x.data.title}</a></>)}<br /><span class="meta">Osm dimenzí je návrhový rámec projektu, ne validovaná škála.</span></p>}
+        {programs.length > 0 && <p><span class="label">Programy pro knihovny</span><br />{programs.map((p, i) => <>{i > 0 && ' · '}<a href={href(programAnchor(p.id))}>{p.data.title}</a></>)}</p>}
+      </nav>
+    )}
+
+    {(d.libraryTip || (isDev && d.verificationNote)) && (
+      <details class="item__lib">
+        <summary>Pro knihovníky</summary>
+        {d.libraryTip && <p>{d.libraryTip}</p>}
+        <p class="meta">Před veřejným promítáním, hraním nebo čtením ukázek ověřte licenci; běžná výpůjčka ji nenahrazuje.</p>
+        {isDev && d.verificationNote && <p class="meta item__dev">Vývojový náhled – stav ověření: {d.verificationNote}</p>}
+      </details>
+    )}
+  </article>
+</BaseLayout>
+<style>
+  .item { padding-block: 2.5rem var(--section); display: grid; gap: 1.5rem; max-width: 52rem; }
+  .item > .label a { color: inherit; }
+  .item__head { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; }
+  .item__motif { width: 4rem; height: 4rem; fill: var(--muni-blue); overflow: visible; margin-top: 0.5rem; }
+  .item__motif .alt { fill: var(--arts-blue); mix-blend-mode: multiply; }
+  .item__motif .stroke { fill: none; stroke: var(--muni-blue); stroke-width: 5; }
+  .item__title { overflow-wrap: anywhere; }
+  .item__creator { font-size: var(--fs-l); color: var(--ink-2); margin-top: 0.5rem; }
+  .item__badges { margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .item__summary { max-width: none; color: var(--ink); }
+  .item__q { padding: 1.5rem; background: var(--arts-blue-soft); }
+  .item__q .h3 { margin-top: 0.35rem; }
+  .item__note { padding: 1rem 1.25rem; border: 2px solid var(--ink); }
+  .item__facts { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 0.6rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .item__facts dt { font-weight: 700; }
+  .item__facts dd { margin: 0; overflow-wrap: anywhere; }
+  .item__links { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .item__lib { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 0.75rem; }
+  .item__lib summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  .item__lib p { margin-top: 0.75rem; }
+  .item__dev { border-left: 3px dashed var(--ink-3); padding-left: 0.75rem; }
+  @media (max-width: 40rem) { .item__head { grid-template-columns: 1fr; } .item__facts { grid-template-columns: 1fr; } .item__facts dd { margin-bottom: 0.5rem; } }
+  @media print { .item__lib > :not(summary) { display: block; } .item__q { background: none; border: 1px solid var(--ink-3); } }
+</style>
+
+<script>import '../../../scripts/print-details';</script>

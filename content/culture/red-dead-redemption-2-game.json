@@ -1,0 +1,28 @@
+{
+  "title": "Red Dead Redemption 2",
+  "summary": "Loajalita, odpovědnost a možnost změny v násilném prostředí.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "game",
+  "creator": "Rockstar Games",
+  "shelves": [
+    "sila-bez-ublizovani"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "emocni-kompetence"
+  ],
+  "question": "Co znamená nést důsledky vlastního jednání?",
+  "contentNote": "Násilí, smrt.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Síla bez ubližování“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co znamená nést důsledky vlastního jednání? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele. Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

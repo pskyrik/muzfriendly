@@ -1,0 +1,30 @@
+{
+  "title": "Spiritfarer",
+  "summary": "Herní péče a loučení umožňují reflexi konečnosti.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "game",
+  "creator": "Thunder Lotus Games",
+  "shelves": [
+    "kdyz-se-zivot-zmeni"
+  ],
+  "dimensions": [
+    "flexibilita-identity",
+    "sebepoznani-a-autenticita"
+  ],
+  "question": "Co znamená doprovázet druhého?",
+  "contentNote": "Smrt, truchlení.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Když se život změní“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co znamená doprovázet druhého? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "sourceUrl": "https://thunderlotusgames.com/games/spiritfarer/",
+  "sourceLabel": "Thunder Lotus",
+  "languageStatus": "unverified",
+  "metadataStatus": "source-linked",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele. Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

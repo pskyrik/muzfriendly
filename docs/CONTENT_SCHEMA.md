@@ -33,13 +33,18 @@ Sloupec „Veřejný název“ je označení v rozhraní webu. Technické názvy
 | Dilemma (`dilemmas`) | Otázka bez snadné odpovědi | `dilemmas/` | JSON | perspectiveA, perspectiveB, question → workshops |
 | Prototype (`prototypes`) | Možná budoucnost | `prototypes/` | MD | **urlSlug**, code, thesis, **validation**, need, users, principle, effort, assumptions, experiment, risks → workshop, tools, insights |
 | PilotService (`pilots`) | pilotní služba | `pilots/` | MD | library, place, **validation**, period, costs → prototype, tools |
-| CaseStudy (`caseStudies`) | příklad praxe | `case-studies/` | MD | country, organisation, url → concepts (glosář), references |
-| Book (`books`) | kniha čítárny | `reading-room/` | JSON | authors, year, isbn, publisher, category (9 okruhů), note |
-| Resource (`resources`) | zdroj | `resources/` | JSON | kind, language, url → reference |
+| CaseStudy (`caseStudies`) | projekt Laboratoře inspirace | `case-studies/` | MD | country, organisation, url, transfer (co přenést), evidence (co je doloženo), linkStatus, activity, checked → concepts (glosář), references |
+| Kulturní položka (`culture`) | kniha, film, seriál, hra, epizoda, pořad, text, experiment | `culture/` | JSON | kind, creator, summary (kurátorská interpretace), question, contentNote + contentNoteChecked, sourceUrl + sourceLabel, **metadataStatus** (original, pending, source-linked, catalogue), **languageStatus** (cs, cs-edition, unverified, not-cs), edition{publisher, year, isbn, catalogueUrl}, episode{show, published, minutes}, fullContentReviewed, audiences, claim (výchozí interpretation), **curationApproved**, libraryTip, verificationNote → shelves, dimensions, reference. Nahrazuje `books` a `resources`. |
+| Police (`shelves`) | tematická police čítárny | `shelves/` | JSON | code (s01–s14), order, subtitle, question → dimensions, items (culture) |
+| Itinerář (`itineraries`) | kulturní itinerář | `itineraries/` | JSON | steps[{week, item, prompt, optional}], closingQuestion, note → shelf |
+| Program (`programs`) | program pro knihovnu | `programs/` | JSON | minutes, steps[{minutes, instruction}], evaluation, validation (výchozí concept) → shelf, items, experiment |
+| Texty Inspirace (`inspiration`) | úvod, části, metodika, Studio | `inspiration/` | JSON | motto, lead[], parts[], methodology{steps, support[→ references], caveat}, studio{fields (8), care (6), nomination} |
+
+Police, itinerář a program se zveřejní jen se zveřejněnými položkami; jinak produkční build skončí chybou (`gatedVisible` v `src/lib/inspirace.ts`).
 | Reference (`references`) | bibliografický záznam | `bibliography/` | JSON | authors, year, title, type, container, publisher, doi, isbn, url, language, relevance, **verified** + checked + metadataSource (kontrola metadat), **relevanceApproved** + relevanceChecked (odborná kontrola relevance), status (výchozí `review`) |
 | DownloadAsset (`downloads`) | dokument ke stažení | `downloads/` | JSON | file (cesta v `public/downloads/`), format, kind → workshop |
 | Study (`studies`) | odborná studie, průvodce oborem | `studies/` | MD | authors, kind (study, guide), note, chapters[{id, title}] (kotvy kapitol) → pdf, docx (download), references |
-| Dimenze (`dimensions`) | osm dimenzí zdravých maskulinit | `dimensions/` | JSON | code (d01–d08), order, definition, example, question, frame, limitation, readingRoom (okruhy Čítárny) → references. Návrhový rámec, ne škála. |
+| Dimenze (`dimensions`) | osm dimenzí zdravých maskulinit | `dimensions/` | JSON | code (d01–d08), order, definition, example, question, frame, limitation → references (police Čítárny se k dimenzi vážou přes `shelves.dimensions`). Návrhový rámec, ne škála. |
 | Spor (`debates`) | spory a kritika | `debates/` | JSON | code, order, perspective, critique, synthesis (autorská syntéza), note → references |
 | Atlas (`atlas`) | konceptuální atlas | `atlas/<sekce>.json` | JSON | layers[], nodes[{id, title, layer} → glossary], edges[{id, source, target, type (theory, mechanism, association, hypothesis), description, projectSource} → references]. Žádný vztah není kauzální. |
 | Anotace (`annotations`) | Akademická knihovna | `annotations/<id zdroje>.json` | JSON | order, studyType, annotation, limitation, libraryUse → reference |

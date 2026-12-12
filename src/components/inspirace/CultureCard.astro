@@ -1,0 +1,49 @@
+---
+/**
+ * Typografická karta kulturní položky. Bez obálek a plakátů: médium nese geometrický motiv
+ * (kniha čtverec, film kruh, seriál kruhy, hra trojúhelník, podcast vlna, text linky, experiment kříž).
+ * Atributy data-* slouží filtru čítárny; bez JS se zobrazí všechny karty.
+ */
+import type { Item } from '../../lib/inspirace';
+import { kindLabel, kindMotif, languageLabel, languageGroup, itemPath } from '../../lib/inspirace';
+import { href } from '../../lib/site';
+interface Props { item: Item; headingLevel?: 'h2' | 'h3' }
+const { item, headingLevel = 'h3' } = Astro.props;
+const d = item.data;
+const motif = kindMotif[d.kind] ?? 'square';
+const H = headingLevel;
+const lang = languageGroup(d.languageStatus);
+---
+<li class="cc" data-item={item.id} data-shelves={d.shelves.map((s) => s.id).join(' ')} data-kind={d.kind} data-aud={d.audiences.join(' ')} data-lang={lang}>
+  <a class="cc__link" href={href(itemPath(item.id))}>
+    <svg class={`cc__motif cc__motif--${motif}`} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      {motif === 'square' && <rect x="8" y="8" width="32" height="32" />}
+      {motif === 'circle' && <circle cx="24" cy="24" r="16" />}
+      {motif === 'circles' && <><circle cx="17" cy="24" r="11" /><circle cx="31" cy="24" r="11" class="cc__alt" /></>}
+      {motif === 'triangle' && <polygon points="24,7 42,40 6,40" />}
+      {motif === 'wave' && <path d="M4 24 Q 12 8 20 24 T 36 24 T 52 24" class="cc__stroke" />}
+      {motif === 'lines' && <><rect x="8" y="10" width="32" height="5" /><rect x="8" y="21" width="32" height="5" /><rect x="8" y="32" width="20" height="5" /></>}
+      {motif === 'cross' && <><rect x="20" y="6" width="8" height="36" /><rect x="6" y="20" width="36" height="8" /></>}
+    </svg>
+    <span class="label cc__kind">{kindLabel[d.kind]}</span>
+    <H class="cc__title">{d.title}</H>
+    {d.creator && <span class="cc__creator">{d.creator}</span>}
+    <span class={`cc__lang cc__lang--${lang}`}>{languageLabel[d.languageStatus]}</span>
+  </a>
+</li>
+<style>
+  .cc { list-style: none; }
+  .cc__link { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.35rem; height: 100%; padding: 1.25rem; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; background: var(--paper); }
+  .cc__link:hover { background: var(--paper-2); }
+  .cc__link:hover .cc__title { color: var(--muni-blue); text-decoration: underline; }
+  .cc__link:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .cc__motif { width: 2.5rem; height: 2.5rem; fill: var(--muni-blue); margin-bottom: 0.5rem; overflow: visible; }
+  .cc__motif .cc__alt { fill: var(--arts-blue); mix-blend-mode: multiply; }
+  .cc__motif .cc__stroke { fill: none; stroke: var(--muni-blue); stroke-width: 5; }
+  .cc__title { font-size: var(--fs-m); line-height: 1.25; overflow-wrap: anywhere; }
+  .cc__creator { color: var(--ink-2); font-size: var(--fs-s); }
+  .cc__lang { font-size: var(--fs-xs, 0.8rem); margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--line-soft); color: var(--ink-2); }
+  .cc__lang--unverified::before { content: '○ '; }
+  .cc__lang--cs::before { content: '● '; color: var(--muni-blue); }
+  @media print { .cc__link { border-color: var(--ink-3); break-inside: avoid; } }
+</style>

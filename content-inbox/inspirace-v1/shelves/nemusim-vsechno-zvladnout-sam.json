@@ -1,0 +1,22 @@
+{
+  "title": "Nemusím všechno zvládnout sám",
+  "summary": "Zdraví a podpora",
+  "status": "review",
+  "updated": "2026-12-12",
+  "code": "s08",
+  "order": 8,
+  "subtitle": "Zdraví a podpora",
+  "question": "Co usnadňuje přijetí pomoci?",
+  "dimensions": [
+    "pece-o-sebe-a-zdravi",
+    "vztahy-a-vzajemnost"
+  ],
+  "items": [
+    "duvody-proc-zustat-nazivu-book",
+    "telo-scita-rany-book",
+    "kdyz-nietzsche-plakal-book",
+    "dobry-will-hunting-film",
+    "celeste-game",
+    "experiment-8"
+  ]
+}

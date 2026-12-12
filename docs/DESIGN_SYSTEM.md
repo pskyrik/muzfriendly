@@ -117,6 +117,16 @@ Námitky jsou nativní `<details>` s tlačítkem „Rozbalit všechny“; při t
 | `DimensionWheel` | kruh osmi rovnocenných výsečí (SVG odkazy) a seznam; vybraná výseč modrá, hover světle modrá plocha; šipky mění výběr; bez JS a v tisku všechny karty | žádné |
 | `ConceptAtlas` | atlas v pásech vrstev; pořadí uzlů minimalizuje délku vztahů; typ vztahu: teoretický = plná černá, mechanismus = čárkovaná modrá, asociace = tečkovaná černá, hypotéza = čerchovaná modrá, vždy i textem v legendě, detailu a tabulce; mapa se na úzkém displeji posouvá do stran (min. 760 px), textová alternativa pod ní | žádné |
 
+## Sekce Inspirace a čítárna (`src/components/inspirace/`, `src/pages/inspirace/`)
+
+| Prvek | Co dělá | Úložiště |
+|---|---|---|
+| `CultureCard` | typografická karta bez obálek a plakátů; médium nese geometrický motiv (kniha čtverec, film kruh, seriál dva kruhy, hra trojúhelník, podcast vlna, text linky, experiment kříž) v MUNI modré, druhý tvar světle modrý; jazyk vždy textem (● česky ověřeno, ○ neověřeno) | žádné |
+| Filtr čítárny | čtyři výběry (téma, médium, publikum, jazyk) kombinované přes AND, stav v adrese, živý počet; bez JS se zobrazí vše | žádné |
+| Kurátorské studio | kolekce (přidat, nahoru, dolů, odebrat), osm polí plátna, tisk A3 na šířku, kopie, JSON export a import; Atlas péče se šesti oblastmi bez skóre; návrh nominace jen jako stažený soubor | localStorage `mf-studio-v1`, `mf-pece-v1` |
+
+Kurátorská interpretace (`claim: interpretation`): levý okraj 10 px světle modrý, vždy se štítkem „Kurátorská interpretace“.
+
 Světle modrá #4BC8FF jen jako plocha (hover výseče, zvýraznění řádku), nikdy jako čára nebo text na bílé.
 
 ## Přístupnost

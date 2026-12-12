@@ -1,0 +1,35 @@
+{
+  "title": "Normální lidi",
+  "summary": "Intimita, třída a nejistota komplikují komunikaci postav.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Sally Rooney",
+  "shelves": [
+    "byt-spolu"
+  ],
+  "dimensions": [
+    "vztahy-a-vzajemnost",
+    "emocni-kompetence"
+  ],
+  "question": "Co si postavy nedokážou říct?",
+  "contentNote": "Sexualita, psychické obtíže.",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Být spolu“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co si postavy nedokážou říct? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Argo",
+    "year": "2020",
+    "isbn": "9788025733134",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkdb.38204",
+    "note": "Údaj o vydání: První vydání."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Upozornění na citlivý obsah převzato z návrhu; na celém díle neověřeno."
+}

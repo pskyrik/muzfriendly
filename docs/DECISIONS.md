@@ -2,6 +2,9 @@
 
 Záznam důležitých technických a produktových rozhodnutí. Nové přidávej nahoru.
 
+## 2026-12-12 · Jednotná kolekce kulturních položek (sekce Inspirace)
+Kolekce `books` a `resources` (obě prázdné) nahradila jedna kolekce `culture` s médiem v poli `kind`; k ní patří police, itineráře a programy. Důvod: knihy, filmy, hry a podcasty sdílejí stejná pole (interpretace, otázka, citlivý obsah, jazyk, publikum) a jedna položka může stát ve více policích. ID z balíčku zůstávají stabilními adresami `/inspirace/citarna/<id>/`, žádná dosavadní adresa nezaniká. Jazyk se eviduje zvlášť od metadat a neověřená lokalizace se nikdy nevydává za českou dostupnost. Police, itinerář ani program nelze zveřejnit s nezveřejněnou položkou (pojistka v buildu). Studio ukládá jen do prohlížeče; nominace jsou do schválení příjemce pouze lokální soubor označený jako neodeslaný. Dimenze z Porozumět vedou na police místo devíti okruhů. Podrobnosti v [MIGRACE_INSPIRACE.md](MIGRACE_INSPIRACE.md).
+
 ## 2026-12-12 · Integrace sekce Porozumět maskulinitám
 Balíček je neutrální formát; převod popisuje [MIGRACE_POROZUMET.md](MIGRACE_POROZUMET.md). Hesla dostala čitelné české slugy, kódy g01–g50 zůstávají v poli `code` a staré adresy přesměrovávají. Zdroje se slučují podle DOI, jinak podle autora a roku; 22 z 59 už v registru bylo. Atlas, dimenze, spory a anotace mají vlastní kolekce; úvod sekce je `overviews/porozumet.json`. Glosář se s Imaginací propojuje přes perspektivy (`theoryCards`), workshopy samotné se neměnily. Dimenze vedou do okruhů Čítárny, mosty do praxe do Nástrojovny (možné budoucnosti, piloty). Z textu studie vypuštěno tvrzení o audioknihách (zdroj ho neuvádí) a zpřesněny pasáže Wojnicka a Gater; PDF a DOCX zůstávají v review, dokud se neopraví. Průvodce oborem je ve stavu review jako podklad k redakci. Vše čeká na schválení garanta.
 

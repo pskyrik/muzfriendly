@@ -1,0 +1,29 @@
+{
+  "title": "Rozhovor o vzorech",
+  "summary": "Zeptejte se mladého člověka, jaké postavy nebo tvůrce sleduje, bez výslechu.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "experiment",
+  "creator": "MužFriendly",
+  "shelves": [
+    "jakymi-muzi-budou-nasi-synove"
+  ],
+  "dimensions": [
+    "odpovednost-a-respekt",
+    "flexibilita-identity"
+  ],
+  "question": "Společně zvažte jednu hodnotu a jednu problematickou stránku vzoru.",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "example",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "Nabídněte jako dobrovolný podnět mimo skupinu. Nesbírejte osobní odpovědi.",
+  "audiences": [
+    "public",
+    "librarians"
+  ],
+  "languageStatus": "cs",
+  "metadataStatus": "original",
+  "verificationNote": ""
+}

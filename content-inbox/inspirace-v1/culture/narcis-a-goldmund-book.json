@@ -1,0 +1,35 @@
+{
+  "title": "Narcis a Goldmund",
+  "summary": "Dvě odlišné životní cesty zpochybňují jedinou představu naplnění.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "book",
+  "creator": "Hermann Hesse",
+  "shelves": [
+    "kdo-vlastne-jsem"
+  ],
+  "dimensions": [
+    "sebepoznani-a-autenticita",
+    "flexibilita-identity"
+  ],
+  "question": "Co pro mě znamená svoboda?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Kdo vlastně jsem?“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Co pro mě znamená svoboda? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "edition": {
+    "publisher": "Argo",
+    "year": "2005",
+    "isbn": "80-7203-698-X",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mzk.MZK01-000808126",
+    "note": "Údaj o vydání: Samost. vyd. v Argu 2.."
+  },
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": ""
+}

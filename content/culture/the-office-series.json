@@ -1,0 +1,28 @@
+{
+  "title": "The Office",
+  "summary": "Satira pracovního prostředí umožňuje zkoumat autoritu a uznání.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "kind": "series",
+  "creator": "Greg Daniels",
+  "shelves": [
+    "zivot-neni-jen-prace"
+  ],
+  "dimensions": [
+    "smysl-a-rozvoj",
+    "pece-o-sebe-a-zdravi"
+  ],
+  "question": "Kdy humor posiluje a kdy narušuje důstojnost?",
+  "contentNote": "",
+  "contentNoteChecked": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "fullContentReviewed": false,
+  "libraryTip": "V kolekci „Život není jen práce“ nabídněte dílo jako jednu z perspektiv. Diskusi otevřete otázkou: Kdy humor posiluje a kdy narušuje důstojnost? Osobní sdílení není podmínkou.",
+  "audiences": [
+    "public"
+  ],
+  "languageStatus": "unverified",
+  "metadataStatus": "pending",
+  "verificationNote": "Distribuce, lokalizace (titulky, dabing, čeština ve hře) a věková klasifikace neověřeny; doplnit z oficiálního zdroje distributora nebo vydavatele."
+}
