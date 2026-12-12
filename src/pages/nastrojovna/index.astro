@@ -4,10 +4,11 @@ import PageHead from '../../components/PageHead.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
-import { visible } from '../../lib/content';
-import { href } from '../../lib/site';
+import { visible, allWorkshops } from '../../lib/content';
+import { href, wsHref, wsLabel } from '../../lib/site';
 
-const workshops = (await visible('workshops')).sort((a, b) => a.data.number.localeCompare(b.data.number));
+const workshops = await allWorkshops();
+const wsBy = Object.fromEntries(workshops.map((w) => [w.id, w.data]));
 const accent = Object.fromEntries(workshops.map((w) => [w.id, w.data.accent]));
 const tools = (await visible('tools')).sort((a, b) => a.data.code.localeCompare(b.data.code, 'cs', { numeric: true }));
 const prototypes = (await visible('prototypes')).sort((a, b) => a.data.code.localeCompare(b.data.code));
@@ -16,16 +17,16 @@ const checklists = await visible('checklists');
 
 const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice výzvy', ideate: 'Nápady', prototype: 'Prototyp', test: 'Testování', communicate: 'Komunikace', evaluate: 'Evaluace' };
 ---
-<BaseLayout title="Nástrojovna a pilotní služby" description="Pracovní nástroje, checklisty, prototypy a skutečné pilotní služby knihoven.">
+<BaseLayout title="Nástrojovna a pilotní služby" description="Pracovní nástroje, Zrcadlo knihovny, Designový deník, Možné budoucnosti a skutečné pilotní služby knihoven.">
   <PageHead no="05" eyebrow="Nástrojovna a pilotní služby" title="Nástroje, se kterými můžete začít hned"
     lead="Dvacet metodických nástrojů ze čtyř workshopů. Každý lze použít samostatně, bez absolvování workshopu." />
 
   <section class="section" aria-labelledby="toolkit">
     <div class="wrap">
-      <SectionHead no="Toolkit" title="MužFriendly Toolkit" id="toolkit" />
+      <SectionHead no="Nástroje" title="Pracovní nástroje" id="toolkit" />
       <form class="filters no-print" aria-label="Filtrovat nástroje">
         <label>Workshop
-          <select name="workshop"><option value="">Všechny</option>{workshops.map((w) => <option value={w.id}>{w.data.code} {w.data.verb}</option>)}</select>
+          <select name="workshop"><option value="">Všechny</option>{workshops.map((w) => <option value={w.id}>{wsLabel(w.data)}</option>)}</select>
         </label>
         <label>Využití
           <select name="mode"><option value="">Jednotlivec i tým</option><option value="individual">Jednotlivec</option><option value="team">Tým</option></select>
@@ -42,7 +43,7 @@ const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice 
         {tools.map((t) => (
           <li data-workshop={t.data.workshop.id} data-mode={t.data.mode.join(' ')} data-phase={t.data.phase.join(' ')} data-format={t.data.formats.join(' ')} style={`--ws:${accent[t.data.workshop.id]}`}>
             <a class="row-link tool-row" href={href(`/nastrojovna/${t.id}/`)}>
-              <span class="label tool-row__code">{t.data.code}</span>
+              <span class="label tool-row__code">{wsLabel(wsBy[t.data.workshop.id])}</span>
               <span>
                 <span class="row-link__title">{t.data.title}</span>
                 {t.data.purpose && <span class="meta tool-row__purpose">{t.data.purpose}</span>}
@@ -58,9 +59,11 @@ const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice 
 
   <section class="section" id="checklisty">
     <div class="wrap">
-      <SectionHead no="Sebehodnocení" title="Checklisty knihovny" />
-      {checklists.length ? <ul>{checklists.map((c) => <li>{c.data.title}</li>)}</ul> : (
-        <Placeholder source="balíčky MF01–MF04"><p>Sebehodnoticí checklisty s odpověďmi ano / částečně / zatím ne / nevíme. Výstupem jsou doporučení a oblasti k reflexi, ne certifikace ani skóre. Interaktivní verze přijde ve 2. fázi.</p></Placeholder>
+      <SectionHead no="Sebereflexe" title="Zrcadlo knihovny" lead="Nástroj pro týmovou sebereflexi. Odpovědi ano / částečně / zatím ne / nevíme; výstupem jsou doporučení, ne skóre ani certifikace." />
+      {checklists.length ? (
+        <ul class="list-ruled">{checklists.map((c) => <li><a class="row-link" href={c.data.workshop ? wsHref(c.data.workshop.id, 'zrcadlo') : href('/imaginace/')}><span class="label">{c.data.workshop ? wsLabel(wsBy[c.data.workshop.id]) : ''}</span><span class="row-link__title">{c.data.title}</span><span class="label">{c.data.items.length} otázek</span></a></li>)}</ul>
+      ) : (
+        <Placeholder source="obsahové balíčky workshopů"><p>Zrcadlo knihovny ke každému workshopu.</p></Placeholder>
       )}
     </div>
   </section>
@@ -70,25 +73,25 @@ const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice 
       <div class="col-a">
         <SectionHead no="Průvodce" title="Navrhněte vlastní službu" />
         <ol class="steps">
-          {workshops.map((w) => <li style={`--ws:${w.data.accent}`}><a href={href(`/akademie/${w.id}/#nastroje`)}><span class="label">{w.data.number}</span> {w.data.verb}</a><span class="meta">{w.data.outcome}</span></li>)}
+          {workshops.map((w) => <li style={`--ws:${w.data.accent}`}><a href={wsHref(w.id, 'nastroje')}><span class="label">{w.data.number}</span> {w.data.verb}</a><span class="meta">{w.data.outcome}</span></li>)}
         </ol>
       </div>
       <div class="col-b">
-        <h3 class="h3">MužFriendly Design Passport</h3>
-        <p>Pracovní portfolio návrhu jedné konkrétní služby, které propojuje všechny čtyři workshopy. Data se ukládají jen ve vašem prohlížeči.</p>
-        <Placeholder label="2. fáze vývoje"><p>Interaktivní Passport (ukládání v prohlížeči, tisk, export a import JSON) je naplánovaný na další fázi.</p></Placeholder>
+        <h3 class="h3">Designový deník</h3>
+        <p>Pracovní deník návrhu jedné konkrétní služby, který propojuje všechny čtyři workshopy Imaginace. Ukládá se jen ve vašem prohlížeči; kapitolu si stáhnete nebo vytisknete.</p>
+        <p><a class="btn" href={href('/imaginace/denik/')}>Otevřít Designový deník <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>
 
   <section class="section" id="prototypy">
     <div class="wrap">
-      <SectionHead no="Ukázkové prototypy" title="Osm ukázkových konceptů služeb" lead="Pracovní návrhy pro inspiraci a ověřování. Nejde o ověřené služby; názvy se mohou po analýze výzkumu změnit." />
+      <SectionHead no="Možné budoucnosti" title="Ukázkové prototypy knihovnických služeb" lead="Koncepty služeb určené k inspiraci a ověřování. Nejde o existující ani pilotní služby." />
       <ul class="list-ruled">
         {prototypes.map((p) => (
           <li style={`--ws:${accent[p.data.workshop.id]}`}>
             <a class="row-link" href={href(`/nastrojovna/prototypy/${p.id}/`)}>
-              <span class="label">{p.data.code}</span>
+              <span class="label">{wsLabel(wsBy[p.data.workshop.id])}</span>
               <span class="row-link__title">{p.data.title}</span>
               <span class="tool-row__meta"><span class="badge badge--example">Ukázkový koncept</span><StatusBadge validation={p.data.validation} /></span>
             </a>
@@ -136,7 +139,8 @@ const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice 
   .filters select { font-family: var(--font-text); text-transform: none; letter-spacing: 0; font-size: var(--fs-s); padding: 0.55rem 0.6rem; border: 1px solid var(--ink); background: var(--paper); min-width: 12rem; border-radius: 0; }
   .filters__count { margin: 0 0 0 auto; }
   .list-ruled > li { border-left: 4px solid var(--ws, transparent); padding-left: 1rem; }
-  .tool-row { grid-template-columns: 6rem 1fr auto; }
+  .tool-row { grid-template-columns: 9rem 1fr auto; }
+  @media (max-width: 48rem) { .tool-row { grid-template-columns: 1fr; } .list-ruled .row-link { grid-template-columns: 1fr; } }
   .tool-row__purpose { display: block; margin-top: 0.2rem; }
   .tool-row__meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
   .col-a { grid-column: 1 / span 7; }

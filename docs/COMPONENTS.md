@@ -13,19 +13,16 @@
 | StatusBadge | `src/components/StatusBadge.astro` | publikační stav / stav ověření |
 | Claim | `src/components/Claim.astro` | typ obsahového tvrzení (6 typů) |
 | BarChart | `src/components/research/BarChart.astro` | přístupný graf + skrytá tabulka; povinně n, jmenovatel, zdroj, metoda |
-| Záložky cest | v `src/pages/akademie/[id].astro` | WAI-ARIA tabs 210/60/30 min |
+| Záložky cest | v `src/pages/imaginace/[slug].astro` | WAI-ARIA tabs 210/60/30 min |
 | Filtry | Nástrojovna, glosář, zdroje | klientský filtr bez závislostí |
 
-## Plánované (2. fáze)
+## Hotové (Imaginace, `src/components/imaginace/`)
 
-Komponenty jako ostrovy (Astro islands, vanilla TS nebo Preact):
+Mirror (Zrcadlo knihovny), SituationCards, DiscussionCards, Canvas (plátna nástrojů i Designový deník), HmwGenerator, ListeningDemo, LifeSituationsDemo. Popis, třídy a úložiště v [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#interaktivní-prvky-imaginace-srccomponentsimaginace). Sdílené funkce (localStorage, kopírování, stažení .md) v `src/scripts/local.ts`. Data čtou z kolekce `kits` (viz CONTENT_SCHEMA.md).
 
-- **Checklist Engine**: data z `checklists/*.json`, odpovědi ano/částečně/zatím ne/nevíme, výstup doporučení, uložení v localStorage, tisk.
-- **Diskusní karty**: postupné procházení / náhodný výběr.
+## Plánované
+
 - **Argumentační karty 10 PROČ**: výběr, seskupení, tisk.
-- **Karty dilemat**: bez vyhodnocování.
-- **HMW generátor**: 4 kroky → editovatelná otázka „Jak bychom mohli…?“.
-- **Canvas Engine**: jedna konfigurovatelná komponenta řízená JSON definicí (pole, sloupce, typy) pro všech 20 nástrojů; localStorage, tisk.
-- **Design Passport**: více passportů, autosave, export/import JSON, tisk, kopírování, smazání, upozornění na nesynchronizovaná data.
-- **Prototypové demonstrátory**: např. rozcestník „Knihovna v životních změnách“.
+- **Designový deník**: export/import JSON a více deníků (dnes jedna kapitola na workshop, export .md a tisk).
+- **Další typy demonstrátorů** podle možných budoucností workshopů Navrhovat, Oslovovat a Ověřovat.
 - **Globální vyhledávání**: Pagefind (statický index, bez serveru).

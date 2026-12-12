@@ -11,7 +11,7 @@ const args = (await visible('arguments')).sort((a, b) => a.data.order - b.data.o
 const rendered = await Promise.all(args.map(async (a) => ({ a, C: (await render(a)).Content })));
 const dilemmas = (await visible('dilemmas')).filter((d) => d.data.perspectiveA);
 ---
-<BaseLayout title="Proč MužFriendly?" description="Proč se v knihovnách zabývat muži 35+. Argumenty, námitky, profesní dilemata.">
+<BaseLayout title="Proč MužFriendly?" description="Proč se v knihovnách zabývat muži 35+. Argumenty, námitky a otázky bez snadných odpovědí.">
   <PageHead no="01" eyebrow="Proč MužFriendly?" title="Proč se tím vůbec zabývat?"
     lead="Pro knihovnu, která chce být pro všechny. Kontext, argumenty a otázky, se kterými můžete otevřít téma ve svém týmu." />
 
@@ -44,14 +44,14 @@ const dilemmas = (await visible('dilemmas')).filter((d) => d.data.perspectiveA);
       <Placeholder source="balíček Proč MužFriendly"><p>Odpovědi na otázky typu „Proč zrovna muži?“ nebo „Nediskriminujeme tím ostatní?“.</p></Placeholder>
     </div>
     <div>
-      <SectionHead no="Dilemata" title="Profesní dilemata" />
+      <SectionHead no="Dilemata" title="Otázky bez snadných odpovědí" />
       {dilemmas.length ? dilemmas.map((d) => <div class="dilemma"><p><strong>{d.data.title}</strong></p><p>{d.data.question}</p></div>)
         : <Placeholder source="balíček Proč MužFriendly"><p>Dvě perspektivy a otevřená otázka k reflexi, bez „správné“ odpovědi.</p></Placeholder>}
     </div>
   </div></section>
 
   <section class="section surface-paper2" id="porada"><div class="wrap">
-    <SectionHead no="30 minut" title="Otevřete téma na poradě" lead="Diskusní karty, checklist, krátká týmová aktivita a tisknutelný pracovní list." />
+    <SectionHead no="30 minut" title="Otevřete téma na poradě" lead="Diskusní karty, Zrcadlo knihovny, krátká týmová aktivita a tisknutelný pracovní list." />
     <Placeholder source="balíček Proč MužFriendly" id="team-activity"><p>Interaktivní týmová aktivita a diskusní karty (2. fáze). Tisknutelný pracovní list bude v sekci Ke stažení.</p></Placeholder>
   </div></section>
 

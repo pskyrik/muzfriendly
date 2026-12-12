@@ -1,0 +1,45 @@
+---
+/** Diskusní karty – jedna otázka na kartu, procházení dopředu, dozadu a náhodně. */
+interface Props { cards: { id: string; question: string }[] }
+const { cards } = Astro.props;
+---
+<div class="ia deck" data-deck={JSON.stringify(cards.map((c) => c.question))}>
+  <div class="deck__card" aria-live="polite">
+    <p class="label deck__count" data-count>Karta 1 z {cards.length}</p>
+    <p class="deck__q" data-q>{cards[0]?.question}</p>
+  </div>
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-prev aria-label="Předchozí karta">← Předchozí</button>
+    <button type="button" class="btn" data-next aria-label="Další karta">Další →</button>
+    <button type="button" class="btn" data-rnd>Náhodná karta</button>
+  </div>
+  <details class="deck__all">
+    <summary>Zobrazit všechny otázky</summary>
+    <ol>{cards.map((c) => <li>{c.question}</li>)}</ol>
+  </details>
+</div>
+
+<script>
+  import { randomIndex } from '../../scripts/local';
+  document.querySelectorAll<HTMLElement>('[data-deck]').forEach((root) => {
+    const qs = JSON.parse(root.dataset.deck ?? '[]') as string[];
+    let i = 0;
+    const show = () => {
+      root.querySelector('[data-q]')!.textContent = qs[i];
+      root.querySelector('[data-count]')!.textContent = `Karta ${i + 1} z ${qs.length}`;
+    };
+    root.querySelector('[data-prev]')!.addEventListener('click', () => { i = (i - 1 + qs.length) % qs.length; show(); });
+    root.querySelector('[data-next]')!.addEventListener('click', () => { i = (i + 1) % qs.length; show(); });
+    root.querySelector('[data-rnd]')!.addEventListener('click', () => { i = randomIndex(qs.length, i); show(); });
+  });
+</script>
+
+<style>
+  .deck__card { min-height: 11rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.75rem; background: var(--ink); color: var(--paper); }
+  .deck__count { color: var(--arts-blue); }
+  .deck__q { font-size: var(--fs-xl); font-weight: 700; line-height: 1.2; max-width: 32ch; }
+  .deck__all { margin-top: 1rem; }
+  .deck__all summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  .deck__all ol { padding-left: 1.25rem; }
+  @media print { .deck__card { background: none; color: var(--ink); border: 1px solid var(--ink); } .deck__all ol { display: block; } }
+</style>

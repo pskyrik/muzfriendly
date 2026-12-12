@@ -2,21 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Placeholder from '../components/Placeholder.astro';
-import { href } from '../lib/site';
-import { visible } from '../lib/content';
+import { href, wsHref } from '../lib/site';
+import { visible, allWorkshops } from '../lib/content';
 import voicesData from '../../public/data/hlasy-muzu.json';
 
 const voices = voicesData as { q: { id: string; text: string; short: string }[]; r: unknown[] };
 
-const workshops = (await visible('workshops')).sort((a, b) => a.data.number.localeCompare(b.data.number));
+const workshops = await allWorkshops();
 const books = (await visible('books')).filter((b) => b.data.status === 'published').slice(0, 4);
 const cases = (await visible('caseStudies')).filter((c) => c.data.status === 'published').slice(0, 3);
 
 const actions = [
-  { title: 'Prozkoumat checklist knihovny', text: 'Kde dnes vaše knihovna stojí a čemu se věnovat dál.', to: '/nastrojovna/#checklisty' },
+  { title: 'Nahlédnout do Zrcadla knihovny', text: 'Týmová sebereflexe: kde dnes vaše knihovna stojí a čemu se věnovat dál.', to: '/imaginace/porozumet/#zrcadlo' },
   { title: 'Otevřít téma na poradě', text: 'Třicetiminutová verze pro tým: diskusní karty a krátká aktivita.', to: '/proc/#porada' },
-  { title: 'Navrhnout vlastní službu', text: 'Průvodce a pracovní plátna od výzkumu po prototyp.', to: '/nastrojovna/#pruvodce' },
-  { title: 'Začít s uživatelským výzkumem', text: 'Jak se ptát mužů, které dnes v knihovně nevidíte.', to: '/akademie/mf01/#nastroje' },
+  { title: 'Navrhnout vlastní službu', text: 'Pracovní plátna a Designový deník od porozumění po ověření.', to: '/nastrojovna/#pruvodce' },
+  { title: 'Začít s rozhovory', text: 'Šest otázek, které můžete položit mužům, které dnes v knihovně nevidíte.', to: '/hlasy-muzu/#zkuste-to' },
 ];
 ---
 <BaseLayout>
@@ -33,7 +33,7 @@ const actions = [
           a rozvíjet relevantní veřejné služby.
         </p>
         <div class="hero__cta">
-          <a class="btn btn--primary" href={href('/akademie/')}>Prozkoumat Akademii MužFriendly <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--primary" href={href('/imaginace/')}>Vstoupit do Imaginace <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn" href={href('/proc/')}>Proč se tím zabývat? <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -67,13 +67,13 @@ const actions = [
   <!-- 3 / Čtyři workshopy – dominantní prvek -->
   <section class="section workshops-home">
     <div class="wrap">
-      <SectionHead no="02 / Akademie MužFriendly" title="Čtyři kroky ke službám, které muže osloví" lead="Čtyři propojené workshopy. Každý lze projít celý (210 min), samostudiem (60 min) nebo jako krátkou verzi na poradě (30 min)." />
+      <SectionHead no="04 / Imaginace · Od představivosti ke změně" title="Představujme si knihovny, které ještě neexistují." lead="Čtyři navazující workshopy: poznávat, zpochybňovat vlastní předpoklady, navrhovat služby a ověřovat jejich hodnotu. Každý lze projít celý (210 min), samostudiem (60 min) nebo jako krátkou verzi na poradě (30 min)." />
     </div>
     <ol class="wrap ws-path">
       {workshops.map((w) => (
         <li class="ws-step" style={`--ws:${w.data.accent}`}>
-          <a href={href(`/akademie/${w.id}/`)} class="ws-step__link">
-            <span class="label ws-step__code">{w.data.number} / {w.data.code}</span>
+          <a href={wsHref(w.id)} class="ws-step__link">
+            <span class="label ws-step__code">{w.data.number}</span>
             <span class="ws-step__verb">{w.data.verb}</span>
             <span class="ws-step__title">{w.data.title}</span>
             <span class="ws-step__q">„{w.data.mainQuestion}“</span>
@@ -122,7 +122,7 @@ const actions = [
       <div class="split__a">
         <SectionHead no="05 / Inspirace" title="Příklady praxe a ukázkové služby" />
         {cases.length === 0 ? (
-          <Placeholder source="databáze případových studií"><p>České a zahraniční příklady praxe (např. komunitní dílny, programy pro otce, čtenářské skupiny). Ukázkové prototypy budou vždy odlišené od skutečných pilotních služeb.</p></Placeholder>
+          <Placeholder source="databáze případových studií"><p>České a zahraniční příklady praxe (např. komunitní dílny, programy pro otce, čtenářské skupiny). Možné budoucnosti (ukázkové koncepty) budou vždy odlišené od skutečných pilotních služeb.</p></Placeholder>
         ) : null}
         <p style="margin-top:1.5rem"><a href={href('/inspirace/praxe/')}>Všechny příklady praxe →</a></p>
       </div>

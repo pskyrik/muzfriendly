@@ -2,10 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import Placeholder from '../../components/Placeholder.astro';
-import { visible } from '../../lib/content';
-import { href } from '../../lib/site';
+import { visible, allWorkshops } from '../../lib/content';
+import { href, wsLabel } from '../../lib/site';
 const all = await visible('downloads');
-const kinds: Record<string, string> = { presentation: 'Prezentace', methodology: 'Metodiky', 'self-study': 'Průvodci samostudiem', 'team-guide': 'Týmové miniverze', worksheet: 'Pracovní listy', passport: 'Design Passport', publication: 'Publikace', report: 'Zprávy' };
+const wsName = Object.fromEntries((await allWorkshops()).map((w) => [w.id, wsLabel(w.data)]));
+const kinds: Record<string, string> = { presentation: 'Prezentace', methodology: 'Metodiky', 'self-study': 'Průvodci samostudiem', 'team-guide': 'Týmové miniverze', worksheet: 'Pracovní listy', passport: 'Designový deník', publication: 'Publikace', report: 'Zprávy' };
 const groups = Object.entries(kinds).map(([k, l]) => ({ k, l, items: all.filter((d) => d.data.kind === k) })).filter((g) => g.items.length);
 ---
 <BaseLayout title="Ke stažení" description="Všechny publikované dokumenty a materiály projektu ke stažení.">
@@ -13,7 +14,7 @@ const groups = Object.entries(kinds).map(([k, l]) => ({ k, l, items: all.filter(
   <section class="wrap" style="padding-block:2.5rem var(--section)">
     {groups.length ? groups.map((g) => (
       <section style="margin-bottom:3rem"><h2 class="h3" style="margin-bottom:1rem">{g.l}</h2>
-        <ul class="list-ruled">{g.items.map((d) => <li><a class="row-link" href={href(`/downloads/${d.data.file}`)}><span class="label">{d.data.format}</span><span class="row-link__title">{d.data.title}</span>{d.data.workshop && <span class="label">{d.data.workshop.id.toUpperCase()}</span>}</a></li>)}</ul>
+        <ul class="list-ruled">{g.items.map((d) => <li><a class="row-link" href={href(`/downloads/${d.data.file}`)} download><span class="label">{d.data.format}</span><span class="row-link__title">{d.data.title}</span>{d.data.workshop && <span class="label">{wsName[d.data.workshop.id]}</span>}</a></li>)}</ul>
       </section>
     )) : <Placeholder source="obsahové balíčky"><p>Dokumenty se zde objeví automaticky, jakmile budou zařazeny do content/downloads/ a soubory nahrány do public/downloads/.</p></Placeholder>}
   </section>

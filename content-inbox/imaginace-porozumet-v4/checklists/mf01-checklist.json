@@ -1,0 +1,69 @@
+{
+  "title": "Zrcadlo knihovny: Jak dobře rozumíme mužům v naší komunitě?",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "workshop": "mf01",
+  "items": [
+    {
+      "id": "c01",
+      "question": "Víme, jaké skupiny mužů naše knihovna oslovuje.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Zmapujte dostupná data."
+    },
+    {
+      "id": "c02",
+      "question": "Zkoumáme i potřeby neuživatelů.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Oslovte lidi mimo knihovnu."
+    },
+    {
+      "id": "c03",
+      "question": "Rozlišujeme životní situace mužů 35+.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Použijte mapu životních situací."
+    },
+    {
+      "id": "c04",
+      "question": "Odlišujeme výzkum od předpokladů.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Použijte mapu předpokladů a evidence."
+    },
+    {
+      "id": "c05",
+      "question": "Reflektujeme stereotypní představy.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Proberte zdroje svých představ."
+    },
+    {
+      "id": "c06",
+      "question": "Zajímá nás informační chování mužů.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Doplňte otázky do rozhovorů."
+    },
+    {
+      "id": "c07",
+      "question": "Zkoumáme praktické, sociální i symbolické bariéry.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Použijte mapu potřeb, motivací a bariér."
+    },
+    {
+      "id": "c08",
+      "question": "Muže vnímáme i jako spolutvůrce.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Zjišťujte zájmy a možnosti přispívat."
+    },
+    {
+      "id": "c09",
+      "question": "Máme pravidelný kontakt s neuživateli.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Vyzkoušejte Knihovna naslouchá."
+    },
+    {
+      "id": "c10",
+      "question": "Umíme formulovat výzvu podloženou poznatky.",
+      "hint": "Posuzujte skutečnou praxi knihovny.",
+      "recommendation": "Použijte pracovní list Persona a designová výzva."
+    }
+  ]
+}

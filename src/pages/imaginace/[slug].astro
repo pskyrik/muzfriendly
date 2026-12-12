@@ -1,0 +1,571 @@
+---
+/**
+ * Jednotná šablona workshopu Imaginace (Porozumět, Navrhovat, Oslovovat, Ověřovat).
+ * Veřejná adresa /imaginace/<slug>/; interní ID (mf01…) a kódy (MF01…) se ve veřejném rozhraní nezobrazují.
+ *
+ * Publikační pravidlo: stránka existuje vždy (je součástí navigace). Pokud workshop ještě není publikovaný
+ * (např. stav review), produkční web ukáže jen název, hlavní otázku, výstup a oznámení o odborné kontrole.
+ * Ve vývojovém náhledu (npm run dev) se zobrazí vše.
+ */
+import { getCollection, getEntries, getEntry, render } from 'astro:content';
+import { statSync } from 'node:fs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import Mirror from '../../components/imaginace/Mirror.astro';
+import SituationCards from '../../components/imaginace/SituationCards.astro';
+import DiscussionCards from '../../components/imaginace/DiscussionCards.astro';
+import HmwGenerator from '../../components/imaginace/HmwGenerator.astro';
+import Canvas from '../../components/imaginace/Canvas.astro';
+import { allWorkshops, isVisible, claimLabel } from '../../lib/content';
+import { href, wsHref, wsLabel, workshopSlug } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await allWorkshops()).map((entry) => ({ params: { slug: workshopSlug[entry.id] }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const w = entry.data;
+const open = isVisible(w.status);
+const pub = <T extends { data: { status?: string } }>(xs: T[]) => xs.filter((x) => isVisible(x.data.status));
+const one = <T extends { data: { status?: string } }>(x: T | undefined) => (x && isVisible(x.data.status) ? x : undefined);
+const src = 'obsahový balíček workshopu';
+
+const tools = pub(await getEntries(w.tools));
+const prototypes = pub(await getEntries(w.prototypes));
+const theory = await Promise.all(pub(await getEntries(w.theoryCards)).map(async (t) => ({ t, Content: (await render(t)).Content })));
+const insights = pub(await getEntries(w.insights));
+const glossary = pub(await getEntries(w.glossary));
+const refs = (await getEntries(w.references)).filter((r) => isVisible(r.data.status));
+const downloads = pub(await getEntries(w.downloads));
+const dilemma = one(w.dilemma ? await getEntry(w.dilemma) : undefined);
+const checklist = one(w.checklist ? await getEntry(w.checklist) : undefined);
+const challengeEntry = one(w.challenge ? await getEntry(w.challenge) : undefined);
+const Challenge = challengeEntry ? (await render(challengeEntry)).Content : undefined;
+const kit = (await getCollection('kits')).find((k) => k.data.workshop.id === entry.id && isVisible(k.data.status));
+const next = w.next ? await getEntry('workshops', w.next) : undefined;
+const toolName = Object.fromEntries((await getEntries(w.tools)).map((t) => [t.id, t.data.title]));
+
+const size = (file: string) => {
+  try {
+    const b = statSync(`public/downloads/${file}`).size;
+    return b > 1e6 ? `${(b / 1e6).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(b / 1e3))} kB`;
+  } catch {
+    return '';
+  }
+};
+const dl = (...kinds: string[]) => downloads.filter((d) => kinds.includes(d.data.kind));
+const fmt = (f: string) => f.toUpperCase();
+
+const areas = [
+  { id: 'uvod', label: 'Úvod' },
+  { id: 'perspektivy', label: 'Perspektivy' },
+  { id: 'hlasy', label: 'Hlasy mužů' },
+  { id: 'vzdelavani', label: 'Vzdělávání' },
+  { id: 'nastroje', label: 'Nástroje' },
+  { id: 'budoucnosti', label: 'Možné budoucnosti' },
+  { id: 'do-praxe', label: 'Do praxe' },
+];
+
+const paths = [
+  { key: 'full', label: 'Kompletní workshop', minutes: 210, who: 'Facilitovaný program pro skupinu' },
+  { key: 'self', label: 'Samostudium', minutes: 60, who: 'Jednotlivec, vlastním tempem' },
+  { key: 'team', label: 'Na poradě', minutes: 30, who: 'Krátká týmová verze' },
+] as const;
+const stepHref = (ref?: string) => (!ref ? undefined : ref.startsWith('#') ? ref : href(ref));
+const journalKey = `journal-${entry.id}`;
+const presentation = dl('presentation');
+const methodology = dl('methodology');
+---
+<BaseLayout title={`${w.verb}: ${w.title} – Imaginace`} description={(open && w.summary) || w.mainQuestion} accent={w.accent}>
+  <article class="ws" style={`--accent:${w.accent}`}>
+    <header class="ws-head">
+      <div class="wrap ws-head__grid">
+        <p class="label ws-head__crumb"><a href={href('/imaginace/')}>Imaginace</a> / {wsLabel(w)}</p>
+        <div class="ws-head__main">
+          <p class="ws-head__verb"><span class="label">{w.number} /</span> {w.verb}</p>
+          <h1 class="h1 ws-head__title">{w.title}</h1>
+          <p class="ws-head__q">„{w.mainQuestion}“</p>
+        </div>
+        <dl class="ws-head__meta">
+          <div><dt class="label">Výstup</dt><dd>{w.outcome}</dd></div>
+          <div><dt class="label">Časová náročnost</dt><dd>210 / 60 / 30 min</dd></div>
+          {open && <div><dt class="label">Materiály</dt><dd>{tools.length} pracovních nástrojů · {prototypes.length} možné budoucnosti · {downloads.length} dokumentů</dd></div>}
+          {w.status !== 'published' && <div><dt class="label">Stav</dt><dd><StatusBadge status={w.status} /></dd></div>}
+        </dl>
+      </div>
+    </header>
+
+    {!open ? (
+      <section class="wrap closed">
+        <Placeholder label="Připravujeme">
+          <p>Obsah workshopu {w.verb} prochází odbornou kontrolou týmu projektu a zveřejníme ho po schválení.</p>
+          <p><a href={href('/imaginace/')}>Zpět na přehled Imaginace</a> · <a href={href('/hlasy-muzu/')}>Hlasy mužů</a></p>
+        </Placeholder>
+      </section>
+    ) : (
+      <>
+        <!-- Studijní cesty -->
+        <section class="paths surface-paper2" aria-labelledby="paths-title">
+          <div class="wrap">
+            <h2 id="paths-title" class="label paths__title">Kolik máte času? Zvolte studijní cestu</h2>
+            <div class="paths__tabs" role="tablist" aria-label="Studijní cesty">
+              {paths.map((p, i) => (
+                <button role="tab" type="button" id={`tab-${p.key}`} aria-controls={`path-${p.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="paths__tab">
+                  <span class="paths__min">{p.minutes}<span class="label"> min</span></span>
+                  <span class="paths__label">{p.label}</span>
+                  <span class="paths__who">{p.who}</span>
+                </button>
+              ))}
+            </div>
+            {paths.map((p, i) => {
+              const steps = w.paths[p.key];
+              const output = w.pathOutputs[p.key];
+              const useFac = p.key === 'full' && kit && kit.data.facilitation.length > 0;
+              return (
+                <div role="tabpanel" id={`path-${p.key}`} aria-labelledby={`tab-${p.key}`} class="paths__panel" hidden={i !== 0} tabindex="0">
+                  {useFac ? (
+                    <ol class="paths__steps">
+                      {kit!.data.facilitation.map((b) => (
+                        <li>
+                          <span class="paths__time label">{b.time}</span>
+                          <span><a href="#facilitace">{b.title}</a>{b.output && <span class="meta paths__note">Výstup: {b.output}</span>}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : steps.length > 0 ? (
+                    <ol class="paths__steps">
+                      {steps.map((s, n) => (
+                        <li>
+                          <span class="paths__time label">{s.minutes ? `${s.minutes} min` : String(n + 1)}</span>
+                          <span>{s.ref ? <a href={stepHref(s.ref)}>{s.label}</a> : s.label}{s.note && <span class="meta paths__note">{s.note}</span>}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <Placeholder source={src}><p>Doporučená posloupnost kroků, odkazy na materiály a výstup cesty „{p.label}“ ({p.minutes} min).</p></Placeholder>
+                  )}
+                  {output && <p class="paths__out"><span class="label">Výstup cesty</span> {output}</p>}
+                  {p.key === 'full' && methodology.length > 0 && <p class="meta">Podrobný scénář najdete níže v části <a href="#facilitace">Metodika facilitace</a> a v dokumentu ke stažení.</p>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <div class="wrap ws-body">
+          <nav class="ws-toc" aria-label={`Obsah workshopu ${w.verb}`}>
+            <p class="label ws-toc__title">{wsLabel(w)}</p>
+            <ol>
+              {areas.map((a, i) => <li><a href={`#${a.id}`}><span class="label">{String(i + 1).padStart(2, '0')}</span> {a.label}</a></li>)}
+            </ol>
+          </nav>
+
+          <div class="ws-content">
+            <!-- 01 Úvod -->
+            <section id="uvod" class="area">
+              <h2 class="area__title"><span class="label">01</span> Úvod</h2>
+              <div class="block" id="anotace">
+                <h3 class="block__title">Anotace</h3>
+                {w.summary ? <p class="lead">{w.summary}</p> : <Placeholder source={src}><p>Krátká anotace workshopu.</p></Placeholder>}
+              </div>
+              <div class="block" id="cile">
+                <h3 class="block__title">Vzdělávací cíle</h3>
+                {w.goals.length ? <ul class="ticks">{w.goals.map((g) => <li>{g}</li>)}</ul> : <Placeholder source={src}><p>Co účastník po workshopu ví a umí.</p></Placeholder>}
+              </div>
+              <div class="block" id="otazky">
+                <h3 class="block__title">Pět klíčových otázek</h3>
+                {w.keyQuestions.length ? <ol class="questions">{w.keyQuestions.map((q) => <li>{q}</li>)}</ol> : <Placeholder source={src}><p>Pět otázek, na které workshop odpovídá.</p></Placeholder>}
+              </div>
+              <div class="block" id="dilema">
+                <h3 class="block__title">Otázka bez snadné odpovědi</h3>
+                {dilemma && dilemma.data.perspectiveA ? (
+                  <div class="dilemma">
+                    <p class="dilemma__name">{dilemma.data.title}</p>
+                    <div><p class="label">Jeden pohled</p><p>{dilemma.data.perspectiveA}</p></div>
+                    <div><p class="label">Druhý pohled</p><p>{dilemma.data.perspectiveB}</p></div>
+                    <p class="dilemma__q">{dilemma.data.question}</p>
+                    <p class="meta dilemma__note">Není tu správná odpověď. Otázka slouží k týmové reflexi.</p>
+                  </div>
+                ) : <Placeholder source={src}><p>Dvě odlišné perspektivy a otevřená otázka k týmové reflexi.</p></Placeholder>}
+              </div>
+            </section>
+
+            <!-- 02 Perspektivy -->
+            <section id="perspektivy" class="area">
+              <h2 class="area__title"><span class="label">02</span> Perspektivy</h2>
+              <p class="area__sub">Odborné koncepty a jejich význam pro knihovny.</p>
+              {w.topics.length > 0 && <ul class="topics" aria-label="Obsahové oblasti">{w.topics.map((t) => <li>{t}</li>)}</ul>}
+              {theory.length ? (
+                <div class="persp">
+                  {theory.map(({ t, Content }) => (
+                    <article class="persp__card" id={`perspektiva-${t.id}`}>
+                      <p class="label persp__claim">{claimLabel[t.data.claim]}</p>
+                      <h3 class="persp__title">{t.data.title}</h3>
+                      <div class="prose persp__body"><Content /></div>
+                    </article>
+                  ))}
+                </div>
+              ) : <Placeholder source={src}><p>Perspektivy: odborné koncepty s odkazy na glosář a bibliografii.</p></Placeholder>}
+              {glossary.length > 0 && (
+                <p class="terms"><span class="label">Pojmy z glosáře</span> {glossary.map((g) => <a href={href(`/porozumet/glosar/${g.id}/`)}>{g.data.title}</a>)}</p>
+              )}
+            </section>
+
+            <!-- 03 Hlasy mužů -->
+            <section id="hlasy" class="area">
+              <h2 class="area__title"><span class="label">03</span> Hlasy mužů</h2>
+              <p class="area__sub">Tematické postřehy z projektových rozhovorů.</p>
+              <div class="voices-note" role="note">
+                <p>Realizátoři projektu, knihovníci a studující KISK oslovovali muže ve svém okolí, aby se učili ptát a naslouchat. Vzniklo 159 záznamů odpovědí na šest otevřených otázek. <strong>Nejde o akademický výzkum ani reprezentativní průzkum.</strong> Postřehy níže jsou tematické interpretace, ne výsledky systematického kódování, a nevypovídají o četnosti témat.</p>
+              </div>
+              {insights.length ? (
+                <ul class="voices">
+                  {insights.map((i) => (
+                    <li class="voices__item">
+                      <p class="label">{claimLabel[i.data.claim]}</p>
+                      <h3 class="voices__title">{i.data.title}</h3>
+                      <p>{i.data.summary}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : <Placeholder source={src}><p>Postřehy z rozhovorů s muži, které se k tomuto workshopu vztahují.</p></Placeholder>}
+              <p class="voices__cta">
+                <a class="btn" href={href('/hlasy-muzu/')}>Číst odpovědi v průzkumníku Hlasy mužů <span class="arrow" aria-hidden="true">→</span></a>
+              </p>
+              <p class="meta">Pro práci s výpověďmi ve skupině: v průzkumníku vyberte otázku, připínejte si odpovědi na pracovní desku a u každé oddělte zaznamenaný podnět, interpretaci a alternativní vysvětlení.</p>
+            </section>
+
+            <!-- 04 Vzdělávání -->
+            <section id="vzdelavani" class="area">
+              <h2 class="area__title"><span class="label">04</span> Vzdělávání</h2>
+              <div class="block" id="prezentace">
+                <h3 class="block__title">Prezentace</h3>
+                {presentation.length ? (
+                  <>
+                    <p>Prezentace k workshopu (38 snímků). Verzi PPTX můžete upravit pro svou knihovnu.</p>
+                    <ul class="files">{presentation.map((d) => <li><a href={href(`/downloads/${d.data.file}`)} download>{d.data.title}</a> <span class="label">{fmt(d.data.format)} · {size(d.data.file)}</span></li>)}</ul>
+                  </>
+                ) : <Placeholder source={src}><p>Prezentace k workshopu (PDF a editovatelná verze).</p></Placeholder>}
+              </div>
+              <div class="block block--wide" id="facilitace">
+                <h3 class="block__title">Metodika facilitace (210 minut)</h3>
+                {kit && kit.data.facilitation.length ? (
+                  <ol class="fac">
+                    {kit.data.facilitation.map((b) => (
+                      <li class="fac__item">
+                        <p class="fac__time"><span class="label">{b.time} min</span>{b.slides && <span class="label fac__slides">slidy {b.slides}</span>}</p>
+                        <div>
+                          <h4 class="fac__title">{b.title}</h4>
+                          <p>{b.instructions}</p>
+                          {b.output && <p class="fac__out"><span class="label">Výstup</span> {b.output}</p>}
+                          {b.tool && <p class="meta">Nástroj: <a href={href(`/nastrojovna/${b.tool.id}/`)}>{toolName[b.tool.id]}</a></p>}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                ) : <Placeholder source={src}><p>Scénář 210minutového programu, facilitace a organizační instrukce.</p></Placeholder>}
+                {methodology.length > 0 && <ul class="files">{methodology.map((d) => <li><a href={href(`/downloads/${d.data.file}`)} download>{d.data.title}</a> <span class="label">{fmt(d.data.format)} · {size(d.data.file)}</span></li>)}</ul>}
+              </div>
+              <div class="grid-2">
+                <div class="block">
+                  <h3 class="block__title">Samostudium (60 minut)</h3>
+                  {w.paths.self.length ? <p>Sedm kroků s odkazy na materiály. <a href="#paths-title" data-open-path="self">Zobrazit cestu samostudia</a>.</p> : <Placeholder source={src}><p>Šedesátiminutová cesta pro jednotlivce.</p></Placeholder>}
+                </div>
+                <div class="block">
+                  <h3 class="block__title">Týmová varianta (30 minut)</h3>
+                  {w.paths.team.length ? <p>Krátká verze na poradu. <a href="#paths-title" data-open-path="team">Zobrazit týmovou cestu</a>.</p> : <Placeholder source={src}><p>Třicetiminutová verze na poradu.</p></Placeholder>}
+                </div>
+              </div>
+            </section>
+
+            <!-- 05 Nástroje -->
+            <section id="nastroje" class="area">
+              <h2 class="area__title"><span class="label">05</span> Nástroje</h2>
+              <p class="area__sub">Pracovní nástroje z <a href={href('/nastrojovna/')}>Nástrojovny</a>. Každý má interaktivní plátno, které vyplníte přímo na webu.</p>
+              {tools.length ? (
+                <ul class="list-ruled tools">
+                  {tools.map((t) => (
+                    <li>
+                      <a class="row-link tool-row" href={href(`/nastrojovna/${t.id}/`)}>
+                        <span class="row-link__title">{t.data.title}</span>
+                        <span class="meta">{t.data.purpose}</span>
+                        <span class="tool-row__meta">{t.data.minutes && <span class="label">{t.data.minutes} min</span>}<StatusBadge status={t.data.status} /></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : <Placeholder source={src}><p>Pět pracovních nástrojů workshopu.</p></Placeholder>}
+
+              <div class="block block--wide" id="situace">
+                <h3 class="block__title">Karty životních situací</h3>
+                {kit && kit.data.situations.length ? <SituationCards cards={kit.data.situations} toolHref={tools.find((t) => t.id.endsWith('-2')) ? href(`/nastrojovna/${entry.id}-2/`) : undefined} />
+                  : <Placeholder source={src}><p>Modelové životní situace pro práci ve skupině.</p></Placeholder>}
+              </div>
+              <div class="block block--wide" id="diskuse">
+                <h3 class="block__title">Diskusní karty</h3>
+                {kit && kit.data.discussion.length ? <DiscussionCards cards={kit.data.discussion} />
+                  : <Placeholder source={src}><p>Otázky pro diskusi v týmu.</p></Placeholder>}
+              </div>
+              {dl('worksheet').length > 0 && (
+                <div class="block">
+                  <h3 class="block__title">Pracovní listy k tisku</h3>
+                  <ul class="files">{dl('worksheet').map((d) => <li><a href={href(`/downloads/${d.data.file}`)} download>{d.data.title}</a> <span class="label">{fmt(d.data.format)} · {size(d.data.file)}</span></li>)}</ul>
+                </div>
+              )}
+            </section>
+
+            <!-- 06 Možné budoucnosti -->
+            <section id="budoucnosti" class="area">
+              <h2 class="area__title"><span class="label">06</span> Možné budoucnosti</h2>
+              <p class="area__sub">Ukázkové prototypy knihovnických služeb. Jsou to koncepty k ověření, ne existující pilotní služby.</p>
+              {prototypes.length ? (
+                <div class="grid-2">
+                  {prototypes.map((p) => (
+                    <a class="proto" href={href(`/nastrojovna/prototypy/${p.id}/`)}>
+                      <span class="proto__badges"><span class="badge badge--example">Ukázkový koncept</span><StatusBadge validation={p.data.validation} /></span>
+                      <span class="proto__title">{p.data.title}</span>
+                      {p.data.need && <span><span class="label">Potřeba</span> {p.data.need}</span>}
+                      {p.data.thesis && <span class="meta">{p.data.thesis}</span>}
+                      <span class="proto__go">Vyzkoušet demonstrátor →</span>
+                    </a>
+                  ))}
+                </div>
+              ) : <Placeholder source={src}><p>Dvě možné budoucnosti s interaktivním demonstrátorem.</p></Placeholder>}
+            </section>
+
+            <!-- 07 Do praxe -->
+            <section id="do-praxe" class="area">
+              <h2 class="area__title"><span class="label">07</span> Do praxe</h2>
+
+              <div class="block block--wide" id="zrcadlo">
+                <h3 class="block__title">Zrcadlo knihovny</h3>
+                <p class="area__sub">Nástroj pro týmovou sebereflexi. {checklist && checklist.data.title.replace(/^Zrcadlo knihovny:\s*/, '')}</p>
+                {checklist && checklist.data.items.length ? <Mirror id={checklist.id} title={checklist.data.title} items={checklist.data.items} />
+                  : <Placeholder source={src}><p>Deset otázek s odpověďmi ano / částečně / zatím ne / nevíme. Výstupem jsou doporučení, ne skóre.</p></Placeholder>}
+              </div>
+
+              <div class="block" id="experiment">
+                <h3 class="block__title">Experiment do praxe</h3>
+                {challengeEntry ? (
+                  <div class="experiment">
+                    <p class="experiment__title">{challengeEntry.data.title}</p>
+                    {challengeEntry.data.weeks && <p class="label">Do {challengeEntry.data.weeks} týdnů</p>}
+                    <div class="prose">{Challenge && <Challenge />}</div>
+                  </div>
+                ) : <Placeholder source={src}><p>Malý experiment, který knihovna zkusí po workshopu.</p></Placeholder>}
+              </div>
+
+              <div class="block block--wide" id="hmw">
+                <h3 class="block__title">Jak bychom mohli…? Generátor designové výzvy</h3>
+                <HmwGenerator journalKey={kit && kit.data.journal.length ? journalKey : undefined} journalField={kit?.data.journal.find((f) => /výzv/i.test(f.label))?.id} journalHref="#denik" />
+              </div>
+
+              <div class="block block--wide" id="denik">
+                <h3 class="block__title">Designový deník – kapitola {wsLabel(w)}</h3>
+                {kit && kit.data.journal.length ? (
+                  <>
+                    <p>Zapište, co jste v tomto workshopu zjistili. Kapitola navazuje na další workshop. Všechny kapitoly najdete na stránce <a href={href('/imaginace/denik/')}>Designový deník</a>.</p>
+                    <Canvas storageKey={journalKey} title={`Designový deník – ${wsLabel(w)}`} fields={kit.data.journal} fileName={`designovy-denik-${workshopSlug[entry.id]}.md`} />
+                    {dl('passport').length > 0 && <ul class="files">{dl('passport').map((d) => <li><a href={href(`/downloads/${d.data.file}`)} download>{d.data.title}</a> <span class="label">{fmt(d.data.format)} · {size(d.data.file)}</span></li>)}</ul>}
+                  </>
+                ) : <Placeholder source={src}><p>Kapitola Designového deníku pro tento workshop.</p></Placeholder>}
+              </div>
+
+              <div class="block block--wide" id="ke-stazeni">
+                <h3 class="block__title">Všechny dokumenty ke stažení</h3>
+                {downloads.length ? (
+                  <ul class="list-ruled dlist">
+                    {downloads.map((d) => (
+                      <li><a class="row-link" href={href(`/downloads/${d.data.file}`)} download><span class="label">{fmt(d.data.format)}</span><span class="row-link__title">{d.data.title}</span><span class="meta">{size(d.data.file)}</span></a></li>
+                    ))}
+                  </ul>
+                ) : <Placeholder source={src}><p>Prezentace, metodika, pracovní listy a deník ke stažení.</p></Placeholder>}
+              </div>
+
+              <div class="block block--wide" id="zdroje">
+                <h3 class="block__title">Odborné zdroje</h3>
+                {refs.length ? (
+                  <ul class="refs">
+                    {refs.map((r) => (
+                      <li>
+                        {r.data.authors.join(', ')} ({r.data.year}). <em>{r.data.title}</em>{r.data.container && <>. {r.data.container}</>}.
+                        {r.data.doi && <> <a href={`https://doi.org/${r.data.doi}`}>doi:{r.data.doi}</a></>}
+                        {!r.data.doi && r.data.url && <> <a href={r.data.url}>{r.data.url.replace(/^https?:\/\//, '')}</a></>}
+                      </li>
+                    ))}
+                  </ul>
+                ) : <Placeholder source="centrální bibliografie"><p>Citace autor–rok s prokliknutím na úplný bibliografický záznam.</p></Placeholder>}
+              </div>
+
+              {next && (
+                <a class="next" href={wsHref(next.id)} style={`--next:${next.data.accent}`}>
+                  <span class="label">Pokračovat: {wsLabel(next.data)}</span>
+                  <span class="next__verb">{next.data.verb} →</span>
+                  <span>{next.data.title}</span>
+                </a>
+              )}
+            </section>
+          </div>
+        </div>
+      </>
+    )}
+  </article>
+</BaseLayout>
+
+<script>
+  // Přístupné záložky studijních cest (WAI-ARIA tabs, šipky vlevo/vpravo, Home/End).
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.paths__tab'));
+  const select = (t: HTMLButtonElement) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(x.getAttribute('aria-controls')!);
+      if (panel) panel.hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+      if (n < 0) return;
+      e.preventDefault();
+      select(tabs[n]);
+      tabs[n].focus();
+    });
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-open-path]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const t = document.getElementById(`tab-${a.dataset.openPath}`) as HTMLButtonElement | null;
+      if (t) select(t);
+    }),
+  );
+</script>
+
+<style>
+  .ws-head { border-top: 10px solid var(--accent); border-bottom: 1px solid var(--line); }
+  .ws-head__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: 2rem clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .ws-head__crumb { grid-column: 1 / -1; color: var(--ink-3); }
+  .ws-head__crumb a { color: inherit; }
+  .ws-head__main { grid-column: 1 / span 8; }
+  .ws-head__verb { font-size: var(--fs-3xl); font-weight: 700; line-height: 0.95; letter-spacing: -0.035em; color: var(--accent); margin: 1rem 0 1.25rem; }
+  .ws-head__verb .label { font-size: var(--fs-s); letter-spacing: 0.12em; vertical-align: top; }
+  .ws-head__title { font-size: var(--fs-xl); }
+  .ws-head__q { font-size: var(--fs-l); color: var(--ink-2); margin-top: 1rem; }
+  .ws-head__meta { grid-column: 10 / span 3; align-self: end; margin: 0; border-top: 1px solid var(--line); }
+  .ws-head__meta div { padding: 0.75rem 0; border-bottom: 1px solid var(--line-soft); }
+  .ws-head__meta dt { color: var(--ink-3); margin-bottom: 0.2rem; }
+  .ws-head__meta dd { margin: 0; font-size: var(--fs-s); }
+  @media (max-width: 60rem) { .ws-head__main, .ws-head__meta { grid-column: 1 / -1; } }
+  .closed { padding-block: 3rem var(--section); }
+
+  .paths { padding-block: 2rem; border-bottom: 1px solid var(--line); }
+  .paths__title { margin-bottom: 1rem; }
+  .paths__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); margin-bottom: 1.5rem; }
+  .paths__tab { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 1rem 1.25rem; background: var(--paper); border: 0; text-align: left; cursor: pointer; font: inherit; }
+  .paths__tab + .paths__tab { border-left: 1px solid var(--line); }
+  .paths__tab[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+  .paths__min { font-size: var(--fs-xl); font-weight: 700; line-height: 1; }
+  .paths__label { font-weight: 700; }
+  .paths__who { font-size: var(--fs-s); opacity: 0.8; }
+  .paths__panel:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 4px; }
+  .paths__steps { list-style: none; border-top: 1px solid var(--line); }
+  .paths__steps li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line-soft); }
+  .paths__time { color: var(--ink-2); padding-top: 0.2rem; }
+  .paths__steps a { font-weight: 700; }
+  .paths__note { display: block; margin-top: 0.15rem; }
+  .paths__out { margin-top: 1rem; padding: 0.9rem 1rem; background: var(--paper); border-left: 4px solid var(--accent); }
+  .paths__out .label { display: block; color: var(--ink-3); margin-bottom: 0.2rem; }
+  @media (max-width: 40rem) {
+    .paths__tabs { grid-template-columns: 1fr; }
+    .paths__tab + .paths__tab { border-left: 0; border-top: 1px solid var(--line); }
+    .paths__steps li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+
+  .ws-body { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 5rem); padding-block: 3rem var(--section); }
+  .ws-toc { position: sticky; top: 6rem; align-self: start; }
+  .ws-toc__title { color: var(--accent); font-weight: 700; margin-bottom: 0.75rem; }
+  .ws-toc ol { list-style: none; border-top: 1px solid var(--line); }
+  .ws-toc li { border-bottom: 1px solid var(--line-soft); }
+  .ws-toc a { display: block; padding: 0.6rem 0; color: var(--ink); text-decoration: none; }
+  .ws-toc a:hover { color: var(--muni-blue); }
+  .ws-toc .label { color: var(--ink-3); margin-right: 0.4rem; }
+  @media (max-width: 60rem) {
+    .ws-body { grid-template-columns: 1fr; }
+    .ws-toc { position: static; }
+    .ws-toc ol { display: flex; flex-wrap: wrap; gap: 0 1.25rem; border: 0; }
+    .ws-toc li { border: 0; }
+  }
+
+  .area { padding-bottom: 3.5rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 5rem; }
+  .area:last-child { border-bottom: 0; }
+  .area__title { font-size: var(--fs-xl); margin-bottom: 0.75rem; display: flex; gap: 1rem; align-items: baseline; }
+  .area__title .label { color: var(--accent); font-weight: 700; }
+  .area__sub { color: var(--ink-2); margin-bottom: 1.75rem; max-width: 46rem; }
+  .block { margin-bottom: 2.75rem; max-width: 46rem; scroll-margin-top: 5rem; }
+  .block--wide { max-width: none; }
+  .block__title { font-size: var(--fs-l); margin-bottom: 0.9rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .grid-2 .block { margin-bottom: 0.5rem; }
+  @media (max-width: 48rem) { .grid-2 { grid-template-columns: 1fr; } }
+  .topics { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .topics li { border: 1px solid var(--line); padding: 0.35rem 0.7rem; font-size: var(--fs-s); }
+  .ticks, .questions, .refs { padding-left: 1.25rem; }
+  .questions li, .ticks li { padding: 0.25rem 0; }
+  .refs li { padding: 0.35rem 0; overflow-wrap: anywhere; }
+  .terms { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 1.5rem; }
+  .files { list-style: none; margin-top: 0.75rem; }
+  .files li { padding: 0.4rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: baseline; }
+  .files .label { color: var(--ink-3); }
+
+  .dilemma { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); border-top: 1px solid var(--line); padding-top: 1rem; }
+  .dilemma__name { grid-column: 1 / -1; font-weight: 700; }
+  .dilemma__q { grid-column: 1 / -1; font-weight: 700; font-size: var(--fs-l); }
+  .dilemma__note { grid-column: 1 / -1; }
+  @media (max-width: 40rem) { .dilemma { grid-template-columns: 1fr; } }
+
+  .persp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .persp__card { padding: 1.4rem; border: 1px solid var(--line); border-top: 4px solid var(--accent); scroll-margin-top: 5rem; }
+  .persp__claim { color: var(--ink-3); margin-bottom: 0.5rem; }
+  .persp__title { font-size: var(--fs-l); margin-bottom: 0.75rem; }
+  .persp__body { font-size: var(--fs-s); }
+  @media (max-width: 48rem) { .persp { grid-template-columns: 1fr; } }
+
+  .voices-note { padding: 1rem 1.25rem; background: var(--arts-blue-soft); border-left: 4px solid var(--arts-blue); margin-bottom: 1.5rem; max-width: 46rem; }
+  .voices { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--gap); }
+  .voices__item { padding: 1.25rem; border: 1px solid var(--line); }
+  .voices__item .label { color: var(--ink-3); }
+  .voices__title { font-size: var(--fs-m); margin: 0.4rem 0 0.5rem; }
+  .voices__cta { margin: 1.75rem 0 0.75rem; }
+
+  .fac { list-style: none; border-top: 1px solid var(--ink); }
+  .fac__item { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line-soft); }
+  .fac__time { display: flex; flex-direction: column; gap: 0.25rem; }
+  .fac__slides { color: var(--ink-3); }
+  .fac__title { font-size: var(--fs-m); margin-bottom: 0.35rem; }
+  .fac__out { margin-top: 0.5rem; font-size: var(--fs-s); }
+  .fac__out .label { color: var(--accent); margin-right: 0.4rem; }
+  @media (max-width: 40rem) { .fac__item { grid-template-columns: 1fr; gap: 0.3rem; } .fac__time { flex-direction: row; gap: 1rem; } }
+
+  .tool-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .tool-row__meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 48rem) { .tool-row { grid-template-columns: 1fr; } }
+
+  .proto { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.4rem; border: 1px solid var(--line); border-top: 4px solid var(--accent); color: var(--ink); text-decoration: none; }
+  .proto:hover { background: var(--paper-2); }
+  .proto__title { font-size: var(--fs-l); font-weight: 700; }
+  .proto__badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .proto__go { margin-top: auto; font-weight: 700; color: var(--muni-blue); }
+
+  .experiment { padding: 1.4rem; border: 1px solid var(--ink); border-left: 8px solid var(--accent); }
+  .experiment__title { font-size: var(--fs-l); font-weight: 700; margin-bottom: 0.25rem; }
+  .experiment .label { color: var(--ink-3); margin-bottom: 0.75rem; }
+
+  .dlist .row-link { grid-template-columns: 4rem minmax(0, 1fr) auto; }
+
+  .next { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-left: 10px solid var(--next); color: var(--ink); text-decoration: none; }
+  .next:hover { background: var(--paper-2); }
+  .next__verb { font-size: var(--fs-xl); font-weight: 700; color: var(--next); }
+  @media print { .paths, .ws-toc, .next { display: none; } .ws-body { grid-template-columns: 1fr; } }
+</style>

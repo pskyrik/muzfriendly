@@ -45,7 +45,7 @@ Aktivace písem: nahraj WOFF2 do `public/fonts/`, odkomentuj `src/styles/fonts.c
 
 - 12sloupcová mřížka (`.grid`), max. šířka 88 rem, asymetrické kompozice (3 + 9).
 - Žádné zaoblené karty (`--radius: 0`). Struktura vzniká z linek (`.list-ruled`, `.rule`).
-- Charakter částí: **editorial** (homepage, Proč), **studijní** (studie, glosář: úzká sazba + boční obsah), **nástrojový** (Nástrojovna: seznamy s filtry), **výzkumný** (atlas: data s metodickým kontextem).
+- Charakter částí: **editorial** (homepage, Proč), **studijní** (studie, glosář: úzká sazba + boční obsah), **nástrojový** (Nástrojovna: seznamy s filtry), **výzkumný** (Hlasy mužů: data s metodickým kontextem), **dílenský** (Imaginace: workshop jako pracovní plocha s interaktivními prvky).
 
 ## Stavy a typy obsahu
 
@@ -53,6 +53,22 @@ Aktivace písem: nahraj WOFF2 do `public/fonts/`, odkomentuj `src/styles/fonts.c
 - **Ukázkový koncept**: světle modrý štítek; prototypy mají navíc pruh s upozorněním, že nejde o ověřenou službu.
 - **Typy tvrzení**: levá linka v barvě typu + drobný popisek; hypotéza čárkovaně, ukázka tečkovaně.
 
+## Interaktivní prvky Imaginace (`src/components/imaginace/`)
+
+Sdílené třídy v `global.css`: `.ia` (blok s horní linkou), `.ia-label` (drobný popisek velkými písmeny), `.ia-actions` (řada tlačítek: kopírovat, stáhnout .md, tisk, vymazat), `.ia-privacy` (poznámka „ukládá se jen v tomto prohlížeči“), `.ia-choice` (volba jako hranatý čip, vybraná = černá).
+
+| Komponenta | Použití | Úložiště (localStorage, prefix `mf-`) |
+|---|---|---|
+| `Mirror` | Zrcadlo knihovny: 4 odpovědi, doporučení u odpovědí jiných než „ano“, bez skóre | `mirror-<checklist>` |
+| `SituationCards` | karty životních situací + losování, štítek „Modelová situace“ | – |
+| `DiscussionCards` | balíček diskusních otázek (další / předchozí / náhodná) | – |
+| `Canvas` | plátno nástroje nebo kapitola Designového deníku, autosave | `canvas-<tool>`, `journal-<workshop>` |
+| `HmwGenerator` | „Jak bychom mohli…?“, upozorní na řešení v otázce a na obecné „muži“; zápis do deníku | `hmw` |
+| `ListeningDemo` | demonstrátor „Knihovna naslouchá“: cyklus + modelová databáze | `demo-listening` |
+| `LifeSituationsDemo` | demonstrátor „Knihovna v životních změnách“: situace vs. klasické menu | – |
+
+Barvy jen z tokenů (MUNI modrá #0000DC, FF MU #4BC8FF, černá, bílá). Modelové a ukázkové prvky vždy nesou viditelný štítek. Veřejné rozhraní nezobrazuje interní kódy (MF01, MF01.1); workshop se označuje „01 / Porozumět“.
+
 ## Přístupnost
 
-Skip link, viditelný focus (3 px MUNI modrá), sémantické landmarky, ARIA tabs s klávesovým ovládáním, grafy s tabulkou pro čtečky, `prefers-reduced-motion`, tiskové styly.
+Skip link, viditelný focus (3 px MUNI modrá), sémantické landmarky, ARIA tabs s klávesovým ovládáním (šipky, Home, End), volby Zrcadla jako radio ve `fieldset` + `legend`, živé oblasti (`aria-live`) pro doporučení a výstup generátoru, grafy s tabulkou pro čtečky, `prefers-reduced-motion`, tiskové styly.

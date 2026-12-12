@@ -1,0 +1,50 @@
+---
+/** Karty životních situací – modelové (smyšlené) postavy pro skupinovou práci. */
+interface Card { id: string; title: string; body: string; fictional: boolean }
+interface Props { cards: Card[]; toolHref?: string }
+const { cards, toolHref } = Astro.props;
+---
+<div class="ia situations" data-situations>
+  <div class="ia-actions no-print">
+    <button type="button" class="btn btn--primary" data-draw>Vylosovat kartu</button>
+    <p class="meta" aria-live="polite" data-drawn></p>
+  </div>
+  <ul class="situations__grid">
+    {cards.map((c) => (
+      <li class="scard" data-card={c.id} tabindex="-1">
+        <span class="label scard__tag">{c.fictional ? 'Modelová situace' : 'Situace'}</span>
+        <h4 class="scard__title">{c.title}</h4>
+        <p>{c.body}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="meta">Postavy jsou smyšlené a slouží k nácviku. Nepředstavují „typického muže“ ani výsledky rozhovorů.
+    {toolHref && <> S kartou pracujte v nástroji <a href={toolHref}>Mapa životních situací</a>.</>}
+  </p>
+</div>
+
+<script>
+  import { randomIndex } from '../../scripts/local';
+  document.querySelectorAll<HTMLElement>('[data-situations]').forEach((root) => {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-card]'));
+    const out = root.querySelector<HTMLElement>('[data-drawn]')!;
+    let cur = -1;
+    root.querySelector('[data-draw]')!.addEventListener('click', () => {
+      cur = randomIndex(cards.length, cur);
+      cards.forEach((c, i) => c.classList.toggle('is-drawn', i === cur));
+      const t = cards[cur].querySelector('.scard__title')?.textContent ?? '';
+      out.textContent = `Vylosovaná karta: ${t}`;
+      cards[cur].focus({ preventScroll: true });
+      cards[cur].scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+</script>
+
+<style>
+  .situations__grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--gap); margin: 1rem 0; }
+  .scard { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; border: 1px solid var(--line); border-top: 4px solid var(--ink); background: var(--paper); }
+  .scard.is-drawn { border-color: var(--muni-blue); border-top-color: var(--muni-blue); box-shadow: 0 0 0 2px var(--muni-blue); }
+  .scard:focus { outline: none; }
+  .scard__tag { color: var(--ink-3); }
+  .scard__title { font-size: var(--fs-l); }
+</style>

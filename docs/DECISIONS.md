@@ -25,3 +25,18 @@ Placeholder je ohlášená, jasně označená pozice, ne obsah. Díky tomu je ve
 
 ## 2026-12-12 · Žádné externí služby
 Žádné Google Fonts, analytika ani CDN. Vyhledávání bude statické (Pagefind). Volitelné ověření DOI (Crossref) se spouští ručně jen při kontrole balíčku a neodesílá žádná osobní data.
+
+## 2026-12-12 · Akademie → Imaginace, nová terminologie
+Vzdělávací část se jmenuje **Imaginace** („Od představivosti ke změně.“), adresa `/imaginace/`; staré adresy `/akademie/…` přesměrovávají. Veřejné názvy: Nástrojovna, Designový deník, Experiment do praxe, Perspektivy, Možné budoucnosti, Zrcadlo knihovny, Otázky bez snadných odpovědí, Hlasy mužů. Technické názvy kolekcí a složek se nemění, aby se nerozbily vazby a import.
+
+## 2026-12-12 · Definitivní struktura workshopů
+01 / Porozumět (Koho naše knihovna (možná) nevidí?) · 02 / Navrhovat (Jakou hodnotu můžeme vytvořit?) · 03 / Oslovovat (Jak dostaneme tuto hodnotu k lidem?) · 04 / Ověřovat (Jak poznáme, že to má smysl?). Adresy podle slovesa: `/imaginace/porozumet/` atd.
+
+## 2026-12-12 · Interní ID se veřejně nezobrazují
+`mf01`, `MF01`, `MF01.1`, `MF01-P1` zůstávají v datech, názvech souborů a vazbách. Rozhraní ukazuje „01 / Porozumět“ a názvy nástrojů bez kódu. Výjimka (zatím): adresy detailu nástroje a možné budoucnosti (`/nastrojovna/mf01-1/`).
+
+## 2026-12-12 · Kolekce `kits` pro interaktivní prvky
+Karty, scénář facilitace, kapitola deníku, pole pláten a data demonstrátorů jednoho workshopu jsou v jednom souboru `content/kits/<workshop>.json`. Odborné objekty (nástroje, možné budoucnosti) tak zůstávají čitelné a interaktivní vrstva se dá doplnit nebo upravit odděleně. Komponenty jsou statické Astro skripty bez frameworku, data jen v localStorage, bez registrace.
+
+## 2026-12-12 · Workshop jako stránka vždy, obsah až po schválení
+Stránka workshopu existuje vždy (navigace, adresy). Dokud workshop není `published`, produkční web ukáže jen hlavičku a oznámení „Připravujeme“. Náhled celého obsahu je jen ve vývojovém režimu. Odkazy z veřejných stránek na nástroje ve stavu `review` se vykreslují podmíněně.

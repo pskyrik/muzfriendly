@@ -1,0 +1,48 @@
+---
+/**
+ * Designový deník (dříve Design Passport): pracovní portfolio návrhu jedné služby napříč čtyřmi workshopy.
+ * Každá kapitola = pole `journal` v content/kits/<workshop>.json. Ukládá se jen v prohlížeči (mf-journal-<id>).
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import Canvas from '../../components/imaginace/Canvas.astro';
+import { allWorkshops, isVisible } from '../../lib/content';
+import { wsHref, wsLabel, workshopSlug } from '../../lib/site';
+
+const workshops = await allWorkshops();
+const kits = (await getCollection('kits')).filter((k) => isVisible(k.data.status));
+const chapters = workshops.map((w) => ({
+  w,
+  open: isVisible(w.data.status),
+  fields: kits.find((k) => k.data.workshop.id === w.id)?.data.journal ?? [],
+}));
+---
+<BaseLayout title="Designový deník – Imaginace" description="Pracovní deník návrhu služby napříč čtyřmi workshopy Imaginace. Ukládá se jen ve vašem prohlížeči.">
+  <PageHead no="04" eyebrow="Imaginace / Designový deník" title="Designový deník"
+    lead="Pracovní deník jednoho návrhu služby: od porozumění lidem přes návrh a komunikaci až po ověření. Každý workshop přidá jednu kapitolu." />
+  <section class="wrap journal">
+    <p class="meta journal__note">Deník se ukládá jen ve vašem prohlížeči, bez registrace. Před vyčištěním prohlížeče nebo předáním práce kolegům si kapitolu stáhněte jako soubor .md nebo ji vytiskněte.</p>
+    {chapters.map(({ w, open, fields }) => (
+      <section class="chapter" id={`kapitola-${workshopSlug[w.id]}`} style={`--ws:${w.data.accent}`}>
+        <header class="chapter__head">
+          <p class="label">{wsLabel(w.data)}</p>
+          <h2 class="h2">{w.data.title}</h2>
+          <p class="meta">Výstup: {w.data.outcome} · <a href={wsHref(w.id)}>Otevřít workshop</a></p>
+        </header>
+        {open && fields.length ? (
+          <Canvas storageKey={`journal-${w.id}`} title={`Designový deník – ${wsLabel(w.data)}`} fields={fields} fileName={`designovy-denik-${workshopSlug[w.id]}.md`} />
+        ) : (
+          <Placeholder label="Připravujeme"><p>Kapitola {wsLabel(w.data)} se zpřístupní spolu s obsahem workshopu.</p></Placeholder>
+        )}
+      </section>
+    ))}
+  </section>
+</BaseLayout>
+<style>
+  .journal { padding-block: 1.5rem var(--section); }
+  .journal__note { max-width: 46rem; margin-bottom: 2rem; }
+  .chapter { padding-block: 2.5rem; border-top: 1px solid var(--line); }
+  .chapter__head { border-left: 8px solid var(--ws); padding-left: 1rem; margin-bottom: 1.5rem; display: grid; gap: 0.35rem; }
+</style>

@@ -1,0 +1,112 @@
+---
+/**
+ * Zrcadlo knihovny – nástroj pro týmovou sebereflexi (technicky kolekce checklists).
+ * Odpovědi ano / částečně / zatím ne / nevíme. Výstupem jsou doporučení, ne skóre.
+ * Ukládá se jen v prohlížeči (mf-mirror-<id>).
+ */
+interface Item { id: string; question: string; hint: string; recommendation: string }
+interface Props { id: string; title: string; items: Item[] }
+const { id, title, items } = Astro.props;
+const answers = [
+  ['yes', 'Ano'],
+  ['partly', 'Částečně'],
+  ['notyet', 'Zatím ne'],
+  ['unknown', 'Nevíme'],
+] as const;
+---
+<div class="ia mirror" data-mirror={id} data-title={title} data-items={JSON.stringify(items)}>
+  <ol class="mirror__list">
+    {items.map((it, i) => (
+      <li class="mirror__item">
+        <fieldset>
+          <legend><span class="label">{String(i + 1).padStart(2, '0')}</span> {it.question}</legend>
+          {it.hint && <p class="meta">{it.hint}</p>}
+          <div class="mirror__opts">
+            {answers.map(([v, l]) => (
+              <label class="ia-choice"><input type="radio" name={`${id}-${it.id}`} value={v} data-q={it.id} /><span>{l}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      </li>
+    ))}
+  </ol>
+  <div class="mirror__out" aria-live="polite">
+    <h4 class="h3">Na co se zaměřit</h4>
+    <p class="meta" data-summary>Odpovídejte podle skutečné praxe vaší knihovny. Doporučení se objeví u otázek, kde odpovíte „částečně“, „zatím ne“ nebo „nevíme“.</p>
+    <ul class="mirror__recs" data-recs></ul>
+  </div>
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat jako text</button>
+    <button type="button" class="btn" data-download>Stáhnout jako .md</button>
+    <button type="button" class="btn" data-print>Vytisknout</button>
+    <button type="button" class="btn" data-reset>Vymazat odpovědi</button>
+  </div>
+  <p class="meta ia-privacy">Odpovědi se ukládají jen ve vašem prohlížeči. Nejde o hodnocení ani certifikaci.</p>
+</div>
+
+<script>
+  import { load, save, remove, downloadText, copyText } from '../../scripts/local';
+  const LABEL: Record<string, string> = { yes: 'Ano', partly: 'Částečně', notyet: 'Zatím ne', unknown: 'Nevíme' };
+  document.querySelectorAll<HTMLElement>('[data-mirror]').forEach((root) => {
+    const id = root.dataset.mirror!;
+    const title = root.dataset.title ?? 'Zrcadlo knihovny';
+    const items = JSON.parse(root.dataset.items ?? '[]') as { id: string; question: string; recommendation: string }[];
+    const key = 'mirror-' + id;
+    let state = load<Record<string, string>>(key, {});
+    const recs = root.querySelector<HTMLUListElement>('[data-recs]')!;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+
+    const render = () => {
+      root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((r) => (r.checked = state[r.dataset.q!] === r.value));
+      const answered = items.filter((it) => state[it.id]).length;
+      const focus = items.filter((it) => state[it.id] && state[it.id] !== 'yes');
+      recs.innerHTML = '';
+      focus.forEach((it) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="label"></span><strong></strong><span></span>`;
+        li.children[0].textContent = LABEL[state[it.id]];
+        li.children[1].textContent = it.question;
+        li.children[2].textContent = it.recommendation;
+        recs.appendChild(li);
+      });
+      summary.textContent = answered === 0
+        ? 'Odpovídejte podle skutečné praxe vaší knihovny. Doporučení se objeví u otázek, kde odpovíte „částečně“, „zatím ne“ nebo „nevíme“.'
+        : `Zodpovězeno ${answered} z ${items.length}. ${focus.length ? 'Doporučení k otázkám, kde máte prostor pro rozvoj:' : 'Zatím žádná oblast k rozvoji.'}`;
+    };
+    const text = () =>
+      `# ${title}\n\n` +
+      items.map((it, i) => `${i + 1}. ${it.question}\n   Odpověď: ${LABEL[state[it.id]] ?? '—'}${state[it.id] && state[it.id] !== 'yes' ? `\n   Doporučení: ${it.recommendation}` : ''}`).join('\n') + '\n';
+
+    root.addEventListener('change', (e) => {
+      const r = e.target as HTMLInputElement;
+      if (r.type !== 'radio' || !r.dataset.q) return;
+      state[r.dataset.q] = r.value;
+      save(key, state);
+      render();
+    });
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text()));
+    root.querySelector('[data-download]')!.addEventListener('click', () => downloadText('zrcadlo-knihovny.md', text()));
+    root.querySelector('[data-print]')!.addEventListener('click', () => window.print());
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      if (!confirm('Opravdu vymazat všechny odpovědi?')) return;
+      state = {};
+      remove(key);
+      render();
+    });
+    render();
+  });
+</script>
+
+<style>
+  .mirror__list { list-style: none; border-top: 1px solid var(--line); }
+  .mirror__item { border-bottom: 1px solid var(--line-soft); padding: 1rem 0; }
+  .mirror__item fieldset { border: 0; padding: 0; margin: 0; }
+  .mirror__item legend { font-weight: 700; padding: 0; }
+  .mirror__item legend .label { color: var(--ink-3); margin-right: 0.4rem; }
+  .mirror__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .mirror__out { margin-top: 2rem; padding: 1.25rem; background: var(--paper-2); border-top: 3px solid var(--ink); }
+  .mirror__out h4 { margin-bottom: 0.5rem; }
+  .mirror__recs { list-style: none; margin-top: 0.75rem; }
+  .mirror__recs :global(li) { display: grid; gap: 0.15rem; padding: 0.75rem 0; border-top: 1px solid var(--line-soft); }
+  .mirror__recs :global(.label) { color: var(--muni-blue); }
+</style>

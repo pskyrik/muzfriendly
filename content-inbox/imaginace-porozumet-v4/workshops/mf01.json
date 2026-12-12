@@ -1,0 +1,180 @@
+{
+  "title": "Porozumění maskulinitám a mužům 35+",
+  "summary": "Které muže naše knihovna oslovuje a které míjí? Workshop propojuje studia maskulinit, životní situace mužů 35+, informační chování a uživatelské poznávání. Cílem je odlišovat předpoklady od poznatků, učit se naslouchat a formulovat otevřenou designovou výzvu.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "tags": [],
+  "code": "MF01",
+  "number": "01",
+  "verb": "Porozumět",
+  "mainQuestion": "Koho naše knihovna (možná) nevidí?",
+  "accent": "#0000DC",
+  "outcome": "Podněty z uživatelského poznávání a designová výzva.",
+  "topics": [
+    "Společenský kontext",
+    "Pluralita maskulinit",
+    "Zdravé maskulinity",
+    "Životní situace mužů 35+",
+    "Informační chování",
+    "Uživatelské poznávání"
+  ],
+  "goals": [
+    "Vysvětlit pluralitu a zdravé maskulinity.",
+    "Odlišit stereotypy a evidenci.",
+    "Identifikovat životní situace.",
+    "Rozlišit bariéry.",
+    "Navrhnout rozhovor.",
+    "Formulovat otevřenou designovou výzvu."
+  ],
+  "keyQuestions": [
+    "Proč právě muži? Co legitimuje cílenou pozornost veřejné knihovny?",
+    "Existuje typický muž 35+? Co je vliv genderu a co životní situace?",
+    "Které muže naše knihovna nevidí? Kdo chybí v našich datech a představách?",
+    "Co víme a co si pouze myslíme? Na čem stojí naše tvrzení?",
+    "Co když problém není v mužích? Jaké bariéry vytváří instituce?"
+  ],
+  "dilemma": "mf01-dilema",
+  "theoryCards": [
+    "proc-muzi",
+    "pluralita-maskulinit",
+    "zdrave-maskulinity",
+    "zivotni-beh",
+    "informacni-chovani",
+    "uzivatelske-poznani"
+  ],
+  "insights": [
+    "mf01-klid-komunita",
+    "mf01-cas",
+    "mf01-podpora",
+    "mf01-nabidka",
+    "mf01-oznaceni",
+    "mf01-spokojenost"
+  ],
+  "glossary": [],
+  "tools": [
+    "mf01-1",
+    "mf01-2",
+    "mf01-3",
+    "mf01-4",
+    "mf01-5"
+  ],
+  "prototypes": [
+    "mf01-p1",
+    "mf01-p2"
+  ],
+  "checklist": "mf01-checklist",
+  "challenge": "mf01-challenge",
+  "downloads": [
+    "mf01-checklist-docx",
+    "mf01-checklist-pdf",
+    "mf01-design-passport-docx",
+    "mf01-design-passport-pdf",
+    "mf01-karty-a4-docx",
+    "mf01-karty-a4-pdf",
+    "mf01-metodika-docx",
+    "mf01-metodika-pdf",
+    "mf01-porozumet-muni-arts-pdf",
+    "mf01-porozumet-muni-arts-pptx",
+    "mf01-toolkit-a3-docx",
+    "mf01-toolkit-a3-pdf"
+  ],
+  "references": [
+    "travnicek-2024",
+    "connell-1995",
+    "connell-messerschmidt-2005",
+    "wong-2017",
+    "lachman-2015",
+    "savolainen-1995",
+    "dcms-ipsos-2025",
+    "ideo-libraries"
+  ],
+  "paths": {
+    "full": [
+      {
+        "label": "Otevření a první představy",
+        "minutes": 15
+      },
+      {
+        "label": "Odborný vstup",
+        "minutes": 30
+      },
+      {
+        "label": "Reflexe předpokladů / Mapa předpokladů a evidence",
+        "minutes": 20
+      },
+      {
+        "label": "Životní situace / Mapa životních situací",
+        "minutes": 25
+      },
+      {
+        "label": "Přestávka",
+        "minutes": 15
+      },
+      {
+        "label": "Práce s výpověďmi",
+        "minutes": 25
+      },
+      {
+        "label": "Mapa potřeb / Mapa potřeb, motivací a bariér",
+        "minutes": 30
+      },
+      {
+        "label": "Persona a HMW / Persona a designová výzva",
+        "minutes": 30
+      },
+      {
+        "label": "Přenos do praxe",
+        "minutes": 20
+      }
+    ],
+    "self": [
+      {
+        "label": "Úvod a otázky",
+        "minutes": 5
+      },
+      {
+        "label": "Perspektivy",
+        "minutes": 15
+      },
+      {
+        "label": "Hlasy mužů",
+        "minutes": 10
+      },
+      {
+        "label": "Možné budoucnosti",
+        "minutes": 10
+      },
+      {
+        "label": "Pracovní nástroj",
+        "minutes": 10
+      },
+      {
+        "label": "Zrcadlo knihovny",
+        "minutes": 5
+      },
+      {
+        "label": "Další krok",
+        "minutes": 5
+      }
+    ],
+    "team": [
+      {
+        "label": "Otevření",
+        "minutes": 5
+      },
+      {
+        "label": "Mapa předpokladů",
+        "minutes": 10
+      },
+      {
+        "label": "Výběr otázky",
+        "minutes": 10
+      },
+      {
+        "label": "Dohoda",
+        "minutes": 5
+      }
+    ]
+  },
+  "next": "mf02"
+}

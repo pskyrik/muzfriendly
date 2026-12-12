@@ -1,11 +1,13 @@
 ---
 /** Detail pracovního nástroje. Jeden zdroj pravdy – workshop na nástroj jen odkazuje. */
-import { getEntry, getEntries, render } from 'astro:content';
+import { getCollection, getEntry, getEntries, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
-import { visible } from '../../lib/content';
-import { href } from '../../lib/site';
+import Canvas from '../../components/imaginace/Canvas.astro';
+import HmwGenerator from '../../components/imaginace/HmwGenerator.astro';
+import { visible, isVisible } from '../../lib/content';
+import { href, wsHref, wsLabel } from '../../lib/site';
 
 export async function getStaticPaths() {
   return (await visible('tools')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
@@ -15,10 +17,14 @@ const t = entry.data;
 const ws = await getEntry(t.workshop);
 const related = await getEntries(t.related);
 const next = t.nextStep ? await getEntry(t.nextStep) : undefined;
-const downloads = await getEntries(t.downloads);
+const downloads = (await getEntries(t.downloads)).filter((d) => isVisible(d.data.status));
+const kit = (await getCollection('kits')).find((k) => k.data.workshop.id === ws.id && isVisible(k.data.status));
+const canvas = kit?.data.canvases.find((c) => c.tool.id === entry.id);
+const canvasFields = canvas ? (canvas.fields.length ? canvas.fields : canvas.questions.map((q) => ({ label: q, prompt: 'Poznámky z rozhovoru (bez identifikujících údajů)' }))) : [];
+const isHmw = /HMW|výzv/i.test(t.title);
 const { Content } = await render(entry);
 const hasBody = Boolean(entry.body?.trim());
-const src = `balíček ${ws.data.code}`;
+const src = 'obsahový balíček workshopu';
 const modeLabel: Record<string, string> = { individual: 'jednotlivec', team: 'tým' };
 const facts = [
   ['K čemu slouží', t.purpose],
@@ -28,11 +34,10 @@ const facts = [
   ['Očekávaný výstup', t.output],
 ] as const;
 ---
-<BaseLayout title={`${t.code} ${t.title}`} description={t.summary || t.purpose} accent={ws.data.accent}>
+<BaseLayout title={`${t.title} – Nástrojovna`} description={t.summary || t.purpose} accent={ws.data.accent}>
   <article class="wrap tool" style={`--accent:${ws.data.accent}`}>
     <header class="tool__head">
-      <p class="label"><a href={href('/nastrojovna/')}>Nástrojovna</a> / <a href={href(`/akademie/${ws.id}/#nastroje`)}>{ws.data.code} {ws.data.verb}</a></p>
-      <p class="label tool__code">{t.code}</p>
+      <p class="label"><a href={href('/nastrojovna/')}>Nástrojovna</a> / <a href={wsHref(ws.id, 'nastroje')}>Imaginace {wsLabel(ws.data)}</a></p>
       <h1 class="h1">{t.title}</h1>
       <p><StatusBadge status={t.status} /></p>
       {t.summary && <p class="lead">{t.summary}</p>}
@@ -45,12 +50,28 @@ const facts = [
       <div class="tool__main">
         <h2 class="h3">Instrukce a příklad použití</h2>
         {hasBody ? <div class="prose"><Content /></div> : <Placeholder source={src}><p>Postup práce s nástrojem, příklad použití a interaktivní varianta (pokud existuje).</p></Placeholder>}
+        {canvas && (
+          <section class="tool__canvas" id="platno" aria-labelledby="platno-title">
+            <h2 class="h3" id="platno-title">Interaktivní plátno</h2>
+            {canvas.meta && <p class="label tool__meta">{canvas.meta}</p>}
+            {canvas.intro && <p class="tool__intro">{canvas.intro}</p>}
+            {canvas.instructions && <p>{canvas.instructions}</p>}
+            <Canvas storageKey={`canvas-${entry.id}`} title={t.title} fields={canvasFields} fileName={`${entry.id.replace(/^mf0\d-/, 'nastroj-')}.md`} compact={canvas.questions.length > 0} />
+            {canvas.example && <p class="tool__example"><span class="label">Příklad</span> {canvas.example}</p>}
+          </section>
+        )}
+        {isHmw && canvas && (
+          <section class="tool__canvas" aria-labelledby="hmw-title">
+            <h2 class="h3" id="hmw-title">Generátor „Jak bychom mohli…?“</h2>
+            <HmwGenerator journalKey={`journal-${ws.id}`} journalField={kit?.data.journal.find((f) => /výzv/i.test(f.label))?.id} journalHref={wsHref(ws.id, 'denik')} />
+          </section>
+        )}
         <h2 class="h3">Ke stažení</h2>
-        {downloads.length ? <ul>{downloads.map((d) => <li><a href={href(`/downloads/${d.data.file}`)}>{d.data.title}</a> <span class="label">{d.data.format}</span></li>)}</ul>
+        {downloads.length ? <ul>{downloads.map((d) => <li><a href={href(`/downloads/${d.data.file}`)} download>{d.data.title}</a> <span class="label">{d.data.format}</span></li>)}</ul>
           : <Placeholder source={src}><p>PDF k tisku a editovatelný soubor.</p></Placeholder>}
         {(related.length > 0 || next) && <h2 class="h3">Související</h2>}
-        {related.length > 0 && <ul>{related.map((r) => <li><a href={href(`/nastrojovna/${r.id}/`)}>{r.data.code} {r.data.title}</a></li>)}</ul>}
-        {next && <p>Doporučený další krok: <a href={href(`/nastrojovna/${next.id}/`)}>{next.data.code} {next.data.title} →</a></p>}
+        {related.length > 0 && <ul>{related.map((r) => <li><a href={href(`/nastrojovna/${r.id}/`)}>{r.data.title}</a></li>)}</ul>}
+        {next && <p>Doporučený další krok: <a href={href(`/nastrojovna/${next.id}/`)}>{next.data.title} →</a></p>}
       </div>
     </div>
   </article>
@@ -59,7 +80,11 @@ const facts = [
   .tool { padding-block: 2.5rem var(--section); }
   .tool__head { border-top: 8px solid var(--accent); padding-top: 1.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); display: grid; gap: 1rem; }
   .tool__head a { color: inherit; }
-  .tool__code { color: var(--accent); font-weight: 700; }
+  .tool__canvas { margin: 0 0 3rem; padding-top: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+  .tool__meta { color: var(--ink-3); margin-bottom: 0.75rem; }
+  .tool__intro { padding: 0.9rem 1rem; background: var(--arts-blue-soft); margin-bottom: 0.75rem; }
+  .tool__example { margin-top: 1.25rem; padding: 0.9rem 1rem; border-left: 4px solid var(--accent); background: var(--paper-2); }
+  .tool__example .label { display: block; color: var(--ink-3); }
   .tool__body { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 5rem); padding-top: 2.5rem; }
   .facts { margin: 0; border-top: 1px solid var(--line); align-self: start; }
   .facts div { padding: 0.75rem 0; border-bottom: 1px solid var(--line-soft); }

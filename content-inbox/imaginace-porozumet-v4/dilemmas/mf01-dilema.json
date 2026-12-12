@@ -1,0 +1,12 @@
+{
+  "title": "Univerzalita versus cílené služby",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "perspectiveA": "Knihovna má být pro všechny. Proč se zaměřovat na konkrétní genderovou skupinu?",
+  "perspectiveB": "Stejná nabídka nemusí znamenat stejnou dostupnost a relevanci.",
+  "question": "Kdy cílený design podporuje inkluzi a kdy už může vylučovat?",
+  "workshops": [
+    "mf01"
+  ]
+}

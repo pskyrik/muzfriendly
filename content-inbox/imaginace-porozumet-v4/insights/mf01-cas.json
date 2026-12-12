@@ -1,0 +1,22 @@
+{
+  "title": "Čas a další aktivity",
+  "summary": "Některé podněty upozorňují na nedostatek času. Další akce nemusí být vhodnou odpovědí.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "Čas a další aktivity",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor 159 záznamů, nikoli počet zmínek tohoto tématu",
+    "source": "Hlasy mužů – projektové rozhovory",
+    "method": "Neformální rozhovory jako cvičení v kladení otázek; tematická parafráze, nikoli systematické šetření."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf01"
+  ],
+  "tools": [
+    "mf01-3"
+  ],
+  "prototypes": []
+}

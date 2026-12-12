@@ -1,0 +1,100 @@
+---
+/**
+ * Demonstrátor Možné budoucnosti „Knihovna v životních změnách“:
+ * rozcestník podle životních situací vs. klasické menu podle oddělení.
+ */
+type Offer = { type: 'info' | 'learning' | 'community'; title: string; text: string };
+interface Props {
+  intro: string;
+  situations: { id: string; label: string; offers: Offer[] }[];
+  note: string;
+}
+const { intro, situations, note } = Astro.props;
+const typeLabel = { info: 'Informace', learning: 'Vzdělávání', community: 'Setkávání' } as const;
+const classic = (['info', 'learning', 'community'] as const).map((t) => ({
+  t,
+  items: situations.flatMap((s) => s.offers.filter((o) => o.type === t)),
+}));
+---
+<div class="ia life" data-life>
+  <div class="life__switch no-print" role="group" aria-label="Způsob zobrazení nabídky">
+    <button type="button" class="btn btn--primary" aria-pressed="true" data-view="life">Podle životní situace</button>
+    <button type="button" class="btn" aria-pressed="false" data-view="classic">Jako klasické menu knihovny</button>
+  </div>
+
+  <div data-panel="life">
+    <p>{intro}</p>
+    <div class="life__choices" role="group" aria-label="Životní situace">
+      {situations.map((s, i) => (
+        <button type="button" class="life__choice" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`life-${s.id}`} data-sit={s.id}>{s.label}</button>
+      ))}
+    </div>
+    {situations.map((s, i) => (
+      <section class="life__offers" id={`life-${s.id}`} hidden={i !== 0} aria-label={s.label}>
+        <p class="life__now">{s.label}: <span>co vám knihovna může nabídnout</span></p>
+        <ul>
+          {s.offers.map((o) => (
+            <li class={`life__offer life__offer--${o.type}`}>
+              <span class="label">{typeLabel[o.type]}</span>
+              <strong>{o.title}</strong>
+              <span>{o.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <div data-panel="classic" hidden>
+    <p>Stejná nabídka seřazená tak, jak ji knihovny obvykle prezentují: podle typu služby. Porovnejte, kde se člověk ve změně zorientuje rychleji.</p>
+    <div class="life__classic">
+      {classic.map((g) => (
+        <section>
+          <h4 class="h3">{typeLabel[g.t]}</h4>
+          <ul>{g.items.map((o) => <li>{o.title}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </div>
+  <p class="meta life__note"><span class="badge badge--example">Modelová nabídka</span> {note}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-life]').forEach((root) => {
+    const views = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-view]'));
+    views.forEach((b) => b.addEventListener('click', () => {
+      views.forEach((x) => {
+        const on = x === b;
+        x.setAttribute('aria-pressed', String(on));
+        x.classList.toggle('btn--primary', on);
+        root.querySelector<HTMLElement>(`[data-panel="${x.dataset.view}"]`)!.hidden = !on;
+      });
+    }));
+    const choices = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sit]'));
+    choices.forEach((b) => b.addEventListener('click', () => {
+      choices.forEach((x) => {
+        const on = x === b;
+        x.setAttribute('aria-pressed', String(on));
+        root.querySelector<HTMLElement>(`#life-${x.dataset.sit}`)!.hidden = !on;
+      });
+    }));
+  });
+</script>
+
+<style>
+  .life__switch { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .life__choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem; margin: 1.25rem 0; }
+  .life__choice { min-height: 3.5rem; padding: 0.75rem 1rem; border: 1px solid var(--ink); background: var(--paper); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+  .life__choice:hover { background: var(--paper-2); }
+  .life__choice[aria-pressed='true'] { background: var(--muni-blue); border-color: var(--muni-blue); color: #fff; }
+  .life__now { font-size: var(--fs-l); font-weight: 700; margin-bottom: 1rem; }
+  .life__now span { font-weight: 400; color: var(--ink-2); }
+  .life__offers ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--gap); }
+  .life__offer { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.1rem; border: 1px solid var(--line); border-top: 4px solid var(--ink); }
+  .life__offer--info { border-top-color: var(--muni-blue); }
+  .life__offer--learning { border-top-color: var(--arts-blue); }
+  .life__classic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .life__classic ul { padding-left: 1.1rem; font-size: var(--fs-s); }
+  .life__note { margin-top: 1.5rem; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+  @media (max-width: 48rem) { .life__classic { grid-template-columns: 1fr; } }
+</style>

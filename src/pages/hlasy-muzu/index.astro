@@ -6,9 +6,13 @@
  * Klíče localStorage (mf-pins, mf-notes, mf-tags, mf-team, mf-guess, mf-seen) a formát klíče citace R001|q3 se nesmí měnit.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { href } from '../../lib/site';
+import { getEntry } from 'astro:content';
+import { href, wsHref } from '../../lib/site';
+import { isVisible } from '../../lib/content';
 
 const dataUrl = href('/data/hlasy-muzu.json');
+const interview = await getEntry('tools', 'mf01-4');
+const interviewOpen = interview && isVisible(interview.data.status);
 const questions = [
   'Kdy jsi byl naposledy v knihovně a proč? Pokud nechodíš, proč ne?',
   'Co tě napadne, když se řekne veřejná knihovna? Pro koho podle tebe je?',
@@ -88,7 +92,7 @@ const questions = [
         <div>
           <p class="label">Zkuste to sami</p>
           <h2 class="h2">Šest otázek pro muže ve vašem okolí</h2>
-          <p>Nejcennější na rozhovorech je samotné ptaní. Stejné otázky může položit kdokoli z vašeho týmu: sousedovi, kamarádovi, tátovi. Postup přípravy rozhovoru najdete v nástroji <a href={href('/nastrojovna/mf01-4/')}>MF01.4 Scénář uživatelského rozhovoru</a>.</p>
+          <p>Nejcennější na rozhovorech je samotné ptaní. Stejné otázky může položit kdokoli z vašeho týmu: sousedovi, kamarádovi, tátovi. {interviewOpen ? <>Postup přípravy rozhovoru najdete v nástroji <a href={href('/nastrojovna/mf01-4/')}>Scénář uživatelského rozhovoru</a>.</> : <>Jak se na rozhovor připravit, ukazuje workshop <a href={wsHref('mf01')}>Porozumět</a>.</>}</p>
         </div>
         <ol class="hm-qs">{questions.map((q) => <li>{q}</li>)}</ol>
       </div>
@@ -155,7 +159,7 @@ function counts(){
  return {rows,c,st,byAge,base:st[0]};
 }
 function renderThemes(){
- const q=D.q[qi],k=counts(),order=q.themes.map((t,i)=>i).sort((a,b)=>k.c[b]-k.c[a]);
+ const q=D.q[qi],k=counts(),order=q.themes.map((_t,i)=>i).sort((a,b)=>k.c[b]-k.c[a]);
  $('#qsub').textContent=`${k.base} odpovědí s obsahem${age?' ve věkové skupině '+AGES[age][0]:''}. Klikněte na téma a zobrazí se výpovědi.`;
  const g=guesses[q.id];
  if($('#guess').checked&&!g){

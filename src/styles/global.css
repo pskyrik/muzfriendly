@@ -204,3 +204,20 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   .section { padding-block: 1.5rem; }
   .placeholder { background: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Interaktivní prvky Imaginace (src/components/imaginace)              */
+/* ------------------------------------------------------------------ */
+.ia { margin-block: 1rem; }
+.ia-label { font-weight: 700; }
+.ia-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1.25rem; }
+.ia-actions .btn { min-height: 44px; }
+.ia-privacy { margin-top: 0.75rem; }
+.ia-choice { position: relative; display: inline-flex; }
+.ia-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ia-choice span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--ink); background: var(--paper); font-size: var(--fs-s); }
+.ia-choice input:checked + span { background: var(--ink); color: var(--paper); }
+.ia-choice input:focus-visible + span { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+.ia-choice:hover span { background: var(--paper-2); }
+.ia-choice:hover input:checked + span { background: var(--ink); }
+@media print { .ia-choice span { border-color: var(--ink-3); } }

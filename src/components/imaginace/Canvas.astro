@@ -1,0 +1,98 @@
+---
+/**
+ * Vyplnitelné pracovní plátno: pole s průběžným ukládáním v prohlížeči, export do .md a tisk.
+ * Používá se pro pracovní nástroje, Designový deník i demonstrátory.
+ * Jiná komponenta může pole změnit přes localStorage a událost `mf:update` (detail = klíč).
+ */
+interface Field { id?: string; label: string; prompt?: string }
+interface Props {
+  storageKey: string;
+  title: string;
+  fields: Field[];
+  fileName: string;
+  /** Kratší pole (jeden řádek textu navíc). */
+  compact?: boolean;
+  /** Text tlačítka pro smazání. */
+  resetLabel?: string;
+}
+const { storageKey, title, fields, fileName, compact = false, resetLabel = 'Vymazat' } = Astro.props;
+const fid = (f: Field, i: number) => f.id ?? `f${i + 1}`;
+---
+<form class="ia canvas" data-canvas={storageKey} data-title={title} data-file={fileName} onsubmit="return false">
+  <ol class="canvas__fields">
+    {fields.map((f, i) => (
+      <li class="canvas__field">
+        <label for={`${storageKey}-${fid(f, i)}`} class="ia-label">{f.label}</label>
+        {f.prompt && <p class="meta" id={`${storageKey}-${fid(f, i)}-hint`}>{f.prompt}</p>}
+        <textarea
+          id={`${storageKey}-${fid(f, i)}`}
+          data-field={fid(f, i)}
+          data-label={f.label}
+          rows={compact ? 2 : 4}
+          aria-describedby={f.prompt ? `${storageKey}-${fid(f, i)}-hint` : undefined}
+        ></textarea>
+      </li>
+    ))}
+  </ol>
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat jako text</button>
+    <button type="button" class="btn" data-download>Stáhnout jako .md</button>
+    <button type="button" class="btn" data-print>Vytisknout</button>
+    <button type="button" class="btn" data-reset>{resetLabel}</button>
+    <span class="meta" aria-live="polite" data-saved></span>
+  </div>
+  <p class="meta ia-privacy">Ukládá se průběžně jen ve vašem prohlížeči. Nezapisujte jména ani jiné identifikující údaje.</p>
+</form>
+
+<script>
+  import { load, save, remove, downloadText, copyText } from '../../scripts/local';
+  document.querySelectorAll<HTMLFormElement>('[data-canvas]').forEach((root) => {
+    const key = root.dataset.canvas!;
+    const title = root.dataset.title ?? '';
+    const areas = Array.from(root.querySelectorAll<HTMLTextAreaElement>('[data-field]'));
+    const saved = root.querySelector<HTMLElement>('[data-saved]')!;
+    let state = load<Record<string, string>>(key, {});
+    let t: number | undefined;
+    const fill = () => areas.forEach((a) => (a.value = state[a.dataset.field!] ?? ''));
+    const text = () =>
+      `# ${title}\n\n` + areas.map((a) => `## ${a.dataset.label}\n\n${(state[a.dataset.field!] ?? '').trim() || '—'}\n`).join('\n');
+
+    root.addEventListener('input', (e) => {
+      const a = e.target as HTMLTextAreaElement;
+      if (!a.dataset.field) return;
+      state[a.dataset.field] = a.value;
+      save(key, state);
+      clearTimeout(t);
+      t = window.setTimeout(() => (saved.textContent = 'Uloženo v prohlížeči'), 400);
+    });
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text()));
+    root.querySelector('[data-download]')!.addEventListener('click', () => downloadText(root.dataset.file ?? 'platno.md', text()));
+    root.querySelector('[data-print]')!.addEventListener('click', () => window.print());
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      if (!confirm('Opravdu vymazat všechna pole?')) return;
+      state = {};
+      remove(key);
+      fill();
+      saved.textContent = 'Vymazáno';
+    });
+    window.addEventListener('mf:update', (e) => {
+      if ((e as CustomEvent).detail !== key) return;
+      state = load(key, {});
+      fill();
+    });
+    fill();
+  });
+</script>
+
+<style>
+  .canvas__fields { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--gap); }
+  .canvas__field { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem; border: 1px solid var(--line); border-top: 3px solid var(--ink); background: var(--paper); }
+  .canvas__label { font-weight: 700; }
+  .canvas__field .meta { margin: 0; }
+  .canvas__field textarea { width: 100%; flex: 1; min-height: 5.5rem; margin-top: 0.25rem; padding: 0.6rem; border: 1px solid var(--ink-3); border-radius: 0; font: inherit; font-size: var(--fs-s); background: var(--paper); resize: vertical; }
+  @media print {
+    .canvas__fields { grid-template-columns: 1fr 1fr; }
+    .canvas__field { break-inside: avoid; }
+    .canvas__field textarea { border: 0; min-height: 6rem; }
+  }
+</style>

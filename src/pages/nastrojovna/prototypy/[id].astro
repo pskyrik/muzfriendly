@@ -1,11 +1,13 @@
 ---
 /** Jednotná šablona ukázkového prototypu (12 bloků). Ukázkový prototyp ≠ skutečný pilot. */
-import { getEntry, getEntries, render } from 'astro:content';
+import { getCollection, getEntry, getEntries, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Placeholder from '../../../components/Placeholder.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
-import { visible } from '../../../lib/content';
-import { href } from '../../../lib/site';
+import ListeningDemo from '../../../components/imaginace/ListeningDemo.astro';
+import LifeSituationsDemo from '../../../components/imaginace/LifeSituationsDemo.astro';
+import { visible, isVisible } from '../../../lib/content';
+import { href, wsHref, wsLabel } from '../../../lib/site';
 
 export async function getStaticPaths() {
   return (await visible('prototypes')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
@@ -16,7 +18,10 @@ const ws = await getEntry(p.workshop);
 const tools = await getEntries(p.tools);
 const { Content } = await render(entry);
 const hasBody = Boolean(entry.body?.trim());
-const src = `balíček ${ws.data.code}`;
+const src = 'obsahový balíček workshopu';
+const kit = (await getCollection('kits')).find((k) => k.data.workshop.id === ws.id && isVisible(k.data.status));
+const demo = kit?.data.demos.find((d) => d.prototype.id === entry.id);
+const interviewTool = tools.find((t) => /rozhovor/i.test(t.data.title));
 const text = (v: string) => v || '';
 const blocks = [
   { t: 'Výchozí potřeba', v: text(p.need) },
@@ -26,22 +31,28 @@ const blocks = [
   { t: 'Návrh validačního experimentu', v: text(p.experiment) },
 ];
 ---
-<BaseLayout title={`${p.code} ${p.title}`} description={p.thesis || p.summary} accent={ws.data.accent}>
+<BaseLayout title={`${p.title} – Možné budoucnosti`} description={p.thesis || p.summary} accent={ws.data.accent}>
   <article class="wrap proto" style={`--accent:${ws.data.accent}`}>
     <header class="proto__head">
-      <p class="label"><a href={href('/nastrojovna/#prototypy')}>Prototypy</a> / <a href={href(`/akademie/${ws.id}/#prototypy`)}>{ws.data.code} {ws.data.verb}</a></p>
+      <p class="label"><a href={href('/nastrojovna/#prototypy')}>Možné budoucnosti</a> / <a href={wsHref(ws.id, 'budoucnosti')}>Imaginace {wsLabel(ws.data)}</a></p>
       <div class="proto__notice" role="note">
         <span class="badge badge--example">Ukázkový koncept</span>
-        <span>Pracovní návrh služby pro inspiraci a ověřování. Nejde o skutečnou ani ověřenou službu knihovny.</span>
+        <span>Možná budoucnost: ukázkový koncept služby určený k ověření. Nejde o existující ani pilotní službu knihovny.</span>
       </div>
-      <p class="label proto__code">{p.code}</p>
       <h1 class="h1">{p.title}</h1>
       {p.thesis ? <p class="lead">{p.thesis}</p> : <Placeholder source={src}><p>Krátká teze prototypu.</p></Placeholder>}
       <p class="proto__status"><span class="label">Stav ověření</span> <StatusBadge validation={p.validation} /> <StatusBadge status={p.status} /></p>
     </header>
 
-    <section class="proto__demo" aria-label="Vizuální demonstrátor">
-      <Placeholder label="Vizuální demonstrátor" source="2. fáze vývoje"><p>Interaktivní ukázka možné služby (komponenta Prototypové demonstrátory).</p></Placeholder>
+    <section class="proto__demo" aria-labelledby="demo-title">
+      <h2 class="h3" id="demo-title">Interaktivní demonstrátor</h2>
+      {demo?.kind === 'listening' ? (
+        <ListeningDemo intro={demo.intro} steps={demo.steps} record={demo.record} reflection={demo.reflection} note={demo.note} toolHref={interviewTool ? href(`/nastrojovna/${interviewTool.id}/`) : undefined} />
+      ) : demo?.kind === 'life-situations' ? (
+        <LifeSituationsDemo intro={demo.intro} situations={demo.situations} note={demo.note} />
+      ) : (
+        <Placeholder label="Demonstrátor" source={src}><p>Interaktivní ukázka možné služby.</p></Placeholder>
+      )}
     </section>
 
     <div class="proto__grid">
@@ -58,7 +69,7 @@ const blocks = [
         {p.risks.length ? <ul>{p.risks.map((a) => <li>{a}</li>)}</ul> : <Placeholder source={src}><p>Rizika a jak je zmírnit.</p></Placeholder>}
       </section>
       <section class="pblock pblock--wide"><h2 class="pblock__t">Související nástroje</h2>
-        {tools.length ? <ul>{tools.map((t) => <li><a href={href(`/nastrojovna/${t.id}/`)}>{t.data.code} {t.data.title}</a></li>)}</ul> : <Placeholder source={src}><p>Nástroje z Nástrojovny, které pomohou prototyp rozvinout a ověřit.</p></Placeholder>}
+        {tools.length ? <ul>{tools.map((t) => <li><a href={href(`/nastrojovna/${t.id}/`)}>{t.data.title}</a></li>)}</ul> : <Placeholder source={src}><p>Nástroje z Nástrojovny, které pomohou prototyp rozvinout a ověřit.</p></Placeholder>}
       </section>
     </div>
   </article>
@@ -68,7 +79,7 @@ const blocks = [
   .proto__head { display: grid; gap: 1rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
   .proto__head a { color: inherit; }
   .proto__notice { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; padding: 0.75rem 1rem; background: var(--arts-blue-soft); border-left: 4px solid var(--arts-blue); font-size: var(--fs-s); }
-  .proto__code { color: var(--accent); font-weight: 700; margin-top: 1rem; }
+  .proto__demo h2 { margin-bottom: 1rem; }
   .proto__status { display: flex; gap: 0.5rem; align-items: center; }
   .proto__demo { padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
   .proto__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }

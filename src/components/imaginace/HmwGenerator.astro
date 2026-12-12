@@ -1,0 +1,101 @@
+---
+/**
+ * Generátor designových výzev „Jak bychom mohli…?“.
+ * Skládá otázku z popisu situace a potřeby, upozorní na otázky, které už obsahují řešení,
+ * a umí výzvu zapsat do Designového deníku (pole journalField v klíči journalKey).
+ */
+interface Props { journalKey?: string; journalField?: string; journalHref?: string }
+const { journalKey, journalField, journalHref } = Astro.props;
+---
+<form class="ia hmw" data-hmw data-journal={journalKey} data-journal-field={journalField} onsubmit="return false">
+  <div class="hmw__inputs">
+    <label>
+      <span class="ia-label">Co by lidem pomohlo?</span>
+      <span class="meta">Sloveso a potřeba, ne hotové řešení. Např. „usnadnit orientaci v možnostech učení“.</span>
+      <input type="text" data-need autocomplete="off" />
+    </label>
+    <label>
+      <span class="ia-label">Komu?</span>
+      <span class="meta">Životní situace, ne demografická nálepka. Např. „lidem, kteří mění profesi“.</span>
+      <input type="text" data-who autocomplete="off" />
+    </label>
+    <label>
+      <span class="ia-label">V jaké situaci nebo navzdory čemu? <span class="meta">(nepovinné)</span></span>
+      <span class="meta">Např. „když mají na učení jen večery“.</span>
+      <input type="text" data-context autocomplete="off" />
+    </label>
+  </div>
+  <div class="hmw__out" aria-live="polite">
+    <p class="label">Vaše designová výzva</p>
+    <p class="hmw__q" data-out>Jak bychom mohli …?</p>
+    <ul class="hmw__hints" data-hints></ul>
+  </div>
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat</button>
+    {journalKey && <button type="button" class="btn btn--primary" data-to-journal>Zapsat do Designového deníku</button>}
+    {journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
+  </div>
+  <p class="meta ia-privacy">Dobrá otázka připouští více řešení a vychází z doloženého vhledu, ne z předpokladu.</p>
+</form>
+
+<script>
+  import { load, save, copyText } from '../../scripts/local';
+  const SOLUTION = /(kurz|akc[ei]|besed|přednáš|klub|program|workshop|dílnu|aplikac|web)/i;
+  const LABEL = /\b(mu[žz](i|e|ům|ů)|chlap)/i;
+  document.querySelectorAll<HTMLFormElement>('[data-hmw]').forEach((root) => {
+    const need = root.querySelector<HTMLInputElement>('[data-need]')!;
+    const who = root.querySelector<HTMLInputElement>('[data-who]')!;
+    const ctx = root.querySelector<HTMLInputElement>('[data-context]')!;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const hints = root.querySelector<HTMLUListElement>('[data-hints]')!;
+    const state = load<{ need?: string; who?: string; ctx?: string }>('hmw', {});
+    need.value = state.need ?? '';
+    who.value = state.who ?? '';
+    ctx.value = state.ctx ?? '';
+
+    const question = () => {
+      const n = need.value.trim().replace(/[?.!]+$/, '');
+      const w = who.value.trim().replace(/[?.!,]+$/, '');
+      const c = ctx.value.trim().replace(/[?.!]+$/, '');
+      if (!n && !w) return '';
+      return `Jak bychom mohli ${n || '…'} ${w || '…'}${c ? ', ' + c : ''}?`.replace(/\s+/g, ' ');
+    };
+    const update = () => {
+      save('hmw', { need: need.value, who: who.value, ctx: ctx.value });
+      const q = question();
+      out.textContent = q || 'Jak bychom mohli …?';
+      const h: string[] = [];
+      if (SOLUTION.test(need.value)) h.push('Otázka možná už obsahuje řešení (formát akce). Zkuste popsat potřebu, kterou má řešení naplnit.');
+      if (LABEL.test(who.value) && who.value.trim().split(/\s+/).length < 4) h.push('Zkuste místo skupiny popsat konkrétní životní situaci.');
+      if (q && !c()) h.push('Nepovinné: doplňte situaci nebo omezení, které je potřeba respektovat.');
+      hints.innerHTML = '';
+      h.forEach((x) => { const li = document.createElement('li'); li.textContent = x; hints.appendChild(li); });
+    };
+    const c = () => ctx.value.trim();
+    root.addEventListener('input', update);
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, question()));
+    const toJ = root.querySelector<HTMLButtonElement>('[data-to-journal]');
+    toJ?.addEventListener('click', () => {
+      const q = question();
+      if (!q) return;
+      const key = root.dataset.journal!;
+      const field = root.dataset.journalField!;
+      const j = load<Record<string, string>>(key, {});
+      j[field] = j[field] ? `${j[field].trim()}\n${q}` : q;
+      save(key, j);
+      window.dispatchEvent(new CustomEvent('mf:update', { detail: key }));
+      toJ.textContent = 'Zapsáno do deníku';
+      setTimeout(() => (toJ.textContent = 'Zapsat do Designového deníku'), 2000);
+    });
+    update();
+  });
+</script>
+
+<style>
+  .hmw__inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--gap); }
+  .hmw__inputs label { display: flex; flex-direction: column; gap: 0.3rem; }
+  .hmw__inputs input { min-height: 44px; padding: 0.5rem 0.7rem; border: 1px solid var(--ink); border-radius: 0; font: inherit; margin-top: auto; }
+  .hmw__out { margin-top: 1.5rem; padding: 1.25rem; border-left: 6px solid var(--muni-blue); background: var(--arts-blue-soft); }
+  .hmw__q { font-size: var(--fs-xl); font-weight: 700; line-height: 1.2; margin-top: 0.4rem; }
+  .hmw__hints { margin-top: 0.75rem; padding-left: 1.2rem; font-size: var(--fs-s); }
+</style>

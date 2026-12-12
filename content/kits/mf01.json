@@ -1,0 +1,506 @@
+{
+  "title": "Interaktivní podklady – Porozumět",
+  "summary": "",
+  "status": "review",
+  "updated": "2026-12-12",
+  "workshop": "mf01",
+  "situations": [
+    {
+      "id": "mf01-s01",
+      "title": "Pavel, 39 let",
+      "body": "Má dvě malé děti, pracuje na plný úvazek a o víkendech hledá společné aktivity.",
+      "fictional": true
+    },
+    {
+      "id": "mf01-s02",
+      "title": "Michal, 47 let",
+      "body": "Mění zaměstnání, potřebuje nové technologické dovednosti a orientaci v kurzech.",
+      "fictional": true
+    },
+    {
+      "id": "mf01-s03",
+      "title": "Tomáš, 45 let",
+      "body": "Po rozchodu se změnil jeho běžný život a část přátelských vazeb oslabila. Hledá nové aktivity.",
+      "fictional": true
+    },
+    {
+      "id": "mf01-s04",
+      "title": "Roman, 54 let",
+      "body": "Vedle zaměstnání pomáhá stárnoucím rodičům. Hledá informace o službách a čas pro sebe.",
+      "fictional": true
+    },
+    {
+      "id": "mf01-s05",
+      "title": "Jiří, 61 let",
+      "body": "Uvažuje o důchodu a rád by předával profesní zkušenosti dál.",
+      "fictional": true
+    },
+    {
+      "id": "mf01-s06",
+      "title": "Martin, 42 let",
+      "body": "Má stabilní práci, vlastní zájmy a přátele. Informace i kulturu získává jinými cestami; knihovnu nepotřebuje.",
+      "fictional": true
+    }
+  ],
+  "discussion": [
+    {
+      "id": "mf01-d01",
+      "question": "Proč právě muži? Co legitimuje cílenou pozornost veřejné knihovny?"
+    },
+    {
+      "id": "mf01-d02",
+      "question": "Existuje typický muž 35+? Co je vliv genderu a co životní situace?"
+    },
+    {
+      "id": "mf01-d03",
+      "question": "Které muže naše knihovna nevidí? Kdo chybí v našich datech a představách?"
+    },
+    {
+      "id": "mf01-d04",
+      "question": "Co víme a co si pouze myslíme? Na čem stojí naše tvrzení?"
+    },
+    {
+      "id": "mf01-d05",
+      "question": "Co když problém není v mužích? Jaké bariéry vytváří instituce?"
+    }
+  ],
+  "facilitation": [
+    {
+      "time": "00–15",
+      "slides": "1–5",
+      "title": "Otevření a první představy",
+      "instructions": "Představte cíl a pravidla. Každý napíše tři představy o muži, který knihovnu nevyužívá. Sdílejte bez hodnocení.",
+      "output": "Tři výroky na osobu; zatím je netřiďte."
+    },
+    {
+      "time": "15–45",
+      "slides": "6–18",
+      "title": "Odborný vstup",
+      "instructions": "Projděte data, pluralitu, normy a osm dimenzí. U dat zdůrazněte věk 15+ a nemožnost odvodit příčiny; u dimenzí vysvětlete, že nejde o diagnostiku.",
+      "output": "Účastníci vysvětlí rozdíl mezi normou a konkrétním člověkem."
+    },
+    {
+      "time": "45–65",
+      "slides": "4–5",
+      "title": "Reflexe předpokladů / Mapa předpokladů a evidence",
+      "instructions": "Vraťte se k úvodním výrokům. 5 min individuálně, 10 min třídění ve skupině, 5 min společná reflexe. Kategorie se mohou překrývat.",
+      "output": "Jedna důležitá otázka k ověření.",
+      "tool": "mf01-1"
+    },
+    {
+      "time": "65–90",
+      "slides": "19–24",
+      "title": "Životní situace / Mapa životních situací",
+      "instructions": "15 min výklad životního běhu, ELIS a bariér; 10 min práce s kartou situace. Připomeňte, že neúčast nemusí znamenat deficit.",
+      "output": "Jedna hypotéza o potřebě a jeden alternativní zdroj.",
+      "tool": "mf01-2"
+    },
+    {
+      "time": "90–105",
+      "slides": "24",
+      "title": "Přestávka",
+      "instructions": "Připravte anonymizované výpovědi nebo modelové karty pro druhou část.",
+      "output": ""
+    },
+    {
+      "time": "105–130",
+      "slides": "25–30",
+      "title": "Práce s výpověďmi",
+      "instructions": "5 min instrukce, 15 min čtení a hledání témat, 5 min sdílení. Každá skupina dostane 8–12 výpovědí, pokud jsou dostupné. Zaznamená zaznamenaný podnět, interpretaci a alternativu.",
+      "output": "2–3 vhledy s oporou ve zdroji nebo jasně označené hypotézy."
+    },
+    {
+      "time": "130–160",
+      "slides": "31",
+      "title": "Mapa potřeb / Mapa potřeb, motivací a bariér",
+      "instructions": "5 min výběr situace, 15 min vyplnění mapy, 10 min porovnání s jinou skupinou. Zjišťujte, zda potřeba není již uspokojena jinde.",
+      "output": "Mapa potřeb, bariér, motivací a alternativ.",
+      "tool": "mf01-3"
+    },
+    {
+      "time": "160–190",
+      "slides": "32–33",
+      "title": "Persona a HMW / Persona a designová výzva",
+      "instructions": "10 min popis situace, 10 min formulace HMW, 10 min vzájemná kontrola. Při nedostatku dat nepoužívejte nálepku evidence-based persona.",
+      "output": "Jedna otevřená výzva, zdroj a plán ověření.",
+      "tool": "mf01-5"
+    },
+    {
+      "time": "190–210",
+      "slides": "34–36",
+      "title": "Přenos do praxe",
+      "instructions": "5 min prototypy, 5 min checklist, 5 min designový deník, 5 min zadání rozhovorů Scénář uživatelského rozhovoru. Domluvte termín a odpovědnost.",
+      "output": "Priorita a plán pěti rozhovorů pro druhý workshop (Navrhovat).",
+      "tool": "mf01-4"
+    }
+  ],
+  "journal": [
+    {
+      "id": "p1",
+      "label": "Koho chceme lépe poznat?",
+      "prompt": ""
+    },
+    {
+      "id": "p2",
+      "label": "Co jsme skutečně zjistili a z jakých zdrojů?",
+      "prompt": ""
+    },
+    {
+      "id": "p3",
+      "label": "Jaké potřeby a bariéry jsme identifikovali?",
+      "prompt": ""
+    },
+    {
+      "id": "p4",
+      "label": "Co nás překvapilo nebo změnilo naše předpoklady?",
+      "prompt": ""
+    },
+    {
+      "id": "p5",
+      "label": "Jakou designovou výzvu budeme dále řešit?",
+      "prompt": ""
+    },
+    {
+      "id": "p6",
+      "label": "Co potřebujeme ještě ověřit?",
+      "prompt": ""
+    }
+  ],
+  "canvases": [
+    {
+      "tool": "mf01-1",
+      "meta": "15–20 min • jednotlivci a tým • slidy 4–5",
+      "instructions": "Napište tři spontánní představy. Roztřiďte je podle opory, nikoli podle toho, zda znějí příznivě. U každého důležitého tvrzení uveďte zdroj nebo otázku k ověření.",
+      "fields": [
+        {
+          "label": "Evidence",
+          "prompt": "Doložená data; zdroj, datum, kontext."
+        },
+        {
+          "label": "Zkušenosti",
+          "prompt": "Co jsme sami pozorovali? Kde a u koho?"
+        },
+        {
+          "label": "Předpoklady",
+          "prompt": "Co považujeme za pravděpodobné?"
+        },
+        {
+          "label": "Stereotypy",
+          "prompt": "Kde nepřiměřeně zobecňujeme?"
+        },
+        {
+          "label": "Co potřebujeme zjistit?",
+          "prompt": ""
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Příklad (modelový): „Pracující muži nemají čas“ je předpoklad. Ověříme rozhovory o běžném týdnu."
+    },
+    {
+      "tool": "mf01-2",
+      "meta": "10–20 min • skupina • slidy 19–21",
+      "instructions": "Vyberte životní situaci z karty. U každé relevantní oblasti zapište situaci, možnou potřebu a existující zdroje. Hypotézy označte otazníkem.",
+      "fields": [
+        {
+          "label": "Práce a profesní identita",
+          "prompt": "Změny, učení, čas."
+        },
+        {
+          "label": "Rodina a péče",
+          "prompt": "Rodičovství, péče o blízké."
+        },
+        {
+          "label": "Partnerství a vztahy",
+          "prompt": "Přátelství, sociální opora."
+        },
+        {
+          "label": "Zdraví a stárnutí",
+          "prompt": "Informace a dostupnost."
+        },
+        {
+          "label": "Identita a životní orientace",
+          "prompt": "Role, priority, smysl."
+        },
+        {
+          "label": "Učení, zájmy a participace",
+          "prompt": "Tvorba, koníčky, příspěvek komunitě."
+        },
+        {
+          "label": "Kterou oblast prozkoumáme a proč?",
+          "prompt": ""
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Příklad: změna práce → možná potřeba orientace v kurzech; nejdřív ověřit, zda existující zdroje nestačí."
+    },
+    {
+      "tool": "mf01-3",
+      "meta": "30 min • skupina • slide 31",
+      "instructions": "Vyberte jednu situaci nebo skupinu. Zapisujte konkrétní výroky se zdrojovým ID, oddělte interpretaci a alternativní vysvětlení. Nezaměňujte neúčast za problém.",
+      "fields": [
+        {
+          "label": "Potřeby",
+          "prompt": "Co člověk potřebuje získat nebo řešit?"
+        },
+        {
+          "label": "Motivace",
+          "prompt": "Co je pro něj hodnotné?"
+        },
+        {
+          "label": "Bariéry",
+          "prompt": "Praktické, informační, symbolické, sociální, institucionální."
+        },
+        {
+          "label": "Alternativy",
+          "prompt": "Jak potřebu řeší dnes? Co mu funguje?"
+        },
+        {
+          "label": "Příležitost pro knihovnu a otázka k ověření",
+          "prompt": ""
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Příklad: člověk nezná nabídku kurzů; alternativně mu vyhovuje online učení. Ověřte relevanci před návrhem."
+    },
+    {
+      "tool": "mf01-5",
+      "meta": "30 min • skupina • slidy 32–33",
+      "instructions": "Vycházejte z doloženého vhledu. Pokud máte málo dat, vytvořte raději popis situace než personu. Otázka má připouštět více řešení.",
+      "fields": [
+        {
+          "label": "Koho jsme poznali?",
+          "prompt": "Relevantní životní situace, nikoli dekorativní demografie."
+        },
+        {
+          "label": "Z čeho vycházíme?",
+          "prompt": "ID rozhovorů, pozorování, data."
+        },
+        {
+          "label": "Potřeby a motivace",
+          "prompt": "Co má pro člověka hodnotu?"
+        },
+        {
+          "label": "Bariéry a nejistoty",
+          "prompt": "Co brání využití? Co stále nevíme?"
+        },
+        {
+          "label": "Jak bychom mohli…?  /  Jak ověříme relevanci?",
+          "prompt": ""
+        }
+      ],
+      "intro": "",
+      "questions": [],
+      "example": "Příklad: Jak bychom mohli usnadnit orientaci v možnostech učení lidem, kteří mění profesi?"
+    },
+    {
+      "tool": "mf01-4",
+      "meta": "",
+      "instructions": "",
+      "fields": [],
+      "intro": "Snažíme se lépe porozumět tomu, jak lidé v obci žijí a co očekávají od veřejných služeb. Rozhovor je dobrovolný; otázky můžete přeskočit. Poznatky využijeme anonymizovaně pro rozvoj knihovny. Citaci nebo nahrávání si domluvíme zvlášť.",
+      "questions": [
+        "Jak vypadá váš běžný týden? Co děláte, když máte chvíli pro sebe?",
+        "Co vás nyní zajímá? Co byste se chtěl naučit?",
+        "Když potřebujete něco zjistit nebo vyřešit, kam se obracíte? Popište poslední konkrétní situaci.",
+        "Kde se setkáváte s lidmi mimo práci a rodinu? Co vám vyhovuje?",
+        "Co se vám vybaví, když se řekne veřejná knihovna?",
+        "Kdy jste naposledy využil nějakou službu knihovny? Jaké to bylo? Pokud ji nevyužíváte, proč?",
+        "Co by vám mohla nabídnout místní knihovna, aby pro vás byla relevantní?",
+        "Chybí vám v místní komunitě nějaká služba, aktivita nebo prostor?",
+        "Jak byste se nejspíše dozvěděl o zajímavé nabídce knihovny?",
+        "Co jsme nezmínili a měli bychom vědět?"
+      ],
+      "example": ""
+    }
+  ],
+  "demos": [
+    {
+      "prototype": "mf01-p1",
+      "kind": "listening",
+      "intro": "Ukázka, jak by mohl fungovat pravidelný systém poznávání potřeb lidí, kteří do knihovny nechodí. Projděte cyklus a zkuste si zapsat jeden modelový podnět.",
+      "steps": [
+        {
+          "title": "Vyjít ven",
+          "text": "Knihovníci osloví lidi mimo knihovnu, například na místní akci."
+        },
+        {
+          "title": "Krátký dobrovolný rozhovor",
+          "text": "Rozhovor podle scénáře uživatelského rozhovoru. Bez identifikujících údajů; citace a nahrávání jen se samostatným souhlasem."
+        },
+        {
+          "title": "Anonymizovaný záznam",
+          "text": "Zaznamenaný podnět se zapisuje odděleně od interpretace a alternativního vysvětlení."
+        },
+        {
+          "title": "Databáze vhledů",
+          "text": "Záznamy se ukládají do společné anonymizované databáze knihovny."
+        },
+        {
+          "title": "Čtvrtletní týmová reflexe",
+          "text": "Tým jednou za čtvrtletí projde nové podněty a rozhodne, co ověří nebo vyzkouší."
+        }
+      ],
+      "record": [
+        {
+          "label": "Zaznamenaný podnět",
+          "prompt": "Co člověk řekl nebo udělal? Bez jmen a identifikujících údajů."
+        },
+        {
+          "label": "Naše interpretace",
+          "prompt": "Co si o tom myslíme?"
+        },
+        {
+          "label": "Alternativní vysvětlení",
+          "prompt": "Jak jinak se to dá vysvětlit?"
+        },
+        {
+          "label": "Otázka k ověření",
+          "prompt": "Co potřebujeme zjistit dál?"
+        }
+      ],
+      "reflection": [
+        "Které podněty se opakují?",
+        "Co nás překvapilo nebo změnilo naše předpoklady?",
+        "Co potřebujeme ještě ověřit?"
+      ],
+      "note": "Ověřovací experiment: dva knihovníci, deset krátkých rozhovorů na místní akci; zhodnotit nové poznatky."
+    },
+    {
+      "prototype": "mf01-p2",
+      "kind": "life-situations",
+      "intro": "Ukázka alternativního rozcestníku knihovny, který neřadí nabídku podle oddělení, ale podle životních situací. Vyberte situaci.",
+      "situations": [
+        {
+          "id": "tata",
+          "label": "Stávám se tátou",
+          "offers": [
+            {
+              "type": "info",
+              "title": "Ověřené zdroje pro budoucí rodiče",
+              "text": "Výběr knih a spolehlivých online zdrojů o těhotenství, porodu a péči o malé dítě."
+            },
+            {
+              "type": "learning",
+              "title": "Čtení a hra s nejmenšími",
+              "text": "Setkání pro rodiče s malými dětmi: jak číst, zpívat a hrát si od prvních měsíců."
+            },
+            {
+              "type": "community",
+              "title": "Setkání rodičů na rodičovské",
+              "text": "Neformální dopoledne nebo sobota, kde se mohou potkat rodiče v podobné situaci."
+            }
+          ]
+        },
+        {
+          "id": "prace",
+          "label": "Měním práci",
+          "offers": [
+            {
+              "type": "info",
+              "title": "Rozcestník kurzů a poradenství",
+              "text": "Přehled rekvalifikací, kariérního poradenství a kontaktů v okolí."
+            },
+            {
+              "type": "learning",
+              "title": "Konzultace digitálních dovedností",
+              "text": "Pomoc s životopisem, online formuláři nebo novým nástrojem po domluvě."
+            },
+            {
+              "type": "community",
+              "title": "Sdílení zkušeností se změnou oboru",
+              "text": "Večer s lidmi, kteří změnu práce zažili, a prostor pro otázky."
+            }
+          ]
+        },
+        {
+          "id": "rozchod",
+          "label": "Procházím rozchodem",
+          "offers": [
+            {
+              "type": "info",
+              "title": "Kontakty na odbornou pomoc",
+              "text": "Přehled poraden, linek a služeb pro lidi v rozvodu nebo po rozchodu."
+            },
+            {
+              "type": "learning",
+              "title": "Knihy o vztazích a změnách",
+              "text": "Kurátorovaný výběr literatury faktu i beletrie k tématu."
+            },
+            {
+              "type": "community",
+              "title": "Místo, kam se dá přijít",
+              "text": "Aktivity a klidný prostor, kde není potřeba nic vysvětlovat."
+            }
+          ]
+        },
+        {
+          "id": "pece",
+          "label": "Pečuji o blízké",
+          "offers": [
+            {
+              "type": "info",
+              "title": "Přehled služeb a podpory pro pečující",
+              "text": "Sociální služby, příspěvky a kontakty v obci na jednom místě."
+            },
+            {
+              "type": "learning",
+              "title": "Beseda s odborníkem",
+              "text": "Praktická témata péče o stárnoucí rodiče nebo nemocného blízkého."
+            },
+            {
+              "type": "community",
+              "title": "Setkání pečujících",
+              "text": "Pravidelné setkání lidí, kteří pečují o blízké, s možností sdílet zkušenosti."
+            }
+          ]
+        },
+        {
+          "id": "uceni",
+          "label": "Chci se něco naučit",
+          "offers": [
+            {
+              "type": "info",
+              "title": "Katalog vzdělávání",
+              "text": "Kurzy knihovny, online vzdělávání a místní nabídka podle témat."
+            },
+            {
+              "type": "learning",
+              "title": "Praktické dílny",
+              "text": "Dílny například k digitálním technologiím, opravám nebo jazykům."
+            },
+            {
+              "type": "community",
+              "title": "Naučím, co umím",
+              "text": "Možnost nabídnout vlastní dovednost ostatním jako lektor nebo průvodce."
+            }
+          ]
+        },
+        {
+          "id": "lide",
+          "label": "Chci být více mezi lidmi",
+          "offers": [
+            {
+              "type": "info",
+              "title": "Spolky a dobrovolnictví v obci",
+              "text": "Přehled místních spolků, klubů a dobrovolnických příležitostí."
+            },
+            {
+              "type": "learning",
+              "title": "Zájmové kluby",
+              "text": "Pravidelné skupiny podle zájmů, například deskové hry nebo místní historie."
+            },
+            {
+              "type": "community",
+              "title": "Dobrovolnictví v knihovně",
+              "text": "Zapojení do akcí a služeb knihovny podle vlastních možností."
+            }
+          ]
+        }
+      ],
+      "note": "Modelová nabídka pro ilustraci. Konkrétní knihovna ji naplní ověřenými a aktuálními zdroji. Ověřovací experiment: porovnat klasické menu s rozcestníkem na úlohách s potenciálními uživateli."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "MužFriendly: pozvání, nebo nálepka?",
+  "summary": "Označení vyvolává různé reakce, od přijetí cílené nabídky po pochybnosti o nálepce.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "MužFriendly: pozvání, nebo nálepka?",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor 159 záznamů, nikoli počet zmínek tohoto tématu",
+    "source": "Hlasy mužů – projektové rozhovory",
+    "method": "Neformální rozhovory jako cvičení v kladení otázek; tematická parafráze, nikoli systematické šetření."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf01"
+  ],
+  "tools": [
+    "mf01-3"
+  ],
+  "prototypes": []
+}

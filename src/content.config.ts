@@ -43,7 +43,10 @@ const json = (folder: string) => glob({ pattern: '**/[^_]*.json', base: `./conte
 /* Kolekce                                                              */
 /* ------------------------------------------------------------------ */
 
-/** Workshop / modul Akademie (MF01–MF04). Strukturovaná data, JSON. */
+/** Krok studijní cesty: název, minuty, odkaz (kotva na stránce workshopu nebo adresa webu) a krátká instrukce. */
+const pathStep = z.object({ label: z.string(), minutes: z.number().optional(), ref: z.string().optional(), note: z.string().optional() });
+
+/** Workshop Imaginace (interní ID mf01–mf04; veřejně 01 / Porozumět …). Strukturovaná data, JSON. */
 const workshops = defineCollection({
   loader: json('workshops'),
   schema: z.object({
@@ -70,11 +73,13 @@ const workshops = defineCollection({
     /** Tři vzdělávací cesty: posloupnost kroků. */
     paths: z
       .object({
-        full: z.array(z.object({ label: z.string(), minutes: z.number().optional(), ref: z.string().optional() })).default([]),
-        self: z.array(z.object({ label: z.string(), minutes: z.number().optional(), ref: z.string().optional() })).default([]),
-        team: z.array(z.object({ label: z.string(), minutes: z.number().optional(), ref: z.string().optional() })).default([]),
+        full: z.array(pathStep).default([]),
+        self: z.array(pathStep).default([]),
+        team: z.array(pathStep).default([]),
       })
       .default({ full: [], self: [], team: [] }),
+    /** Výstup každé studijní cesty (co má účastník na konci v ruce). */
+    pathOutputs: z.object({ full: z.string().optional(), self: z.string().optional(), team: z.string().optional() }).default({}),
     next: workshopId.optional(),
   }),
 });
@@ -313,6 +318,61 @@ const studies = defineCollection({
   }),
 });
 
+/**
+ * Podklady pro interaktivní prvky workshopu (jeden soubor na workshop, content/kits/<id>.json).
+ * Karty životních situací, diskusní karty, scénář facilitace, Designový deník, pracovní plátna nástrojů
+ * a data demonstrátorů Možných budoucností. Popis formátu: docs/CONTENT_SCHEMA.md.
+ */
+const field = z.object({ label: z.string(), prompt: z.string().default('') });
+const kits = defineCollection({
+  loader: json('kits'),
+  schema: z.object({
+    ...base,
+    workshop: reference('workshops'),
+    /** Modelové (smyšlené) životní situace pro práci ve skupině. */
+    situations: z.array(z.object({ id: z.string(), title: z.string(), body: z.string(), fictional: z.boolean().default(true) })).default([]),
+    /** Diskusní karty. */
+    discussion: z.array(z.object({ id: z.string(), question: z.string() })).default([]),
+    /** Scénář kompletního (210min) workshopu po blocích. */
+    facilitation: z
+      .array(z.object({ time: z.string(), slides: z.string().default(''), title: z.string(), instructions: z.string(), output: z.string().default(''), tool: reference('tools').optional() }))
+      .default([]),
+    /** Kapitola Designového deníku tohoto workshopu. */
+    journal: z.array(z.object({ id: z.string(), label: z.string(), prompt: z.string().default('') })).default([]),
+    /** Interaktivní pracovní plátna nástrojů. */
+    canvases: z
+      .array(
+        z.object({
+          tool: reference('tools'),
+          meta: z.string().default(''),
+          instructions: z.string().default(''),
+          fields: z.array(field).default([]),
+          intro: z.string().default(''),
+          questions: z.array(z.string()).default([]),
+          example: z.string().default(''),
+        }),
+      )
+      .default([]),
+    /** Data interaktivních demonstrátorů Možných budoucností. */
+    demos: z
+      .array(
+        z.object({
+          prototype: reference('prototypes'),
+          kind: z.enum(['listening', 'life-situations']),
+          intro: z.string().default(''),
+          steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+          record: z.array(field).default([]),
+          reflection: z.array(z.string()).default([]),
+          situations: z
+            .array(z.object({ id: z.string(), label: z.string(), offers: z.array(z.object({ type: z.enum(['info', 'learning', 'community']), title: z.string(), text: z.string() })) }))
+            .default([]),
+          note: z.string().default(''),
+        }),
+      )
+      .default([]),
+  }),
+});
+
 /** Argumenty „10 PROČ“. Markdown. */
 const arguments_ = defineCollection({
   loader: md('why'),
@@ -338,4 +398,5 @@ export const collections = {
   downloads,
   studies,
   arguments: arguments_,
+  kits,
 };

@@ -1,0 +1,22 @@
+{
+  "title": "Prostor pro rozhovor?",
+  "summary": "Některé podněty připouštějí obtížně sdílená témata, ale knihovna nemusí být pro každého vhodným místem podpory.",
+  "status": "review",
+  "updated": "2026-12-12",
+  "claim": "voices",
+  "theme": "Prostor pro rozhovor?",
+  "sample": {
+    "n": 159,
+    "denominator": "Celý soubor 159 záznamů, nikoli počet zmínek tohoto tématu",
+    "source": "Hlasy mužů – projektové rozhovory",
+    "method": "Neformální rozhovory jako cvičení v kladení otázek; tematická parafráze, nikoli systematické šetření."
+  },
+  "quotes": [],
+  "workshops": [
+    "mf01"
+  ],
+  "tools": [
+    "mf01-3"
+  ],
+  "prototypes": []
+}

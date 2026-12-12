@@ -10,7 +10,7 @@ export const nav = [
   { no: '01', label: 'Proč MužFriendly?', href: '/proc/' },
   { no: '02', label: 'Porozumět maskulinitám', href: '/porozumet/' },
   { no: '03', label: 'Hlasy mužů', href: '/hlasy-muzu/' },
-  { no: '04', label: 'Akademie', href: '/akademie/' },
+  { no: '04', label: 'Imaginace', href: '/imaginace/' },
   { no: '05', label: 'Nástrojovna', href: '/nastrojovna/' },
   { no: '06', label: 'Inspirace a čítárna', href: '/inspirace/' },
   { no: '07', label: 'O projektu', href: '/projekt/' },
@@ -21,4 +21,20 @@ export function href(path: string): string {
   if (/^(https?:|mailto:|#)/.test(path)) return path;
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return base + (path.startsWith('/') ? path : '/' + path);
+}
+
+/**
+ * Veřejné adresy a označení workshopů.
+ * Interní ID (mf01–mf04) a kódy (MF01, MF01.1) zůstávají v datech, ve veřejném rozhraní se nezobrazují.
+ */
+export const workshopSlug: Record<string, string> = { mf01: 'porozumet', mf02: 'navrhovat', mf03: 'oslovovat', mf04: 'overovat' };
+
+/** Odkaz na workshop v Imaginaci, volitelně s kotvou (např. 'zrcadlo'). */
+export function wsHref(id: string, anchor?: string): string {
+  return href(`/imaginace/${workshopSlug[id] ?? id}/${anchor ? '#' + anchor : ''}`);
+}
+
+/** Veřejné označení workshopu, např. „01 / Porozumět“. */
+export function wsLabel(w: { number: string; verb: string }): string {
+  return `${w.number} / ${w.verb}`;
 }

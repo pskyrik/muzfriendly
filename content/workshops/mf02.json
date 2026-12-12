@@ -9,7 +9,7 @@
   "verb": "Navrhovat",
   "mainQuestion": "Jakou hodnotu můžeme vytvořit?",
   "accent": "#42735D",
-  "outcome": "Prototyp služby a validační plán.",
+  "outcome": "Prototyp služby a plán jeho ověření.",
   "topics": [
     "Knihovna jako sociální infrastruktura",
     "Genderově senzitivní design",

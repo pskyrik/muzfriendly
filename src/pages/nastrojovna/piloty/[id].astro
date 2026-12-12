@@ -23,7 +23,7 @@ const { Content } = await render(entry);
     <dl class="pilot__meta">
       {p.period && <div><dt class="label">Období</dt><dd>{p.period}</dd></div>}
       {p.costs && <div><dt class="label">Náklady</dt><dd>{p.costs}</dd></div>}
-      {proto && <div><dt class="label">Vychází z prototypu</dt><dd><a href={href(`/nastrojovna/prototypy/${proto.id}/`)}>{proto.data.code} {proto.data.title}</a></dd></div>}
+      {proto && <div><dt class="label">Vychází z možné budoucnosti</dt><dd><a href={href(`/nastrojovna/prototypy/${proto.id}/`)}>{proto.data.title}</a></dd></div>}
     </dl>
     <div class="prose"><Content /></div>
     <p class="meta">Doporučená struktura textu: Kontext knihovny · Proces návrhu · Zkušenosti z testování · Náklady · Výsledky · Neúspěchy · Zpětná vazba · Doporučení pro ostatní knihovny.</p>

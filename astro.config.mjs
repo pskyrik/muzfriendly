@@ -9,5 +9,13 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   // Sekce 03 se původně jmenovala Výzkumný atlas (/vyzkum/).
-  redirects: { '/vyzkum': '/muzfriendly/hlasy-muzu/' },
+  // Akademie byla přejmenována na Imaginaci (/imaginace/), workshopy mají veřejné adresy podle slovesa.
+  redirects: {
+    '/vyzkum': '/muzfriendly/hlasy-muzu/',
+    '/akademie': '/muzfriendly/imaginace/',
+    '/akademie/mf01': '/muzfriendly/imaginace/porozumet/',
+    '/akademie/mf02': '/muzfriendly/imaginace/navrhovat/',
+    '/akademie/mf03': '/muzfriendly/imaginace/oslovovat/',
+    '/akademie/mf04': '/muzfriendly/imaginace/overovat/',
+  },
 });

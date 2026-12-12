@@ -3,7 +3,7 @@ import { getEntries, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
 import { visible } from '../../../lib/content';
-import { href } from '../../../lib/site';
+import { href, wsHref, wsLabel } from '../../../lib/site';
 
 export async function getStaticPaths() {
   return (await visible('glossary')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
@@ -23,7 +23,7 @@ const { Content } = await render(entry);
     {g.summary && <p class="lead">{g.summary}</p>}
     <div class="prose"><Content /></div>
     {related.length > 0 && <p><span class="label">Související pojmy</span><br />{related.map((r, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/glosar/${r.id}/`)}>{r.data.title}</a></>)}</p>}
-    {workshops.length > 0 && <p><span class="label">Ve workshopech</span><br />{workshops.map((w, i) => <>{i > 0 && ' · '}<a href={href(`/akademie/${w.id}/`)}>{w.data.code} {w.data.verb}</a></>)}</p>}
+    {workshops.length > 0 && <p><span class="label">Ve workshopech</span><br />{workshops.map((w, i) => <>{i > 0 && ' · '}<a href={wsHref(w.id)}>{wsLabel(w.data)}</a></>)}</p>}
     {refs.length > 0 && <ul class="refs">{refs.map((r) => <li>{r.data.authors.join(', ')} ({r.data.year}). <em>{r.data.title}</em>.</li>)}</ul>}
   </article>
 </BaseLayout>

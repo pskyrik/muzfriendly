@@ -4,8 +4,8 @@ Odborný obsah vzniká v ChatGPT a do webu přichází jako **obsahový balíče
 
 ## Postup
 
-1. **Příprava v ChatGPT.** Použij prompt z [CHATGPT_PROMPT.md](CHATGPT_PROMPT.md). ChatGPT vrátí soubory balíčku.
-2. **Uložení.** Vytvoř složku `content-inbox/<název-balíčku>/` (např. `content-inbox/mf01-v1/`) a ulož do ní soubory podle struktury níže.
+1. **Příprava v ChatGPT.** Pošli ChatGPT dokument [PRO_CHATGPT.md](PRO_CHATGPT.md) (stav webu, terminologie, zásady, formát) a zadání. ChatGPT vrátí balíček jako ZIP.
+2. **Uložení.** Vytvoř složku `content-inbox/<název-balíčku>/` (např. `content-inbox/imaginace-navrhovat-v1/`) a ulož do ní soubory podle struktury níže. Doplňkové podklady, které nejsou určené k importu, do této složky nepatří.
 3. **Kontrola** (nic nemění):
    ```
    npm run content:check -- mf01-v1
@@ -18,7 +18,7 @@ Odborný obsah vzniká v ChatGPT a do webu přichází jako **obsahový balíče
    ```
    Zkopíruje soubory do `content/` a `public/downloads/` a ověří je proti schématům (`astro sync`). Pokud cokoli neprojde, **import se celý vrátí zpět**.
    Existující soubory **nepřepíše**. Pokud balíček obsahuje už zařazený obsah, vypíše seznam kolizí a skončí. Po kontrole rozdílů lze spustit `--overwrite`.
-5. **Náhled:** `npm run dev`. Vývojový režim ukazuje i obsah ve stavu `draft` a `review`.
+5. **Náhled:** `npm run dev` (v aplikaci Claude konfigurace `muzfriendly-nahled`, port 4322). Vývojový režim ukazuje i obsah ve stavu `draft` a `review`. Produkční web (`npm run build`) ho skryje.
 6. **Odborná kontrola a publikace:**
    ```
    npm run content:publish -- mf01-v1
@@ -49,8 +49,33 @@ content-inbox/mf01-v1/
   downloads/*.json
   studies/*.md
   why/*.md                 argumenty „10 PROČ“
+  kits/<id-workshopu>.json podklady pro interaktivní prvky (karty, facilitace, deník, plátna, demonstrátory)
   assets/<podsložky>/…     soubory ke stažení → public/downloads/<podsložky>/…
 ```
+
+Skutečný balíček prvního workshopu (`imaginace-porozumet-v4`, importován 2026-12-12):
+
+```
+imaginace-porozumet-v4/
+  manifest.json
+  workshops/mf01.json
+  theory-cards/  6 × .md        (Perspektivy)
+  insights/      6 × .json      (postřehy z rozhovorů, claim: voices)
+  tools/         mf01-1 … mf01-5.md
+  prototypes/    mf01-p1.md, mf01-p2.md   (Možné budoucnosti)
+  checklists/    mf01-checklist.json       (Zrcadlo knihovny)
+  dilemmas/      mf01-dilema.json          (Otázka bez snadné odpovědi)
+  challenges/    mf01-challenge.md         (Experiment do praxe)
+  references/    8 × .json
+  downloads/     12 × .json  (file: "imaginace/porozumet/<soubor>")
+  assets/imaginace/porozumet/  12 souborů (PDF, DOCX, PPTX)
+```
+
+K němu přišly doplňkové podklady (karty, facilitace, deník, plátna, demonstrátory), které Claude převedl do `content/kits/mf01.json`. Pro další workshopy je dodávejte rovnou jako `kits/<id>.json` uvnitř balíčku (formát v [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md)).
+
+Soubory ke stažení: cesta v `downloads/*.json` (`file`) je relativní k `public/downloads/` a musí odpovídat souboru v `assets/`. Doporučená složka: `imaginace/<slug-workshopu>/` (`porozumet`, `navrhovat`, `oslovovat`, `overovat`).
+
+Přepsání: soubory zástupných objektů (`status: placeholder`, např. `tools/mf02-1.md`) balíček nahrazuje záměrně; import je vypíše jako kolize a proběhne s `--overwrite`. U obsahu, který už není zástupný, nejprve zkontroluj rozdíly.
 
 Pravidla:
 - **Jeden objekt = jeden soubor.** Název souboru je stabilní ID: malá písmena bez diakritiky, číslice a pomlčky (`mf01-1`, `zdrave-maskulinity`).
@@ -76,4 +101,9 @@ Stav ověření služby (`validation`, jen prototypy a piloty) je jiná věc: `c
 - Každý citovaný zdroj má jeden záznam v `references/`. Texty ho citují ve tvaru autor–rok a odkazují na jeho ID.
 - DOI, ISBN ani URL se **nesmí doplňovat odhadem**. Když je ChatGPT nezná, pole vynechá.
 - Záznam se publikuje až po ručním ověření (`verified: true`, `checked: <datum>`).
-- Typ tvrzení (`claim`) odlišuje výzkumné zjištění, teoretický koncept, syntézu projektu, pracovní hypotézu, doporučení pro praxi a ukázkový koncept.
+- Typ tvrzení (`claim`) odlišuje postřeh z rozhovorů s muži (`voices`), zjištění z publikovaného výzkumu, teoretický koncept, syntézu projektu, pracovní hypotézu, doporučení pro praxi a ukázkový koncept.
+- `--verify-doi` porovná DOI s Crossrefem. Upozornění „název neodpovídá“ vzniká i tehdy, když Crossref vede podtitul zvlášť; ověř ručně.
+
+## Soubory ke stažení a veřejnost
+
+Soubory v `public/downloads/` se nasazují vždy, i když jejich záznam v `downloads/` je ve stavu `review`. Web na ně do schválení neodkazuje, ale kdo zná přesnou adresu, soubor stáhne. Pokud dokument nesmí být veřejný ani takto, nedávej ho do `assets/` před schválením.

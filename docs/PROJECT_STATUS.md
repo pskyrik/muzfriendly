@@ -9,7 +9,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Hlavička s navigací (desktop i mobil), patička s povinnou publicitou
 - [x] Homepage (8 sekcí)
 - [x] 7 obsahových oblastí + Ke stažení + 404
-- [x] Akademie: přehled + jednotná šablona workshopu (MF01–MF04 strukturálně stejně)
+- [x] Imaginace (dříve Akademie): přehled + jednotná šablona workshopu, adresy podle slovesa, přesměrování z /akademie/
 - [x] Šablony: odborná studie, heslo glosáře, nástroj, prototyp (12 bloků), pilot, případová studie
 - [x] Glosář s vyhledáváním a filtrem, Nástrojovna s filtry, zdroje s filtrem
 - [x] Hlasy mužů (/hlasy-muzu/): interaktivní průzkumník 159 rozhovorů, tipování, pracovní deska s exportem (nahradilo Výzkumný atlas, /vyzkum/ přesměrováno)
@@ -17,6 +17,16 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Obsahová kostra ze zadání: 4 workshopy, 20 nástrojů, 8 prototypů (stav placeholder)
 - [x] content-inbox: kontrola, import s rollbackem, publikace; vzorový balíček
 - [x] Dokumentace + prompt pro ChatGPT
+
+## Imaginace: první workshop (Porozumět) ✅ importováno, čeká na schválení
+
+- [x] Balíček `imaginace-porozumet-v4` importován (43 objektů, 12 dokumentů), vše ve stavu `review`
+- [x] Stránka workshopu se všemi částmi: studijní cesty 210/60/30, perspektivy, postřehy z rozhovorů, prezentace, facilitace, nástroje s plátny, karty, možné budoucnosti s demonstrátory, Zrcadlo knihovny, Experiment do praxe, generátor „Jak bychom mohli…?“, Designový deník, ke stažení, zdroje
+- [x] Kolekce `kits` + kontrola v content-inbox
+- [ ] Odborná kontrola týmu, pak `npm run content:publish -- imaginace-porozumet-v4`
+- [ ] Ověřit 8 bibliografických záznamů (`verified: true`)
+- [ ] Schválit modelové nabídky demonstrátoru „Knihovna v životních změnách“ a poznámky ke krokům studijních cest (doplnil Claude)
+- [ ] Balíčky Navrhovat, Oslovovat, Ověřovat (formát v PRO_CHATGPT.md)
 
 ## Čeká na vstupy od týmu
 
@@ -26,9 +36,9 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [ ] Kontakty, tým, partneři
 - [ ] Souhlasy mužů se zveřejněním výpovědí
 
-## Fáze 2 – interaktivní vrstva (nezačato)
+## Fáze 2 – interaktivní vrstva (z větší části hotová)
 
-Checklist Engine, diskusní a argumentační karty, karty dilemat, HMW generátor, Canvas Engine, studijní cesty (data), Design Passport, exporty a tisk, globální vyhledávání (Pagefind).
+Hotovo: Zrcadlo knihovny, diskusní karty, karty situací, otázka bez snadné odpovědi, generátor HMW, plátna nástrojů, studijní cesty, Designový deník, export .md a tisk, demonstrátory. Zbývá: argumentační karty 10 PROČ, export/import deníku v JSON, globální vyhledávání (Pagefind).
 
 ## Fáze 3 – integrace obsahu
 

@@ -1,0 +1,129 @@
+---
+/**
+ * Demonstrátor Možné budoucnosti „Knihovna naslouchá“: cyklus služby a modelová databáze podnětů.
+ * Záznamy se ukládají jen v prohlížeči (mf-demo-listening).
+ */
+interface Props {
+  intro: string;
+  steps: { title: string; text: string }[];
+  record: { label: string; prompt: string }[];
+  reflection: string[];
+  note: string;
+  toolHref?: string;
+}
+const { intro, steps, record, reflection, note, toolHref } = Astro.props;
+---
+<div class="ia listen" data-listen data-fields={JSON.stringify(record.map((r) => r.label))}>
+  <p>{intro}</p>
+  <ol class="listen__cycle" role="list">
+    {steps.map((s, i) => (
+      <li>
+        <button type="button" class="listen__step" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="listen-detail" data-step={i} data-text={s.text}>
+          <span class="label">{String(i + 1).padStart(2, '0')}</span><span>{s.title}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+  <p class="listen__detail" id="listen-detail" aria-live="polite" data-detail>{steps[0]?.text}</p>
+  {toolHref && <p class="meta">Rozhovor vede podle nástroje <a href={toolHref}>Scénář uživatelského rozhovoru</a>.</p>}
+
+  <div class="listen__grid">
+    <form class="listen__form" data-form onsubmit="return false">
+      <h4 class="h3">Zkuste si modelový záznam</h4>
+      {record.map((r, i) => (
+        <label>
+          <span class="ia-label">{r.label}</span>
+          <span class="meta">{r.prompt}</span>
+          <textarea rows="2" data-f={i} required={i === 0}></textarea>
+        </label>
+      ))}
+      <div class="ia-actions">
+        <button type="submit" class="btn btn--primary" data-add>Přidat do modelové databáze</button>
+      </div>
+    </form>
+    <div class="listen__db">
+      <h4 class="h3">Modelová databáze podnětů <span class="meta" data-n>(0)</span></h4>
+      <ol class="listen__records" data-records aria-live="polite"></ol>
+      <p class="meta" data-empty>Zatím prázdná. Zkuste přidat jeden podnět, třeba z rozhovoru s kamarádem.</p>
+      <div class="listen__reflect">
+        <p class="label">Čtvrtletní reflexe týmu</p>
+        <ul>{reflection.map((q) => <li>{q}</li>)}</ul>
+      </div>
+      <div class="ia-actions no-print">
+        <button type="button" class="btn" data-clear>Vyprázdnit databázi</button>
+      </div>
+    </div>
+  </div>
+  <p class="meta">{note}</p>
+</div>
+
+<script>
+  import { load, save, remove } from '../../scripts/local';
+  document.querySelectorAll<HTMLElement>('[data-listen]').forEach((root) => {
+    const labels = JSON.parse(root.dataset.fields ?? '[]') as string[];
+    const stepsB = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-step]'));
+    const detail = root.querySelector<HTMLElement>('[data-detail]')!;
+    stepsB.forEach((b) => b.addEventListener('click', () => {
+      stepsB.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      detail.textContent = b.dataset.text ?? '';
+    }));
+
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const list = root.querySelector<HTMLOListElement>('[data-records]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const n = root.querySelector<HTMLElement>('[data-n]')!;
+    let recs = load<string[][]>('demo-listening', []);
+    const render = () => {
+      list.innerHTML = '';
+      recs.forEach((r) => {
+        const li = document.createElement('li');
+        const dl = document.createElement('dl');
+        r.forEach((v, i) => {
+          if (!v) return;
+          const dt = document.createElement('dt'); dt.className = 'label'; dt.textContent = labels[i];
+          const dd = document.createElement('dd'); dd.textContent = v;
+          dl.append(dt, dd);
+        });
+        li.appendChild(dl);
+        list.appendChild(li);
+      });
+      empty.hidden = recs.length > 0;
+      n.textContent = `(${recs.length})`;
+    };
+    form.addEventListener('submit', () => {
+      const areas = Array.from(form.querySelectorAll<HTMLTextAreaElement>('[data-f]'));
+      if (!areas[0].value.trim()) { areas[0].focus(); return; }
+      recs = [...recs, areas.map((a) => a.value.trim())];
+      save('demo-listening', recs);
+      areas.forEach((a) => (a.value = ''));
+      render();
+    });
+    root.querySelector('[data-clear]')!.addEventListener('click', () => {
+      if (!recs.length || !confirm('Opravdu smazat všechny modelové záznamy?')) return;
+      recs = [];
+      remove('demo-listening');
+      render();
+    });
+    render();
+  });
+</script>
+
+<style>
+  .listen__cycle { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0; margin: 1.5rem 0 0; border: 1px solid var(--ink); }
+  .listen__cycle li + li { border-left: 1px solid var(--ink); }
+  .listen__step { width: 100%; height: 100%; min-height: 5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 0.9rem; border: 0; background: var(--paper); text-align: left; font: inherit; font-weight: 700; cursor: pointer; }
+  .listen__step[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+  .listen__step[aria-pressed='true'] .label { color: var(--arts-blue); }
+  .listen__detail { padding: 1rem 1.25rem; background: var(--paper-2); border: 1px solid var(--ink); border-top: 0; margin-bottom: 0.75rem; }
+  .listen__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 1rem + 2vw, 3rem); margin: 2rem 0 1rem; }
+  .listen__form { display: grid; gap: 0.9rem; }
+  .listen__form label { display: grid; gap: 0.25rem; }
+  .listen__form textarea { width: 100%; padding: 0.5rem; border: 1px solid var(--ink-3); border-radius: 0; font: inherit; font-size: var(--fs-s); }
+  .listen__records { list-style: none; margin: 1rem 0; display: grid; gap: 0.75rem; }
+  .listen__records :global(li) { padding: 0.9rem; border: 1px solid var(--line); border-left: 4px solid var(--muni-blue); }
+  .listen__records :global(dl) { margin: 0; display: grid; gap: 0.15rem; }
+  .listen__records :global(dd) { margin: 0 0 0.4rem; font-size: var(--fs-s); }
+  .listen__reflect { margin-top: 1rem; padding: 1rem; background: var(--arts-blue-soft); }
+  .listen__reflect ul { padding-left: 1.2rem; margin-top: 0.4rem; }
+  @media (max-width: 48rem) { .listen__grid { grid-template-columns: 1fr; } .listen__cycle li + li { border-left: 0; border-top: 1px solid var(--ink); } }
+</style>

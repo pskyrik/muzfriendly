@@ -18,6 +18,14 @@ export async function visible<C extends CollectionKey>(name: C) {
   return all.filter((e) => isVisible((e.data as { status?: string }).status));
 }
 
+/**
+ * Všechny workshopy seřazené podle čísla, bez ohledu na publikační stav.
+ * Workshop je strukturální část webu (navigace, adresy); jeho odborný obsah se filtruje zvlášť přes isVisible().
+ */
+export async function allWorkshops() {
+  return (await getCollection('workshops')).sort((a, b) => a.data.number.localeCompare(b.data.number));
+}
+
 export const statusLabel: Record<string, string> = {
   draft: 'Rozpracováno',
   placeholder: 'Připravujeme',

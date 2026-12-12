@@ -18,29 +18,111 @@ Všechny entity kromě bibliografie mají tato pole:
 
 ## Entity
 
-| Entita (kolekce) | Složka | Formát | Klíčová pole a vazby |
-|---|---|---|---|
-| Workshop (`workshops`) | `content/workshops/` | JSON | code, number, verb, mainQuestion, accent, outcome, topics, goals, keyQuestions, paths{full,self,team} → dilemma, theoryCards, insights, glossary, tools, prototypes, checklist, challenge, downloads, references, next |
-| TheoryCard (`theoryCards`) | `theory-cards/` | MD | claim → workshops, glossary, references |
-| GlossaryTerm (`glossary`) | `glossary/` | MD | area → related, workshops, references |
-| ResearchInsight (`insights`) | `research/insights/` | JSON | claim, theme, sample{n, denominator, source, method}, quotes → workshops, tools, prototypes |
-| Visualization (`visualizations`) | `research/visualizations/` | JSON | kind, unit, sample (povinné), rows → insights |
-| ToolkitItem (`tools`) | `tools/` | MD | code, purpose, whenToUse, minutes, mode, phase, formats, inputs, output, canvas → workshop, downloads, related, nextStep |
-| Checklist (`checklists`) | `checklists/` | JSON | items[{id, question, hint, recommendation}] → workshop |
-| Challenge (`challenges`) | `challenges/` | MD | weeks → workshop |
-| Dilemma (`dilemmas`) | `dilemmas/` | JSON | perspectiveA, perspectiveB, question → workshops |
-| Prototype (`prototypes`) | `prototypes/` | MD | code, thesis, **validation**, need, users, principle, effort, assumptions, experiment, risks → workshop, tools, insights |
-| PilotService (`pilots`) | `pilots/` | MD | library, place, **validation**, period, costs → prototype, tools |
-| CaseStudy (`caseStudies`) | `case-studies/` | MD | country, organisation, url → concepts (glosář), references |
-| Book (`books`) | `reading-room/` | JSON | authors, year, isbn, publisher, category (9 okruhů), note |
-| Resource (`resources`) | `resources/` | JSON | kind, language, url → reference |
-| Reference (`references`) | `bibliography/` | JSON | authors, year, title, type, container, publisher, doi, isbn, url, language, relevance, checked, **verified**, status (výchozí `review`) |
-| DownloadAsset (`downloads`) | `downloads/` | JSON | file (cesta v `public/downloads/`), format, kind → workshop |
-| Study (`studies`) | `studies/` | MD | authors → pdf (download), references |
-| Argument 10 PROČ (`arguments`) | `why/` | MD | order, claim → references |
+Sloupec „Veřejný název“ je označení v rozhraní webu. Technické názvy kolekcí, složek a polí se nemění.
 
-**StudyPath** je součástí workshopu (`paths`). **DesignPassport** je uživatelský dokument v prohlížeči (localStorage) a jeho struktura přijde ve 2. fázi; kapitoly odpovídají workshopům MF01–MF04.
+| Entita (kolekce) | Veřejný název | Složka | Formát | Klíčová pole a vazby |
+|---|---|---|---|---|
+| Workshop (`workshops`) | workshop Imaginace, např. „01 / Porozumět“ | `content/workshops/` | JSON | code, number, verb, mainQuestion, accent, outcome, topics, goals, keyQuestions, paths{full,self,team}, pathOutputs{full,self,team} → dilemma, theoryCards, insights, glossary, tools, prototypes, checklist, challenge, downloads, references, next |
+| TheoryCard (`theoryCards`) | Perspektiva | `theory-cards/` | MD | claim → workshops, glossary, references |
+| GlossaryTerm (`glossary`) | heslo glosáře | `glossary/` | MD | area → related, workshops, references |
+| ResearchInsight (`insights`) | postřeh z rozhovorů (Hlasy mužů) | `research/insights/` | JSON | claim, theme, sample{n, denominator, source, method}, quotes → workshops, tools, prototypes |
+| Visualization (`visualizations`) | graf | `research/visualizations/` | JSON | kind, unit, sample (povinné), rows → insights |
+| ToolkitItem (`tools`) | pracovní nástroj (Nástrojovna) | `tools/` | MD | code, purpose, whenToUse, minutes, mode, phase, formats, inputs, output, canvas → workshop, downloads, related, nextStep |
+| Checklist (`checklists`) | Zrcadlo knihovny | `checklists/` | JSON | items[{id, question, hint, recommendation}] → workshop |
+| Challenge (`challenges`) | Experiment do praxe | `challenges/` | MD | weeks → workshop |
+| Dilemma (`dilemmas`) | Otázka bez snadné odpovědi | `dilemmas/` | JSON | perspectiveA, perspectiveB, question → workshops |
+| Prototype (`prototypes`) | Možná budoucnost | `prototypes/` | MD | code, thesis, **validation**, need, users, principle, effort, assumptions, experiment, risks → workshop, tools, insights |
+| PilotService (`pilots`) | pilotní služba | `pilots/` | MD | library, place, **validation**, period, costs → prototype, tools |
+| CaseStudy (`caseStudies`) | příklad praxe | `case-studies/` | MD | country, organisation, url → concepts (glosář), references |
+| Book (`books`) | kniha čítárny | `reading-room/` | JSON | authors, year, isbn, publisher, category (9 okruhů), note |
+| Resource (`resources`) | zdroj | `resources/` | JSON | kind, language, url → reference |
+| Reference (`references`) | bibliografický záznam | `bibliography/` | JSON | authors, year, title, type, container, publisher, doi, isbn, url, language, relevance, checked, **verified**, status (výchozí `review`) |
+| DownloadAsset (`downloads`) | dokument ke stažení | `downloads/` | JSON | file (cesta v `public/downloads/`), format, kind → workshop |
+| Study (`studies`) | odborná studie | `studies/` | MD | authors → pdf (download), references |
+| Argument 10 PROČ (`arguments`) | argument „Proč“ | `why/` | MD | order, claim → references |
+| Kit (`kits`) | podklady pro interaktivní prvky workshopu | `kits/` | JSON | situations, discussion, facilitation, journal, canvases, demos → workshop, tools, prototypes (viz níže) |
+
+### Studijní cesty (`workshops.paths`, `workshops.pathOutputs`)
+
+Tři cesty: `full` (210 min, facilitovaný workshop), `self` (60 min, samostudium), `team` (30 min, porada). Každý krok:
+
+```json
+{ "label": "Zrcadlo knihovny", "minutes": 5, "ref": "#zrcadlo", "note": "Odpovězte na deset otázek o vaší knihovně." }
+```
+
+- `ref` (nepovinné): kotva na stránce workshopu (`#perspektivy`, `#hlasy`, `#zrcadlo`, `#denik`, `#experiment` … viz ROUTES.md) nebo adresa webu (`/nastrojovna/mf01-1/`).
+- `note` (nepovinné): jedna věta, co v kroku udělat.
+- `pathOutputs`: jedna věta na cestu, co má účastník na konci v ruce.
+- Pokud kit obsahuje `facilitation`, zobrazí se cesta 210 min podle scénáře facilitace; `paths.full` slouží jako záloha.
+
+### Kit: podklady pro interaktivní prvky (`content/kits/<id-workshopu>.json`)
+
+Jeden soubor na workshop, název = ID workshopu (`mf02.json`). Všechny části jsou nepovinné; co chybí, web nahradí zástupným blokem.
+
+```json
+{
+  "title": "Interaktivní podklady – Navrhovat",
+  "status": "review",
+  "updated": "RRRR-MM-DD",
+  "workshop": "mf02",
+  "situations": [{ "id": "mf02-s01", "title": "Pavel, 39 let", "body": "…", "fictional": true }],
+  "discussion": [{ "id": "mf02-d01", "question": "…?" }],
+  "facilitation": [
+    { "time": "00–15", "slides": "1–5", "title": "…", "instructions": "…", "output": "…", "tool": "mf02-1" }
+  ],
+  "journal": [{ "id": "p1", "label": "Otázka kapitoly Designového deníku?", "prompt": "" }],
+  "canvases": [
+    {
+      "tool": "mf02-1",
+      "meta": "20 min • skupina • slidy 4–5",
+      "instructions": "…",
+      "fields": [{ "label": "Pole plátna", "prompt": "Nápověda k poli" }],
+      "intro": "",
+      "questions": [],
+      "example": "Příklad (modelový): …"
+    }
+  ],
+  "demos": [
+    {
+      "prototype": "mf02-p1",
+      "kind": "listening",
+      "intro": "…",
+      "steps": [{ "title": "…", "text": "…" }],
+      "record": [{ "label": "…", "prompt": "…" }],
+      "reflection": ["…?"],
+      "note": "…"
+    },
+    {
+      "prototype": "mf02-p2",
+      "kind": "life-situations",
+      "intro": "…",
+      "situations": [
+        { "id": "tata", "label": "Stávám se tátou", "offers": [{ "type": "info", "title": "…", "text": "…" }] }
+      ],
+      "note": "Modelová nabídka …"
+    }
+  ]
+}
+```
+
+- `situations`: karty životních situací; `fictional: true` = modelová (smyšlená) postava, web ji tak označí.
+- `discussion`: diskusní karty.
+- `facilitation`: scénář 210min workshopu po blocích; `tool` = ID nástroje, na který blok odkazuje.
+- `journal`: pole kapitoly Designového deníku. Pole, jehož `label` obsahuje slovo „výzv“, přijímá výstup generátoru „Jak bychom mohli…?“.
+- `canvases`: interaktivní plátno nástroje (zobrazí se na `/nastrojovna/<tool>/#platno`). Buď `fields` (pole plátna), nebo `intro` + `questions` (scénář rozhovoru; ke každé otázce pole na poznámky).
+- `demos`: data demonstrátoru možné budoucnosti. `kind` vybírá komponentu: `listening` (cyklus služby + modelová databáze podnětů: `steps`, `record`, `reflection`) nebo `life-situations` (rozcestník podle životních situací: `situations[].offers[]`, `type` = `info` | `learning` | `community`). Nový typ demonstrátoru vyžaduje novou komponentu: popište ho slovy a Claude ho doplní.
+- Interní ID v kitu (`mf02-s01`) se na webu nezobrazují.
+
+### Designový deník (dříve Design Passport)
+
+Uživatelský dokument v prohlížeči (localStorage, klíč `mf-journal-<id-workshopu>`). Kapitoly = `journal` v kitu každého workshopu; stránka `/imaginace/denik/` je zobrazí všechny. Export do .md a tisk.
+
+### Typ tvrzení (`claim`)
+
+`voices` (postřeh z rozhovorů s muži) · `finding` (zjištění z publikovaného výzkumu, jen s ověřeným zdrojem) · `concept` · `synthesis` · `hypothesis` · `recommendation` · `example`.
 
 ## Publikační filtr
 
 `src/lib/content.ts`: ve vývoji se zobrazuje vše. V produkčním buildu jen `published` a `placeholder`.
+
+Workshop je výjimka: jeho stránka existuje vždy (navigace, adresy). Dokud workshop není `published`, produkční web ukáže jen číslo, sloveso, název, hlavní otázku, výstup a oznámení „Připravujeme“. Detail nástroje nebo možné budoucnosti ve stavu `review` se v produkci nevygeneruje vůbec, proto na ně veřejné stránky odkazují jen podmíněně.

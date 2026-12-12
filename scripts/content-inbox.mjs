@@ -41,6 +41,7 @@ const COLLECTIONS = {
   downloads: { dir: 'downloads', ext: '.json', name: 'downloads' },
   studies: { dir: 'studies', ext: '.md', name: 'studies' },
   why: { dir: 'why', ext: '.md', name: 'arguments' },
+  kits: { dir: 'kits', ext: '.json', name: 'kits' },
 };
 
 /** Povinná pole (zbytek ověří schéma v src/content.config.ts při `astro sync`). */
@@ -56,6 +57,7 @@ const REQUIRED = {
   downloads: [...BASE_REQUIRED, 'file', 'format', 'kind'],
   visualizations: [...BASE_REQUIRED, 'kind', 'sample', 'rows'],
   arguments: [...BASE_REQUIRED, 'order'],
+  kits: [...BASE_REQUIRED, 'workshop'],
 };
 
 /** Vazbová pole: pole → cílová kolekce. */
@@ -76,6 +78,7 @@ const REFS = {
   downloads: { workshop: 'workshops' },
   studies: { pdf: 'downloads', references: 'references' },
   arguments: { references: 'references' },
+  kits: { workshop: 'workshops' },
 };
 
 const STATUSES = ['draft', 'placeholder', 'review', 'published', 'archived'];
@@ -189,6 +192,16 @@ async function check(pkgName, { verifyDoi = false } = {}) {
       for (const ref of Array.isArray(v) ? v : [v]) {
         if (typeof ref !== 'string') { errors.push(`${it.rel}: pole „${field}“ musí obsahovat ID (text).`); continue; }
         if (!all[target].has(ref)) errors.push(`${it.rel}: „${field}“ odkazuje na neexistující ${target}/${ref}.`);
+      }
+    }
+
+    // 4b. vnořené vazby v podkladech pro interaktivní prvky
+    if (it.col.name === 'kits') {
+      const nested = [['facilitation', 'tool', 'tools'], ['canvases', 'tool', 'tools'], ['demos', 'prototype', 'prototypes']];
+      for (const [arr, field, target] of nested) {
+        for (const [i, x] of (Array.isArray(d[arr]) ? d[arr] : []).entries()) {
+          if (x?.[field] !== undefined && !all[target].has(x[field])) errors.push(`${it.rel}: „${arr}[${i}].${field}“ odkazuje na neexistující ${target}/${x[field]}.`);
+        }
       }
     }
 
