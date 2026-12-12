@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import { visible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+
+const terms = (await visible('glossary')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
+const areas = [...new Set(terms.map((t) => t.data.area))].sort((a, b) => a.localeCompare(b, 'cs'));
+---
+<BaseLayout title="Glosář" description="Interaktivní glosář pojmů z oblasti studií mužů a maskulinit, knihovnictví a designu služeb.">
+  <PageHead no="02" eyebrow="Porozumět / Glosář" title="Glosář" lead="Pojmy, se kterými pracují studie, workshopy a nástroje. Hesla jsou vzájemně propojená." />
+  <section class="wrap gl">
+    {terms.length === 0 ? (
+      <Placeholder source="balíček Glosář"><p>Přibližně 50 hesel. Každé heslo je samostatný soubor v content/glossary/ (šablona v content-inbox/_example/).</p></Placeholder>
+    ) : (
+      <>
+        <form class="gl__filters no-print" role="search" aria-label="Hledat v glosáři">
+          <label>Hledat pojem <input type="search" name="q" autocomplete="off" /></label>
+          <label>Oblast <select name="area"><option value="">Všechny oblasti</option>{areas.map((a) => <option>{a}</option>)}</select></label>
+        </form>
+        <ul class="list-ruled" data-terms>
+          {terms.map((t) => (
+            <li data-area={t.data.area} data-text={`${t.data.title} ${t.data.summary}`.toLowerCase()}>
+              <a class="row-link" href={href(`/porozumet/glosar/${t.id}/`)}><span class="label">{t.data.area}</span><span><span class="row-link__title">{t.data.title}</span><span class="meta" style="display:block">{t.data.summary}</span></span></a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.gl__filters');
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-terms] > li'));
+  form?.addEventListener('input', () => {
+    const f = new FormData(form);
+    const q = String(f.get('q') ?? '').toLowerCase().trim();
+    const area = String(f.get('area') ?? '');
+    items.forEach((li) => { li.hidden = !((!q || li.dataset.text!.includes(q)) && (!area || li.dataset.area === area)); });
+  });
+</script>
+<style>
+  .gl { padding-block: 2.5rem var(--section); }
+  .gl__filters { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .gl__filters label { display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; }
+  .gl__filters input, .gl__filters select { font-family: var(--font-text); font-size: var(--fs-m); padding: 0.6rem; border: 1px solid var(--ink); border-radius: 0; min-width: 16rem; text-transform: none; letter-spacing: 0; }
+</style>

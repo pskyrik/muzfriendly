@@ -1,0 +1,11 @@
+{
+  "authors": ["[VZOR] Příjmení, J."],
+  "year": "n.d.",
+  "title": "[VZOR] Název publikace",
+  "type": "book",
+  "publisher": "[VZOR] Vydavatel",
+  "language": "cs",
+  "relevance": "[VZOR] Proč je zdroj pro projekt relevantní.",
+  "verified": false,
+  "status": "review"
+}

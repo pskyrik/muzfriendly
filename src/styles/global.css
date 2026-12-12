@@ -1,0 +1,205 @@
+/* ==========================================================================
+   MužFriendly knihovny – designový systém
+   Vychází z Grafického manuálu FF MU (MUNI ARTS): písmo MUNI + Neue Haas Unica,
+   MUNI modrá, MUNI černá, MUNI bílá, fakultní světle modrá. Viz docs/DESIGN_SYSTEM.md
+   ========================================================================== */
+
+/* Písma MUNI a Neue Haas Unica jsou licencovaná. Po dodání souborů WOFF2
+   do public/fonts/ odkomentuj src/styles/fonts.css a import v BaseLayout. */
+
+:root {
+  /* --- Barvy značky (manuál str. 30–31) --- */
+  --muni-blue: #0000dc; /* MUNI modrá – odkazy, focus, interakce */
+  --muni-black: #000;
+  --muni-white: #fff;
+  --arts-blue: #4bc8ff; /* Filozofická fakulta – jen jako plocha, NIKDY text na bílé (kontrast 1,9:1) */
+  --arts-blue-soft: #dbf3ff;
+
+  /* --- Neutrální editorialistická základna --- */
+  --paper: #fff;
+  --paper-2: #f4f4f2;
+  --ink: #000;
+  --ink-2: #3d3d3d; /* sekundární text, 10,9:1 */
+  --ink-3: #636363; /* metadata, 6,0:1 */
+  --line: #000;
+  --line-soft: #cfcfcf;
+
+  /* --- Akcenty workshopů (doplněk mimo manuál; ověřeno ≥ 4,5:1 na bílé) --- */
+  --mf01: #47658e;
+  --mf02: #42735d;
+  --mf03: #8a6436; /* ztmaveno z #9B713F kvůli kontrastu */
+  --mf04: #786194;
+  --accent: var(--muni-blue);
+
+  /* --- Typy tvrzení --- */
+  --claim-finding: #0000dc;
+  --claim-concept: #000;
+  --claim-synthesis: #4bc8ff;
+  --claim-hypothesis: #8a6436;
+  --claim-recommendation: #42735d;
+  --claim-example: #786194;
+
+  /* --- Písmo --- */
+  --font-text: 'Neue Haas Unica', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-label: 'MUNI', ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  --fs-xs: 0.8125rem;
+  --fs-s: 0.9375rem;
+  --fs-m: 1.0625rem;
+  --fs-l: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --fs-2xl: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --fs-3xl: clamp(2.75rem, 1.6rem + 5vw, 6.25rem);
+
+  /* --- Prostor a mřížka --- */
+  --gap: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+  --section: clamp(3.5rem, 2rem + 6vw, 8rem);
+  --max: 88rem;
+  --measure: 40rem;
+  --radius: 0; /* žádné zaoblené karty */
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-m);
+  line-height: 1.55;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.08; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: var(--muni-blue); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--muni-blue); color: #fff; padding: 0.75rem 1rem; text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+
+/* --- Layout primitives --- */
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gap); }
+.section { padding-block: var(--section); }
+.section + .section { border-top: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.measure { max-width: var(--measure); }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* --- Typografické role --- */
+.label {
+  font-family: var(--font-label);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+}
+.display { font-size: var(--fs-3xl); line-height: 0.98; letter-spacing: -0.03em; }
+.h1 { font-size: var(--fs-2xl); letter-spacing: -0.025em; }
+.h2 { font-size: var(--fs-xl); }
+.h3 { font-size: var(--fs-l); }
+.lead { font-size: var(--fs-l); line-height: 1.4; color: var(--ink-2); max-width: 36rem; }
+.meta { font-size: var(--fs-s); color: var(--ink-3); }
+
+/* --- Prose: odborné texty --- */
+.prose { max-width: var(--measure); font-size: 1.125rem; line-height: 1.65; hyphens: auto; }
+.prose h2 { font-size: var(--fs-l); margin: 2.5em 0 0.75em; }
+.prose h3 { font-size: 1.125rem; margin: 2em 0 0.5em; }
+.prose p, .prose ul, .prose ol { margin-bottom: 1.1em; }
+.prose ul, .prose ol { padding-left: 1.25em; }
+.prose li { margin-bottom: 0.35em; }
+.prose blockquote { margin: 1.5em 0; padding-left: 1.25em; border-left: 3px solid var(--arts-blue); color: var(--ink-2); }
+.prose cite, .cite { font-style: normal; font-size: 0.9em; }
+
+/* --- Tlačítka (CTA) --- */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  padding: 0.9rem 1.25rem; border: 1px solid var(--ink);
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.14em;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn--primary { background: var(--muni-blue); border-color: var(--muni-blue); color: #fff; }
+.btn--primary:hover { background: var(--ink); border-color: var(--ink); }
+.btn .arrow { font-family: var(--font-text); }
+
+/* --- Stavové štítky --- */
+.badge {
+  display: inline-block; padding: 0.2rem 0.5rem;
+  border: 1px solid currentColor;
+  font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em;
+  line-height: 1.4; white-space: nowrap;
+}
+.badge--placeholder { color: var(--ink-3); border-style: dashed; }
+.badge--draft, .badge--review { color: var(--mf03); }
+.badge--published { color: var(--mf02); }
+.badge--validation { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.badge--example { background: var(--arts-blue-soft); color: var(--ink); border-color: var(--arts-blue); }
+
+/* --- Placeholder: jasně označená připravovaná obsahová pozice --- */
+.placeholder {
+  border: 1px dashed var(--ink-3);
+  padding: 1.25rem 1.5rem;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, var(--paper-2) 10px 11px);
+  color: var(--ink-2);
+}
+.placeholder__label { color: var(--ink-3); margin-bottom: 0.5rem; }
+.placeholder p:last-child { margin-bottom: 0; }
+
+/* --- Typy tvrzení: decentní levá linka + popisek --- */
+.claim { border-left: 3px solid var(--claim-color, var(--ink)); padding-left: 1rem; margin: 1.5rem 0; }
+.claim__label { color: var(--ink-3); margin-bottom: 0.35rem; }
+.claim--finding { --claim-color: var(--claim-finding); }
+.claim--concept { --claim-color: var(--claim-concept); }
+.claim--synthesis { --claim-color: var(--claim-synthesis); }
+.claim--hypothesis { --claim-color: var(--claim-hypothesis); border-left-style: dashed; }
+.claim--recommendation { --claim-color: var(--claim-recommendation); }
+.claim--example { --claim-color: var(--claim-example); border-left-style: dotted; }
+
+/* --- Seznamy s linkami (místo karet) --- */
+.list-ruled { list-style: none; border-top: 1px solid var(--line); }
+.list-ruled > li { border-bottom: 1px solid var(--line-soft); }
+.row-link {
+  display: grid; grid-template-columns: 6rem 1fr auto; gap: var(--gap); align-items: baseline;
+  padding: 1rem 0; color: inherit; text-decoration: none;
+}
+.row-link:hover .row-link__title { color: var(--muni-blue); text-decoration: underline; }
+.row-link__title { font-weight: 700; font-size: var(--fs-m); }
+@media (max-width: 40rem) { .row-link { grid-template-columns: 1fr; gap: 0.25rem; } }
+
+/* --- Plochy --- */
+.surface-arts { background: var(--arts-blue); color: var(--ink); }
+.surface-ink { background: var(--ink); color: var(--paper); }
+.surface-ink a { color: var(--arts-blue); }
+.surface-paper2 { background: var(--paper-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+/* --- Tisk --- */
+@media print {
+  .site-header, .site-footer nav, .no-print, .skip-link { display: none !important; }
+  body { font-size: 11pt; }
+  a { color: inherit; text-decoration: none; }
+  .section { padding-block: 1.5rem; }
+  .placeholder { background: none; }
+}

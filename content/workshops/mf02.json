@@ -1,0 +1,40 @@
+{
+  "title": "Design služeb pro muže 35+",
+  "summary": "",
+  "tags": [],
+  "status": "placeholder",
+  "updated": "2026-12-12",
+  "code": "MF02",
+  "number": "02",
+  "verb": "Navrhovat",
+  "mainQuestion": "Jakou hodnotu můžeme vytvořit?",
+  "accent": "#42735D",
+  "outcome": "Prototyp služby a validační plán.",
+  "topics": [
+    "Knihovna jako sociální infrastruktura",
+    "Genderově senzitivní design",
+    "5C Framework",
+    "Zahraniční inspirace",
+    "Participativní design",
+    "Prototypování a validace"
+  ],
+  "goals": [],
+  "keyQuestions": [],
+  "tools": [
+    "mf02-1",
+    "mf02-2",
+    "mf02-3",
+    "mf02-4",
+    "mf02-5"
+  ],
+  "prototypes": [
+    "mf02-p1",
+    "mf02-p2"
+  ],
+  "paths": {
+    "full": [],
+    "self": [],
+    "team": []
+  },
+  "next": "mf03"
+}

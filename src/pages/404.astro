@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { href } from '../lib/site';
+---
+<BaseLayout title="Stránka nenalezena" noindex>
+  <PageHead eyebrow="404" title="Tuto stránku jsme nenašli" lead="Možná byla přesunuta, nebo se teprve připravuje." />
+  <p class="wrap" style="padding-block:2rem var(--section)"><a class="btn" href={href('/')}>Na úvodní stránku →</a></p>
+</BaseLayout>

@@ -1,0 +1,345 @@
+---
+/**
+ * Jednotná šablona detailu workshopu (MF01–MF04).
+ * 12 obsahových bloků seskupených do 6 oblastí s vlastními kotvami (#uvod … #do-praxe).
+ * Veškerý text pochází z content/; chybějící obsah = označený placeholder.
+ */
+import { getEntries, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { visible, isVisible, claimLabel } from '../../lib/content';
+import { href } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await visible('workshops');
+  return all.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const w = entry.data;
+const src = `balíček ${w.code}`;
+const pub = <T extends { data: { status?: string } }>(xs: T[]) => xs.filter((x) => isVisible(x.data.status));
+
+const tools = pub(await getEntries(w.tools));
+const prototypes = pub(await getEntries(w.prototypes));
+const theory = pub(await getEntries(w.theoryCards));
+const insights = pub(await getEntries(w.insights));
+const glossary = pub(await getEntries(w.glossary));
+const refs = await getEntries(w.references);
+const downloads = pub(await getEntries(w.downloads));
+const dilemma = w.dilemma ? await getEntry(w.dilemma) : undefined;
+const checklist = w.checklist ? await getEntry(w.checklist) : undefined;
+const challenge = w.challenge ? await getEntry(w.challenge) : undefined;
+const next = w.next ? await getEntry('workshops', w.next) : undefined;
+
+const areas = [
+  { id: 'uvod', label: 'Úvod' },
+  { id: 'poznatky', label: 'Poznatky' },
+  { id: 'vzdelavani', label: 'Vzdělávání' },
+  { id: 'nastroje', label: 'Nástroje' },
+  { id: 'prototypy', label: 'Prototypy' },
+  { id: 'do-praxe', label: 'Do praxe' },
+];
+
+const paths = [
+  { key: 'full', label: 'Kompletní workshop', minutes: 210, who: 'Facilitovaný program pro skupinu' },
+  { key: 'self', label: 'Samostudium', minutes: 60, who: 'Jednotlivec, vlastním tempem' },
+  { key: 'team', label: 'Na poradě', minutes: 30, who: 'Krátká týmová verze' },
+] as const;
+
+const dl = (kind: string) => downloads.filter((d) => d.data.kind === kind);
+---
+<BaseLayout title={`${w.code} ${w.verb}: ${w.title}`} description={w.summary || w.mainQuestion} accent={w.accent}>
+  <article class="ws" style={`--accent:${w.accent}`}>
+    <!-- Záhlaví workshopu -->
+    <header class="ws-head">
+      <div class="wrap ws-head__grid">
+        <p class="label ws-head__crumb"><a href={href('/akademie/')}>Akademie</a> / {w.number} / {w.code}</p>
+        <div class="ws-head__main">
+          <p class="ws-head__verb">{w.verb}</p>
+          <h1 class="h1 ws-head__title">{w.title}</h1>
+          <p class="ws-head__q">„{w.mainQuestion}“</p>
+        </div>
+        <dl class="ws-head__meta">
+          <div><dt class="label">Výstup</dt><dd>{w.outcome}</dd></div>
+          <div><dt class="label">Časová náročnost</dt><dd>210 / 60 / 30 min</dd></div>
+          <div><dt class="label">Materiály</dt><dd>{tools.length} nástrojů · {prototypes.length} prototypy · {downloads.length} dokumentů</dd></div>
+          <div><dt class="label">Stav</dt><dd><StatusBadge status={w.status} />{w.status === 'published' && 'Publikováno'}</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <!-- Volba vzdělávací cesty -->
+    <section class="paths surface-paper2" aria-labelledby="paths-title">
+      <div class="wrap">
+        <h2 id="paths-title" class="label paths__title">Kolik máte času? Zvolte cestu</h2>
+        <div class="paths__tabs" role="tablist" aria-label="Vzdělávací cesty">
+          {paths.map((p, i) => (
+            <button role="tab" type="button" id={`tab-${p.key}`} aria-controls={`path-${p.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="paths__tab">
+              <span class="paths__min">{p.minutes}<span class="label"> min</span></span>
+              <span class="paths__label">{p.label}</span>
+              <span class="paths__who">{p.who}</span>
+            </button>
+          ))}
+        </div>
+        {paths.map((p, i) => (
+          <div role="tabpanel" id={`path-${p.key}`} aria-labelledby={`tab-${p.key}`} class="paths__panel" hidden={i !== 0}>
+            {w.paths[p.key].length > 0 ? (
+              <ol class="paths__steps">
+                {w.paths[p.key].map((s) => (
+                  <li><span>{s.ref ? <a href={href(s.ref)}>{s.label}</a> : s.label}</span>{s.minutes && <span class="label">{s.minutes} min</span>}</li>
+                ))}
+              </ol>
+            ) : (
+              <Placeholder source={src}><p>Doporučená posloupnost aktivit a materiálů pro cestu „{p.label}“ ({p.minutes} min).</p></Placeholder>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="wrap ws-body">
+      <!-- Obsahová navigace -->
+      <nav class="ws-toc" aria-label={`Obsah workshopu ${w.code}`}>
+        <p class="label ws-toc__title">{w.code}</p>
+        <ol>
+          {areas.map((a, i) => <li><a href={`#${a.id}`}><span class="label">{String(i + 1).padStart(2, '0')}</span> {a.label}</a></li>)}
+        </ol>
+      </nav>
+
+      <div class="ws-content">
+        <!-- 01 Úvod -->
+        <section id="uvod" class="area">
+          <h2 class="area__title"><span class="label">01</span> Úvod</h2>
+          <div class="block" id="anotace">
+            <h3 class="block__title">Anotace</h3>
+            {w.summary ? <p class="lead">{w.summary}</p> : <Placeholder source={src}><p>Krátká anotace workshopu.</p></Placeholder>}
+          </div>
+          <div class="block" id="cile">
+            <h3 class="block__title">Vzdělávací cíle</h3>
+            {w.goals.length ? <ul class="ticks">{w.goals.map((g) => <li>{g}</li>)}</ul> : <Placeholder source={src}><p>Co účastník po workshopu ví a umí.</p></Placeholder>}
+          </div>
+          <div class="block" id="otazky">
+            <h3 class="block__title">Pět klíčových otázek</h3>
+            {w.keyQuestions.length ? <ol class="questions">{w.keyQuestions.map((q) => <li>{q}</li>)}</ol> : <Placeholder source={src}><p>Pět otázek, na které workshop odpovídá.</p></Placeholder>}
+          </div>
+          <div class="block" id="dilema">
+            <h3 class="block__title">Profesní dilema</h3>
+            {dilemma && isVisible(dilemma.data.status) && dilemma.data.perspectiveA ? (
+              <div class="dilemma">
+                <div><p class="label">Perspektiva A</p><p>{dilemma.data.perspectiveA}</p></div>
+                <div><p class="label">Perspektiva B</p><p>{dilemma.data.perspectiveB}</p></div>
+                <p class="dilemma__q">{dilemma.data.question}</p>
+              </div>
+            ) : <Placeholder source={src}><p>Dvě odlišné perspektivy a otevřená otázka k týmové reflexi. Bez vyhodnocování „správné“ odpovědi.</p></Placeholder>}
+          </div>
+        </section>
+
+        <!-- 02 Poznatky -->
+        <section id="poznatky" class="area">
+          <h2 class="area__title"><span class="label">02</span> Poznatky</h2>
+          <div class="block">
+            <h3 class="block__title">Obsahové oblasti</h3>
+            <ul class="topics">{w.topics.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div class="block" id="teorie">
+            <h3 class="block__title">Teoretická východiska</h3>
+            {theory.length ? (
+              <ul class="list-ruled">{theory.map((t) => <li class="row"><span class="label">{claimLabel[t.data.claim]}</span><strong>{t.data.title}</strong><span class="meta">{t.data.summary}</span></li>)}</ul>
+            ) : <Placeholder source={src}><p>Teoretické karty s odkazy na glosář a centrální bibliografii.</p></Placeholder>}
+          </div>
+          <div class="block" id="vyzkum">
+            <h3 class="block__title">Co říkají muži – výzkumné vhledy</h3>
+            {insights.length ? (
+              <ul class="list-ruled">{insights.map((i) => <li class="row"><span class="label">Vhled</span><strong>{i.data.title}</strong>{i.data.sample && <span class="meta">n = {i.data.sample.n} · {i.data.sample.denominator}</span>}</li>)}</ul>
+            ) : <Placeholder source="data uživatelského výzkumu"><p>Vhledy z výzkumu projektu relevantní pro tento workshop. Zobrazí se až po dodání a kontrole dat.</p></Placeholder>}
+          </div>
+          <div class="block" id="glosar">
+            <h3 class="block__title">Pojmy z glosáře</h3>
+            {glossary.length ? (
+              <p class="terms">{glossary.map((g) => <a href={href(`/porozumet/glosar/${g.id}/`)}>{g.data.title}</a>)}</p>
+            ) : <Placeholder source="glosář"><p>Odkazy na hesla glosáře použitá v tomto workshopu.</p></Placeholder>}
+          </div>
+          <div class="block" id="zdroje">
+            <h3 class="block__title">Odborné zdroje</h3>
+            {refs.length ? (
+              <ul class="refs">{refs.map((r) => <li>{r.data.authors.join(', ')} ({r.data.year}). <em>{r.data.title}</em>.</li>)}</ul>
+            ) : <Placeholder source="centrální bibliografie"><p>Citace autor–rok s prokliknutím na úplný bibliografický záznam.</p></Placeholder>}
+          </div>
+        </section>
+
+        <!-- 03 Vzdělávání -->
+        <section id="vzdelavani" class="area">
+          <h2 class="area__title"><span class="label">03</span> Vzdělávání</h2>
+          <div class="grid-2">
+            {[
+              { kind: 'presentation', t: 'Prezentace', d: 'Prezentace k workshopu (PDF a editovatelná verze).' },
+              { kind: 'methodology', t: 'Kompletní metodika', d: 'Scénář 210minutového programu, facilitace a organizační instrukce.' },
+              { kind: 'self-study', t: 'Průvodce samostudiem', d: 'Šedesátiminutová cesta pro jednotlivce.' },
+              { kind: 'team-guide', t: 'Týmová miniverze', d: 'Třicetiminutová verze na poradu.' },
+            ].map((b) => (
+              <div class="block">
+                <h3 class="block__title">{b.t}</h3>
+                {dl(b.kind).length ? (
+                  <ul>{dl(b.kind).map((d) => <li><a href={href(`/downloads/${d.data.file}`)}>{d.data.title}</a> <span class="label">{d.data.format}</span></li>)}</ul>
+                ) : <Placeholder source={src}><p>{b.d}</p></Placeholder>}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 04 Nástroje -->
+        <section id="nastroje" class="area">
+          <h2 class="area__title"><span class="label">04</span> Nástroje</h2>
+          <p class="meta">Nástroje jsou uložené jednou v <a href={href('/nastrojovna/')}>Nástrojovně</a>; zde se zobrazují odkazem.</p>
+          <ul class="list-ruled tools">
+            {tools.map((t) => (
+              <li>
+                <a class="row-link" href={href(`/nastrojovna/${t.id}/`)}>
+                  <span class="label">{t.data.code}</span>
+                  <span class="row-link__title">{t.data.title}</span>
+                  <StatusBadge status={t.data.status} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 05 Prototypy -->
+        <section id="prototypy" class="area">
+          <h2 class="area__title"><span class="label">05</span> Prototypy</h2>
+          <p class="meta">Ukázkové prototypy jsou pracovní návrhy, ne ověřené služby. Skutečné pilotní služby knihoven jsou dokumentovány zvlášť.</p>
+          <div class="grid-2">
+            {prototypes.map((p) => (
+              <a class="proto" href={href(`/nastrojovna/prototypy/${p.id}/`)}>
+                <span class="label">{p.data.code}</span>
+                <span class="proto__title">{p.data.title}</span>
+                {p.data.thesis && <span class="meta">{p.data.thesis}</span>}
+                <span class="proto__badges"><span class="badge badge--example">Ukázkový koncept</span><StatusBadge validation={p.data.validation} /></span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <!-- 06 Do praxe -->
+        <section id="do-praxe" class="area">
+          <h2 class="area__title"><span class="label">06</span> Do praxe</h2>
+          <div class="block" id="checklist">
+            <h3 class="block__title">Checklist knihovny</h3>
+            {checklist && checklist.data.items.length ? <p><a href={href(`/nastrojovna/#checklisty`)}>{checklist.data.title}</a> ({checklist.data.items.length} otázek)</p>
+              : <Placeholder source={src}><p>Sebehodnoticí checklist (ano / částečně / zatím ne / nevíme). Výstupem jsou doporučení, ne skóre.</p></Placeholder>}
+          </div>
+          <div class="block" id="vyzva">
+            <h3 class="block__title">MužFriendly Challenge</h3>
+            {challenge && isVisible(challenge.data.status) && challenge.data.summary ? <p>{challenge.data.summary}</p>
+              : <Placeholder source={src}><p>Praktická výzva, kterou knihovna zkusí po workshopu.</p></Placeholder>}
+          </div>
+          <div class="block" id="passport">
+            <h3 class="block__title">Výstup do Design Passportu</h3>
+            <p>Výsledek tohoto workshopu ({w.outcome.toLowerCase().replace(/\.$/, '')}) zapíšete do kapitoly <strong>{w.number} / {w.verb}</strong> svého Design Passportu.</p>
+            <p class="meta">Interaktivní Design Passport přijde ve 2. fázi vývoje.</p>
+          </div>
+          {next && (
+            <a class="next" href={href(`/akademie/${next.id}/`)} style={`--next:${next.data.accent}`}>
+              <span class="label">Pokračovat: {next.data.number} / {next.data.code}</span>
+              <span class="next__verb">{next.data.verb} →</span>
+              <span>{next.data.title}</span>
+            </a>
+          )}
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  // Přístupné záložky vzdělávacích cest (WAI-ARIA tabs, šipky vlevo/vpravo).
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.paths__tab'));
+  const select = (t: HTMLButtonElement) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(x.getAttribute('aria-controls')!);
+      if (panel) panel.hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      select(n); n.focus();
+    });
+  });
+</script>
+
+<style>
+  .ws-head { border-top: 10px solid var(--accent); border-bottom: 1px solid var(--line); }
+  .ws-head__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: 2rem clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .ws-head__crumb { grid-column: 1 / -1; color: var(--ink-3); }
+  .ws-head__crumb a { color: inherit; }
+  .ws-head__main { grid-column: 1 / span 8; }
+  .ws-head__verb { font-size: var(--fs-3xl); font-weight: 700; line-height: 0.95; letter-spacing: -0.035em; color: var(--accent); margin: 1rem 0 1.25rem; }
+  .ws-head__title { font-size: var(--fs-xl); }
+  .ws-head__q { font-size: var(--fs-l); color: var(--ink-2); margin-top: 1rem; }
+  .ws-head__meta { grid-column: 10 / span 3; align-self: end; margin: 0; border-top: 1px solid var(--line); }
+  .ws-head__meta div { padding: 0.75rem 0; border-bottom: 1px solid var(--line-soft); }
+  .ws-head__meta dt { color: var(--ink-3); margin-bottom: 0.2rem; }
+  .ws-head__meta dd { margin: 0; font-size: var(--fs-s); }
+  @media (max-width: 60rem) { .ws-head__main, .ws-head__meta { grid-column: 1 / -1; } }
+
+  .paths { padding-block: 2rem; border-bottom: 1px solid var(--line); }
+  .paths__title { margin-bottom: 1rem; }
+  .paths__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); margin-bottom: 1.5rem; }
+  .paths__tab { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 1rem 1.25rem; background: var(--paper); border: 0; text-align: left; cursor: pointer; }
+  .paths__tab + .paths__tab { border-left: 1px solid var(--line); }
+  .paths__tab[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+  .paths__min { font-size: var(--fs-xl); font-weight: 700; line-height: 1; }
+  .paths__label { font-weight: 700; }
+  .paths__who { font-size: var(--fs-s); opacity: 0.8; }
+  .paths__steps { padding-left: 1.5rem; }
+  .paths__steps li { padding: 0.4rem 0; display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line-soft); }
+  @media (max-width: 40rem) { .paths__tabs { grid-template-columns: 1fr; } .paths__tab + .paths__tab { border-left: 0; border-top: 1px solid var(--line); } }
+
+  .ws-body { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 5rem); padding-block: 3rem var(--section); }
+  .ws-toc { position: sticky; top: 6rem; align-self: start; }
+  .ws-toc__title { color: var(--accent); font-weight: 700; margin-bottom: 0.75rem; }
+  .ws-toc ol { list-style: none; border-top: 1px solid var(--line); }
+  .ws-toc li { border-bottom: 1px solid var(--line-soft); }
+  .ws-toc a { display: block; padding: 0.6rem 0; color: var(--ink); text-decoration: none; }
+  .ws-toc a:hover { color: var(--muni-blue); }
+  .ws-toc .label { color: var(--ink-3); margin-right: 0.4rem; }
+  @media (max-width: 60rem) {
+    .ws-body { grid-template-columns: 1fr; }
+    .ws-toc { position: static; }
+    .ws-toc ol { display: flex; flex-wrap: wrap; gap: 0 1.25rem; border: 0; }
+    .ws-toc li { border: 0; }
+  }
+
+  .area { padding-bottom: 3.5rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--line); }
+  .area:last-child { border-bottom: 0; }
+  .area__title { font-size: var(--fs-xl); margin-bottom: 2rem; display: flex; gap: 1rem; align-items: baseline; }
+  .area__title .label { color: var(--accent); font-weight: 700; }
+  .block { margin-bottom: 2.25rem; max-width: 46rem; }
+  .block__title { font-size: var(--fs-m); margin-bottom: 0.75rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .grid-2 .block { margin-bottom: 0.5rem; }
+  @media (max-width: 48rem) { .grid-2 { grid-template-columns: 1fr; } }
+  .topics { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .topics li { border: 1px solid var(--line); padding: 0.35rem 0.7rem; font-size: var(--fs-s); }
+  .ticks, .questions, .refs { padding-left: 1.25rem; }
+  .row { display: grid; gap: 0.2rem; padding: 0.9rem 0; }
+  .terms { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .dilemma { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); border-top: 1px solid var(--line); padding-top: 1rem; }
+  .dilemma__q { grid-column: 1 / -1; font-weight: 700; font-size: var(--fs-l); }
+  .proto { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; border: 1px solid var(--line); border-top: 4px solid var(--accent); color: var(--ink); text-decoration: none; }
+  .proto:hover { background: var(--paper-2); }
+  .proto__title { font-size: var(--fs-l); font-weight: 700; }
+  .proto__badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .next { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-left: 10px solid var(--next); color: var(--ink); text-decoration: none; }
+  .next:hover { background: var(--paper-2); }
+  .next__verb { font-size: var(--fs-xl); font-weight: 700; color: var(--next); }
+</style>

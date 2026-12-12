@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { visible } from '../../lib/content';
+const resources = await visible('resources');
+const kinds: Record<string, string> = { study: 'Odborná studie', book: 'Kniha', podcast: 'Podcast', interview: 'Rozhovor', video: 'Video', methodology: 'Metodika', organisation: 'Organizace', web: 'Web' };
+---
+<BaseLayout title="Další zdroje" description="Databáze studií, podcastů, videí, metodik a organizací.">
+  <PageHead no="06" eyebrow="Inspirace / Zdroje" title="Další zdroje" lead="Studie, knihy, podcasty, rozhovory, videa, metodiky a organizace. Přednostně české zdroje." />
+  <section class="wrap" style="padding-block:2.5rem var(--section)">
+    {resources.length ? (
+      <>
+        <form class="res__filters no-print" aria-label="Filtrovat zdroje">
+          <label>Typ <select name="kind"><option value="">Všechny typy</option>{Object.entries(kinds).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+          <label>Jazyk <select name="lang"><option value="">Všechny jazyky</option><option value="cs">čeština</option><option value="en">angličtina</option></select></label>
+        </form>
+        <ul class="list-ruled" data-res>{resources.map((r) => <li data-kind={r.data.kind} data-lang={r.data.language}><div class="row-link"><span class="label">{kinds[r.data.kind]}</span><span>{r.data.url ? <a href={r.data.url}>{r.data.title}</a> : r.data.title}<span class="meta" style="display:block">{r.data.summary}</span></span><span class="label">{r.data.language}</span></div></li>)}</ul>
+      </>
+    ) : <Placeholder source="balíček Zdroje"><p>Filtrovatelná databáze podle typu zdroje, jazyka a tématu.</p></Placeholder>}
+  </section>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.res__filters');
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-res] > li'));
+  form?.addEventListener('change', () => {
+    const f = new FormData(form); const k = String(f.get('kind')); const l = String(f.get('lang'));
+    items.forEach((li) => { li.hidden = !((!k || li.dataset.kind === k) && (!l || li.dataset.lang === l)); });
+  });
+</script>
+<style>
+  .res__filters { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .res__filters label { display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; }
+  .res__filters select { font-family: var(--font-text); font-size: var(--fs-s); padding: 0.55rem; border: 1px solid var(--ink); border-radius: 0; min-width: 12rem; text-transform: none; letter-spacing: 0; }
+</style>

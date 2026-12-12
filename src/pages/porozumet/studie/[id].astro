@@ -1,0 +1,48 @@
+---
+/** Šablona odborné studie: kvalitně vysázený text, obsah, PDF, reference. */
+import { getEntry, getEntries, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { visible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await visible('studies')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const s = entry.data;
+const pdf = s.pdf ? await getEntry(s.pdf) : undefined;
+const refs = await getEntries(s.references);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+---
+<BaseLayout title={s.title} description={s.summary}>
+  <article class="wrap study">
+    <header class="study__head">
+      <p class="label"><a href={href('/porozumet/')}>Porozumět</a> / Studie</p>
+      <h1 class="h1">{s.title}</h1>
+      {s.authors.length > 0 && <p class="meta">{s.authors.join(', ')}</p>}
+      <StatusBadge status={s.status} />
+      {pdf && <p><a class="btn" href={href(`/downloads/${pdf.data.file}`)}>Stáhnout PDF</a></p>}
+    </header>
+    <div class="study__body">
+      {toc.length > 0 && (
+        <nav class="study__toc" aria-label="Obsah studie"><p class="label">Obsah</p><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
+      )}
+      <div class="prose"><Content /></div>
+    </div>
+    {refs.length > 0 && (
+      <section class="study__refs"><h2 class="h3">Literatura</h2><ol>{refs.map((r) => <li id={`ref-${r.id}`}>{r.data.authors.join(', ')} ({r.data.year}). <em>{r.data.title}</em>.{r.data.doi && <> <a href={`https://doi.org/${r.data.doi}`}>doi:{r.data.doi}</a></>}</li>)}</ol></section>
+    )}
+  </article>
+</BaseLayout>
+<style>
+  .study { padding-block: 2.5rem var(--section); }
+  .study__head { display: grid; gap: 1rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .study__head a:not(.btn) { color: inherit; }
+  .study__body { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 5rem); padding-top: 2.5rem; }
+  .study__toc { position: sticky; top: 6rem; align-self: start; font-size: var(--fs-s); }
+  .study__toc ol { padding-left: 1.2rem; }
+  .study__refs { max-width: var(--measure); margin-left: calc(16rem + clamp(2rem, 1rem + 4vw, 5rem)); border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 3rem; font-size: var(--fs-s); }
+  @media (max-width: 60rem) { .study__body { grid-template-columns: 1fr; } .study__toc { position: static; } .study__refs { margin-left: 0; } }
+</style>

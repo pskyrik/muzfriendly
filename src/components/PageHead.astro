@@ -1,0 +1,18 @@
+---
+/** Záhlaví obsahové stránky: číslo oblasti, titul, perex. */
+interface Props { no?: string; eyebrow?: string; title: string; lead?: string }
+const { no, eyebrow, title, lead } = Astro.props;
+---
+<header class="page-head wrap">
+  <p class="label page-head__eyebrow">{no && <span>{no} /</span>} {eyebrow}</p>
+  <h1 class="h1 page-head__title">{title}</h1>
+  {lead && <p class="lead page-head__lead">{lead}</p>}
+  <slot />
+</header>
+<style>
+  .page-head { padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(2rem, 1.5rem + 2vw, 3.5rem); border-bottom: 1px solid var(--line); }
+  .page-head__eyebrow { margin-bottom: 1.5rem; color: var(--ink-2); }
+  .page-head__eyebrow span { color: var(--accent); font-weight: 700; }
+  .page-head__title { max-width: 18ch; }
+  .page-head__lead { margin-top: 1.5rem; }
+</style>

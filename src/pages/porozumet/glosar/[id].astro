@@ -1,0 +1,34 @@
+---
+import { getEntries, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { visible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await visible('glossary')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const g = entry.data;
+const related = await getEntries(g.related);
+const workshops = await getEntries(g.workshops);
+const refs = await getEntries(g.references);
+const { Content } = await render(entry);
+---
+<BaseLayout title={`${g.title} – glosář`} description={g.summary}>
+  <article class="wrap term">
+    <p class="label"><a href={href('/porozumet/glosar/')}>Glosář</a> / {g.area}</p>
+    <h1 class="h1">{g.title}</h1>
+    <StatusBadge status={g.status} />
+    {g.summary && <p class="lead">{g.summary}</p>}
+    <div class="prose"><Content /></div>
+    {related.length > 0 && <p><span class="label">Související pojmy</span><br />{related.map((r, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/glosar/${r.id}/`)}>{r.data.title}</a></>)}</p>}
+    {workshops.length > 0 && <p><span class="label">Ve workshopech</span><br />{workshops.map((w, i) => <>{i > 0 && ' · '}<a href={href(`/akademie/${w.id}/`)}>{w.data.code} {w.data.verb}</a></>)}</p>}
+    {refs.length > 0 && <ul class="refs">{refs.map((r) => <li>{r.data.authors.join(', ')} ({r.data.year}). <em>{r.data.title}</em>.</li>)}</ul>}
+  </article>
+</BaseLayout>
+<style>
+  .term { padding-block: 2.5rem var(--section); display: grid; gap: 1.25rem; max-width: 52rem; }
+  .term > p:first-child a { color: inherit; }
+  .refs { padding-left: 1.25rem; font-size: var(--fs-s); }
+</style>

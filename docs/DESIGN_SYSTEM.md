@@ -1,0 +1,58 @@
+# Designový systém
+
+Tokeny jsou v [`src/styles/global.css`](../src/styles/global.css).
+
+## Vztah k fakultní identitě
+
+Web je samostatná projektová značka **pod záštitou FF MU**. Z Grafického manuálu FF MU (MUNI ARTS) přebírá:
+- **písmo**: MUNI (monospace, verzálky, prostrkání) na popisky, čísla a logotyp; Neue Haas Unica na text a nadpisy;
+- **barvy**: MUNI modrá `#0000DC` (odkazy, focus, primární CTA), MUNI černá, MUNI bílá, fakultní světle modrá `#4BC8FF` (plochy);
+- **princip**: jednoduchost a účelnost, žádné dekorace, linky místo boxů.
+
+Mimo manuál jsou čtyři tlumené akcenty workshopů (rozlišení modulů).
+
+Logo MUNI ARTS se vkládá jen z oficiálních souborů (brandcloud), nikdy se nepřekresluje. Do té doby je v hlavičce a patičce textové označení instituce.
+
+## Písma
+
+Písma MUNI a Neue Haas Unica jsou licencovaná a v repozitáři zatím nejsou. Do té doby:
+- text: Helvetica Neue / Helvetica / Arial (náhrada podle manuálu),
+- popisky: systémový monospace (Cascadia Mono, Consolas, SF Mono).
+
+Aktivace písem: nahraj WOFF2 do `public/fonts/`, odkomentuj `src/styles/fonts.css` a importuj ho v `BaseLayout.astro`. Před zveřejněním ověř, že licence dovoluje webové použití mimo muni.cz.
+
+## Barvy a kontrast (WCAG 2.2 AA)
+
+| Token | Barva | Na bílé | Použití |
+|---|---|---|---|
+| `--ink` | #000 | 21 : 1 | text |
+| `--ink-2` | #3d3d3d | 10,9 : 1 | sekundární text |
+| `--ink-3` | #636363 | 6,0 : 1 | metadata |
+| `--muni-blue` | #0000DC | 10,3 : 1 | odkazy, focus, CTA |
+| `--arts-blue` | #4BC8FF | **1,9 : 1** | jen plochy s černým textem (11 : 1), nikdy text |
+| `--mf01` | #47658E | 6,0 : 1 | MF01 Porozumět |
+| `--mf02` | #42735D | 5,5 : 1 | MF02 Navrhovat |
+| `--mf03` | #8A6436 | 5,3 : 1 | MF03 Oslovovat (ztmaveno z #9B713F, které mělo jen 4,35 : 1) |
+| `--mf04` | #786194 | 5,3 : 1 | MF04 Ověřovat |
+
+## Typografie
+
+- Velké nadpisy: tučná groteska, záporné prostrkání, `text-wrap: balance`.
+- Popisky (`.label`): monospace, verzálky, prostrkání 0,14 em (odkaz na písmo MUNI).
+- Odborný text (`.prose`): 18 px, řádkování 1,65, šířka max. 40 rem, dělení slov.
+
+## Layout
+
+- 12sloupcová mřížka (`.grid`), max. šířka 88 rem, asymetrické kompozice (3 + 9).
+- Žádné zaoblené karty (`--radius: 0`). Struktura vzniká z linek (`.list-ruled`, `.rule`).
+- Charakter částí: **editorial** (homepage, Proč), **studijní** (studie, glosář: úzká sazba + boční obsah), **nástrojový** (Nástrojovna: seznamy s filtry), **výzkumný** (atlas: data s metodickým kontextem).
+
+## Stavy a typy obsahu
+
+- **Placeholder**: přerušovaný rámeček + šrafa + popisek „Připravujeme · zdroj“.
+- **Ukázkový koncept**: světle modrý štítek; prototypy mají navíc pruh s upozorněním, že nejde o ověřenou službu.
+- **Typy tvrzení**: levá linka v barvě typu + drobný popisek; hypotéza čárkovaně, ukázka tečkovaně.
+
+## Přístupnost
+
+Skip link, viditelný focus (3 px MUNI modrá), sémantické landmarky, ARIA tabs s klávesovým ovládáním, grafy s tabulkou pro čtečky, `prefers-reduced-motion`, tiskové styly.

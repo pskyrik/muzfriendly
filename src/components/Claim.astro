@@ -1,0 +1,10 @@
+---
+/** Odlišení typu obsahového tvrzení (výzkumné zjištění, koncept, syntéza, hypotéza, doporučení, ukázka). */
+import { claimLabel } from '../lib/content';
+interface Props { type: 'finding' | 'concept' | 'synthesis' | 'hypothesis' | 'recommendation' | 'example' }
+const { type } = Astro.props;
+---
+<div class={`claim claim--${type}`}>
+  <p class="label claim__label">{claimLabel[type]}</p>
+  <slot />
+</div>

@@ -1,0 +1,71 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import Claim from '../../components/Claim.astro';
+import { visible } from '../../lib/content';
+
+const args = (await visible('arguments')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(args.map(async (a) => ({ a, C: (await render(a)).Content })));
+const dilemmas = (await visible('dilemmas')).filter((d) => d.data.perspectiveA);
+---
+<BaseLayout title="Proč MužFriendly?" description="Proč se v knihovnách zabývat muži 35+. Argumenty, námitky, profesní dilemata.">
+  <PageHead no="01" eyebrow="Proč MužFriendly?" title="Proč se tím vůbec zabývat?"
+    lead="Pro knihovnu, která chce být pro všechny. Kontext, argumenty a otázky, se kterými můžete otevřít téma ve svém týmu." />
+
+  <section class="section"><div class="wrap">
+    <SectionHead no="Kontext" title="Společenský kontext" />
+    <div class="cols">
+      <Placeholder source="balíček Proč MužFriendly"><p>Proč se zabývat muži 35+: stručný kontext s odkazy na ověřené zdroje.</p></Placeholder>
+      <div>
+        <h3 class="h3">Co je a co není MužFriendly knihovna</h3>
+        <p style="margin-top:1rem">MužFriendly knihovna je knihovna, která systematicky zkoumá potřeby a bariéry různých skupin mužů a vytváří služby společně s nimi.</p>
+        <p>Neusiluje o knihovnu jen pro muže ani o prosazování jedné „správné“ podoby mužství.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="section" id="argumenty"><div class="wrap">
+    <SectionHead no="10 PROČ" title="Deset argumentů" lead="Argumentační karty, ze kterých si vyberete podklad pro poradu. Výběr a tisk karet přijde ve 2. fázi." />
+    {rendered.length ? (
+      <ol class="args">
+        {rendered.map(({ a, C }) => (
+          <li class="arg"><span class="label">{String(a.data.order).padStart(2, '0')}</span><h3 class="h3">{a.data.title}</h3><Claim type={a.data.claim}><C /></Claim></li>
+        ))}
+      </ol>
+    ) : <Placeholder source="balíček 10 PROČ"><p>Deset samostatných argumentačních karet.</p></Placeholder>}
+  </div></section>
+
+  <section class="section"><div class="wrap cols">
+    <div>
+      <SectionHead no="Námitky" title="Časté otázky a námitky" />
+      <Placeholder source="balíček Proč MužFriendly"><p>Odpovědi na otázky typu „Proč zrovna muži?“ nebo „Nediskriminujeme tím ostatní?“.</p></Placeholder>
+    </div>
+    <div>
+      <SectionHead no="Dilemata" title="Profesní dilemata" />
+      {dilemmas.length ? dilemmas.map((d) => <div class="dilemma"><p><strong>{d.data.title}</strong></p><p>{d.data.question}</p></div>)
+        : <Placeholder source="balíček Proč MužFriendly"><p>Dvě perspektivy a otevřená otázka k reflexi, bez „správné“ odpovědi.</p></Placeholder>}
+    </div>
+  </div></section>
+
+  <section class="section surface-paper2" id="porada"><div class="wrap">
+    <SectionHead no="30 minut" title="Otevřete téma na poradě" lead="Diskusní karty, checklist, krátká týmová aktivita a tisknutelný pracovní list." />
+    <Placeholder source="balíček Proč MužFriendly" id="team-activity"><p>Interaktivní týmová aktivita a diskusní karty (2. fáze). Tisknutelný pracovní list bude v sekci Ke stažení.</p></Placeholder>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <SectionHead no="Výzkumy" title="Odkazy na relevantní výzkumy" />
+    <Placeholder source="centrální bibliografie"><p>Výběr ověřených studií s úplnými bibliografickými záznamy.</p></Placeholder>
+  </div></section>
+</BaseLayout>
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 1rem + 4vw, 5rem); }
+  .cols :global(.section-head) { grid-template-columns: 1fr; }
+  .cols :global(.section-head h2) { grid-column: 1; }
+  @media (max-width: 48rem) { .cols { grid-template-columns: 1fr; } }
+  .args { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .arg { padding: 1.5rem 1.5rem 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .dilemma { border-top: 1px solid var(--line); padding-top: 1rem; margin-bottom: 1rem; }
+</style>

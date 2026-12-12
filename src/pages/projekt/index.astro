@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { href } from '../../lib/site';
+const pending = [
+  { id: 'tym', t: 'Projektový tým', d: 'Členové týmu a jejich role.' },
+  { id: 'garance', t: 'Odborná garance', d: 'Odborní garanti a recenzenti.' },
+  { id: 'partneri', t: 'Spolupracující knihovny a instituce', d: 'Partneři projektu a pilotní knihovny.' },
+  { id: 'aktivity', t: 'Realizované vzdělávací aktivity', d: 'Přehled workshopů a akcí s daty a místy konání.' },
+  { id: 'publikace', t: 'Metodická publikace', d: 'Metodická publikace projektu ke stažení.' },
+  { id: 'dopady', t: 'Závěrečná zpráva o dopadech', d: 'Zpráva o dopadech projektu.' },
+  { id: 'prezentace', t: 'Odborné prezentace', d: 'Dokumentace konferenčních a odborných vystoupení.' },
+];
+---
+<BaseLayout title="O projektu" description="Projekt Muži 35+ v knihovnách: redesign služeb pro novou maskulinitu (VISK 2).">
+  <PageHead no="07" eyebrow="O projektu" title="Muži 35+ v knihovnách"
+    lead="Redesign služeb pro novou maskulinitu. Vzdělávací a metodický projekt pro pracovníky veřejných knihoven." />
+
+  <section class="section"><div class="wrap grid">
+    <div class="ctx">
+      <h2 class="h3">Kontext a cíle</h2>
+      <p style="margin-top:1rem">MužFriendly knihovny je vzdělávací a metodický projekt zaměřený na rozvoj kompetencí pracovníků veřejných knihoven při práci s muži 35+ jako specifickou, často nedostatečně oslovovanou uživatelskou skupinou.</p>
+      <p>Projekt propojuje kritická studia mužů a maskulinit, sociologii a psychologii, informační vědu a knihovnictví, uživatelský výzkum, human-centered a participativní design služeb, komunitní knihovnictví a evaluaci dopadů veřejných služeb.</p>
+    </div>
+    <aside class="funding surface-arts" id="financovani">
+      <p class="label">Financování a publicita</p>
+      <p>Projekt <strong>Muži 35+ v knihovnách: redesign služeb pro novou maskulinitu</strong> (VISK2/1522000028) byl v roce 2026 podpořen Ministerstvem kultury ČR v rámci programu VISK 2.</p>
+      <p>Realizátorem projektu je Katedra informačních studií a knihovnictví Filozofické fakulty Masarykovy univerzity, odpovědným řešitelem je Petr Škyřík.</p>
+    </aside>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <SectionHead no="Dokumentace" title="Tým, partneři a výsledky" />
+    <div class="pending">
+      {pending.map((p) => <div id={p.id}><h3 class="pending__t">{p.t}</h3><Placeholder source="projektový tým"><p>{p.d}</p></Placeholder></div>)}
+    </div>
+  </div></section>
+
+  <section class="section surface-paper2" id="kontakt"><div class="wrap">
+    <SectionHead no="Kontakt" title="Kontakty" />
+    <Placeholder source="projektový tým"><p>Kontaktní údaje doplní projektový tým. Do té doby: Katedra informačních studií a knihovnictví FF MU.</p></Placeholder>
+    <p style="margin-top:1.5rem"><a href={href('/ke-stazeni/')}>Všechny dokumenty ke stažení →</a></p>
+  </div></section>
+</BaseLayout>
+<style>
+  .ctx { grid-column: 1 / span 7; max-width: var(--measure); }
+  .funding { grid-column: 9 / span 4; padding: 1.5rem; align-self: start; }
+  .funding .label { margin-bottom: 1rem; }
+  .pending { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--gap); }
+  .pending__t { font-size: var(--fs-m); margin-bottom: 0.75rem; }
+  @media (max-width: 60rem) { .ctx, .funding { grid-column: 1 / -1; } .pending { grid-template-columns: 1fr; } }
+</style>

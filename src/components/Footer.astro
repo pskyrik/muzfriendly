@@ -1,0 +1,43 @@
+---
+import { nav, href } from '../lib/site';
+---
+<footer class="site-footer surface-ink">
+  <div class="wrap grid site-footer__grid">
+    <div class="site-footer__project">
+      <p class="label">MužFriendly knihovny</p>
+      <p class="site-footer__funding">
+        Projekt <strong>Muži 35+ v knihovnách: redesign služeb pro novou maskulinitu</strong> (VISK2/1522000028)
+        byl v roce 2026 podpořen Ministerstvem kultury ČR v rámci programu VISK 2.
+        Realizátorem projektu je Katedra informačních studií a knihovnictví Filozofické fakulty
+        Masarykovy univerzity, odpovědným řešitelem je Petr Škyřík.
+      </p>
+      <!-- Logo slots: MUNI ARTS a případně logo MK ČR dle pravidel publicity VISK 2 – viz docs/PROJECT_STATUS.md -->
+    </div>
+    <nav class="site-footer__nav" aria-label="Patička">
+      <ul>
+        {nav.map((i) => <li><a href={href(i.href)}>{i.label}</a></li>)}
+        <li><a href={href('/ke-stazeni/')}>Ke stažení</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__inst">
+      <p class="label">Masarykova univerzita<br />Filozofická fakulta</p>
+      <p class="meta-inv">Katedra informačních studií a knihovnictví</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: 3.5rem; margin-top: 0; }
+  .site-footer__grid { row-gap: 2.5rem; }
+  .site-footer__project { grid-column: 1 / span 6; }
+  .site-footer__nav { grid-column: 8 / span 2; }
+  .site-footer__inst { grid-column: 10 / span 3; }
+  .site-footer__funding { margin-top: 1rem; max-width: 38rem; font-size: var(--fs-s); line-height: 1.6; }
+  .site-footer ul { list-style: none; }
+  .site-footer li { margin-bottom: 0.35rem; font-size: var(--fs-s); }
+  .site-footer a { color: var(--paper); }
+  .meta-inv { font-size: var(--fs-s); color: #c9c9c9; margin-top: 0.5rem; }
+  @media (max-width: 60rem) {
+    .site-footer__project, .site-footer__nav, .site-footer__inst { grid-column: 1 / -1; }
+  }
+</style>

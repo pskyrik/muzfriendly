@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { href } from '../../lib/site';
+const parts = [
+  { to: '/inspirace/praxe/', no: 'A', t: 'Příklady praxe', d: 'České a zahraniční případové studie: komunitní dílny, programy pro otce, čtenářské skupiny, wellbeing programy knihoven.' },
+  { to: '/inspirace/citarna/', no: 'B', t: 'Biblioterapeutická čítárna', d: 'Kurátorovaná kolekce knih pro muže a o mužích v devíti tematických okruzích.' },
+  { to: '/inspirace/zdroje/', no: 'C', t: 'Další zdroje', d: 'Filtrovatelná databáze studií, knih, podcastů, rozhovorů, videí, metodik a organizací. Přednostně české zdroje.' },
+];
+---
+<BaseLayout title="Inspirace a čítárna" description="Příklady praxe, biblioterapeutická čítárna a další zdroje.">
+  <PageHead no="06" eyebrow="Inspirace a čítárna" title="Co už jinde funguje a co číst" />
+  <ul class="wrap parts">
+    {parts.map((p) => (
+      <li><a href={href(p.to)}><span class="label">{p.no}</span><span class="h2">{p.t}</span><span class="parts__d">{p.d}</span><span aria-hidden="true" class="parts__arrow">→</span></a></li>
+    ))}
+  </ul>
+</BaseLayout>
+<style>
+  .parts { list-style: none; padding-block: 0 var(--section); }
+  .parts li { border-bottom: 1px solid var(--line); }
+  .parts a { display: grid; grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 5fr) 2rem; gap: var(--gap); align-items: baseline; padding-block: 2.5rem; color: var(--ink); text-decoration: none; }
+  .parts a:hover .h2 { color: var(--muni-blue); text-decoration: underline; }
+  .parts__d { color: var(--ink-2); }
+  .parts__arrow { font-size: var(--fs-xl); }
+  @media (max-width: 48rem) { .parts a { grid-template-columns: 1fr; gap: 0.5rem; } .parts__arrow { display: none; } }
+</style>

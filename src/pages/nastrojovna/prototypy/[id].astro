@@ -1,0 +1,80 @@
+---
+/** Jednotná šablona ukázkového prototypu (12 bloků). Ukázkový prototyp ≠ skutečný pilot. */
+import { getEntry, getEntries, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { visible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await visible('prototypes')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const p = entry.data;
+const ws = await getEntry(p.workshop);
+const tools = await getEntries(p.tools);
+const { Content } = await render(entry);
+const hasBody = Boolean(entry.body?.trim());
+const src = `balíček ${ws.data.code}`;
+const text = (v: string) => v || '';
+const blocks = [
+  { t: 'Výchozí potřeba', v: text(p.need) },
+  { t: 'Potenciální uživatelé', v: text(p.users) },
+  { t: 'Princip služby', v: text(p.principle) },
+  { t: 'Realizační náročnost', v: p.effort ?? '' },
+  { t: 'Návrh validačního experimentu', v: text(p.experiment) },
+];
+---
+<BaseLayout title={`${p.code} ${p.title}`} description={p.thesis || p.summary} accent={ws.data.accent}>
+  <article class="wrap proto" style={`--accent:${ws.data.accent}`}>
+    <header class="proto__head">
+      <p class="label"><a href={href('/nastrojovna/#prototypy')}>Prototypy</a> / <a href={href(`/akademie/${ws.id}/#prototypy`)}>{ws.data.code} {ws.data.verb}</a></p>
+      <div class="proto__notice" role="note">
+        <span class="badge badge--example">Ukázkový koncept</span>
+        <span>Pracovní návrh služby pro inspiraci a ověřování. Nejde o skutečnou ani ověřenou službu knihovny.</span>
+      </div>
+      <p class="label proto__code">{p.code}</p>
+      <h1 class="h1">{p.title}</h1>
+      {p.thesis ? <p class="lead">{p.thesis}</p> : <Placeholder source={src}><p>Krátká teze prototypu.</p></Placeholder>}
+      <p class="proto__status"><span class="label">Stav ověření</span> <StatusBadge validation={p.validation} /> <StatusBadge status={p.status} /></p>
+    </header>
+
+    <section class="proto__demo" aria-label="Vizuální demonstrátor">
+      <Placeholder label="Vizuální demonstrátor" source="2. fáze vývoje"><p>Interaktivní ukázka možné služby (komponenta Prototypové demonstrátory).</p></Placeholder>
+    </section>
+
+    <div class="proto__grid">
+      {blocks.map((b) => (
+        <section class="pblock"><h2 class="pblock__t">{b.t}</h2>{b.v ? <p>{b.v}</p> : <Placeholder source={src}><p>Doplní obsahový balíček.</p></Placeholder>}</section>
+      ))}
+      <section class="pblock pblock--wide"><h2 class="pblock__t">Uživatelský scénář</h2>
+        {hasBody ? <div class="prose"><Content /></div> : <Placeholder source={src}><p>Příběh použití služby krok za krokem.</p></Placeholder>}
+      </section>
+      <section class="pblock"><h2 class="pblock__t">Kritické předpoklady</h2>
+        {p.assumptions.length ? <ul>{p.assumptions.map((a) => <li>{a}</li>)}</ul> : <Placeholder source={src}><p>Co musí platit, aby služba fungovala.</p></Placeholder>}
+      </section>
+      <section class="pblock"><h2 class="pblock__t">Možná rizika</h2>
+        {p.risks.length ? <ul>{p.risks.map((a) => <li>{a}</li>)}</ul> : <Placeholder source={src}><p>Rizika a jak je zmírnit.</p></Placeholder>}
+      </section>
+      <section class="pblock pblock--wide"><h2 class="pblock__t">Související nástroje</h2>
+        {tools.length ? <ul>{tools.map((t) => <li><a href={href(`/nastrojovna/${t.id}/`)}>{t.data.code} {t.data.title}</a></li>)}</ul> : <Placeholder source={src}><p>Nástroje z Nástrojovny, které pomohou prototyp rozvinout a ověřit.</p></Placeholder>}
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .proto { padding-block: 2.5rem var(--section); }
+  .proto__head { display: grid; gap: 1rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+  .proto__head a { color: inherit; }
+  .proto__notice { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; padding: 0.75rem 1rem; background: var(--arts-blue-soft); border-left: 4px solid var(--arts-blue); font-size: var(--fs-s); }
+  .proto__code { color: var(--accent); font-weight: 700; margin-top: 1rem; }
+  .proto__status { display: flex; gap: 0.5rem; align-items: center; }
+  .proto__demo { padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
+  .proto__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
+  .pblock { padding-block: 2rem; border-bottom: 1px solid var(--line-soft); }
+  .pblock--wide { grid-column: 1 / -1; }
+  .pblock__t { font-size: var(--fs-m); margin-bottom: 0.75rem; }
+  .pblock ul { padding-left: 1.25rem; }
+  @media (max-width: 48rem) { .proto__grid { grid-template-columns: 1fr; } }
+</style>

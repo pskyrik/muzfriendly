@@ -1,0 +1,9 @@
+---
+import { statusLabel, validationLabel } from '../lib/content';
+interface Props { status?: string; validation?: string }
+const { status, validation } = Astro.props;
+---
+{status && status !== 'published' && <span class={`badge badge--${status}`}>{statusLabel[status] ?? status}</span>}
+{validation && (
+  <span class="badge badge--validation" title="Stav ověření služby">{validationLabel[validation] ?? validation}</span>
+)}

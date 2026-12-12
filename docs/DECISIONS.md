@@ -1,0 +1,27 @@
+# Rozhodnutí
+
+Záznam důležitých technických a produktových rozhodnutí. Nové přidávej nahoru.
+
+## 2026-12-12 · Astro místo Next.js
+Zadání preferovalo Next.js. Web ale běží na GitHub Pages, kde by Next.js fungoval jen jako statický export bez většiny svých výhod. **Astro 7** má vestavěné *content collections* s typovanými Zod schématy a vazbami `reference()`, které při buildu odhalí neplatné ID. To přesně odpovídá požadavku na oddělený, validovaný a propojený obsah. Interaktivita se přidává jen tam, kde je potřeba (islands). Výsledek je statické HTML: rychlé, přístupné a bez serveru.
+
+## 2026-12-12 · Vlastní CSS tokeny místo Tailwindu
+Designový systém je malý a přísný (linky, mřížka, pár barev). Vlastní CSS proměnné jsou čitelnější pro budoucí správce, bez závislostí.
+
+## 2026-12-12 · Projektová značka pod záštitou FF MU
+Zadání (serif, lomená bílá, tlumené barvy) se rozcházelo s manuálem FF MU (MUNI + Unica, MUNI modrá, světle modrá). Zvolena DNA fakultního systému (písmo, barvy, princip linek) a čtyři doplňkové akcenty workshopů. Serifové písmo vypuštěno. Viz DESIGN_SYSTEM.md.
+
+## 2026-12-12 · Detail workshopu jako jedna stránka s kotvami
+Šest oblastí (Úvod … Do praxe) je na jedné stránce s bočním obsahem a kotvami (`#nastroje`), ne v záložkách. Odkazy na konkrétní část fungují i bez JavaScriptu, obsah jde vytisknout a prohledat. Hlavní volba uživatele je čas (210 / 60 / 30 min) – přístupné záložky nahoře.
+
+## 2026-12-12 · Jeden objekt = jeden soubor, ID = název souboru
+Čisté rozdíly v gitu, žádné kolize při souběžné práci, ID nelze omylem duplikovat. Nástroj je uložen jednou (`content/tools/`) a workshop na něj odkazuje.
+
+## 2026-12-12 · Publikační filtr: veřejně `published` + `placeholder`
+Placeholder je ohlášená, jasně označená pozice, ne obsah. Díky tomu je veřejná kostra webu vidět od začátku, ale nic rozpracovaného (`draft`, `review`) se na veřejný web nedostane.
+
+## 2026-12-12 · Kontrola balíčků: vlastní skript + schémata Astra
+`scripts/content-inbox.mjs` dělá strukturální kontroly (struktura, povinná pole, ID, vazby, DOI, soubory). Úplnou validaci dělá `astro sync` proti stejným schématům, jaká používá web, takže se pravidla nedefinují dvakrát. Import je transakční: při chybě se vše vrátí.
+
+## 2026-12-12 · Žádné externí služby
+Žádné Google Fonts, analytika ani CDN. Vyhledávání bude statické (Pagefind). Volitelné ověření DOI (Crossref) se spouští ručně jen při kontrole balíčku a neodesílá žádná osobní data.

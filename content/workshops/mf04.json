@@ -1,0 +1,39 @@
+{
+  "title": "Wellbeing, dopad a evaluace",
+  "summary": "",
+  "tags": [],
+  "status": "placeholder",
+  "updated": "2026-12-12",
+  "code": "MF04",
+  "number": "04",
+  "verb": "Ověřovat",
+  "mainQuestion": "Jak poznáme, že to má smysl?",
+  "accent": "#786194",
+  "outcome": "Teorie změny a evaluační plán.",
+  "topics": [
+    "Wellbeing a zdravé maskulinity",
+    "Sociální vazby a sounáležitost",
+    "Profesní hranice knihovníka",
+    "Teorie změny",
+    "Evaluační metody",
+    "Organizační učení"
+  ],
+  "goals": [],
+  "keyQuestions": [],
+  "tools": [
+    "mf04-1",
+    "mf04-2",
+    "mf04-3",
+    "mf04-4",
+    "mf04-5"
+  ],
+  "prototypes": [
+    "mf04-p1",
+    "mf04-p2"
+  ],
+  "paths": {
+    "full": [],
+    "self": [],
+    "team": []
+  }
+}

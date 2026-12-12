@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import { visible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+const cases = await visible('caseStudies');
+---
+<BaseLayout title="Příklady praxe" description="Databáze českých a zahraničních případových studií.">
+  <PageHead no="06" eyebrow="Inspirace / Příklady praxe" title="Příklady praxe" lead="České a zahraniční případové studie. Každá uvádí zdroj a organizaci." />
+  <section class="wrap" style="padding-block:2.5rem var(--section)">
+    {cases.length ? (
+      <ul class="list-ruled">{cases.map((c) => <li><a class="row-link" href={href(`/inspirace/praxe/${c.id}/`)}><span class="label">{c.data.country}</span><span class="row-link__title">{c.data.title}</span><span class="meta">{c.data.organisation}</span></a></li>)}</ul>
+    ) : <Placeholder source="balíček Případové studie"><p>Například Men's Sheds, programy přátelské k otcům, komunitní dílny, čtenářské skupiny a knihovnické wellbeing programy, vždy s ověřeným zdrojem.</p></Placeholder>}
+  </section>
+</BaseLayout>

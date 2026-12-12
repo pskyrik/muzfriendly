@@ -1,0 +1,12 @@
+---
+/**
+ * Jasně označená připravovaná obsahová pozice.
+ * `slot` = co sem patří; `source` = odkud obsah přijde (např. „balíček MF01“).
+ */
+interface Props { label?: string; source?: string; id?: string }
+const { label = 'Připravujeme', source, id } = Astro.props;
+---
+<div class="placeholder" role="note" data-placeholder={id}>
+  <p class="label placeholder__label">{label}{source && <> · {source}</>}</p>
+  <slot />
+</div>

@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { visible } from '../../lib/content';
+import { href } from '../../lib/site';
+
+const workshops = (await visible('workshops')).sort((a, b) => a.data.number.localeCompare(b.data.number));
+const accent = Object.fromEntries(workshops.map((w) => [w.id, w.data.accent]));
+const tools = (await visible('tools')).sort((a, b) => a.data.code.localeCompare(b.data.code, 'cs', { numeric: true }));
+const prototypes = (await visible('prototypes')).sort((a, b) => a.data.code.localeCompare(b.data.code));
+const pilots = await visible('pilots');
+const checklists = await visible('checklists');
+
+const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice výzvy', ideate: 'Nápady', prototype: 'Prototyp', test: 'Testování', communicate: 'Komunikace', evaluate: 'Evaluace' };
+---
+<BaseLayout title="Nástrojovna a pilotní služby" description="Pracovní nástroje, checklisty, prototypy a skutečné pilotní služby knihoven.">
+  <PageHead no="05" eyebrow="Nástrojovna a pilotní služby" title="Nástroje, se kterými můžete začít hned"
+    lead="Dvacet metodických nástrojů ze čtyř workshopů. Každý lze použít samostatně, bez absolvování workshopu." />
+
+  <section class="section" aria-labelledby="toolkit">
+    <div class="wrap">
+      <SectionHead no="Toolkit" title="MužFriendly Toolkit" id="toolkit" />
+      <form class="filters no-print" aria-label="Filtrovat nástroje">
+        <label>Workshop
+          <select name="workshop"><option value="">Všechny</option>{workshops.map((w) => <option value={w.id}>{w.data.code} {w.data.verb}</option>)}</select>
+        </label>
+        <label>Využití
+          <select name="mode"><option value="">Jednotlivec i tým</option><option value="individual">Jednotlivec</option><option value="team">Tým</option></select>
+        </label>
+        <label>Fáze procesu
+          <select name="phase"><option value="">Všechny fáze</option>{Object.entries(phases).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+        </label>
+        <label>Formát
+          <select name="format"><option value="">Všechny formáty</option><option value="interactive">Interaktivní</option><option value="pdf">PDF</option><option value="editable">Editovatelný soubor</option></select>
+        </label>
+        <p class="meta filters__count" aria-live="polite"><span data-count>{tools.length}</span> nástrojů</p>
+      </form>
+      <ul class="list-ruled" data-tools>
+        {tools.map((t) => (
+          <li data-workshop={t.data.workshop.id} data-mode={t.data.mode.join(' ')} data-phase={t.data.phase.join(' ')} data-format={t.data.formats.join(' ')} style={`--ws:${accent[t.data.workshop.id]}`}>
+            <a class="row-link tool-row" href={href(`/nastrojovna/${t.id}/`)}>
+              <span class="label tool-row__code">{t.data.code}</span>
+              <span>
+                <span class="row-link__title">{t.data.title}</span>
+                {t.data.purpose && <span class="meta tool-row__purpose">{t.data.purpose}</span>}
+              </span>
+              <span class="tool-row__meta">{t.data.minutes && <span class="label">{t.data.minutes} min</span>}<StatusBadge status={t.data.status} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="meta" data-empty hidden>Filtru neodpovídá žádný nástroj. Většina nástrojů zatím nemá vyplněné parametry – doplní je obsahové balíčky.</p>
+    </div>
+  </section>
+
+  <section class="section" id="checklisty">
+    <div class="wrap">
+      <SectionHead no="Sebehodnocení" title="Checklisty knihovny" />
+      {checklists.length ? <ul>{checklists.map((c) => <li>{c.data.title}</li>)}</ul> : (
+        <Placeholder source="balíčky MF01–MF04"><p>Sebehodnoticí checklisty s odpověďmi ano / částečně / zatím ne / nevíme. Výstupem jsou doporučení a oblasti k reflexi, ne certifikace ani skóre. Interaktivní verze přijde ve 2. fázi.</p></Placeholder>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="pruvodce">
+    <div class="wrap grid">
+      <div class="col-a">
+        <SectionHead no="Průvodce" title="Navrhněte vlastní službu" />
+        <ol class="steps">
+          {workshops.map((w) => <li style={`--ws:${w.data.accent}`}><a href={href(`/akademie/${w.id}/#nastroje`)}><span class="label">{w.data.number}</span> {w.data.verb}</a><span class="meta">{w.data.outcome}</span></li>)}
+        </ol>
+      </div>
+      <div class="col-b">
+        <h3 class="h3">MužFriendly Design Passport</h3>
+        <p>Pracovní portfolio návrhu jedné konkrétní služby, které propojuje všechny čtyři workshopy. Data se ukládají jen ve vašem prohlížeči.</p>
+        <Placeholder label="2. fáze vývoje"><p>Interaktivní Passport (ukládání v prohlížeči, tisk, export a import JSON) je naplánovaný na další fázi.</p></Placeholder>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prototypy">
+    <div class="wrap">
+      <SectionHead no="Ukázkové prototypy" title="Osm ukázkových konceptů služeb" lead="Pracovní návrhy pro inspiraci a ověřování. Nejde o ověřené služby; názvy se mohou po analýze výzkumu změnit." />
+      <ul class="list-ruled">
+        {prototypes.map((p) => (
+          <li style={`--ws:${accent[p.data.workshop.id]}`}>
+            <a class="row-link" href={href(`/nastrojovna/prototypy/${p.id}/`)}>
+              <span class="label">{p.data.code}</span>
+              <span class="row-link__title">{p.data.title}</span>
+              <span class="tool-row__meta"><span class="badge badge--example">Ukázkový koncept</span><StatusBadge validation={p.data.validation} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="piloty">
+    <div class="wrap">
+      <SectionHead no="Skutečné piloty" title="Pilotní služby knihoven" lead="Dokumentace služeb, které knihovny skutečně vyzkoušely: kontext, proces, náklady, výsledky i neúspěchy." />
+      {pilots.length ? (
+        <ul class="list-ruled">{pilots.map((p) => <li><a class="row-link" href={href(`/nastrojovna/piloty/${p.id}/`)}><span class="label">{p.data.library}</span><span class="row-link__title">{p.data.title}</span><StatusBadge validation={p.data.validation} /></a></li>)}</ul>
+      ) : <Placeholder source="spolupracující knihovny"><p>Minimálně čtyři skutečné pilotní služby budou zdokumentovány po realizaci pilotů.</p></Placeholder>}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filters');
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-tools] > li'));
+  const count = document.querySelector('[data-count]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const apply = () => {
+    if (!form) return;
+    const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    let n = 0;
+    items.forEach((li) => {
+      const ok = (!f.workshop || li.dataset.workshop === f.workshop)
+        && (!f.mode || (li.dataset.mode ?? '').split(' ').includes(f.mode))
+        && (!f.phase || (li.dataset.phase ?? '').split(' ').includes(f.phase))
+        && (!f.format || (li.dataset.format ?? '').split(' ').includes(f.format));
+      li.hidden = !ok; if (ok) n++;
+    });
+    if (count) count.textContent = String(n);
+    if (empty) empty.hidden = n > 0;
+  };
+  form?.addEventListener('change', apply);
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+  .filters label { display: flex; flex-direction: column; gap: 0.3rem; font-size: var(--fs-xs); font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.12em; }
+  .filters select { font-family: var(--font-text); text-transform: none; letter-spacing: 0; font-size: var(--fs-s); padding: 0.55rem 0.6rem; border: 1px solid var(--ink); background: var(--paper); min-width: 12rem; border-radius: 0; }
+  .filters__count { margin: 0 0 0 auto; }
+  .list-ruled > li { border-left: 4px solid var(--ws, transparent); padding-left: 1rem; }
+  .tool-row { grid-template-columns: 6rem 1fr auto; }
+  .tool-row__purpose { display: block; margin-top: 0.2rem; }
+  .tool-row__meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .col-a { grid-column: 1 / span 7; }
+  .col-b { grid-column: 9 / span 4; }
+  .col-a :global(.section-head) { grid-template-columns: 1fr; }
+  .col-a :global(.section-head h2) { grid-column: 1; }
+  .col-b p { margin-top: 0.75rem; }
+  .steps { list-style: none; border-top: 1px solid var(--line); }
+  .steps li { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line-soft); border-left: 4px solid var(--ws); padding-left: 1rem; }
+  .steps a { font-size: var(--fs-l); font-weight: 700; color: var(--ink); text-decoration: none; }
+  .steps a:hover { color: var(--muni-blue); text-decoration: underline; }
+  @media (max-width: 60rem) { .col-a, .col-b { grid-column: 1 / -1; } }
+</style>

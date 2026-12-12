@@ -1,0 +1,32 @@
+---
+/** Šablona případové studie. */
+import { getEntries, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { visible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+export async function getStaticPaths() {
+  return (await visible('caseStudies')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const c = entry.data;
+const concepts = await getEntries(c.concepts);
+const refs = await getEntries(c.references);
+const { Content } = await render(entry);
+---
+<BaseLayout title={c.title} description={c.summary}>
+  <article class="wrap case">
+    <p class="label"><a href={href('/inspirace/praxe/')}>Příklady praxe</a> / {c.country}</p>
+    <h1 class="h1">{c.title}</h1>
+    <p class="meta">{c.organisation}{c.url && <> · <a href={c.url}>web organizace</a></>}</p>
+    <StatusBadge status={c.status} />
+    {c.summary && <p class="lead">{c.summary}</p>}
+    <div class="prose"><Content /></div>
+    {concepts.length > 0 && <p><span class="label">Související pojmy</span><br />{concepts.map((g, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/glosar/${g.id}/`)}>{g.data.title}</a></>)}</p>}
+    {refs.length > 0 && <ul class="meta">{refs.map((r) => <li>{r.data.authors.join(', ')} ({r.data.year}). <em>{r.data.title}</em>.</li>)}</ul>}
+  </article>
+</BaseLayout>
+<style>
+  .case { padding-block: 2.5rem var(--section); display: grid; gap: 1.25rem; max-width: 52rem; }
+  .case > p:first-child a { color: inherit; }
+</style>

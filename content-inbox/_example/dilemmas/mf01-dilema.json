@@ -1,0 +1,9 @@
+{
+  "title": "[VZOR] Název dilematu",
+  "status": "review",
+  "updated": "2026-12-12",
+  "perspectiveA": "[VZOR] První perspektiva.",
+  "perspectiveB": "[VZOR] Druhá perspektiva.",
+  "question": "[VZOR] Otevřená otázka pro tým?",
+  "workshops": ["mf01"]
+}

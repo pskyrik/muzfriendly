@@ -1,0 +1,9 @@
+{
+  "title": "[VZOR] Checklist MF01",
+  "status": "review",
+  "updated": "2026-12-12",
+  "workshop": "mf01",
+  "items": [
+    { "id": "q1", "question": "[VZOR] Otázka checklistu?", "hint": "[VZOR] nápověda", "recommendation": "[VZOR] doporučení, pokud odpověď není „ano“" }
+  ]
+}

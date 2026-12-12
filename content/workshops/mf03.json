@@ -1,0 +1,40 @@
+{
+  "title": "Komunikace, která muže osloví",
+  "summary": "",
+  "tags": [],
+  "status": "placeholder",
+  "updated": "2026-12-12",
+  "code": "MF03",
+  "number": "03",
+  "verb": "Oslovovat",
+  "mainQuestion": "Jak dostaneme tuto hodnotu k lidem?",
+  "accent": "#8A6436",
+  "outcome": "Komunikační koncept a outreach strategie.",
+  "topics": [
+    "Obraz knihovny a symbolické bariéry",
+    "Narativy maskulinity",
+    "Framing a stigma",
+    "Hodnotová nabídka",
+    "Outreach",
+    "Testování komunikace"
+  ],
+  "goals": [],
+  "keyQuestions": [],
+  "tools": [
+    "mf03-1",
+    "mf03-2",
+    "mf03-3",
+    "mf03-4",
+    "mf03-5"
+  ],
+  "prototypes": [
+    "mf03-p1",
+    "mf03-p2"
+  ],
+  "paths": {
+    "full": [],
+    "self": [],
+    "team": []
+  },
+  "next": "mf04"
+}

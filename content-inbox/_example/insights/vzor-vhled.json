@@ -1,0 +1,13 @@
+{
+  "title": "[VZOR] Formulace výzkumného vhledu",
+  "claim": "finding",
+  "status": "draft",
+  "updated": "2026-12-12",
+  "summary": "[VZOR] Co jsme zjistili a proč je to důležité pro knihovny.",
+  "theme": "[VZOR] tematická oblast",
+  "sample": { "n": 1, "denominator": "[VZOR] respondenti, kteří odpověděli na otázku X", "source": "[VZOR] dotazník projektu 2026", "method": "[VZOR] kvalitativní kódování" },
+  "quotes": [{ "text": "[VZOR] anonymizovaná výpověď", "respondent": "[VZOR] muž, 40–49 let" }],
+  "workshops": ["mf01"],
+  "tools": ["mf01-3"],
+  "prototypes": ["mf01-p2"]
+}

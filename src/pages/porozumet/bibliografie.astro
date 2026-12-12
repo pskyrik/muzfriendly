@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { visible } from '../../lib/content';
+
+const refs = (await visible('references')).sort((a, b) => a.data.authors[0].localeCompare(b.data.authors[0], 'cs'));
+---
+<BaseLayout title="Bibliografie" description="Centrální bibliografie projektu MužFriendly knihovny.">
+  <PageHead no="02" eyebrow="Porozumět / Bibliografie" title="Akademická bibliografie" lead="Každá citace na webu odkazuje na jeden ověřený záznam. DOI a ISBN se nikdy nevymýšlejí." />
+  <section class="wrap bib">
+    {refs.length === 0 ? <Placeholder source="centrální bibliografie"><p>Záznamy v content/bibliography/. Zobrazují se jen ověřené (stav published).</p></Placeholder> : (
+      <ol class="bib__list">
+        {refs.map((r) => (
+          <li id={r.id}>
+            {r.data.authors.join(', ')} ({r.data.year}). <em>{r.data.title}</em>.{r.data.container && <> {r.data.container}.</>}{r.data.publisher && <> {r.data.publisher}.</>}
+            {r.data.doi && <> <a href={`https://doi.org/${r.data.doi}`}>doi:{r.data.doi}</a></>}
+            {r.data.isbn && <> ISBN {r.data.isbn}.</>}
+            {!r.data.doi && r.data.url && <> <a href={r.data.url}>{r.data.url}</a></>}
+            {r.data.relevance && <p class="meta">{r.data.relevance}</p>}
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+</BaseLayout>
+<style>
+  .bib { padding-block: 2.5rem var(--section); }
+  .bib__list { list-style: none; max-width: 52rem; }
+  .bib__list li { padding: 1rem 0 1rem 2rem; text-indent: -2rem; border-bottom: 1px solid var(--line-soft); }
+  .bib__list .meta { text-indent: 0; margin: 0.4rem 0 0; }
+</style>

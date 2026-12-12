@@ -1,0 +1,38 @@
+---
+/** Dokumentace skutečné pilotní služby knihovny. */
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { visible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await visible('pilots')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const p = entry.data;
+const proto = p.prototype ? await getEntry(p.prototype) : undefined;
+const { Content } = await render(entry);
+---
+<BaseLayout title={`${p.title} – ${p.library}`} description={p.summary}>
+  <article class="wrap pilot">
+    <p class="label"><a href={href('/nastrojovna/#piloty')}>Pilotní služby</a></p>
+    <p class="label pilot__lib">{p.library}{p.place && `, ${p.place}`}</p>
+    <h1 class="h1">{p.title}</h1>
+    <p><span class="badge">Skutečná pilotní služba</span> <StatusBadge validation={p.validation} /></p>
+    <dl class="pilot__meta">
+      {p.period && <div><dt class="label">Období</dt><dd>{p.period}</dd></div>}
+      {p.costs && <div><dt class="label">Náklady</dt><dd>{p.costs}</dd></div>}
+      {proto && <div><dt class="label">Vychází z prototypu</dt><dd><a href={href(`/nastrojovna/prototypy/${proto.id}/`)}>{proto.data.code} {proto.data.title}</a></dd></div>}
+    </dl>
+    <div class="prose"><Content /></div>
+    <p class="meta">Doporučená struktura textu: Kontext knihovny · Proces návrhu · Zkušenosti z testování · Náklady · Výsledky · Neúspěchy · Zpětná vazba · Doporučení pro ostatní knihovny.</p>
+  </article>
+</BaseLayout>
+<style>
+  .pilot { padding-block: 2.5rem var(--section); display: grid; gap: 1rem; }
+  .pilot a { color: inherit; }
+  .pilot__lib { color: var(--muni-blue); }
+  .pilot__meta { display: flex; flex-wrap: wrap; gap: 2rem; border-block: 1px solid var(--line); padding-block: 1rem; margin: 1rem 0; }
+  .pilot__meta dd { margin: 0.2rem 0 0; }
+</style>
