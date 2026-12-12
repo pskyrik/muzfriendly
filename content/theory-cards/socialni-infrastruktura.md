@@ -2,7 +2,7 @@
 title: Knihovna jako sociální infrastruktura
 summary: Knihovna může poskytovat podmínky pro setkávání i samostatné pobývání. Aabø
   a kol. zkoumají různé fu
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

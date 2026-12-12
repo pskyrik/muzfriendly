@@ -2,7 +2,7 @@
 title: Design s lidmi, nikoli pouze pro lidi
 summary: Human-centered design vychází ze zkušeností lidí a iteruje. Participativní
   design jim umožňuje ovliv
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

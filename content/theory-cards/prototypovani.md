@@ -2,7 +2,7 @@
 title: Prototyp jako nástroj učení
 summary: 'Prototyp zpřístupňuje návrh kritice. Vybereme jeden předpoklad, nejlevnější
   věrohodnou reprezentaci '
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

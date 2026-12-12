@@ -2,7 +2,7 @@
 title: Genderově senzitivní a transformativní design
 summary: Senzitivní návrh zkoumá bariéry spojené s genderem; transformativní přístup
   navíc rozšiřuje možnosti
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

@@ -2,7 +2,7 @@
 title: Designová imaginace a přenos principů
 summary: Men’s Sheds inspirují společnou činností a možností účastnického vedení.
   Přehled Foettingerové a kol
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:

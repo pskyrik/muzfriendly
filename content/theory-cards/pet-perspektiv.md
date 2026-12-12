@@ -2,7 +2,7 @@
 title: Pět perspektiv návrhu (5C)
 summary: Původní zdravotnický rámec Galdase, Seidlera a Oliffeho zahrnuje co-production,
   context, content, co
-status: review
+status: published
 updated: '2026-12-12'
 claim: concept
 workshops:
