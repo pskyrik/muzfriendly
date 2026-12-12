@@ -1,7 +1,7 @@
 ---
 title: Zdravé maskulinity
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 claim: synthesis
 workshops:

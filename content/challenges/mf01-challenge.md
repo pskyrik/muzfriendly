@@ -1,7 +1,7 @@
 ---
 title: Pět mužů. Jedna nová příležitost.
 summary: Pět dobrovolných rozhovorů s muži mimo běžný okruh návštěvníků.
-status: review
+status: published
 updated: '2026-12-12'
 workshop: mf01
 weeks: 4

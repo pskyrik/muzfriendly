@@ -1,7 +1,7 @@
 ---
 title: Uživatelské poznání
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 claim: recommendation
 workshops:
