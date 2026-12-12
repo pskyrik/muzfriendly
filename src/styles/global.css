@@ -24,20 +24,17 @@
   --line: #000;
   --line-soft: #cfcfcf;
 
-  /* --- Akcenty workshopů (doplněk mimo manuál; ověřeno ≥ 4,5:1 na bílé) --- */
-  --mf01: #47658e;
-  --mf02: #42735d;
-  --mf03: #8a6436; /* ztmaveno z #9B713F kvůli kontrastu */
-  --mf04: #786194;
+  /* --- Workshopy sdílejí paletu FF MU; rozlišuje je geometrický motiv (WorkshopMotif), číslo a sloveso --- */
   --accent: var(--muni-blue);
 
   /* --- Typy tvrzení --- */
+  /* jen barvy FF MU; typy se liší i stylem linky, aby nezávisely jen na barvě */
   --claim-finding: #0000dc;
   --claim-concept: #000;
   --claim-synthesis: #4bc8ff;
-  --claim-hypothesis: #8a6436;
-  --claim-recommendation: #42735d;
-  --claim-example: #786194;
+  --claim-hypothesis: #0000dc;
+  --claim-recommendation: #000;
+  --claim-example: #0000dc;
 
   /* --- Písmo --- */
   --font-text: 'Neue Haas Unica', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -61,6 +58,7 @@
 
 /* --- Reset --- */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -148,8 +146,8 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: 1.4; white-space: nowrap;
 }
 .badge--placeholder { color: var(--ink-3); border-style: dashed; }
-.badge--draft, .badge--review { color: var(--mf03); }
-.badge--published { color: var(--mf02); }
+.badge--draft, .badge--review { color: var(--ink); border-style: dashed; }
+.badge--published { color: var(--muni-blue); }
 .badge--validation { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .badge--example { background: var(--arts-blue-soft); color: var(--ink); border-color: var(--arts-blue); }
 
@@ -167,11 +165,11 @@ a:hover { text-decoration-thickness: 2px; }
 .claim { border-left: 3px solid var(--claim-color, var(--ink)); padding-left: 1rem; margin: 1.5rem 0; }
 .claim__label { color: var(--ink-3); margin-bottom: 0.35rem; }
 .claim--finding { --claim-color: var(--claim-finding); }
-.claim--voices { --claim-color: var(--arts-blue); }
+.claim--voices { --claim-color: var(--arts-blue); border-left-width: 6px; }
 .claim--concept { --claim-color: var(--claim-concept); }
 .claim--synthesis { --claim-color: var(--claim-synthesis); }
 .claim--hypothesis { --claim-color: var(--claim-hypothesis); border-left-style: dashed; }
-.claim--recommendation { --claim-color: var(--claim-recommendation); }
+.claim--recommendation { --claim-color: var(--claim-recommendation); border-left: 6px double var(--claim-color); }
 .claim--example { --claim-color: var(--claim-example); border-left-style: dotted; }
 
 /* --- Seznamy s linkami (místo karet) --- */

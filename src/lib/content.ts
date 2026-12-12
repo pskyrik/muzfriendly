@@ -1,4 +1,5 @@
 import { getCollection, type CollectionKey } from 'astro:content';
+import { wsHref, wsLabel } from './site';
 
 /**
  * Publikační filtr.
@@ -63,3 +64,65 @@ export const bookCategories: Record<string, string> = {
   uceni: 'Učení a osobní rozvoj',
   beletrie: 'Beletrie a reflexe životních zkušeností',
 };
+
+/* ------------------------------------------------------------------ */
+/* Veřejné adresy nástrojů a možných budoucností                       */
+/* ------------------------------------------------------------------ */
+
+type Sluggable = { id: string; data: { urlSlug?: string } };
+
+/** Adresa detailu nástroje: srozumitelný český slug, záložně interní ID. */
+export const toolPath = (t: Sluggable) => `/nastrojovna/${t.data.urlSlug ?? t.id}/`;
+/** Adresa detailu možné budoucnosti. */
+export const protoPath = (p: Sluggable) => `/nastrojovna/prototypy/${p.data.urlSlug ?? p.id}/`;
+
+/**
+ * Převede odkaz z obsahu na veřejnou adresu. Obsah smí na nástroj či možnou budoucnost
+ * odkazovat interním ID (`/nastrojovna/mf02-1/`, `/nastrojovna/prototypy/mf02-p1/`);
+ * web ho přeloží na český slug. Ostatní adresy vrací beze změny.
+ */
+export async function resolvePath(ref: string): Promise<string> {
+  const m = ref.match(/^\/nastrojovna\/(?:(prototypy)\/)?(mf0[1-4]-[a-z0-9]+)\/?(#.*)?$/);
+  if (!m) return ref;
+  const [, proto, id, anchor = ''] = m;
+  const all = await getCollection(proto ? 'prototypes' : 'tools');
+  const e = all.find((x) => x.id === id);
+  if (!e) return ref;
+  return (proto ? protoPath(e) : toolPath(e)) + anchor;
+}
+
+/* ------------------------------------------------------------------ */
+/* Designový deník                                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Kapitoly Designového deníku pro komponentu Journal. Pole s `from` dostane popisek zdroje
+ * (kapitola a otázka), aby uživatel věděl, odkud se text převzal.
+ */
+export async function journalChapters(only?: string) {
+  const workshops = await allWorkshops();
+  const kits = (await getCollection('kits')).filter((k) => isVisible(k.data.status));
+  const kitOf = (id: string) => kits.find((k) => k.data.workshop.id === id);
+  return workshops
+    .filter((w) => !only || w.id === only)
+    .map((w) => {
+      const fields = kitOf(w.id)?.data.journal ?? [];
+      return {
+        ws: w.id,
+        label: wsLabel(w.data),
+        title: w.data.title,
+        href: wsHref(w.id, 'denik'),
+        open: isVisible(w.data.status) && fields.length > 0,
+        fields: fields.map((f) => {
+          const src = f.from ? workshops.find((x) => x.id === f.from!.workshop) : undefined;
+          const srcField = f.from ? kitOf(f.from.workshop)?.data.journal.find((x) => x.id === f.from!.field) : undefined;
+          return {
+            id: f.id,
+            label: f.label,
+            prompt: f.prompt,
+            from: f.from && src && srcField ? { workshop: f.from.workshop, field: f.from.field, chapterLabel: wsLabel(src.data), fieldLabel: srcField.label } : undefined,
+          };
+        }),
+      };
+    });
+}

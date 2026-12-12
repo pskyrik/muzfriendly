@@ -75,6 +75,8 @@ K němu přišly doplňkové podklady (karty, facilitace, deník, plátna, demon
 
 Soubory ke stažení: cesta v `downloads/*.json` (`file`) je relativní k `public/downloads/` a musí odpovídat souboru v `assets/`. Doporučená složka: `imaginace/<slug-workshopu>/` (`porozumet`, `navrhovat`, `oslovovat`, `overovat`).
 
+Složka `content-inbox/imaginace-porozumet-v4/` je archivní kopie původní dodávky. Znovu se neimportuje: platná podoba je v `content/` (doplněné `urlSlug`, `pathOutputs` a další úpravy).
+
 Přepsání: soubory zástupných objektů (`status: placeholder`, např. `tools/mf02-1.md`) balíček nahrazuje záměrně; import je vypíše jako kolize a proběhne s `--overwrite`. U obsahu, který už není zástupný, nejprve zkontroluj rozdíly.
 
 Pravidla:
@@ -102,8 +104,12 @@ Stav ověření služby (`validation`, jen prototypy a piloty) je jiná věc: `c
 - DOI, ISBN ani URL se **nesmí doplňovat odhadem**. Když je ChatGPT nezná, pole vynechá.
 - Záznam se publikuje až po ručním ověření (`verified: true`, `checked: <datum>`).
 - Typ tvrzení (`claim`) odlišuje postřeh z rozhovorů s muži (`voices`), zjištění z publikovaného výzkumu, teoretický koncept, syntézu projektu, pracovní hypotézu, doporučení pro praxi a ukázkový koncept.
+- Kontrola má dva oddělené kroky: **správnost metadat** (`verified: true`, `checked`, `metadataSource`: `crossref` | `katalog` | `vydavatel` | `jiny`) a **odborná kontrola relevance** týmem (`relevanceApproved: true`, `relevanceChecked`). `content:publish` zveřejní záznam, jen když platí obojí.
+- Publikace bez DOI se ověřují v knihovních katalozích (NK ČR, WorldCat) nebo u původního vydavatele.
 - `--verify-doi` porovná DOI s Crossrefem. Upozornění „název neodpovídá“ vzniká i tehdy, když Crossref vede podtitul zvlášť; ověř ručně.
 
-## Soubory ke stažení a veřejnost
+## Soubory ke stažení a publikace
 
-Soubory v `public/downloads/` se nasazují vždy, i když jejich záznam v `downloads/` je ve stavu `review`. Web na ně do schválení neodkazuje, ale kdo zná přesnou adresu, soubor stáhne. Pokud dokument nesmí být veřejný ani takto, nedávej ho do `assets/` před schválením.
+Dokumenty jsou součástí společného ZIP balíčku. Import je uloží do `public/downloads/`. Produkční build (`npm run build`) po sestavení odstraní z `dist/downloads/` každý soubor, jehož záznam v `content/downloads/` není `published` ani `placeholder` (integrace v `astro.config.mjs`). Ve vývojovém náhledu jsou dostupné všechny. `content:publish` přepne obsah i záznamy dokumentů najednou, takže se obsah a dokumenty zveřejní společně.
+
+Repozitář je veřejný: zdrojové soubory v něm jsou dohledatelné i před publikací. Tým to ví a přijímá (rozhodnutí 2026-12-12).

@@ -6,11 +6,11 @@ import Placeholder from '../../components/Placeholder.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import Canvas from '../../components/imaginace/Canvas.astro';
 import HmwGenerator from '../../components/imaginace/HmwGenerator.astro';
-import { visible, isVisible } from '../../lib/content';
+import { visible, isVisible, toolPath } from '../../lib/content';
 import { href, wsHref, wsLabel } from '../../lib/site';
 
 export async function getStaticPaths() {
-  return (await visible('tools')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  return (await visible('tools')).map((entry) => ({ params: { slug: entry.data.urlSlug ?? entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const t = entry.data;
@@ -56,22 +56,22 @@ const facts = [
             {canvas.meta && <p class="label tool__meta">{canvas.meta}</p>}
             {canvas.intro && <p class="tool__intro">{canvas.intro}</p>}
             {canvas.instructions && <p>{canvas.instructions}</p>}
-            <Canvas storageKey={`canvas-${entry.id}`} title={t.title} fields={canvasFields} fileName={`${entry.id.replace(/^mf0\d-/, 'nastroj-')}.md`} compact={canvas.questions.length > 0} />
+            <Canvas storageKey={`canvas-${entry.id}`} title={t.title} fields={canvasFields} fileName={`${t.urlSlug ?? entry.id}.md`} compact={canvas.questions.length > 0} />
             {canvas.example && <p class="tool__example"><span class="label">Příklad</span> {canvas.example}</p>}
           </section>
         )}
         {isHmw && canvas && (
           <section class="tool__canvas" aria-labelledby="hmw-title">
             <h2 class="h3" id="hmw-title">Generátor „Jak bychom mohli…?“</h2>
-            <HmwGenerator journalKey={`journal-${ws.id}`} journalField={kit?.data.journal.find((f) => /výzv/i.test(f.label))?.id} journalHref={wsHref(ws.id, 'denik')} />
+            <HmwGenerator workshop={ws.id} journalField={kit?.data.journal.find((f) => /výzv/i.test(f.label) && !f.from)?.id} journalHref={wsHref(ws.id, 'denik')} />
           </section>
         )}
         <h2 class="h3">Ke stažení</h2>
         {downloads.length ? <ul>{downloads.map((d) => <li><a href={href(`/downloads/${d.data.file}`)} download>{d.data.title}</a> <span class="label">{d.data.format}</span></li>)}</ul>
           : <Placeholder source={src}><p>PDF k tisku a editovatelný soubor.</p></Placeholder>}
         {(related.length > 0 || next) && <h2 class="h3">Související</h2>}
-        {related.length > 0 && <ul>{related.map((r) => <li><a href={href(`/nastrojovna/${r.id}/`)}>{r.data.title}</a></li>)}</ul>}
-        {next && <p>Doporučený další krok: <a href={href(`/nastrojovna/${next.id}/`)}>{next.data.title} →</a></p>}
+        {related.length > 0 && <ul>{related.map((r) => <li><a href={href(toolPath(r))}>{r.data.title}</a></li>)}</ul>}
+        {next && <p>Doporučený další krok: <a href={href(toolPath(next))}>{next.data.title} →</a></p>}
       </div>
     </div>
   </article>

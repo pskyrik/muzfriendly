@@ -30,6 +30,14 @@ export function href(path: string): string {
 export const workshopSlug: Record<string, string> = { mf01: 'porozumet', mf02: 'navrhovat', mf03: 'oslovovat', mf04: 'overovat' };
 
 /** Odkaz na workshop v Imaginaci, volitelně s kotvou (např. 'zrcadlo'). */
+/** Tematické zaměření oddílu Hlasy mužů v jednotlivých workshopech (interpretace téhož souboru 159 záznamů). */
+export const voicesFocus: Record<string, string> = {
+  mf01: 'potřeby, situace a bariéry',
+  mf02: 'designové příležitosti',
+  mf03: 'postoje, jazyk a mentální modely',
+  mf04: 'předpoklady a otázky k ověření',
+};
+
 export function wsHref(id: string, anchor?: string): string {
   return href(`/imaginace/${workshopSlug[id] ?? id}/${anchor ? '#' + anchor : ''}`);
 }

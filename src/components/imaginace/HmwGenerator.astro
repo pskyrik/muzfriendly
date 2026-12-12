@@ -2,12 +2,13 @@
 /**
  * Generátor designových výzev „Jak bychom mohli…?“.
  * Skládá otázku z popisu situace a potřeby, upozorní na otázky, které už obsahují řešení,
- * a umí výzvu zapsat do Designového deníku (pole journalField v klíči journalKey).
+ * a umí výzvu zapsat do aktivního Designového deníku (kapitola `workshop`, pole `journalField`).
  */
-interface Props { journalKey?: string; journalField?: string; journalHref?: string }
-const { journalKey, journalField, journalHref } = Astro.props;
+interface Props { workshop?: string; journalField?: string; journalHref?: string }
+const { workshop, journalField, journalHref } = Astro.props;
+const canWrite = Boolean(workshop && journalField);
 ---
-<form class="ia hmw" data-hmw data-journal={journalKey} data-journal-field={journalField} onsubmit="return false">
+<form class="ia hmw" data-hmw data-journal-ws={canWrite ? workshop : undefined} data-journal-field={canWrite ? journalField : undefined} onsubmit="return false">
   <div class="hmw__inputs">
     <label>
       <span class="ia-label">Co by lidem pomohlo?</span>
@@ -32,7 +33,7 @@ const { journalKey, journalField, journalHref } = Astro.props;
   </div>
   <div class="ia-actions no-print">
     <button type="button" class="btn" data-copy>Kopírovat</button>
-    {journalKey && <button type="button" class="btn btn--primary" data-to-journal>Zapsat do Designového deníku</button>}
+    {canWrite && <button type="button" class="btn btn--primary" data-to-journal>Zapsat do Designového deníku</button>}
     {journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
   </div>
   <p class="meta ia-privacy">Dobrá otázka připouští více řešení a vychází z doloženého vhledu, ne z předpokladu.</p>
@@ -40,6 +41,7 @@ const { journalKey, journalField, journalHref } = Astro.props;
 
 <script>
   import { load, save, copyText } from '../../scripts/local';
+  import { loadStore, appendField, active } from '../../scripts/journal';
   const SOLUTION = /(kurz|akc[ei]|besed|přednáš|klub|program|workshop|dílnu|aplikac|web)/i;
   const LABEL = /\b(mu[žz](i|e|ům|ů)|chlap)/i;
   document.querySelectorAll<HTMLFormElement>('[data-hmw]').forEach((root) => {
@@ -78,13 +80,9 @@ const { journalKey, journalField, journalHref } = Astro.props;
     toJ?.addEventListener('click', () => {
       const q = question();
       if (!q) return;
-      const key = root.dataset.journal!;
-      const field = root.dataset.journalField!;
-      const j = load<Record<string, string>>(key, {});
-      j[field] = j[field] ? `${j[field].trim()}\n${q}` : q;
-      save(key, j);
-      window.dispatchEvent(new CustomEvent('mf:update', { detail: key }));
-      toJ.textContent = 'Zapsáno do deníku';
+      const store = loadStore();
+      appendField(store, root.dataset.journalWs!, root.dataset.journalField!, q);
+      toJ.textContent = `Zapsáno do deníku „${active(store).name}“`;
       setTimeout(() => (toJ.textContent = 'Zapsat do Designového deníku'), 2000);
     });
     update();

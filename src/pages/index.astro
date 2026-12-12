@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkshopMotif from '../components/imaginace/WorkshopMotif.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { href, wsHref } from '../lib/site';
@@ -73,6 +74,7 @@ const actions = [
       {workshops.map((w) => (
         <li class="ws-step" style={`--ws:${w.data.accent}`}>
           <a href={wsHref(w.id)} class="ws-step__link">
+            <WorkshopMotif number={w.data.number} size="3rem" />
             <span class="label ws-step__code">{w.data.number}</span>
             <span class="ws-step__verb">{w.data.verb}</span>
             <span class="ws-step__title">{w.data.title}</span>

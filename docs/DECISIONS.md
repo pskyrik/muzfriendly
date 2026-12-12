@@ -33,10 +33,22 @@ Vzdělávací část se jmenuje **Imaginace** („Od představivosti ke změně.
 01 / Porozumět (Koho naše knihovna (možná) nevidí?) · 02 / Navrhovat (Jakou hodnotu můžeme vytvořit?) · 03 / Oslovovat (Jak dostaneme tuto hodnotu k lidem?) · 04 / Ověřovat (Jak poznáme, že to má smysl?). Adresy podle slovesa: `/imaginace/porozumet/` atd.
 
 ## 2026-12-12 · Interní ID se veřejně nezobrazují
-`mf01`, `MF01`, `MF01.1`, `MF01-P1` zůstávají v datech, názvech souborů a vazbách. Rozhraní ukazuje „01 / Porozumět“ a názvy nástrojů bez kódu. Výjimka (zatím): adresy detailu nástroje a možné budoucnosti (`/nastrojovna/mf01-1/`).
+`mf01`, `MF01`, `MF01.1`, `MF01-P1` zůstávají v datech, názvech souborů a vazbách. Rozhraní ukazuje „01 / Porozumět“ a názvy nástrojů bez kódu. Od 2026-12-12 mají i nástroje a možné budoucnosti české adresy (viz níže).
 
 ## 2026-12-12 · Kolekce `kits` pro interaktivní prvky
 Karty, scénář facilitace, kapitola deníku, pole pláten a data demonstrátorů jednoho workshopu jsou v jednom souboru `content/kits/<workshop>.json`. Odborné objekty (nástroje, možné budoucnosti) tak zůstávají čitelné a interaktivní vrstva se dá doplnit nebo upravit odděleně. Komponenty jsou statické Astro skripty bez frameworku, data jen v localStorage, bez registrace.
 
 ## 2026-12-12 · Workshop jako stránka vždy, obsah až po schválení
 Stránka workshopu existuje vždy (navigace, adresy). Dokud workshop není `published`, produkční web ukáže jen hlavičku a oznámení „Připravujeme“. Náhled celého obsahu je jen ve vývojovém režimu. Odkazy z veřejných stránek na nástroje ve stavu `review` se vykreslují podmíněně.
+
+## 2026-12-12 · Rozhodnutí týmu po integraci workshopu Porozumět
+Platí i pro zbývající workshopy.
+- **Demonstrátory:** zůstávají typy `listening` a `life-situations`; nový znovupoužitelný typ `service-explorer` (volba varianty modelové služby a její důsledky). Obsah dodá ChatGPT.
+- **Názvy nástrojů:** schválené české veřejné názvy pro workshopy 02–04 (tabulka v PRO_CHATGPT.md); interní ID beze změny.
+- **Hlasy mužů:** oddíl ve všech čtyřech workshopech; každý má vlastní tematické interpretace téhož souboru 159 záznamů (Porozumět: potřeby, situace a bariéry · Navrhovat: designové příležitosti · Oslovovat: postoje, jazyk a mentální modely · Ověřovat: předpoklady a otázky k ověření). Žádná duplicitní databáze ani nové statistiky.
+- **Vizuální identita:** zrušeny individuální barvy workshopů; jen paleta FF MU. Workshopy rozlišuje geometrický motiv, typografie, kompozice, názvy a čísla. Na světle modré ploše tmavý text. Stejně upraveny barvy typů tvrzení a stavových štítků.
+- **Designový deník:** jedno průběžné portfolio služby; více deníků; kapitoly navazují (Navrhovat ← výzva z Porozumět; Oslovovat ← návrh služby a hodnotová nabídka; Ověřovat ← návrh služby, kritické předpoklady, komunikační koncept). Převzaté údaje editovatelné, starší záznamy se bez upozornění nepřepisují. Lokální ukládání, export a import, bez registrace.
+- **Adresy:** nástroje a možné budoucnosti mají české adresy bez diakritiky (`urlSlug`); staré adresy s ID přesměrovány. Pole se jmenuje `urlSlug`, protože `slug` ve frontmatteru Astro používá jako ID záznamu.
+- **Publikační proces:** dokumenty zůstávají v ZIP balíčcích; obsah a dokumenty ve stavu `review` nejsou v produkčním buildu, jen ve vývojovém náhledu; po schválení se publikují společně. Tým ví, že veřejný repozitář důvěrnost nezajišťuje.
+- **Porozumět:** výstup cesty 60 min „Jedna otázka k ověření, rozpracovaný Designový deník a konkrétní další krok.“ Modelové nabídky demonstrátoru Knihovna v životních změnách zůstávají jako ilustrativní návrhy k obsahové kontrole.
+- **Bibliografie:** odděleně kontrola metadat (`verified`, `metadataSource`) a odborná kontrola relevance (`relevanceApproved`). Zveřejnění vyžaduje obojí. Publikace bez DOI se ověřují v katalozích nebo u vydavatelů.

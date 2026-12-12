@@ -8,7 +8,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getEntry } from 'astro:content';
 import { href, wsHref } from '../../lib/site';
-import { isVisible } from '../../lib/content';
+import { isVisible, toolPath } from '../../lib/content';
 
 const dataUrl = href('/data/hlasy-muzu.json');
 const interview = await getEntry('tools', 'mf01-4');
@@ -92,7 +92,7 @@ const questions = [
         <div>
           <p class="label">Zkuste to sami</p>
           <h2 class="h2">Šest otázek pro muže ve vašem okolí</h2>
-          <p>Nejcennější na rozhovorech je samotné ptaní. Stejné otázky může položit kdokoli z vašeho týmu: sousedovi, kamarádovi, tátovi. {interviewOpen ? <>Postup přípravy rozhovoru najdete v nástroji <a href={href('/nastrojovna/mf01-4/')}>Scénář uživatelského rozhovoru</a>.</> : <>Jak se na rozhovor připravit, ukazuje workshop <a href={wsHref('mf01')}>Porozumět</a>.</>}</p>
+          <p>Nejcennější na rozhovorech je samotné ptaní. Stejné otázky může položit kdokoli z vašeho týmu: sousedovi, kamarádovi, tátovi. {interviewOpen ? <>Postup přípravy rozhovoru najdete v nástroji <a href={href(toolPath(interview!))}>Scénář uživatelského rozhovoru</a>.</> : <>Jak se na rozhovor připravit, ukazuje workshop <a href={wsHref('mf01')}>Porozumět</a>.</>}</p>
         </div>
         <ol class="hm-qs">{questions.map((q) => <li>{q}</li>)}</ol>
       </div>

@@ -6,11 +6,12 @@ import Placeholder from '../../../components/Placeholder.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
 import ListeningDemo from '../../../components/imaginace/ListeningDemo.astro';
 import LifeSituationsDemo from '../../../components/imaginace/LifeSituationsDemo.astro';
-import { visible, isVisible } from '../../../lib/content';
+import ServiceExplorerDemo from '../../../components/imaginace/ServiceExplorerDemo.astro';
+import { visible, isVisible, toolPath } from '../../../lib/content';
 import { href, wsHref, wsLabel } from '../../../lib/site';
 
 export async function getStaticPaths() {
-  return (await visible('prototypes')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  return (await visible('prototypes')).map((entry) => ({ params: { slug: entry.data.urlSlug ?? entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const p = entry.data;
@@ -47,9 +48,11 @@ const blocks = [
     <section class="proto__demo" aria-labelledby="demo-title">
       <h2 class="h3" id="demo-title">Interaktivní demonstrátor</h2>
       {demo?.kind === 'listening' ? (
-        <ListeningDemo intro={demo.intro} steps={demo.steps} record={demo.record} reflection={demo.reflection} note={demo.note} toolHref={interviewTool ? href(`/nastrojovna/${interviewTool.id}/`) : undefined} />
+        <ListeningDemo intro={demo.intro} steps={demo.steps} record={demo.record} reflection={demo.reflection} note={demo.note} toolHref={interviewTool ? href(toolPath(interviewTool)) : undefined} />
       ) : demo?.kind === 'life-situations' ? (
         <LifeSituationsDemo intro={demo.intro} situations={demo.situations} note={demo.note} />
+      ) : demo?.kind === 'service-explorer' ? (
+        <ServiceExplorerDemo title={p.title} intro={demo.intro} choiceLabel={demo.choiceLabel} flowLabel={demo.flowLabel} options={demo.options} note={demo.note} workshop={ws.id} journalField={demo.journalField} journalHref={wsHref(ws.id, 'denik')} />
       ) : (
         <Placeholder label="Demonstrátor" source={src}><p>Interaktivní ukázka možné služby.</p></Placeholder>
       )}
@@ -69,7 +72,7 @@ const blocks = [
         {p.risks.length ? <ul>{p.risks.map((a) => <li>{a}</li>)}</ul> : <Placeholder source={src}><p>Rizika a jak je zmírnit.</p></Placeholder>}
       </section>
       <section class="pblock pblock--wide"><h2 class="pblock__t">Související nástroje</h2>
-        {tools.length ? <ul>{tools.map((t) => <li><a href={href(`/nastrojovna/${t.id}/`)}>{t.data.title}</a></li>)}</ul> : <Placeholder source={src}><p>Nástroje z Nástrojovny, které pomohou prototyp rozvinout a ověřit.</p></Placeholder>}
+        {tools.length ? <ul>{tools.map((t) => <li><a href={href(toolPath(t))}>{t.data.title}</a></li>)}</ul> : <Placeholder source={src}><p>Nástroje z Nástrojovny, které pomohou prototyp rozvinout a ověřit.</p></Placeholder>}
       </section>
     </div>
   </article>

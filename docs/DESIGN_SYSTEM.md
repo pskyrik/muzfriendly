@@ -30,10 +30,26 @@ Aktivace písem: nahraj WOFF2 do `public/fonts/`, odkomentuj `src/styles/fonts.c
 | `--ink-3` | #636363 | 6,0 : 1 | metadata |
 | `--muni-blue` | #0000DC | 10,3 : 1 | odkazy, focus, CTA |
 | `--arts-blue` | #4BC8FF | **1,9 : 1** | jen plochy s černým textem (11 : 1), nikdy text |
-| `--mf01` | #47658E | 6,0 : 1 | MF01 Porozumět |
-| `--mf02` | #42735D | 5,5 : 1 | MF02 Navrhovat |
-| `--mf03` | #8A6436 | 5,3 : 1 | MF03 Oslovovat (ztmaveno z #9B713F, které mělo jen 4,35 : 1) |
-| `--mf04` | #786194 | 5,3 : 1 | MF04 Ověřovat |
+| `--arts-blue-soft` | #DBF3FF | – | světlá plocha (poznámky, perspektivy); vždy s tmavým textem |
+
+Používá se jen paleta FF MU: #0000DC, #4BC8FF, #000000, #FFFFFF (+ neutrální šedé pro metadata a linky). Původní individuální barvy workshopů (zelená, okrová, fialová) jsou zrušené (rozhodnutí týmu 2026-12-12).
+
+### Rozlišení workshopů: geometrické motivy
+
+Workshopy sdílejí paletu a liší se motivem (`src/components/imaginace/WorkshopMotif.astro`), číslem, slovesem, typografií a kompozicí:
+
+| Workshop | Motiv | Význam |
+|---|---|---|
+| 01 / Porozumět | čočka: modrý kruh, světle modrý kruh, černý bod | dívat se a vidět |
+| 02 / Navrhovat | skládané čtverce s úhlopříčkou | stavět, skládat |
+| 03 / Oslovovat | vlny signálu z rohu | dosáhnout k lidem |
+| 04 / Ověřovat | trojúhelník s měřítkem | posuzovat, měřit |
+
+Motiv je dekorativní (`aria-hidden`), význam nese text. Používá se na přehledu Imaginace, v hlavičce workshopu, na homepage a v Nástrojovně.
+
+### Typy tvrzení bez závislosti na barvě
+
+Linka vlevo: zjištění modrá plná · postřehy z rozhovorů světle modrá silná · koncept černá plná · syntéza světle modrá · hypotéza modrá čárkovaná · doporučení černá dvojitá · ukázka modrá tečkovaná. Vždy s textovým popiskem.
 
 ## Typografie
 
@@ -62,7 +78,10 @@ Sdílené třídy v `global.css`: `.ia` (blok s horní linkou), `.ia-label` (dro
 | `Mirror` | Zrcadlo knihovny: 4 odpovědi, doporučení u odpovědí jiných než „ano“, bez skóre | `mirror-<checklist>` |
 | `SituationCards` | karty životních situací + losování, štítek „Modelová situace“ | – |
 | `DiscussionCards` | balíček diskusních otázek (další / předchozí / náhodná) | – |
-| `Canvas` | plátno nástroje nebo kapitola Designového deníku, autosave | `canvas-<tool>`, `journal-<workshop>` |
+| `Canvas` | plátno nástroje, autosave | `canvas-<tool>` |
+| `Journal` | Designový deník: více deníků, kapitoly, přebírání mezi kapitolami s upozorněním na změnu, export/import JSON, .md, tisk | `journals` |
+| `ServiceExplorerDemo` | demonstrátor `service-explorer`: volba varianty služby, průběh, perspektivy, bloky; kopírování a vložení do deníku | – |
+| `WorkshopMotif` | geometrický motiv workshopu (SVG) | – |
 | `HmwGenerator` | „Jak bychom mohli…?“, upozorní na řešení v otázce a na obecné „muži“; zápis do deníku | `hmw` |
 | `ListeningDemo` | demonstrátor „Knihovna naslouchá“: cyklus + modelová databáze | `demo-listening` |
 | `LifeSituationsDemo` | demonstrátor „Knihovna v životních změnách“: situace vs. klasické menu | – |

@@ -7,6 +7,7 @@
  * (např. stav review), produkční web ukáže jen název, hlavní otázku, výstup a oznámení o odborné kontrole.
  * Ve vývojovém náhledu (npm run dev) se zobrazí vše.
  */
+import WorkshopMotif from '../../components/imaginace/WorkshopMotif.astro';
 import { getCollection, getEntries, getEntry, render } from 'astro:content';
 import { statSync } from 'node:fs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -16,9 +17,10 @@ import Mirror from '../../components/imaginace/Mirror.astro';
 import SituationCards from '../../components/imaginace/SituationCards.astro';
 import DiscussionCards from '../../components/imaginace/DiscussionCards.astro';
 import HmwGenerator from '../../components/imaginace/HmwGenerator.astro';
-import Canvas from '../../components/imaginace/Canvas.astro';
-import { allWorkshops, isVisible, claimLabel } from '../../lib/content';
-import { href, wsHref, wsLabel, workshopSlug } from '../../lib/site';
+
+import Journal from '../../components/imaginace/Journal.astro';
+import { allWorkshops, isVisible, claimLabel, toolPath, protoPath, resolvePath, journalChapters } from '../../lib/content';
+import { href, wsHref, wsLabel, workshopSlug, voicesFocus } from '../../lib/site';
 
 export async function getStaticPaths() {
   return (await allWorkshops()).map((entry) => ({ params: { slug: workshopSlug[entry.id] }, props: { entry } }));
@@ -45,6 +47,7 @@ const Challenge = challengeEntry ? (await render(challengeEntry)).Content : unde
 const kit = (await getCollection('kits')).find((k) => k.data.workshop.id === entry.id && isVisible(k.data.status));
 const next = w.next ? await getEntry('workshops', w.next) : undefined;
 const toolName = Object.fromEntries((await getEntries(w.tools)).map((t) => [t.id, t.data.title]));
+const toolHref = Object.fromEntries((await getEntries(w.tools)).map((t) => [t.id, toolPath(t)]));
 
 const size = (file: string) => {
   try {
@@ -72,8 +75,10 @@ const paths = [
   { key: 'self', label: 'Samostudium', minutes: 60, who: 'Jednotlivec, vlastním tempem' },
   { key: 'team', label: 'Na poradě', minutes: 30, who: 'Krátká týmová verze' },
 ] as const;
-const stepHref = (ref?: string) => (!ref ? undefined : ref.startsWith('#') ? ref : href(ref));
-const journalKey = `journal-${entry.id}`;
+const resolved = Object.fromEntries(await Promise.all([...(w.paths?.full ?? []), ...(w.paths?.self ?? []), ...(w.paths?.team ?? [])].filter((s) => s.ref && !s.ref.startsWith('#')).map(async (s) => [s.ref!, await resolvePath(s.ref!)])));
+const stepHref = (ref?: string) => (!ref ? undefined : ref.startsWith('#') ? ref : href(resolved[ref] ?? ref));
+const journal = await journalChapters(entry.id);
+const hmwField = kit?.data.journal.find((f) => /výzv/i.test(f.label) && !f.from)?.id;
 const presentation = dl('presentation');
 const methodology = dl('methodology');
 ---
@@ -83,6 +88,7 @@ const methodology = dl('methodology');
       <div class="wrap ws-head__grid">
         <p class="label ws-head__crumb"><a href={href('/imaginace/')}>Imaginace</a> / {wsLabel(w)}</p>
         <div class="ws-head__main">
+          <WorkshopMotif number={w.number} size="5rem" class="ws-head__motif" />
           <p class="ws-head__verb"><span class="label">{w.number} /</span> {w.verb}</p>
           <h1 class="h1 ws-head__title">{w.title}</h1>
           <p class="ws-head__q">„{w.mainQuestion}“</p>
@@ -215,9 +221,9 @@ const methodology = dl('methodology');
             <!-- 03 Hlasy mužů -->
             <section id="hlasy" class="area">
               <h2 class="area__title"><span class="label">03</span> Hlasy mužů</h2>
-              <p class="area__sub">Tematické postřehy z projektových rozhovorů.</p>
+              <p class="area__sub">Tematické postřehy z projektových rozhovorů{voicesFocus[entry.id] && <>: {voicesFocus[entry.id]}</>}.</p>
               <div class="voices-note" role="note">
-                <p>Realizátoři projektu, knihovníci a studující KISK oslovovali muže ve svém okolí, aby se učili ptát a naslouchat. Vzniklo 159 záznamů odpovědí na šest otevřených otázek. <strong>Nejde o akademický výzkum ani reprezentativní průzkum.</strong> Postřehy níže jsou tematické interpretace, ne výsledky systematického kódování, a nevypovídají o četnosti témat.</p>
+                <p>Realizátoři projektu, knihovníci a studující KISK oslovovali muže ve svém okolí, aby se učili ptát a naslouchat. Vzniklo 159 záznamů odpovědí na šest otevřených otázek. <strong>Nejde o akademický výzkum ani reprezentativní průzkum.</strong> Každý workshop čte stejný soubor z jiného úhlu. Postřehy níže jsou tematické interpretace, ne výsledky systematického kódování, a nevypovídají o četnosti témat.</p>
               </div>
               {insights.length ? (
                 <ul class="voices">
@@ -259,7 +265,7 @@ const methodology = dl('methodology');
                           <h4 class="fac__title">{b.title}</h4>
                           <p>{b.instructions}</p>
                           {b.output && <p class="fac__out"><span class="label">Výstup</span> {b.output}</p>}
-                          {b.tool && <p class="meta">Nástroj: <a href={href(`/nastrojovna/${b.tool.id}/`)}>{toolName[b.tool.id]}</a></p>}
+                          {b.tool && <p class="meta">Nástroj: <a href={href(toolHref[b.tool.id])}>{toolName[b.tool.id]}</a></p>}
                         </div>
                       </li>
                     ))}
@@ -287,7 +293,7 @@ const methodology = dl('methodology');
                 <ul class="list-ruled tools">
                   {tools.map((t) => (
                     <li>
-                      <a class="row-link tool-row" href={href(`/nastrojovna/${t.id}/`)}>
+                      <a class="row-link tool-row" href={href(toolPath(t))}>
                         <span class="row-link__title">{t.data.title}</span>
                         <span class="meta">{t.data.purpose}</span>
                         <span class="tool-row__meta">{t.data.minutes && <span class="label">{t.data.minutes} min</span>}<StatusBadge status={t.data.status} /></span>
@@ -299,7 +305,7 @@ const methodology = dl('methodology');
 
               <div class="block block--wide" id="situace">
                 <h3 class="block__title">Karty životních situací</h3>
-                {kit && kit.data.situations.length ? <SituationCards cards={kit.data.situations} toolHref={tools.find((t) => t.id.endsWith('-2')) ? href(`/nastrojovna/${entry.id}-2/`) : undefined} />
+                {kit && kit.data.situations.length ? <SituationCards cards={kit.data.situations} toolHref={tools.find((t) => t.id.endsWith('-2')) ? href(toolPath(tools.find((t) => t.id.endsWith('-2'))!)) : undefined} />
                   : <Placeholder source={src}><p>Modelové životní situace pro práci ve skupině.</p></Placeholder>}
               </div>
               <div class="block block--wide" id="diskuse">
@@ -322,7 +328,7 @@ const methodology = dl('methodology');
               {prototypes.length ? (
                 <div class="grid-2">
                   {prototypes.map((p) => (
-                    <a class="proto" href={href(`/nastrojovna/prototypy/${p.id}/`)}>
+                    <a class="proto" href={href(protoPath(p))}>
                       <span class="proto__badges"><span class="badge badge--example">Ukázkový koncept</span><StatusBadge validation={p.data.validation} /></span>
                       <span class="proto__title">{p.data.title}</span>
                       {p.data.need && <span><span class="label">Potřeba</span> {p.data.need}</span>}
@@ -358,15 +364,15 @@ const methodology = dl('methodology');
 
               <div class="block block--wide" id="hmw">
                 <h3 class="block__title">Jak bychom mohli…? Generátor designové výzvy</h3>
-                <HmwGenerator journalKey={kit && kit.data.journal.length ? journalKey : undefined} journalField={kit?.data.journal.find((f) => /výzv/i.test(f.label))?.id} journalHref="#denik" />
+                <HmwGenerator workshop={hmwField ? entry.id : undefined} journalField={hmwField} journalHref="#denik" />
               </div>
 
               <div class="block block--wide" id="denik">
                 <h3 class="block__title">Designový deník – kapitola {wsLabel(w)}</h3>
                 {kit && kit.data.journal.length ? (
                   <>
-                    <p>Zapište, co jste v tomto workshopu zjistili. Kapitola navazuje na další workshop. Všechny kapitoly najdete na stránce <a href={href('/imaginace/denik/')}>Designový deník</a>.</p>
-                    <Canvas storageKey={journalKey} title={`Designový deník – ${wsLabel(w)}`} fields={kit.data.journal} fileName={`designovy-denik-${workshopSlug[entry.id]}.md`} />
+                    <p>Designový deník je jedno průběžně rozvíjené portfolio vaší služby. Zapište, co jste v tomto workshopu zjistili; další kapitoly z toho budou vycházet. Pro každou službu si můžete založit samostatný deník.</p>
+                    <Journal chapters={journal} overviewHref={href('/imaginace/denik/')} />
                     {dl('passport').length > 0 && <ul class="files">{dl('passport').map((d) => <li><a href={href(`/downloads/${d.data.file}`)} download>{d.data.title}</a> <span class="label">{fmt(d.data.format)} · {size(d.data.file)}</span></li>)}</ul>}
                   </>
                 ) : <Placeholder source={src}><p>Kapitola Designového deníku pro tento workshop.</p></Placeholder>}
@@ -444,6 +450,7 @@ const methodology = dl('methodology');
 </script>
 
 <style>
+  :global(.ws-head__motif) { margin-top: 0.5rem; }
   .ws-head { border-top: 10px solid var(--accent); border-bottom: 1px solid var(--line); }
   .ws-head__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: 2rem clamp(2.5rem, 2rem + 3vw, 4.5rem); }
   .ws-head__crumb { grid-column: 1 / -1; color: var(--ink-3); }

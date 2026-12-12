@@ -18,15 +18,15 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] content-inbox: kontrola, import s rollbackem, publikace; vzorový balíček
 - [x] Dokumentace + prompt pro ChatGPT
 
-## Imaginace: první workshop (Porozumět) ✅ importováno, čeká na schválení
+## Imaginace: první workshop (Porozumět) ✅ zveřejněno
 
-- [x] Balíček `imaginace-porozumet-v4` importován (43 objektů, 12 dokumentů), vše ve stavu `review`
-- [x] Stránka workshopu se všemi částmi: studijní cesty 210/60/30, perspektivy, postřehy z rozhovorů, prezentace, facilitace, nástroje s plátny, karty, možné budoucnosti s demonstrátory, Zrcadlo knihovny, Experiment do praxe, generátor „Jak bychom mohli…?“, Designový deník, ke stažení, zdroje
-- [x] Kolekce `kits` + kontrola v content-inbox
-- [ ] Odborná kontrola týmu, pak `npm run content:publish -- imaginace-porozumet-v4`
-- [ ] Ověřit 8 bibliografických záznamů (`verified: true`)
-- [ ] Schválit modelové nabídky demonstrátoru „Knihovna v životních změnách“ a poznámky ke krokům studijních cest (doplnil Claude)
-- [ ] Balíčky Navrhovat, Oslovovat, Ověřovat (formát v PRO_CHATGPT.md)
+- [x] Balíček `imaginace-porozumet-v4` zveřejněn (35 objektů, 12 dokumentů); 4 zdroje s ověřenými metadaty zveřejněny
+- [x] Stránka workshopu se všemi částmi, interaktivní prvky, kolekce `kits`
+- [x] Rozhodnutí týmu (2026-12-12): české názvy a adresy nástrojů, paleta FF MU + geometrické motivy, Designový deník s více deníky a navazujícími kapitolami, demonstrátor `service-explorer`, review dokumenty mimo produkční build, dvoustupňová kontrola bibliografie
+- [ ] Odborná kontrola relevance zdrojů (`relevanceApproved`) – i u 4 už zveřejněných
+- [ ] Ověřit metadata Connell 1995, Trávníček 2024, DCMS/Ipsos 2025, IDEO (katalog / vydavatel)
+- [ ] Obsahová kontrola modelových nabídek v demonstrátoru Knihovna v životních změnách
+- [ ] Balíček Navrhovat (`imaginace-navrhovat-v1`) od ChatGPT, pak Oslovovat a Ověřovat
 
 ## Čeká na vstupy od týmu
 

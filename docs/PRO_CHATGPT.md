@@ -1,6 +1,6 @@
 # MužFriendly knihovny: podklad pro ChatGPT
 
-_Stav k 2026-12-12, po integraci prvního workshopu (Porozumět)._
+_Stav k 2026-12-12: první workshop (Porozumět) je zveřejněný, zapracována rozhodnutí týmu po jeho integraci._
 
 Připravuješ odborný obsah pro web „MužFriendly knihovny“. Web staví a spravuje Claude (Claude Code), obsah dodáváš ty, o obsahu a postupu rozhoduje tým projektu. Tento dokument popisuje, co na webu je, jakou terminologii používat, jaké zásady platí a v jakém formátu obsah předávat. Co máš připravit, ti zadám zvlášť.
 
@@ -50,6 +50,7 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 
 - `mf01`–`mf04`, `MF01`, `MF01.1`, `MF01-P1` jsou **jen interní** identifikátory. Používej je v názvech souborů, v polích `code` a ve vazbách.
 - **Nepiš je do veřejného textu** (nadpisy, popisy, instrukce, názvy dokumentů). Ve veřejném textu piš „01 / Porozumět“, „workshop Navrhovat“, „nástroj Mapa předpokladů a evidence“.
+- Nástroje a možné budoucnosti mají srozumitelné české adresy bez diakritiky (pole `urlSlug`), např. `/nastrojovna/platno-navrhu-sluzby/`. Staré adresy s ID web přesměruje.
 
 ## Co je na webu hotové
 
@@ -58,8 +59,8 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 | 01 | Proč MužFriendly? | /proc/ | struktura, bez obsahu |
 | 02 | Porozumět maskulinitám | /porozumet/ | struktura pro studie, glosář a bibliografii |
 | 03 | Hlasy mužů | /hlasy-muzu/ | hotovo: průzkumník 159 rozhovorů |
-| 04 | Imaginace | /imaginace/ | workshop Porozumět hotový (čeká na schválení týmu), ostatní tři jako struktura |
-| 05 | Nástrojovna | /nastrojovna/ | 20 nástrojů, z toho 5 s obsahem; 8 možných budoucností, z toho 2 s obsahem |
+| 04 | Imaginace | /imaginace/ | workshop Porozumět zveřejněný, ostatní tři jako struktura |
+| 05 | Nástrojovna | /nastrojovna/ | 20 nástrojů (5 s obsahem), 8 možných budoucností (2 s obsahem), Designový deník |
 | 06 | Inspirace a čítárna | /inspirace/ | struktura |
 | 07 | O projektu | /projekt/ | struktura |
 
@@ -70,13 +71,15 @@ Každý workshop má stejnou stránku. Nahoře volba studijní cesty, pak sedm �
 1. **Studijní cesty:** 210 min (kompletní workshop podle scénáře facilitace), 60 min (samostudium), 30 min (na poradě). Každý krok má odkaz na konkrétní místo webu a každá cesta má jasný výstup.
 2. **Úvod:** anotace, vzdělávací cíle, pět klíčových otázek, otázka bez snadné odpovědi (dva pohledy + otevřená otázka).
 3. **Perspektivy:** odborné koncepty, každý s typem tvrzení, krátkým textem, otázkou pro knihovnu a zdrojem.
-4. **Hlasy mužů:** tematické postřehy z projektových rozhovorů + odkaz do průzkumníku.
+4. **Hlasy mužů:** tematické postřehy z projektových rozhovorů + odkaz do průzkumníku. Oddíl je ve všech čtyřech workshopech; každý čte stejný soubor 159 záznamů z jiného úhlu (viz Zásady obsahu).
 5. **Vzdělávání:** prezentace ke stažení, metodika facilitace po blocích (čas, slidy, instrukce, výstup, nástroj), samostudium, týmová varianta.
 6. **Nástroje:** pět pracovních nástrojů (každý má interaktivní plátno na webu), karty životních situací, diskusní karty, pracovní listy k tisku.
 7. **Možné budoucnosti:** dvě ukázkové služby s interaktivním demonstrátorem.
 8. **Do praxe:** Zrcadlo knihovny (interaktivní, doporučení podle odpovědí, bez skóre), Experiment do praxe, generátor „Jak bychom mohli…?“, kapitola Designového deníku, všechny dokumenty ke stažení, odborné zdroje, odkaz na další workshop.
 
 Vše se ukládá jen v prohlížeči uživatele, bez registrace.
+
+**Designový deník** je jedno průběžně rozvíjené portfolio služby. Uživatel může mít více samostatných deníků (jeden na každou navrhovanou službu), exportovat je a importovat (JSON). Kapitoly na sebe navazují: pole kapitoly může převzít text z dřívější kapitoly (`from`, viz kits). Převzatý text je editovatelný; když se zdroj později změní, deník uživatele upozorní a nic nepřepíše bez jeho rozhodnutí.
 
 ### Co obsahoval balíček prvního workshopu (vzor pro další tři)
 
@@ -87,6 +90,11 @@ Anotace; 6 vzdělávacích cílů; 5 klíčových otázek; 6 perspektiv; 6 temat
 - **Rozhovory s muži nejsou výzkum.** Realizátoři projektu, knihovníci a studující KISK oslovovali muže ve svém okolí, aby se učili ptát a naslouchat (159 záznamů, šest otevřených otázek). Piš „muži v rozhovorech“, „postřehy z rozhovorů“, „projektové rozhovory“.
 - Nepoužívej „výsledky našeho výzkumu“, „výzkumný vzorek“, „respondenti“, „zjištění“ (u rozhovorů) ani tvrzení o českých mužích obecně.
 - Postřehy z rozhovorů (`insights`) jsou **tematické interpretace**, ne výsledky systematického kódování. Číslo 159 je velikost celého souboru, ne četnost tématu. Nedělej z něj procenta ani grafy četností.
+- Každý workshop má vlastní tematické interpretace **téhož** souboru 159 záznamů. Nevytvářej duplicitní databázi ani nové tematické statistiky:
+  - Porozumět: potřeby, situace a bariéry;
+  - Navrhovat: designové příležitosti;
+  - Oslovovat: postoje, jazyk a mentální modely;
+  - Ověřovat: předpoklady a otázky k ověření.
 - Doslovné výpovědi mužů do obsahu nepřidávej. Pokud je budeš chtít použít, navrhni je a tým je schválí; web je pak doplní z existujících anonymizovaných dat.
 - Nevymýšlej citace, autory, roky, DOI, ISBN ani URL. Pokud si údajem nejsi jistý, pole vynech a do `relevance` napiš „OVĚŘIT“.
 - Nevydávej fiktivní příklady za skutečnou praxi. Ukázkové příklady označ `claim: example` nebo slovem „modelový“. Postavy na kartách životních situací označ `fictional: true`.
@@ -96,9 +104,17 @@ Anotace; 6 vzdělávacích cílů; 5 klíčových otázek; 6 perspektiv; 6 temat
 
 ## Dokumenty ke stažení (PDF, DOCX, PPTX)
 
-- Vizuál podle manuálu FF MU: MUNI modrá #0000DC, FF MU #4BC8FF, černá, bílá.
+- Vizuál podle manuálu FF MU: jen MUNI modrá #0000DC, FF MU #4BC8FF, černá #000000 a bílá #FFFFFF. Žádné individuální barvy workshopů (zelená, okrová, fialová se nepoužívají); workshopy se rozlišují geometrickými motivy, typografií, kompozicí, názvy a čísly. Na světle modrém pozadí jen tmavý text.
+- Web používá pro workshopy tyto motivy: 01 Porozumět – čočka (kruhy), 02 Navrhovat – skládané čtverce, 03 Oslovovat – vlny signálu, 04 Ověřovat – trojúhelník s měřítkem. Dokumenty je mohou převzít, nemusí.
 - Dokumenty musí být univerzálně použitelné v knihovnách. **Nepřidávej** opakující se hlavičky a patičky, technické identifikátory (MF01 …), označení pracovní verze ani institucionální loga. Logo MUNI ARTS je jen v prezentaci.
 - Názvy souborů mohou interní kód obsahovat (`MF02_Metodika.pdf`), ale `title` v záznamu ke stažení ne („Metodika facilitace (PDF)“).
+
+## Publikační proces
+
+1. ChatGPT dodá jeden ZIP s obsahem i dokumenty (PDF, DOCX, PPTX). Vše ve stavu `review`.
+2. Claude balíček zkontroluje a zařadí. Obsah i dokumenty ve stavu `review` jsou vidět jen v lokálním vývojovém náhledu; do produkčního buildu se nedostanou (ani soubory ke stažení).
+3. Tým obsah odborně posoudí. Po schválení Claude publikuje obsah a odpovídající dokumenty společně.
+4. Repozitář je veřejný, takže zdrojové soubory v něm jsou dohledatelné i před publikací. Tým to ví a přijímá.
 
 ## Formát předání
 
@@ -134,43 +150,55 @@ imaginace-navrhovat-v1/
 - `.md`: YAML frontmatter mezi řádky `---` a pod ním text v Markdownu (česky, s diakritikou). `.json`: jeden objekt.
 - `"updated": "RRRR-MM-DD"`. Nový obsah vždy `"status": "review"`, nikdy `"published"`.
 - Vazby jen přes ID (`workshops: [mf02]`, `references: [connell-1995]`). Používej jen ID, která existují nebo která vytváříš v témže balíčku.
-- Existující zástupné soubory nástrojů a možných budoucností balíček záměrně přepíše.
+- Existující zástupné soubory nástrojů a možných budoucností balíček záměrně přepíše. Zachovej v nich `title` a `urlSlug` z tabulky níže.
 
 ### Existující ID a pracovní názvy
 
 - Workshopy: `mf01`, `mf02`, `mf03`, `mf04`.
 - Bibliografie (lze na ni odkazovat): `travnicek-2024`, `connell-1995`, `connell-messerschmidt-2005`, `wong-2017`, `lachman-2015`, `savolainen-1995`, `dcms-ipsos-2025`, `ideo-libraries`.
-- Nástroje a možné budoucnosti zbývajících workshopů mají zatím jen pracovní názvy. Můžeš je přejmenovat (pole `title`); ID se nemění:
+- Nástroje a možné budoucnosti zbývajících workshopů mají **schválené veřejné názvy** (`title`) a adresy (`urlSlug`). Používej je beze změny; ID se nemění:
 
-| ID | Pracovní název | ID | Pracovní název |
-|---|---|---|---|
-| mf02-1 | Karty designových příležitostí | mf03-1 | Audit viditelnosti a reprezentace |
-| mf02-2 | MužFriendly Service Canvas | mf03-2 | Framing Canvas |
-| mf02-3 | 5C Design Canvas | mf03-3 | Value Proposition Canvas |
-| mf02-4 | User Journey & Storyboard | mf03-4 | Outreach & Network Map |
-| mf02-5 | Prototype & Validation Card | mf03-5 | Message Testing Card |
-| mf02-p1 | Dílna dobrých věcí | mf03-p1 | Knihovna. I když nečteš. |
-| mf02-p2 | Soboty s tátou | mf03-p2 | Pozvi souseda |
-| mf04-1 | Theory of Change Canvas | mf04-4 | Evaluation Plan Canvas |
-| mf04-2 | Outcome & Indicator Map | mf04-5 | Pilot Learning Report |
-| mf04-3 | User Feedback Toolkit | mf04-p1 | Puls knihovny |
-| | | mf04-p2 | Mapa komunitního dopadu |
+| ID | Veřejný název | urlSlug |
+|---|---|---|
+| mf02-1 | Karty designových příležitostí | karty-designovych-prilezitosti |
+| mf02-2 | Plátno návrhu služby | platno-navrhu-sluzby |
+| mf02-3 | Pět perspektiv návrhu | pet-perspektiv-navrhu |
+| mf02-4 | Mapa uživatelské cesty a storyboard | mapa-uzivatelske-cesty-a-storyboard |
+| mf02-5 | Karta prototypu a experimentu | karta-prototypu-a-experimentu |
+| mf02-p1 | Dílna dobrých věcí | dilna-dobrych-veci |
+| mf02-p2 | Soboty s tátou | soboty-s-tatou |
+| mf03-1 | Audit viditelnosti a reprezentace | audit-viditelnosti-a-reprezentace |
+| mf03-2 | Plátno komunikačního rámování | platno-komunikacniho-ramovani |
+| mf03-3 | Plátno hodnotové nabídky | platno-hodnotove-nabidky |
+| mf03-4 | Mapa kontaktů a oslovování | mapa-kontaktu-a-oslovovani |
+| mf03-5 | Karta testování sdělení | karta-testovani-sdeleni |
+| mf03-p1 | Knihovna. I když nečteš. | knihovna-i-kdyz-nectes |
+| mf03-p2 | Pozvi souseda | pozvi-souseda |
+| mf04-1 | Plátno teorie změny | platno-teorie-zmeny |
+| mf04-2 | Mapa výsledků a ukazatelů | mapa-vysledku-a-ukazatelu |
+| mf04-3 | Nástroje uživatelské zpětné vazby | nastroje-uzivatelske-zpetne-vazby |
+| mf04-4 | Plán evaluace | plan-evaluace |
+| mf04-5 | Reflexe pilotní služby | reflexe-pilotni-sluzby |
+| mf04-p1 | Puls knihovny | puls-knihovny |
+| mf04-p2 | Mapa komunitního dopadu | mapa-komunitniho-dopadu |
 
-Doporučujeme české názvy, pokud anglický termín není v oboru ustálený.
+Nástroje prvního workshopu: mf01-1 Mapa předpokladů a evidence, mf01-2 Mapa životních situací, mf01-3 Mapa potřeb, motivací a bariér, mf01-4 Scénář uživatelského rozhovoru, mf01-5 Persona a designová výzva.
 
 ### Pole jednotlivých souborů
 
-- **`workshops/<id>.json`**: `title`, `summary` (anotace), `status`, `updated`, `code` („MF02“), `number` („02“), `verb` („Navrhovat“), `mainQuestion`, `accent` (barva, např. „#0000DC“), `outcome`, `topics[]`, `goals[]`, `keyQuestions[]` (5), `dilemma`, `theoryCards[]`, `insights[]`, `glossary[]`, `tools[]`, `prototypes[]`, `checklist`, `challenge`, `downloads[]`, `references[]`, `paths`, `pathOutputs`, `next` (ID dalšího workshopu; u mf04 vynech).
-  - `paths`: `{ "full": [krok…], "self": [krok…], "team": [krok…] }`, kde krok = `{ "label": "Zrcadlo knihovny", "minutes": 5, "ref": "#zrcadlo", "note": "Jedna věta, co v kroku udělat." }`. `ref` je kotva na stránce workshopu (`#uvod`, `#otazky`, `#dilema`, `#perspektivy`, `#hlasy`, `#prezentace`, `#facilitace`, `#nastroje`, `#situace`, `#diskuse`, `#budoucnosti`, `#zrcadlo`, `#experiment`, `#hmw`, `#denik`, `#ke-stazeni`, `#zdroje`) nebo adresa (`/nastrojovna/mf02-1/`, `/hlasy-muzu/`).
+- **`workshops/<id>.json`**: `title`, `summary` (anotace), `status`, `updated`, `code` („MF02“), `number` („02“), `verb` („Navrhovat“), `mainQuestion`, `accent` (vždy „#0000DC“), `outcome`, `topics[]`, `goals[]`, `keyQuestions[]` (5), `dilemma`, `theoryCards[]`, `insights[]`, `glossary[]`, `tools[]`, `prototypes[]`, `checklist`, `challenge`, `downloads[]`, `references[]`, `paths`, `pathOutputs`, `next` (ID dalšího workshopu; u mf04 vynech).
+  - `paths`: `{ "full": [krok…], "self": [krok…], "team": [krok…] }`, kde krok = `{ "label": "Zrcadlo knihovny", "minutes": 5, "ref": "#zrcadlo", "note": "Jedna věta, co v kroku udělat." }`. `ref` je kotva na stránce workshopu (`#uvod`, `#otazky`, `#dilema`, `#perspektivy`, `#hlasy`, `#prezentace`, `#facilitace`, `#nastroje`, `#situace`, `#diskuse`, `#budoucnosti`, `#zrcadlo`, `#experiment`, `#hmw`, `#denik`, `#ke-stazeni`, `#zdroje`) nebo adresa (`/nastrojovna/mf02-1/`, `/hlasy-muzu/`). Na nástroj a možnou budoucnost můžeš odkázat adresou s ID; web ji převede na českou adresu.
   - `pathOutputs`: `{ "full": "…", "self": "…", "team": "…" }`: jedna věta na cestu, co má účastník na konci v ruce.
 - **`theory-cards/<id>.md`** (Perspektiva): `title`, `status`, `updated`, `claim`, `workshops[]`, `glossary[]`, `references[]`; tělo = krátký text, otázka pro knihovnu a zdroj autor–rok.
-- **`tools/<id>.md`**: `title`, `code` („MF02.1“), `workshop`, `status`, `updated`, `purpose`, `whenToUse`, `minutes`, `mode[individual|team]`, `phase[research|define|ideate|prototype|test|communicate|evaluate]`, `formats[interactive|pdf|editable]`, `inputs[]`, `output`, `downloads[]`, `related[]`, `nextStep`; tělo = `## Postup`, `## Pracovní pole`, `## Modelový příklad`.
+- **`tools/<id>.md`**: `title`, `urlSlug` (povinné, viz tabulka), `code` („MF02.1“), `workshop`, `status`, `updated`, `purpose`, `whenToUse`, `minutes`, `mode[individual|team]`, `phase[research|define|ideate|prototype|test|communicate|evaluate]`, `formats[interactive|pdf|editable]`, `inputs[]`, `output`, `downloads[]`, `related[]`, `nextStep`; tělo = `## Postup`, `## Pracovní pole`, `## Modelový příklad`.
 - **`checklists/<id>.json`** (Zrcadlo knihovny): `title`, `status`, `updated`, `workshop`, `items[{id, question, hint, recommendation}]`. Odpovědi na webu: ano / částečně / zatím ne / nevíme. Doporučení se zobrazí u odpovědí jiných než „ano“. Žádné skóre.
 - **`dilemmas/<id>.json`**: `title`, `status`, `updated`, `perspectiveA`, `perspectiveB`, `question`, `workshops[]`.
 - **`challenges/<id>.md`** (Experiment do praxe): `title`, `summary`, `status`, `updated`, `workshop`, `weeks`; tělo = zadání.
-- **`prototypes/<id>.md`** (Možná budoucnost): `title`, `code` („MF02-P1“), `workshop`, `status`, `updated`, `validation: concept`, `thesis`, `need`, `users`, `principle`, `effort` (nízká|střední|vysoká), `assumptions[]`, `experiment`, `risks[]`, `tools[]`, `insights[]`; tělo = uživatelský scénář.
+- **`prototypes/<id>.md`** (Možná budoucnost): `title`, `urlSlug` (povinné), `code` („MF02-P1“), `workshop`, `status`, `updated`, `validation: concept`, `thesis`, `need`, `users`, `principle`, `effort` (nízká|střední|vysoká), `assumptions[]`, `experiment`, `risks[]`, `tools[]`, `insights[]`; tělo = uživatelský scénář.
 - **`insights/<id>.json`** (postřeh z rozhovorů): `title`, `summary`, `status`, `updated`, `claim: "voices"`, `theme`, `sample: {"n": 159, "denominator": "Celý soubor 159 záznamů, nikoli počet zmínek tohoto tématu", "source": "Hlasy mužů – projektové rozhovory", "method": "Neformální rozhovory jako cvičení v kladení otázek; tematická parafráze, nikoli systematické šetření."}`, `quotes: []`, `workshops[]`, `tools[]`, `prototypes[]`.
-- **`references/<id>.json`**: `authors[]`, `year` (číslo, nebo „n.d.“), `title`, `type` (article|book|chapter|report|thesis|web|other), `container` (časopis, sborník), `publisher`, `doi`, `isbn`, `url`, `language`, `relevance`, `verified: false`, `status: "review"`.
+- **`references/<id>.json`**: `authors[]`, `year` (číslo, nebo „n.d.“), `title`, `type` (article|book|chapter|report|thesis|web|other), `container` (časopis, sborník), `publisher`, `doi`, `isbn`, `url`, `language`, `relevance`, `verified: false`, `relevanceApproved: false`, `status: "review"`.
+  - Dvě oddělené kontroly: **správnost metadat** (`verified`, `checked`, `metadataSource`: `crossref` | `katalog` | `vydavatel` | `jiny`) a **odborná kontrola relevance** týmem (`relevanceApproved`, `relevanceChecked`). Obě nastavuje až tým nebo Claude po ověření; ChatGPT posílá `false`. Zdroj se zveřejní, až jsou splněny obě.
+  - Publikace bez DOI se ověřují v knihovních katalozích (např. Národní knihovna ČR, WorldCat) nebo u původního vydavatele. Vždy uveď `container` (časopis, sborník) a u knih `publisher` a `isbn`, pokud je znáš jistě.
 - **`downloads/<id>.json`**: `title` (bez interních kódů), `status`, `updated`, `file` („imaginace/navrhovat/MF02_Metodika.pdf“, cesta uvnitř `assets/`), `format` (pdf|docx|pptx|xlsx|odt|zip|png), `kind` (presentation|methodology|self-study|team-guide|worksheet|passport|publication|report; `passport` = Designový deník), `workshop`.
 - **`glossary/<id>.md`**, **`case-studies/<id>.md`**, **`books/<id>.json`**, **`resources/<id>.json`**, **`studies/<id>.md`**, **`why/<id>.md`**: podle potřeby; formát na požádání upřesní Claude.
 
@@ -204,7 +232,8 @@ Jeden soubor na workshop. Všechny části jsou nepovinné; co chybí, web nahra
     { "time": "00–15", "slides": "1–5", "title": "Název bloku", "instructions": "Co facilitátor dělá, včetně časového rozpisu.", "output": "Co má skupina na konci bloku.", "tool": "mf02-1" }
   ],
   "journal": [
-    { "id": "p1", "label": "Otázka kapitoly Designového deníku?", "prompt": "" }
+    { "id": "n1", "label": "Designová výzva, kterou rozvíjíme", "prompt": "Převzato z kapitoly Porozumět, můžete upravit.", "from": { "workshop": "mf01", "field": "p5" } },
+    { "id": "n2", "label": "Další otázka kapitoly?", "prompt": "" }
   ],
   "canvases": [
     {
@@ -235,18 +264,54 @@ Jeden soubor na workshop. Všechny části jsou nepovinné; co chybí, web nahra
         { "id": "tata", "label": "Stávám se tátou", "offers": [ { "type": "info", "title": "Název nabídky", "text": "Popis." } ] }
       ],
       "note": "Modelová nabídka pro ilustraci. …"
+    },
+    {
+      "prototype": "mf02-p1",
+      "kind": "service-explorer",
+      "intro": "Úvod demonstrátoru: co si uživatel může vyzkoušet.",
+      "choiceLabel": "Rozsah služby",
+      "flowLabel": "Modelové fungování služby",
+      "journalField": "n2",
+      "options": [
+        {
+          "id": "dilna-bez-dilny",
+          "label": "Dílna bez dílny",
+          "summary": "Jedna věta, co tato varianta znamená.",
+          "flow": [ { "title": "Krok", "text": "Co se v kroku děje." } ],
+          "perspectives": [
+            { "label": "Uživatel", "text": "Co varianta znamená pro uživatele." },
+            { "label": "Knihovna", "text": "Co znamená pro knihovnu." },
+            { "label": "Validační experiment", "text": "Jak variantu nejlevněji ověřit." }
+          ],
+          "sections": [
+            { "title": "Potřebné zdroje", "items": [ "…" ] },
+            { "title": "Rizika", "items": [ "…" ] },
+            { "title": "Další kroky", "items": [ "…" ] }
+          ]
+        }
+      ],
+      "note": "Modelová ukázka k ověření, ne existující služba."
     }
   ]
 }
 ```
 
 - `facilitation`: scénář 210min workshopu po blocích. Z něj se na webu skládá kompletní studijní cesta i metodika facilitace. `tool` = ID nástroje, na který blok odkazuje (nepovinné).
-- `journal`: kapitola Designového deníku tohoto workshopu (obvykle 5–6 otázek). Pole s otázkou na designovou výzvu (obsahuje slovo „výzv“) přijímá výstup generátoru „Jak bychom mohli…?“.
+- `journal`: kapitola Designového deníku tohoto workshopu (obvykle 5–6 otázek). Pole s otázkou na designovou výzvu (obsahuje slovo „výzv“ a nemá `from`) přijímá výstup generátoru „Jak bychom mohli…?“.
+  - `from: { "workshop": "mf01", "field": "p5" }` = pole na začátku převezme text z pole jiné kapitoly. Navazování kapitol (schváleno týmem):
+    - **Navrhovat** začíná převzetím designové výzvy z kapitoly Porozumět (`mf01` / `p5` „Jakou designovou výzvu budeme dále řešit?“).
+    - **Oslovovat** přebírá z kapitoly Navrhovat návrh služby a její hodnotovou nabídku.
+    - **Ověřovat** přebírá návrh služby (Navrhovat), kritické předpoklady (Navrhovat) a komunikační koncept (Oslovovat).
+  - Kapitola Navrhovat proto musí obsahovat samostatná pole pro návrh služby, hodnotovou nabídku a kritické předpoklady (aby na ně šlo odkázat) a kapitola Oslovovat pole pro komunikační koncept. ID polí zvol krátká a stabilní (`n1`, `n2` … u Navrhovat, `o1` … u Oslovovat, `v1` … u Ověřovat).
+  - Kapitola Porozumět má pole `p1`–`p6`: p1 Koho chceme lépe poznat? · p2 Co jsme skutečně zjistili a z jakých zdrojů? · p3 Jaké potřeby a bariéry jsme identifikovali? · p4 Co nás překvapilo nebo změnilo naše předpoklady? · p5 Jakou designovou výzvu budeme dále řešit? · p6 Co potřebujeme ještě ověřit?
 - `canvases`: interaktivní plátno ke každému nástroji. Buď `fields` (pole plátna), nebo `intro` + `questions` (scénář rozhovoru; ke každé otázce se zobrazí pole na poznámky).
-- `demos`: data demonstrátoru každé možné budoucnosti. Web dnes umí dva typy:
+- `demos`: **úplná** data demonstrátoru každé možné budoucnosti (včetně všech textů nabídek a variant). Web umí tři typy:
   - `listening`: cyklus služby po krocích + modelová databáze záznamů + otázky k reflexi;
-  - `life-situations`: rozcestník podle situací, každá s nabídkami typu `info` (informace), `learning` (vzdělávání), `community` (setkávání), a srovnání s klasickým menu knihovny.
-  Pokud možná budoucnost potřebuje jiný typ demonstrátoru (např. průchod komunikační kampaní, evaluační dashboard), popiš ho slovy v poznámce pro Claude a Claude doplní novou komponentu.
+  - `life-situations`: rozcestník podle situací, každá s nabídkami typu `info` (informace), `learning` (vzdělávání), `community` (setkávání), a srovnání s klasickým menu knihovny;
+  - `service-explorer` (znovupoužitelný, od workshopu Navrhovat): uživatel mění parametry modelové služby (`options`, 2–4 varianty) a prozkoumává důsledky designových rozhodnutí. Každá varianta: `summary`, `flow` (fungování nebo průběh setkání, název bloku v `flowLabel`), `perspectives` (pohledy aktérů), `sections` (libovolné bloky s `text` nebo `items`: zdroje, rizika, spolutvorba, validační experiment, další kroky …). `journalField` = pole kapitoly deníku téhož workshopu, kam lze inspiraci vložit; inspiraci lze i zkopírovat.
+    - Dílna dobrých věcí: `choiceLabel` „Rozsah služby“, varianty dílna bez dílny / komunitní opravárna / otevřená komunitní dílna; perspektivy uživatele, knihovny a validačního experimentu; bloky modelové fungování, potřebné zdroje, rizika, další kroky.
+    - Soboty s tátou: `choiceLabel` „Typ programu“, varianty čtenářské dobrodružství / společné tvoření / badatelská expedice; `flowLabel` „Modelový průběh setkání“; perspektivy pečujícího muže, dítěte a knihovny; bloky potřebné zdroje, možnosti spolutvorby, první validační experiment.
+  Pokud možná budoucnost potřebuje další typ, popiš ho slovy v poznámce pro Claude a Claude doplní novou komponentu.
 - Interní ID v kitu (`mf02-s01`) se na webu nezobrazují.
 
 ---

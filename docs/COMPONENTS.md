@@ -18,11 +18,10 @@
 
 ## Hotové (Imaginace, `src/components/imaginace/`)
 
-Mirror (Zrcadlo knihovny), SituationCards, DiscussionCards, Canvas (plátna nástrojů i Designový deník), HmwGenerator, ListeningDemo, LifeSituationsDemo. Popis, třídy a úložiště v [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#interaktivní-prvky-imaginace-srccomponentsimaginace). Sdílené funkce (localStorage, kopírování, stažení .md) v `src/scripts/local.ts`. Data čtou z kolekce `kits` (viz CONTENT_SCHEMA.md).
+Mirror (Zrcadlo knihovny), SituationCards, DiscussionCards, Canvas (plátna nástrojů), Journal (Designový deník), HmwGenerator, ListeningDemo, LifeSituationsDemo, ServiceExplorerDemo, WorkshopMotif. Popis, třídy a úložiště v [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#interaktivní-prvky-imaginace-srccomponentsimaginace). Sdílené funkce (localStorage, kopírování, stažení .md) v `src/scripts/local.ts`. Data čtou z kolekce `kits` (viz CONTENT_SCHEMA.md).
 
 ## Plánované
 
 - **Argumentační karty 10 PROČ**: výběr, seskupení, tisk.
-- **Designový deník**: export/import JSON a více deníků (dnes jedna kapitola na workshop, export .md a tisk).
 - **Další typy demonstrátorů** podle možných budoucností workshopů Navrhovat, Oslovovat a Ověřovat.
 - **Globální vyhledávání**: Pagefind (statický index, bez serveru).

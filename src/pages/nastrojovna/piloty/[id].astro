@@ -3,7 +3,7 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
-import { visible } from '../../../lib/content';
+import { visible, protoPath } from '../../../lib/content';
 import { href } from '../../../lib/site';
 
 export async function getStaticPaths() {
@@ -23,7 +23,7 @@ const { Content } = await render(entry);
     <dl class="pilot__meta">
       {p.period && <div><dt class="label">Období</dt><dd>{p.period}</dd></div>}
       {p.costs && <div><dt class="label">Náklady</dt><dd>{p.costs}</dd></div>}
-      {proto && <div><dt class="label">Vychází z možné budoucnosti</dt><dd><a href={href(`/nastrojovna/prototypy/${proto.id}/`)}>{proto.data.title}</a></dd></div>}
+      {proto && <div><dt class="label">Vychází z možné budoucnosti</dt><dd><a href={href(protoPath(proto))}>{proto.data.title}</a></dd></div>}
     </dl>
     <div class="prose"><Content /></div>
     <p class="meta">Doporučená struktura textu: Kontext knihovny · Proces návrhu · Zkušenosti z testování · Náklady · Výsledky · Neúspěchy · Zpětná vazba · Doporučení pro ostatní knihovny.</p>

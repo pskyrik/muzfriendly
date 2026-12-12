@@ -48,8 +48,8 @@ const COLLECTIONS = {
 const BASE_REQUIRED = ['title', 'updated'];
 const REQUIRED = {
   workshops: [...BASE_REQUIRED, 'code', 'number', 'verb', 'mainQuestion', 'accent', 'outcome'],
-  tools: [...BASE_REQUIRED, 'code', 'workshop'],
-  prototypes: [...BASE_REQUIRED, 'code', 'workshop'],
+  tools: [...BASE_REQUIRED, 'code', 'workshop', 'urlSlug'],
+  prototypes: [...BASE_REQUIRED, 'code', 'workshop', 'urlSlug'],
   pilots: [...BASE_REQUIRED, 'library'],
   books: [...BASE_REQUIRED, 'category'],
   resources: [...BASE_REQUIRED, 'kind'],
@@ -159,6 +159,24 @@ function loadPackage(pkgName) {
   return { errors, warnings, items, assets, dir, manifest };
 }
 
+/** Mapa urlSlug → ID pro danou kolekci: zařazený obsah (bez objektů, které balíček přepisuje) + balíček. */
+function slugOwners(col, items) {
+  const map = new Map();
+  const inPkg = new Set(items.filter((x) => x.col.name === col.name).map((x) => x.id));
+  const dir = join(CONTENT, col.dir);
+  if (existsSync(dir)) {
+    for (const f of readdirSync(dir).filter((n) => n.endsWith(col.ext) && !n.startsWith('_'))) {
+      const id = basename(f, col.ext);
+      if (inPkg.has(id)) continue;
+      try { const { data } = readObject(join(dir, f)); if (data.urlSlug) map.set(String(data.urlSlug), id); } catch { /* nic */ }
+    }
+  }
+  for (const x of items.filter((y) => y.col.name === col.name)) {
+    if (x.data.urlSlug && !map.has(String(x.data.urlSlug))) map.set(String(x.data.urlSlug), x.id);
+  }
+  return map;
+}
+
 async function check(pkgName, { verifyDoi = false } = {}) {
   const pkg = loadPackage(pkgName);
   const { errors, warnings, items, assets } = pkg;
@@ -205,11 +223,29 @@ async function check(pkgName, { verifyDoi = false } = {}) {
       }
     }
 
+    // 4c. veřejné adresy nástrojů a možných budoucností (urlSlug): formát a jedinečnost
+    if ((it.col.name === 'tools' || it.col.name === 'prototypes') && d.urlSlug !== undefined) {
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(d.urlSlug))) errors.push(`${it.rel}: urlSlug „${d.urlSlug}“ musí být malá písmena bez diakritiky, číslice a pomlčky.`);
+      const owner = slugOwners(it.col, items).get(String(d.urlSlug));
+      if (owner && owner !== it.id) errors.push(`${it.rel}: urlSlug „${d.urlSlug}“ už používá ${it.col.name}/${owner}.`);
+      if (/^mf0\d/.test(String(d.urlSlug))) warnings.push(`${it.rel}: urlSlug obsahuje interní ID; veřejná adresa má být srozumitelná česky.`);
+    }
+
+    // 4d. Designový deník: přebírání z jiné kapitoly
+    if (it.col.name === 'kits') {
+      for (const [i, x] of (Array.isArray(d.journal) ? d.journal : []).entries()) {
+        if (x?.from && !all.workshops.has(x.from.workshop)) errors.push(`${it.rel}: „journal[${i}].from.workshop“ odkazuje na neexistující workshop ${x.from.workshop}.`);
+      }
+    }
+
     // 5. bibliografie: žádné vymyšlené identifikátory
     if (it.col.name === 'references') {
       if (d.doi && !/^10\.\d{4,9}\/\S+$/.test(d.doi)) errors.push(`${it.rel}: DOI „${d.doi}“ nemá platný formát (10.xxxx/…).`);
       if (!d.doi && !d.isbn && !d.url) warnings.push(`${it.rel}: záznam nemá DOI, ISBN ani URL – nutné ruční ověření.`);
-      if (d.verified !== true) warnings.push(`${it.rel}: záznam není označen jako ověřený (verified: true) – zůstane ve stavu review.`);
+      if (!d.doi) warnings.push(`${it.rel}: bez DOI – metadata ověřte v knihovním katalogu nebo u původního vydavatele (metadataSource: katalog | vydavatel).`);
+      if (d.verified !== true) warnings.push(`${it.rel}: metadata nejsou ověřena (verified: true) – záznam zůstane ve stavu review.`);
+      if (d.verified === true && !d.metadataSource) warnings.push(`${it.rel}: chybí metadataSource (crossref | katalog | vydavatel | jiny).`);
+      if (d.relevanceApproved !== true) warnings.push(`${it.rel}: chybí odborná kontrola relevance (relevanceApproved: true) – záznam zůstane ve stavu review.`);
       if (verifyDoi && d.doi) {
         try {
           const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(d.doi)}`, { headers: { 'User-Agent': 'muzfriendly-content-check' } });
@@ -290,7 +326,8 @@ async function publish(pkgName) {
     if (!existsSync(dest)) { console.log(`  ! ${it.col.name}/${it.id}: není zařazen, přeskočeno.`); continue; }
     if (it.col.name === 'references') {
       const d = JSON.parse(readFileSync(dest, 'utf8'));
-      if (d.verified !== true) { console.log(`  ! references/${it.id}: neověřený záznam, zůstává ve stavu ${d.status ?? 'review'}.`); continue; }
+      if (d.verified !== true) { console.log(`  ! references/${it.id}: metadata nejsou ověřena, zůstává ve stavu ${d.status ?? 'review'}.`); continue; }
+      if (d.relevanceApproved !== true) { console.log(`  ! references/${it.id}: chybí odborná kontrola relevance, zůstává ve stavu ${d.status ?? 'review'}.`); continue; }
     }
     const raw = readFileSync(dest, 'utf8');
     const next = it.col.ext === '.json'

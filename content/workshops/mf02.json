@@ -8,7 +8,7 @@
   "number": "02",
   "verb": "Navrhovat",
   "mainQuestion": "Jakou hodnotu můžeme vytvořit?",
-  "accent": "#42735D",
+  "accent": "#0000DC",
   "outcome": "Prototyp služby a plán jeho ověření.",
   "topics": [
     "Knihovna jako sociální infrastruktura",

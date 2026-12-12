@@ -2,6 +2,8 @@
 
 _2026-12-12. Přečti spolu s [PRO_CHATGPT.md](PRO_CHATGPT.md), kde je závazná terminologie, zásady a přesný formát balíčku._
 
+> **Stav:** nejasnosti níže tým rozhodl 2026-12-12. Rozhodnutí jsou zapracovaná ve webu a v PRO_CHATGPT.md (přehled v [DECISIONS.md](DECISIONS.md)). Zpráva zůstává jako záznam.
+
 ## Co je hotové
 
 **Web je živý:** https://pskyrik.github.io/muzfriendly/imaginace/porozumet/

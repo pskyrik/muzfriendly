@@ -55,7 +55,8 @@ const workshops = defineCollection({
     number: z.string().regex(/^0[1-4]$/),
     verb: z.string(),
     mainQuestion: z.string(),
-    accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    /** Akcent workshopu z palety FF MU; workshopy se rozlišují motivem, ne barvou. */
+    accent: z.enum(['#0000DC', '#000000']).default('#0000DC'),
     outcome: z.string(),
     topics: z.array(z.string()).default([]),
     goals: z.array(z.string()).default([]),
@@ -142,6 +143,8 @@ const tools = defineCollection({
   loader: md('tools'),
   schema: z.object({
     ...base,
+    /** Veřejná adresa (malá písmena bez diakritiky, pomlčky). Interní ID zůstává název souboru. */
+    urlSlug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
     code: z.string(),
     workshop: reference('workshops'),
     purpose: z.string().default(''),
@@ -194,6 +197,8 @@ const prototypes = defineCollection({
   loader: md('prototypes'),
   schema: z.object({
     ...base,
+    /** Veřejná adresa (malá písmena bez diakritiky, pomlčky). Interní ID zůstává název souboru. */
+    urlSlug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
     code: z.string(),
     thesis: z.string().default(''),
     validation: validationStatus.default('concept'),
@@ -289,8 +294,13 @@ const references = defineCollection({
     url: z.url().optional(),
     language: z.string().default('en'),
     relevance: z.string().default(''),
+    /** Kontrola správnosti metadat (autoři, rok, název, DOI/ISBN): datum, výsledek a kde se ověřovalo. */
     checked: z.coerce.date().optional(),
     verified: z.boolean().default(false),
+    metadataSource: z.enum(['crossref', 'katalog', 'vydavatel', 'jiny']).optional(),
+    /** Odborná kontrola relevance zdroje (tým projektu) – samostatně od kontroly metadat. */
+    relevanceApproved: z.boolean().default(false),
+    relevanceChecked: z.coerce.date().optional(),
     status: publicationStatus.default('review'),
   }),
 });
@@ -338,7 +348,8 @@ const kits = defineCollection({
       .array(z.object({ time: z.string(), slides: z.string().default(''), title: z.string(), instructions: z.string(), output: z.string().default(''), tool: reference('tools').optional() }))
       .default([]),
     /** Kapitola Designového deníku tohoto workshopu. */
-    journal: z.array(z.object({ id: z.string(), label: z.string(), prompt: z.string().default('') })).default([]),
+    /** `from` = pole přebírá (editovatelnou) hodnotu z pole dřívější kapitoly, např. { workshop: 'mf01', field: 'p5' }. */
+    journal: z.array(z.object({ id: z.string(), label: z.string(), prompt: z.string().default(''), from: z.object({ workshop: workshopId, field: z.string() }).optional() })).default([]),
     /** Interaktivní pracovní plátna nástrojů. */
     canvases: z
       .array(
@@ -358,7 +369,7 @@ const kits = defineCollection({
       .array(
         z.object({
           prototype: reference('prototypes'),
-          kind: z.enum(['listening', 'life-situations']),
+          kind: z.enum(['listening', 'life-situations', 'service-explorer']),
           intro: z.string().default(''),
           steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
           record: z.array(field).default([]),
@@ -366,6 +377,23 @@ const kits = defineCollection({
           situations: z
             .array(z.object({ id: z.string(), label: z.string(), offers: z.array(z.object({ type: z.enum(['info', 'learning', 'community']), title: z.string(), text: z.string() })) }))
             .default([]),
+          /* service-explorer: uživatel volí variantu modelové služby a prozkoumává důsledky designových rozhodnutí */
+          choiceLabel: z.string().default(''),
+          flowLabel: z.string().default(''),
+          options: z
+            .array(
+              z.object({
+                id: z.string().regex(/^[a-z0-9-]+$/),
+                label: z.string(),
+                summary: z.string().default(''),
+                flow: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+                perspectives: z.array(z.object({ label: z.string(), text: z.string() })).default([]),
+                sections: z.array(z.object({ title: z.string(), text: z.string().default(''), items: z.array(z.string()).default([]) })).default([]),
+              }),
+            )
+            .default([]),
+          /** Pole kapitoly Designového deníku téhož workshopu, kam lze vložit inspiraci z demonstrátoru. */
+          journalField: z.string().optional(),
           note: z.string().default(''),
         }),
       )

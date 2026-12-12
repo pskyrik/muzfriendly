@@ -2,7 +2,7 @@
 
 Web běží pod `https://pskyrik.github.io/muzfriendly/`. Všechny cesty níže jsou relativní k této adrese a končí lomítkem.
 
-Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve veřejném rozhraní (texty, nadpisy, štítky) nezobrazují. Workshopy mají veřejné adresy podle slovesa; mapování ID → adresa je v `src/lib/site.ts` (`workshopSlug`, `wsHref`, `wsLabel`). Adresy detailu nástroje a možné budoucnosti zatím ID obsahují (`/nastrojovna/mf01-1/`).
+Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve veřejném rozhraní (texty, nadpisy, štítky) nezobrazují. Workshopy mají veřejné adresy podle slovesa; mapování ID → adresa je v `src/lib/site.ts` (`workshopSlug`, `wsHref`, `wsLabel`). Nástroje a možné budoucnosti mají české adresy z pole `urlSlug` (`toolPath`, `protoPath` v `src/lib/content.ts`); staré adresy s ID přesměrují.
 
 | URL | Stránka | Zdroj obsahu |
 |---|---|---|
@@ -20,8 +20,8 @@ Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve ve�
 | `/imaginace/overovat/` | 04 / Ověřovat (mf04) | totéž |
 | `/imaginace/denik/` | Designový deník: kapitoly všech workshopů (`#kapitola-porozumet` …) | kits (`journal`) |
 | `/nastrojovna/` | 05 Nástrojovna (`#toolkit` nástroje, `#checklisty` Zrcadlo knihovny, `#pruvodce` + Designový deník, `#prototypy` Možné budoucnosti, `#piloty`) | tools, checklists, prototypes, pilots |
-| `/nastrojovna/<id>/` | Detail nástroje s interaktivním plátnem `#platno` | tools, kits (`canvases`) |
-| `/nastrojovna/prototypy/<id>/` | Možná budoucnost s demonstrátorem | prototypes, kits (`demos`) |
+| `/nastrojovna/<urlSlug>/` | Detail nástroje s interaktivním plátnem `#platno`, např. `/nastrojovna/platno-navrhu-sluzby/` | tools, kits (`canvases`) |
+| `/nastrojovna/prototypy/<urlSlug>/` | Možná budoucnost s demonstrátorem, např. `/nastrojovna/prototypy/dilna-dobrych-veci/` | prototypes, kits (`demos`) |
 | `/nastrojovna/piloty/<id>/` | Skutečná pilotní služba | pilots |
 | `/inspirace/` | 06 Inspirace a čítárna (`/praxe/`, `/citarna/`, `/zdroje/`) | caseStudies, books, resources |
 | `/projekt/` | 07 O projektu | statický text |
@@ -33,7 +33,7 @@ Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve ve�
 Studijní cesty nahoře (`#paths-title`, záložky 210 / 60 / 30 min), dále:
 `#uvod` (`#anotace`, `#cile`, `#otazky`, `#dilema`) · `#perspektivy` · `#hlasy` · `#vzdelavani` (`#prezentace`, `#facilitace`) · `#nastroje` (`#situace`, `#diskuse`) · `#budoucnosti` · `#do-praxe` (`#zrcadlo`, `#experiment`, `#hmw`, `#denik`, `#ke-stazeni`, `#zdroje`).
 
-Krok studijní cesty (`paths.*[].ref`) může odkazovat na kotvu (`#zrcadlo`) nebo na adresu webu (`/nastrojovna/mf01-1/`).
+Krok studijní cesty (`paths.*[].ref`) může odkazovat na kotvu (`#zrcadlo`) nebo na adresu webu. Adresu nástroje či možné budoucnosti lze psát s ID (`/nastrojovna/mf01-1/`); web ji převede na českou adresu (`resolvePath`).
 
 ## Přesměrování (statické stránky kompatibilní s GitHub Pages, `astro.config.mjs`)
 
@@ -42,5 +42,9 @@ Krok studijní cesty (`paths.*[].ref`) může odkazovat na kotvu (`#zrcadlo`) ne
 | `/vyzkum/` | `/hlasy-muzu/` |
 | `/akademie/` | `/imaginace/` |
 | `/akademie/mf01/` … `/akademie/mf04/` | `/imaginace/porozumet/` … `/imaginace/overovat/` |
+| `/nastrojovna/mf01-1/` … (ID nástroje) | `/nastrojovna/<urlSlug>/` |
+| `/nastrojovna/prototypy/mf01-p1/` … | `/nastrojovna/prototypy/<urlSlug>/` |
+
+Přesměrování nástrojů a možných budoucností se generují z `content/` při každém buildu; v produkci jen pro obsah, který se zveřejňuje.
 
 Plánováno: `/hledat/` (globální vyhledávání).

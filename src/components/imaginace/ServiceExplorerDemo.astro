@@ -1,0 +1,143 @@
+---
+/**
+ * Demonstrátor typu `service-explorer`: uživatel volí variantu modelové služby (rozsah, typ programu …)
+ * a prozkoumává důsledky designových rozhodnutí – fungování nebo průběh, pohledy jednotlivých aktérů,
+ * zdroje, rizika, spolutvorbu, validační experiment. Inspiraci lze zkopírovat nebo vložit
+ * do Designového deníku. Znovupoužitelný pro libovolnou možnou budoucnost.
+ */
+interface Option {
+  id: string;
+  label: string;
+  summary: string;
+  flow: { title: string; text: string }[];
+  perspectives: { label: string; text: string }[];
+  sections: { title: string; text: string; items: string[] }[];
+}
+interface Props {
+  title: string;
+  intro: string;
+  choiceLabel: string;
+  flowLabel: string;
+  options: Option[];
+  note: string;
+  workshop?: string;
+  journalField?: string;
+  journalHref?: string;
+}
+const { title, intro, choiceLabel, flowLabel, options, note, workshop, journalField, journalHref } = Astro.props;
+const uid = `sx${Math.random().toString(36).slice(2, 7)}`;
+const md = (o: Option) =>
+  [
+    `## ${title}: ${o.label}`,
+    o.summary,
+    o.flow.length ? `### ${flowLabel || 'Modelové fungování služby'}\n` + o.flow.map((f, i) => `${i + 1}. **${f.title}** – ${f.text}`).join('\n') : '',
+    o.perspectives.length ? '### Perspektivy\n' + o.perspectives.map((p) => `- **${p.label}:** ${p.text}`).join('\n') : '',
+    ...o.sections.map((s) => `### ${s.title}\n` + [s.text, ...s.items.map((i) => `- ${i}`)].filter(Boolean).join('\n')),
+    '_Modelová ukázka z webu MužFriendly knihovny – upravte podle své knihovny._',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+---
+<div class="ia sx" data-sx data-ws={journalField ? workshop : undefined} data-field={journalField}>
+  {intro && <p>{intro}</p>}
+  <fieldset class="sx__choice no-print">
+    <legend class="ia-label">{choiceLabel || 'Zvolte variantu'}</legend>
+    <div class="sx__opts">
+      {options.map((o, i) => (
+        <label class="ia-choice">
+          <input type="radio" name={uid} value={o.id} checked={i === 0} data-opt />
+          <span>{o.label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  {options.map((o, i) => (
+    <section class="sx__panel" data-panel={o.id} hidden={i !== 0} aria-label={o.label}>
+      <p class="badge badge--example sx__badge">Modelová ukázka</p>
+      <h3 class="h3 sx__title">{o.label}</h3>
+      {o.summary && <p class="sx__summary">{o.summary}</p>}
+
+      {o.flow.length > 0 && (
+        <div class="sx__block">
+          <h4 class="ia-label">{flowLabel || 'Modelové fungování služby'}</h4>
+          <ol class="sx__flow">
+            {o.flow.map((f) => <li><strong>{f.title}</strong><span>{f.text}</span></li>)}
+          </ol>
+        </div>
+      )}
+
+      {o.perspectives.length > 0 && (
+        <div class="sx__block">
+          <h4 class="ia-label">Perspektivy</h4>
+          <ul class="sx__persp">
+            {o.perspectives.map((p) => <li><span class="label">{p.label}</span><p>{p.text}</p></li>)}
+          </ul>
+        </div>
+      )}
+
+      {o.sections.length > 0 && (
+        <div class="sx__sections">
+          {o.sections.map((s) => (
+            <div class="sx__sec">
+              <h4 class="ia-label">{s.title}</h4>
+              {s.text && <p>{s.text}</p>}
+              {s.items.length > 0 && <ul>{s.items.map((it) => <li>{it}</li>)}</ul>}
+            </div>
+          ))}
+        </div>
+      )}
+      <template data-md>{md(o)}</template>
+    </section>
+  ))}
+
+  <div class="ia-actions no-print">
+    <button type="button" class="btn" data-copy>Kopírovat inspiraci</button>
+    {journalField && <button type="button" class="btn btn--primary" data-to-journal>Vložit do Designového deníku</button>}
+    {journalField && journalHref && <a class="meta" href={journalHref}>Otevřít Designový deník</a>}
+    <span class="meta" aria-live="polite" data-status></span>
+  </div>
+  {note && <p class="meta sx__note">{note}</p>}
+</div>
+
+<script>
+  import { copyText } from '../../scripts/local';
+  import { loadStore, appendField, active } from '../../scripts/journal';
+  document.querySelectorAll<HTMLElement>('[data-sx]').forEach((root) => {
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const current = () => {
+      const v = root.querySelector<HTMLInputElement>('[data-opt]:checked')?.value;
+      return panels.find((p) => p.dataset.panel === v) ?? panels[0];
+    };
+    const text = () => current().querySelector('template')?.content.textContent?.trim() ?? '';
+    root.querySelectorAll<HTMLInputElement>('[data-opt]').forEach((r) =>
+      r.addEventListener('change', () => panels.forEach((p) => (p.hidden = p !== current()))),
+    );
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, text()));
+    root.querySelector<HTMLButtonElement>('[data-to-journal]')?.addEventListener('click', () => {
+      const store = loadStore();
+      appendField(store, root.dataset.ws!, root.dataset.field!, text());
+      root.querySelector('[data-status]')!.textContent = `Vloženo do deníku „${active(store).name}“. Text upravte podle své knihovny.`;
+    });
+  });
+</script>
+
+<style>
+  .sx__choice { border: 0; padding: 0; margin: 0 0 1.5rem; }
+  .sx__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .sx__panel { border-top: 3px solid var(--muni-blue); padding-top: 1.25rem; display: grid; gap: 1.25rem; }
+  .sx__badge { justify-self: start; margin: 0; }
+  .sx__title { margin: 0; }
+  .sx__summary { font-size: var(--fs-l); max-width: 46rem; margin: 0; }
+  .sx__flow { list-style: none; counter-reset: sx; display: grid; gap: 0.5rem; padding: 0; margin: 0.5rem 0 0; }
+  .sx__flow li { counter-increment: sx; display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line-soft); }
+  .sx__flow li::before { content: counter(sx, decimal-leading-zero); grid-row: span 2; font-family: var(--font-label); color: var(--muni-blue); }
+  .sx__persp { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--gap); padding: 0; margin: 0.5rem 0 0; }
+  .sx__persp li { padding: 1rem; background: var(--arts-blue-soft); color: var(--ink); border-left: 4px solid var(--arts-blue); }
+  .sx__persp p { margin: 0.35rem 0 0; }
+  .sx__sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--gap); }
+  .sx__sec { padding: 1rem; border: 1px solid var(--line); }
+  .sx__sec p, .sx__sec ul { margin: 0.4rem 0 0; }
+  .sx__sec ul { padding-left: 1.1rem; }
+  .sx__note { margin-top: 1rem; max-width: 46rem; }
+</style>

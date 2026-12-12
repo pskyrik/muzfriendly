@@ -1,5 +1,6 @@
 ---
 /** Imaginace – vzdělávací a experimentální prostor (dříve Akademie). Přehled čtyř workshopů. */
+import WorkshopMotif from '../../components/imaginace/WorkshopMotif.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
@@ -23,7 +24,7 @@ const workshops = await allWorkshops();
       const open = isVisible(w.data.status);
       return (
         <article class="mod" style={`--ws:${w.data.accent}`}>
-          <p class="mod__no" aria-hidden="true">{w.data.number}</p>
+          <div class="mod__side" aria-hidden="true"><WorkshopMotif number={w.data.number} size="3.5rem" /><p class="mod__no">{w.data.number}</p></div>
           <div class="mod__main">
             <p class="label mod__code">{wsLabel(w.data)}</p>
             <h2 class="h2"><a href={wsHref(w.id)}>{w.data.title}</a></h2>
@@ -47,6 +48,7 @@ const workshops = await allWorkshops();
   .imag { padding-block: 0 var(--section); }
   .imag__how { max-width: 46rem; padding-block: 1.5rem; }
   .mod { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 18rem; gap: 0 var(--gap); padding-block: 3rem; border-top: 1px solid var(--line); }
+  .mod__side { display: grid; gap: 1rem; align-content: start; }
   .mod__no { font-size: clamp(4rem, 3rem + 4vw, 7.5rem); font-weight: 700; line-height: 0.8; color: var(--ws); letter-spacing: -0.05em; margin: 0; }
   .mod__code { color: var(--ws); font-weight: 700; margin-bottom: 0.75rem; }
   .mod h2 a { color: var(--ink); text-decoration: none; }

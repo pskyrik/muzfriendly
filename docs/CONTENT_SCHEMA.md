@@ -22,21 +22,21 @@ Sloupec „Veřejný název“ je označení v rozhraní webu. Technické názvy
 
 | Entita (kolekce) | Veřejný název | Složka | Formát | Klíčová pole a vazby |
 |---|---|---|---|---|
-| Workshop (`workshops`) | workshop Imaginace, např. „01 / Porozumět“ | `content/workshops/` | JSON | code, number, verb, mainQuestion, accent, outcome, topics, goals, keyQuestions, paths{full,self,team}, pathOutputs{full,self,team} → dilemma, theoryCards, insights, glossary, tools, prototypes, checklist, challenge, downloads, references, next |
+| Workshop (`workshops`) | workshop Imaginace, např. „01 / Porozumět“ | `content/workshops/` | JSON | code, number, verb, mainQuestion, accent (`#0000DC` nebo `#000000`, výchozí `#0000DC`), outcome, topics, goals, keyQuestions, paths{full,self,team}, pathOutputs{full,self,team} → dilemma, theoryCards, insights, glossary, tools, prototypes, checklist, challenge, downloads, references, next |
 | TheoryCard (`theoryCards`) | Perspektiva | `theory-cards/` | MD | claim → workshops, glossary, references |
 | GlossaryTerm (`glossary`) | heslo glosáře | `glossary/` | MD | area → related, workshops, references |
 | ResearchInsight (`insights`) | postřeh z rozhovorů (Hlasy mužů) | `research/insights/` | JSON | claim, theme, sample{n, denominator, source, method}, quotes → workshops, tools, prototypes |
 | Visualization (`visualizations`) | graf | `research/visualizations/` | JSON | kind, unit, sample (povinné), rows → insights |
-| ToolkitItem (`tools`) | pracovní nástroj (Nástrojovna) | `tools/` | MD | code, purpose, whenToUse, minutes, mode, phase, formats, inputs, output, canvas → workshop, downloads, related, nextStep |
+| ToolkitItem (`tools`) | pracovní nástroj (Nástrojovna) | `tools/` | MD | **urlSlug** (veřejná adresa), code, purpose, whenToUse, minutes, mode, phase, formats, inputs, output, canvas → workshop, downloads, related, nextStep |
 | Checklist (`checklists`) | Zrcadlo knihovny | `checklists/` | JSON | items[{id, question, hint, recommendation}] → workshop |
 | Challenge (`challenges`) | Experiment do praxe | `challenges/` | MD | weeks → workshop |
 | Dilemma (`dilemmas`) | Otázka bez snadné odpovědi | `dilemmas/` | JSON | perspectiveA, perspectiveB, question → workshops |
-| Prototype (`prototypes`) | Možná budoucnost | `prototypes/` | MD | code, thesis, **validation**, need, users, principle, effort, assumptions, experiment, risks → workshop, tools, insights |
+| Prototype (`prototypes`) | Možná budoucnost | `prototypes/` | MD | **urlSlug**, code, thesis, **validation**, need, users, principle, effort, assumptions, experiment, risks → workshop, tools, insights |
 | PilotService (`pilots`) | pilotní služba | `pilots/` | MD | library, place, **validation**, period, costs → prototype, tools |
 | CaseStudy (`caseStudies`) | příklad praxe | `case-studies/` | MD | country, organisation, url → concepts (glosář), references |
 | Book (`books`) | kniha čítárny | `reading-room/` | JSON | authors, year, isbn, publisher, category (9 okruhů), note |
 | Resource (`resources`) | zdroj | `resources/` | JSON | kind, language, url → reference |
-| Reference (`references`) | bibliografický záznam | `bibliography/` | JSON | authors, year, title, type, container, publisher, doi, isbn, url, language, relevance, checked, **verified**, status (výchozí `review`) |
+| Reference (`references`) | bibliografický záznam | `bibliography/` | JSON | authors, year, title, type, container, publisher, doi, isbn, url, language, relevance, **verified** + checked + metadataSource (kontrola metadat), **relevanceApproved** + relevanceChecked (odborná kontrola relevance), status (výchozí `review`) |
 | DownloadAsset (`downloads`) | dokument ke stažení | `downloads/` | JSON | file (cesta v `public/downloads/`), format, kind → workshop |
 | Study (`studies`) | odborná studie | `studies/` | MD | authors → pdf (download), references |
 | Argument 10 PROČ (`arguments`) | argument „Proč“ | `why/` | MD | order, claim → references |
@@ -110,12 +110,21 @@ Jeden soubor na workshop, název = ID workshopu (`mf02.json`). Všechny části 
 - `facilitation`: scénář 210min workshopu po blocích; `tool` = ID nástroje, na který blok odkazuje.
 - `journal`: pole kapitoly Designového deníku. Pole, jehož `label` obsahuje slovo „výzv“, přijímá výstup generátoru „Jak bychom mohli…?“.
 - `canvases`: interaktivní plátno nástroje (zobrazí se na `/nastrojovna/<tool>/#platno`). Buď `fields` (pole plátna), nebo `intro` + `questions` (scénář rozhovoru; ke každé otázce pole na poznámky).
-- `demos`: data demonstrátoru možné budoucnosti. `kind` vybírá komponentu: `listening` (cyklus služby + modelová databáze podnětů: `steps`, `record`, `reflection`) nebo `life-situations` (rozcestník podle životních situací: `situations[].offers[]`, `type` = `info` | `learning` | `community`). Nový typ demonstrátoru vyžaduje novou komponentu: popište ho slovy a Claude ho doplní.
+- `demos`: data demonstrátoru možné budoucnosti. `kind` vybírá komponentu:
+  - `listening`: cyklus služby + modelová databáze podnětů (`steps`, `record`, `reflection`);
+  - `life-situations`: rozcestník podle životních situací (`situations[].offers[]`, `type` = `info` | `learning` | `community`);
+  - `service-explorer`: volba varianty modelové služby a její důsledky (`choiceLabel`, `flowLabel`, `options[]` s `id`, `label`, `summary`, `flow[{title,text}]`, `perspectives[{label,text}]`, `sections[{title,text,items[]}]`; `journalField` = pole kapitoly deníku téhož workshopu, kam lze inspiraci vložit). Úplný příklad v PRO_CHATGPT.md.
+  Nový typ demonstrátoru vyžaduje novou komponentu: popište ho slovy a Claude ho doplní.
+- `journal[].from`: `{ "workshop": "mf01", "field": "p5" }` – pole převezme (editovatelný) text z pole jiné kapitoly; viz Designový deník níže.
 - Interní ID v kitu (`mf02-s01`) se na webu nezobrazují.
 
 ### Designový deník (dříve Design Passport)
 
-Uživatelský dokument v prohlížeči (localStorage, klíč `mf-journal-<id-workshopu>`). Kapitoly = `journal` v kitu každého workshopu; stránka `/imaginace/denik/` je zobrazí všechny. Export do .md a tisk.
+Jedno průběžně rozvíjené portfolio služby. Uživatel může mít více samostatných deníků (jeden na službu). Ukládá se jen v prohlížeči (localStorage, klíč `mf-journals`: `{ version, active, journals: [{ id, name, created, updated, chapters: { mf01: { fields: {p1: …}, taken: {…} } } }] }`); starší kapitoly z klíčů `mf-journal-<workshop>` se při prvním otevření převezmou. Kapitoly = `journal` v kitu každého workshopu; stránka `/imaginace/denik/` zobrazí všechny, stránka workshopu svou kapitolu.
+
+- **Přebírání (`from`):** prázdné pole se předvyplní textem zdroje. Převzatý text je editovatelný a změna nemá vliv na zdroj. Když se zdroj později změní, pole ukáže upozornění s volbou „Převzít novou verzi“ (s potvrzením, pokud pole obsahuje text) nebo „Ponechat můj text“. Bez rozhodnutí uživatele se nic nepřepíše (`taken` uchovává verzi zdroje při posledním převzetí).
+- **Export a import:** JSON (`format: "muzfriendly-designovy-denik"`); import vždy přidá nový deník a nikdy nepřepíše existující. Dále export .md a tisk.
+- Logika: `src/scripts/journal.ts`, komponenta `src/components/imaginace/Journal.astro`.
 
 ### Typ tvrzení (`claim`)
 

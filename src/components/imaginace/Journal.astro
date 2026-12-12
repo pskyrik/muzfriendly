@@ -1,0 +1,321 @@
+---
+/**
+ * Designový deník: správa deníků (více služeb) + kapitoly workshopů.
+ * Na stránce workshopu se zobrazí jedna kapitola, na /imaginace/denik/ všechny.
+ * Logika ukládání a přebírání údajů: src/scripts/journal.ts.
+ */
+import Placeholder from '../Placeholder.astro';
+
+export interface JournalField {
+  id: string;
+  label: string;
+  prompt?: string;
+  from?: { workshop: string; field: string; chapterLabel: string; fieldLabel: string };
+}
+export interface JournalChapter {
+  ws: string;
+  label: string;
+  title: string;
+  href: string;
+  open: boolean;
+  fields: JournalField[];
+}
+interface Props { chapters: JournalChapter[]; overviewHref?: string }
+const { chapters, overviewHref } = Astro.props;
+const uid = `j${Math.random().toString(36).slice(2, 7)}`;
+---
+<div class="ia journal" data-journal={uid}>
+  <div class="jbar no-print" role="group" aria-label="Správa Designového deníku">
+    <div class="jbar__pick">
+      <label class="ia-label" for={`${uid}-select`}>Deník služby</label>
+      <select id={`${uid}-select`} data-select></select>
+    </div>
+    <div class="jbar__actions">
+      <button type="button" class="btn" data-new aria-expanded="false" aria-controls={`${uid}-form`}>Nový deník</button>
+      <button type="button" class="btn" data-rename aria-expanded="false" aria-controls={`${uid}-form`}>Přejmenovat</button>
+      <button type="button" class="btn" data-export>Exportovat (JSON)</button>
+      <label class="btn jbar__import">Importovat (JSON)<input type="file" accept="application/json,.json" data-import class="visually-hidden" /></label>
+      <button type="button" class="btn" data-md>Stáhnout jako .md</button>
+      <button type="button" class="btn" data-print>Vytisknout</button>
+      <button type="button" class="btn" data-delete>Smazat deník</button>
+    </div>
+    <form class="jbar__form" id={`${uid}-form`} data-form hidden>
+      <label class="ia-label" for={`${uid}-name`} data-form-label>Název nového deníku</label>
+      <div class="jbar__row">
+        <input id={`${uid}-name`} type="text" data-name placeholder="Např. Dílna pro tatínky" maxlength="80" />
+        <button type="submit" class="btn btn--primary" data-form-ok>Vytvořit</button>
+        <button type="button" class="btn" data-form-cancel>Zrušit</button>
+      </div>
+    </form>
+    <p class="meta" aria-live="polite" data-status></p>
+  </div>
+
+  <p class="jprint-title print-only" data-print-title></p>
+
+  {chapters.map((c) => (
+    <section class="jchap" data-ws={c.ws} aria-labelledby={`${uid}-${c.ws}-h`}>
+      {chapters.length > 1 && (
+        <header class="jchap__head">
+          <p class="label">{c.label}</p>
+          <h3 class="h3" id={`${uid}-${c.ws}-h`}>{c.title}</h3>
+          <p class="meta no-print"><a href={c.href}>Otevřít workshop</a></p>
+        </header>
+      )}
+      {chapters.length === 1 && <h3 class="visually-hidden" id={`${uid}-${c.ws}-h`}>Kapitola {c.label}</h3>}
+      {c.open && c.fields.length ? (
+        <ol class="jfields">
+          {c.fields.map((f) => (
+            <li class="jfield">
+              <label for={`${uid}-${c.ws}-${f.id}`} class="ia-label">{f.label}</label>
+              {f.prompt && <p class="meta" id={`${uid}-${c.ws}-${f.id}-hint`}>{f.prompt}</p>}
+              {f.from && (
+                <div class="jcarry" data-carry hidden>
+                  <p class="jcarry__msg" data-carry-msg></p>
+                  <details class="jcarry__src" data-carry-src hidden>
+                    <summary>Zobrazit verzi z kapitoly {f.from.chapterLabel}</summary>
+                    <p data-carry-text></p>
+                  </details>
+                  <div class="jcarry__actions" data-carry-actions hidden>
+                    <button type="button" class="btn" data-take>Převzít novou verzi</button>
+                    <button type="button" class="btn" data-keep>Ponechat můj text</button>
+                  </div>
+                </div>
+              )}
+              <textarea
+                id={`${uid}-${c.ws}-${f.id}`}
+                rows="4"
+                data-field={f.id}
+                data-label={f.label}
+                data-from-ws={f.from?.workshop}
+                data-from-field={f.from?.field}
+                data-from-label={f.from?.chapterLabel}
+                data-from-question={f.from?.fieldLabel}
+                aria-describedby={f.prompt ? `${uid}-${c.ws}-${f.id}-hint` : undefined}
+              ></textarea>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <Placeholder label="Připravujeme"><p>Kapitola {c.label} se zpřístupní spolu s obsahem workshopu.</p></Placeholder>
+      )}
+    </section>
+  ))}
+
+  <p class="meta ia-privacy">
+    Deník se ukládá průběžně jen ve vašem prohlížeči, bez registrace. Pro přenos do jiného počítače nebo předání kolegům použijte export a import JSON. Nezapisujte jména ani jiné identifikující údaje.
+    {overviewHref && <> Všechny kapitoly najdete na stránce <a href={overviewHref}>Designový deník</a>.</>}
+  </p>
+</div>
+
+<script>
+  import {
+    loadStore, active, chapter, setField, carryState, takeSource, keepOwn, createJournal, renameJournal,
+    deleteJournal, switchJournal, exportJson, importJson, downloadFile, fileSlug, EVENT, type Store,
+  } from '../../scripts/journal';
+
+  document.querySelectorAll<HTMLElement>('[data-journal]').forEach((root) => {
+    const id = root.dataset.journal!;
+    let store: Store = loadStore();
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+    const select = $<HTMLSelectElement>('[data-select]');
+    const status = $<HTMLElement>('[data-status]');
+    const form = $<HTMLFormElement>('[data-form]');
+    const nameInput = $<HTMLInputElement>('[data-name]');
+    let formMode: 'new' | 'rename' = 'new';
+    const areas = Array.from(root.querySelectorAll<HTMLTextAreaElement>('textarea[data-field]'));
+    const wsOf = (a: HTMLTextAreaElement) => a.closest<HTMLElement>('[data-ws]')!.dataset.ws!;
+    const say = (t: string) => { status.textContent = t; };
+
+    const renderBar = () => {
+      select.innerHTML = '';
+      for (const j of store.journals) {
+        const o = document.createElement('option');
+        o.value = j.id;
+        o.textContent = j.name;
+        o.selected = j.id === store.active;
+        select.appendChild(o);
+      }
+      $<HTMLElement>('[data-print-title]').textContent = `Designový deník: ${active(store).name}`;
+    };
+
+    const renderCarry = (a: HTMLTextAreaElement) => {
+      const box = a.parentElement!.querySelector<HTMLElement>('[data-carry]');
+      if (!box || !a.dataset.fromWs) return;
+      const ws = wsOf(a);
+      const from = { workshop: a.dataset.fromWs, field: a.dataset.fromField! };
+      const j = active(store);
+      let st = carryState(j, ws, a.dataset.field!, from);
+      if (st.kind === 'prefilled') {
+        takeSource(store, ws, a.dataset.field!, from);
+        a.value = chapter(active(store), ws).fields[a.dataset.field!] ?? '';
+        box.hidden = false;
+        box.querySelector('[data-carry-msg]')!.textContent = `Převzato z kapitoly ${a.dataset.fromLabel} (pole „${a.dataset.fromQuestion}“). Text můžete upravit; původní kapitola se tím nezmění.`;
+        box.querySelector<HTMLElement>('[data-carry-actions]')!.hidden = true;
+        box.querySelector<HTMLElement>('[data-carry-src]')!.hidden = true;
+        box.classList.remove('jcarry--changed');
+        return;
+      }
+      if (st.kind === 'changed') {
+        box.hidden = false;
+        box.classList.add('jcarry--changed');
+        box.querySelector('[data-carry-msg]')!.textContent = `V kapitole ${a.dataset.fromLabel} (pole „${a.dataset.fromQuestion}“) se text od převzetí změnil. Váš text zůstává, dokud nerozhodnete jinak.`;
+        box.querySelector('[data-carry-text]')!.textContent = st.source;
+        box.querySelector<HTMLElement>('[data-carry-src]')!.hidden = false;
+        box.querySelector<HTMLElement>('[data-carry-actions]')!.hidden = false;
+        return;
+      }
+      if (box.classList.contains('jcarry--changed')) box.hidden = true;
+      box.classList.remove('jcarry--changed');
+    };
+
+    const fill = (keepFocused = false) => {
+      const j = active(store);
+      for (const a of areas) {
+        if (keepFocused && document.activeElement === a) continue;
+        a.value = j.chapters[wsOf(a)]?.fields[a.dataset.field!] ?? '';
+      }
+      areas.forEach(renderCarry);
+      renderBar();
+    };
+
+    let t: number | undefined;
+    root.addEventListener('input', (e) => {
+      const a = e.target as HTMLTextAreaElement;
+      if (!(a instanceof HTMLTextAreaElement) || !a.dataset.field) return;
+      setField(store, wsOf(a), a.dataset.field, a.value, id);
+      areas.forEach((x) => x !== a && renderCarry(x));
+      clearTimeout(t);
+      t = window.setTimeout(() => say(`Uloženo v prohlížeči (${active(store).name})`), 400);
+    });
+
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-take],[data-keep]');
+      if (!b) return;
+      const a = b.closest('.jfield')!.querySelector<HTMLTextAreaElement>('textarea')!;
+      const from = { workshop: a.dataset.fromWs!, field: a.dataset.fromField! };
+      if (b.hasAttribute('data-take')) {
+        if (a.value.trim() && !confirm('Převzít novou verzi? Váš současný text v tomto poli se nahradí. Pokud si ho chcete ponechat, nejdřív ho zkopírujte.')) return;
+        takeSource(store, wsOf(a), a.dataset.field!, from);
+        say('Nová verze převzata.');
+      } else {
+        keepOwn(store, wsOf(a), a.dataset.field!, from);
+        say('Váš text zůstává beze změny.');
+      }
+      fill();
+    });
+
+    select.addEventListener('change', () => { switchJournal(store, select.value); say(`Otevřen deník: ${active(store).name}`); });
+
+    const openForm = (mode: 'new' | 'rename') => {
+      formMode = mode;
+      form.hidden = false;
+      $<HTMLElement>('[data-form-label]').textContent = mode === 'new' ? 'Název nového deníku' : 'Nový název deníku';
+      $<HTMLElement>('[data-form-ok]').textContent = mode === 'new' ? 'Vytvořit' : 'Přejmenovat';
+      nameInput.value = mode === 'rename' ? active(store).name : '';
+      root.querySelector('[data-new]')!.setAttribute('aria-expanded', String(mode === 'new'));
+      root.querySelector('[data-rename]')!.setAttribute('aria-expanded', String(mode === 'rename'));
+      nameInput.focus();
+    };
+    const closeForm = () => {
+      form.hidden = true;
+      root.querySelectorAll('[data-new],[data-rename]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    };
+    $('[data-new]').addEventListener('click', () => openForm('new'));
+    $('[data-rename]').addEventListener('click', () => openForm('rename'));
+    $('[data-form-cancel]').addEventListener('click', closeForm);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (formMode === 'new') { createJournal(store, nameInput.value); say(`Vytvořen nový deník: ${active(store).name}`); }
+      else { renameJournal(store, nameInput.value); say('Deník přejmenován.'); }
+      closeForm();
+      fill();
+    });
+
+    $('[data-delete]').addEventListener('click', () => {
+      const name = active(store).name;
+      if (!confirm(`Smazat deník „${name}“ se všemi kapitolami? Tuto akci nelze vrátit. Pokud si ho chcete ponechat, nejdřív ho exportujte.`)) return;
+      deleteJournal(store);
+      say(`Deník „${name}“ smazán.`);
+      fill();
+    });
+
+    $('[data-export]').addEventListener('click', () => {
+      const j = active(store);
+      downloadFile(`designovy-denik-${fileSlug(j.name)}.json`, exportJson(j), 'application/json');
+    });
+    $<HTMLInputElement>('[data-import]').addEventListener('change', async (e) => {
+      const input = e.target as HTMLInputElement;
+      const file = input.files?.[0];
+      input.value = '';
+      if (!file) return;
+      try {
+        const n = importJson(store, await file.text());
+        say(n ? `Importováno: ${n} ${n === 1 ? 'deník' : 'deníky'}. Stávající deníky zůstaly beze změny.` : 'Soubor neobsahuje Designový deník.');
+      } catch {
+        say('Soubor se nepodařilo přečíst. Je to export Designového deníku (JSON)?');
+      }
+      fill();
+    });
+
+    $('[data-md]').addEventListener('click', () => {
+      const j = active(store);
+      let md = `# Designový deník: ${j.name}\n`;
+      root.querySelectorAll<HTMLElement>('.jchap').forEach((c) => {
+        const ws = c.dataset.ws!;
+        const title = c.querySelector('.jchap__head .label')?.textContent ?? '';
+        if (title) md += `\n## ${title}\n`;
+        c.querySelectorAll<HTMLTextAreaElement>('textarea[data-field]').forEach((a) => {
+          md += `\n### ${a.dataset.label}\n\n${(j.chapters[ws]?.fields[a.dataset.field!] ?? '').trim() || '—'}\n`;
+        });
+      });
+      downloadFile(`designovy-denik-${fileSlug(j.name)}.md`, md, 'text/markdown;charset=utf-8');
+    });
+    $('[data-print]').addEventListener('click', () => window.print());
+
+    window.addEventListener(EVENT, (e) => {
+      if ((e as CustomEvent).detail === id) return;
+      store = loadStore();
+      fill(true);
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key !== 'mf-journals') return;
+      store = loadStore();
+      fill(true);
+    });
+    fill();
+  });
+</script>
+
+<style>
+  .jbar { display: grid; gap: 1rem; padding: 1rem; border: 1px solid var(--line); background: var(--paper-2); margin-bottom: 1.5rem; }
+  .jbar__pick { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .jbar__pick select, .jbar__row input { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); min-width: min(100%, 18rem); }
+  .jbar__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .jbar__actions .btn { font-size: var(--fs-xs); }
+  .jbar__import { cursor: pointer; }
+  .jbar__import:focus-within { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .jbar__form { display: grid; gap: 0.4rem; }
+  .jbar__row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .jbar .meta { margin: 0; min-height: 1.2em; }
+  .jchap + .jchap { margin-top: 2.5rem; }
+  .jchap__head { border-left: 8px solid var(--muni-blue); padding-left: 1rem; margin-bottom: 1rem; display: grid; gap: 0.25rem; }
+  .jchap__head .meta, .jchap__head .label { margin: 0; }
+  .jfields { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--gap); }
+  .jfield { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem; border: 1px solid var(--line); border-top: 3px solid var(--ink); background: var(--paper); }
+  .jfield .meta { margin: 0; }
+  .jfield textarea { width: 100%; flex: 1; min-height: 5.5rem; margin-top: 0.25rem; padding: 0.6rem; border: 1px solid var(--ink-3); border-radius: 0; font: inherit; font-size: var(--fs-s); background: var(--paper); color: var(--ink); resize: vertical; }
+  .jcarry { padding: 0.6rem 0.75rem; background: var(--arts-blue-soft); border-left: 4px solid var(--arts-blue); color: var(--ink); font-size: var(--fs-s); display: grid; gap: 0.5rem; }
+  .jcarry--changed { border-left-color: var(--muni-blue); }
+  .jcarry__msg { margin: 0; }
+  .jcarry__src p { margin: 0.4rem 0 0; white-space: pre-wrap; }
+  .jcarry__actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .jcarry__actions .btn { font-size: var(--fs-xs); }
+  .print-only { display: none; }
+  @media print {
+    .print-only { display: block; font-weight: 700; font-size: 1.25rem; }
+    .jfields { grid-template-columns: 1fr 1fr; }
+    .jfield { break-inside: avoid; }
+    .jfield textarea { border: 0; min-height: 6rem; }
+    .jcarry { display: none; }
+  }
+</style>
