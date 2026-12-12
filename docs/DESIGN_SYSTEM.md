@@ -61,6 +61,7 @@ Linka vlevo: zjištění modrá plná · postřehy z rozhovorů světle modrá s
 
 - 12sloupcová mřížka (`.grid`), max. šířka 88 rem, asymetrické kompozice (3 + 9).
 - Žádné zaoblené karty (`--radius: 0`). Struktura vzniká z linek (`.list-ruled`, `.rule`).
+- **Popisky a čísla:** malé prostrkané popisky velkými písmeny (`.label`) jen pro krátká metadata (země, rok, typ). Celé věty a popisky uvnitř karet sázej běžným písmem s tučným úvodním slovem („Výstup:“, „Modelový příklad:“). Čísla sekcí odpovídají menu (01–07); pořadová čísla jen tam, kde jde o skutečné pořadí (otázky, kroky).
 - **Poznámky a upozornění** nemají výplň ani boční pruh: tenká linka nad textem (`border-top: 1px solid var(--line)`) a tučné úvodní slovo („Nejde o výzkum.“, „Upozornění na obsah:“). Krátké upozornění v hlavičce patří do úvodního odstavce. Levá linka je vyhrazena typům tvrzení (`Claim`) a citacím z rozhovorů, přerušovaný rámeček stavu Připravujeme. Světle modrá plocha je nejvýš jeden výrazný pás na stránku (např. „Zkuste to sami“) a zvýraznění hledaného slova.
 - Charakter částí: **editorial** (homepage, Proč), **studijní** (studie, glosář: úzká sazba + boční obsah), **nástrojový** (Nástrojovna: seznamy s filtry), **výzkumný** (Hlasy mužů: data s metodickým kontextem), **dílenský** (Imaginace: workshop jako pracovní plocha s interaktivními prvky).
 

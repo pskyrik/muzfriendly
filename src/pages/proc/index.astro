@@ -69,7 +69,7 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
     lead="Pro knihovnu, která chce být pro všechny. Kontext, data, argumenty a otázky, se kterými můžete otevřít téma ve svém týmu." />
 
   <nav class="wrap proc-toc no-print" aria-label="Obsah stránky">
-    <ol>{toc.map(([id, l], i) => <li><a href={`#${id}`}><span class="label">{String(i + 1).padStart(2, '0')}</span> {l}</a></li>)}</ol>
+    <ol>{toc.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ol>
   </nav>
 
   <!-- Manifest -->

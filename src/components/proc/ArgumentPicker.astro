@@ -21,9 +21,9 @@ const { args, max = 3 } = Astro.props;
         <h3 class="ap__title" id={`ap-${a.id}`}>{a.title}</h3>
         <p class="ap__body">{a.body}</p>
         <dl class="ap__dl">
-          <div><dt class="label">Modelový příklad</dt><dd>{a.example}</dd></div>
-          <div><dt class="label">Hranice argumentu</dt><dd>{a.limit}</dd></div>
-          <div><dt class="label">Otázka pro tým</dt><dd>{a.question}</dd></div>
+          <div><dt>Modelový příklad:</dt> <dd>{a.example}</dd></div>
+          <div><dt>Hranice argumentu:</dt> <dd>{a.limit}</dd></div>
+          <div><dt>Otázka pro tým:</dt> <dd>{a.question}</dd></div>
         </dl>
         {a.sources.length > 0 && <p class="meta ap__src">Zdroje: {a.sources.map((s, i) => <>{i > 0 && '; '}<span title={s.full}>{s.short}</span></>)}</p>}
         <label class="ap__pick no-print">
@@ -132,8 +132,8 @@ const { args, max = 3 } = Astro.props;
   .ap__title { margin: 0; font-size: var(--fs-l); line-height: 1.2; }
   .ap__body { margin: 0; }
   .ap__dl { margin: 0; display: grid; gap: 0.5rem; font-size: var(--fs-s); }
-  .ap__dl dt { color: var(--ink-3); }
-  .ap__dl dd { margin: 0.15rem 0 0; }
+  .ap__dl dt { display: inline; font-weight: 700; }
+  .ap__dl dd { display: inline; margin: 0; }
   .ap__src { margin: 0; }
   .ap__pick { position: relative; display: flex; margin-top: auto; padding-top: 0.5rem; }
   .ap__pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }

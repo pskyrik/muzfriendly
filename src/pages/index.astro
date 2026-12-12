@@ -4,7 +4,8 @@ import WorkshopMotif from '../components/imaginace/WorkshopMotif.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { href, wsHref } from '../lib/site';
-import { visible, allWorkshops } from '../lib/content';
+import { getEntry, getEntries } from 'astro:content';
+import { visible, allWorkshops, isVisible, shortCite } from '../lib/content';
 import voicesData from '../../public/data/hlasy-muzu.json';
 
 const voices = voicesData as { q: { id: string; text: string; short: string }[]; r: unknown[] };
@@ -12,6 +13,13 @@ const voices = voicesData as { q: { id: string; text: string; short: string }[];
 const workshops = await allWorkshops();
 const books = (await visible('culture')).filter((b) => b.data.status === 'published' && b.data.audiences.includes('public')).slice(0, 4);
 const cases = (await visible('caseStudies')).filter((c) => c.data.status === 'published').slice(0, 3);
+
+// Proč: úvod manifestu a jedno číslo se zdrojem (jen když je obojí zveřejněné)
+const procEntry = await getEntry('sections', 'proc');
+const manifest = procEntry && isVisible(procEntry.data.status) ? procEntry.data.manifest : undefined;
+const figEntry = (await visible('evidence')).find((e) => e.id === 'e01');
+const figRefs = figEntry ? (await getEntries(figEntry.data.references)).filter((r) => r && isVisible(r.data.status)) : [];
+const fig = figEntry && figRefs.length === figEntry.data.references.length ? { ...figEntry.data, cite: figRefs.map((r) => shortCite(r)).join('; ') } : undefined;
 
 const actions = [
   { title: 'Nahlédnout do Zrcadla knihovny', text: 'Týmová sebereflexe: kde dnes vaše knihovna stojí a čemu se věnovat dál.', to: '/imaginace/porozumet/#zrcadlo' },
@@ -39,9 +47,6 @@ const actions = [
         </div>
       </div>
     </div>
-    <div class="hero__band surface-arts" aria-hidden="true">
-      <div class="wrap label hero__band-text">Porozumět → Navrhovat → Oslovovat → Ověřovat</div>
-    </div>
   </section>
 
   <!-- 2 / Proč toto téma -->
@@ -50,16 +55,24 @@ const actions = [
       <SectionHead no="01 / Proč toto téma?" title="Koho naše knihovna nevidí?" />
       <div class="grid">
         <div class="why__text">
-          <Placeholder source="balíček Proč MužFriendly" id="home-why">
-            <p>Stručný společenský kontext projektu a výběr z argumentace „10 PROČ“. Text dodá obsahový balíček; ověřená data se zobrazí až s uvedením zdroje.</p>
-          </Placeholder>
+          {manifest ? (
+            <div class="why__lead"><p>{manifest.paragraphs[0]}</p><p>{manifest.paragraphs[manifest.paragraphs.length - 1]}</p></div>
+          ) : (
+            <Placeholder source="balíček Proč MužFriendly" id="home-why">
+              <p>Stručný společenský kontext projektu a výběr z argumentace „10 PROČ“.</p>
+            </Placeholder>
+          )}
           <p style="margin-top:1.5rem"><a href={href('/proc/')}>Celá argumentace a časté námitky →</a></p>
         </div>
         <div class="why__data">
-          <p class="label meta">Data z ověřených zdrojů</p>
-          <Placeholder label="Prostor pro data" source="výzkum projektu">
-            <p>Klíčová čísla se uvádějí vždy se zdrojem, velikostí vzorku a jmenovatelem.</p>
-          </Placeholder>
+          {fig && (
+            <figure class="why__fig">
+              <figcaption class="why__cap">{fig.table.caption} ({fig.population}, {fig.period})</figcaption>
+              <dl class="why__nums">{fig.table.rows.filter((r) => r.label !== 'Celkem').map((r) => <div><dt>{r.label}</dt><dd>{r.cells[0]}</dd></div>)}</dl>
+              <p class="why__src">Zdroj: {fig.cite}. {fig.limit}</p>
+              <p><a href={href('/proc/#v-cislech')}>Další čísla →</a></p>
+            </figure>
+          )}
         </div>
       </div>
     </div>
@@ -79,7 +92,7 @@ const actions = [
             <span class="ws-step__verb">{w.data.verb}</span>
             <span class="ws-step__title">{w.data.title}</span>
             <span class="ws-step__q">„{w.data.mainQuestion}“</span>
-            <span class="label ws-step__out">Výstup: {w.data.outcome}</span>
+            <span class="ws-step__out"><strong>Výstup:</strong> {w.data.outcome}</span>
           </a>
         </li>
       ))}
@@ -102,12 +115,11 @@ const actions = [
   <!-- 5 / Co můžete udělat -->
   <section class="section">
     <div class="wrap">
-      <SectionHead no="04 / Ve vaší knihovně" title="Co můžete udělat hned teď" />
+      <SectionHead title="Co můžete udělat hned teď" />
       <ul class="actions">
-        {actions.map((a, i) => (
+        {actions.map((a) => (
           <li>
             <a href={href(a.to)} class="action">
-              <span class="label action__no">{String(i + 1).padStart(2, '0')}</span>
               <span class="action__title">{a.title}</span>
               <span class="action__text">{a.text}</span>
               <span class="action__arrow" aria-hidden="true">→</span>
@@ -122,7 +134,7 @@ const actions = [
   <section class="section">
     <div class="wrap grid split">
       <div class="split__a">
-        <SectionHead no="05 / Inspirace" title="Příklady praxe a ukázkové služby" />
+        <SectionHead no="06 / Inspirace" title="Příklady praxe a ukázkové služby" />
         {cases.length > 0 && <ul class="list-ruled">{cases.map((c) => <li><a class="row-link" href={href(`/inspirace/praxe/${c.id}/`)}><span class="label">{c.data.country}</span><span class="row-link__title">{c.data.title}</span></a></li>)}</ul>}
         {cases.length === 0 ? (
           <Placeholder source="databáze případových studií"><p>České a zahraniční příklady praxe (např. komunitní dílny, programy pro otce, čtenářské skupiny). Možné budoucnosti (ukázkové koncepty) budou vždy odlišené od skutečných pilotních služeb.</p></Placeholder>
@@ -163,13 +175,19 @@ const actions = [
   .hero__accent { color: var(--muni-blue); }
   .hero__side { grid-column: 6 / span 7; margin-top: 1rem; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .hero__band { border-top: 1px solid var(--line); }
-  .hero__band-text { padding-block: 0.9rem; letter-spacing: 0.3em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   @media (max-width: 48rem) { .hero__title, .hero__side { grid-column: 1 / -1; } }
 
   .why__text { grid-column: 4 / span 5; }
   .why__data { grid-column: 10 / span 3; }
   @media (max-width: 60rem) { .why__text, .why__data { grid-column: 1 / -1; } }
+  .why__lead p { font-size: 1.125rem; line-height: 1.6; max-width: var(--measure); }
+  .why__lead p + p { margin-top: 1rem; }
+  .why__fig { margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .why__cap { font-size: var(--fs-s); color: var(--ink-2); }
+  .why__nums { display: flex; gap: 2rem; margin: 1rem 0; }
+  .why__nums dt { font-size: var(--fs-s); color: var(--ink-2); }
+  .why__nums dd { margin: 0; font-size: var(--fs-xl); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .why__src { font-size: var(--fs-xs); color: var(--ink-3); margin-bottom: 0.75rem; }
 
   .ws-path { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .ws-step + .ws-step { border-left: 1px solid var(--line); }
@@ -179,7 +197,7 @@ const actions = [
   .ws-step__verb { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
   .ws-step__title { font-weight: 700; }
   .ws-step__q { color: var(--ink-2); font-size: var(--fs-l); line-height: 1.3; flex: 1; }
-  .ws-step__out { color: var(--ink-3); }
+  .ws-step__out { color: var(--ink-2); font-size: var(--fs-s); line-height: 1.45; }
   .ws-step:not(:last-child) .ws-step__verb::after { content: ' →'; color: var(--ws); }
   @media (max-width: 60rem) { .ws-path { grid-template-columns: 1fr 1fr; } .ws-step:nth-child(3) { border-left: 0; } .ws-step:nth-child(n+3) { border-top: 1px solid var(--line); } }
   @media (max-width: 36rem) { .ws-path { grid-template-columns: 1fr; } .ws-step + .ws-step { border-left: 0; border-top: 1px solid var(--line); } }
@@ -195,12 +213,11 @@ const actions = [
   .actions { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
   .actions li { border-bottom: 1px solid var(--line); }
   .actions li:nth-child(odd) { border-right: 1px solid var(--line); }
-  .action { display: grid; grid-template-columns: 3rem 1fr 2rem; gap: 0.25rem 1rem; padding: 1.75rem 1.25rem 1.75rem 0; color: var(--ink); text-decoration: none; }
+  .action { display: grid; grid-template-columns: minmax(0, 1fr) 2rem; gap: 0.25rem 1rem; padding: 1.75rem 1.25rem 1.75rem 0; color: var(--ink); text-decoration: none; }
   .actions li:nth-child(even) .action { padding-left: 1.25rem; }
-  .action__no { grid-row: span 2; color: var(--ink-3); padding-top: 0.35rem; }
   .action__title { font-size: var(--fs-l); font-weight: 700; }
-  .action__text { grid-column: 2; color: var(--ink-2); }
-  .action__arrow { grid-column: 3; grid-row: 1; font-size: var(--fs-l); }
+  .action__text { grid-column: 1; color: var(--ink-2); }
+  .action__arrow { grid-column: 2; grid-row: 1; font-size: var(--fs-l); }
   .action:hover .action__title { color: var(--muni-blue); text-decoration: underline; }
   @media (max-width: 48rem) { .actions { grid-template-columns: 1fr; } .actions li:nth-child(odd) { border-right: 0; } .actions li:nth-child(even) .action { padding-left: 0; } }
 
