@@ -13,6 +13,7 @@
   "verified": true,
   "metadataSource": "vydavatel",
   "checked": "2026-12-12",
-  "relevanceApproved": false,
-  "status": "review"
+  "relevanceApproved": true,
+  "status": "published",
+  "relevanceChecked": "2026-12-12"
 }
