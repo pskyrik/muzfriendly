@@ -149,11 +149,11 @@ const dl = (kind: string) => downloads.filter((d) => d.data.kind === kind);
               <ul class="list-ruled">{theory.map((t) => <li class="row"><span class="label">{claimLabel[t.data.claim]}</span><strong>{t.data.title}</strong><span class="meta">{t.data.summary}</span></li>)}</ul>
             ) : <Placeholder source={src}><p>Teoretické karty s odkazy na glosář a centrální bibliografii.</p></Placeholder>}
           </div>
-          <div class="block" id="vyzkum">
-            <h3 class="block__title">Co říkají muži – výzkumné vhledy</h3>
+          <div class="block" id="hlasy">
+            <h3 class="block__title">Co říkají muži v rozhovorech</h3>
             {insights.length ? (
-              <ul class="list-ruled">{insights.map((i) => <li class="row"><span class="label">Vhled</span><strong>{i.data.title}</strong>{i.data.sample && <span class="meta">n = {i.data.sample.n} · {i.data.sample.denominator}</span>}</li>)}</ul>
-            ) : <Placeholder source="data uživatelského výzkumu"><p>Vhledy z výzkumu projektu relevantní pro tento workshop. Zobrazí se až po dodání a kontrole dat.</p></Placeholder>}
+              <ul class="list-ruled">{insights.map((i) => <li class="row"><span class="label">Z rozhovorů</span><strong>{i.data.title}</strong>{i.data.sample && <span class="meta">n = {i.data.sample.n} · {i.data.sample.denominator}</span>}</li>)}</ul>
+            ) : <Placeholder source={src}><p>Postřehy z rozhovorů s muži, které se k tomuto workshopu vztahují. Mezitím si projděte <a href={href('/hlasy-muzu/')}>Hlasy mužů</a>.</p></Placeholder>}
           </div>
           <div class="block" id="glosar">
             <h3 class="block__title">Pojmy z glosáře</h3>

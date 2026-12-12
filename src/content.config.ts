@@ -23,7 +23,7 @@ export const publicationStatus = z.enum(['draft', 'placeholder', 'review', 'publ
 export const validationStatus = z.enum(['concept', 'prototype', 'tested', 'pilot', 'operational']);
 
 /** Typ obsahového tvrzení – decentně vizuálně odlišeno. */
-export const claimType = z.enum(['finding', 'concept', 'synthesis', 'hypothesis', 'recommendation', 'example']);
+export const claimType = z.enum(['finding', 'voices', 'concept', 'synthesis', 'hypothesis', 'recommendation', 'example']);
 
 const workshopId = z.enum(['mf01', 'mf02', 'mf03', 'mf04']);
 
@@ -103,12 +103,12 @@ const glossary = defineCollection({
   }),
 });
 
-/** Výzkumný vhled. JSON. Vždy s velikostí vzorku a metodickým kontextem. */
+/** Postřeh z rozhovorů s muži (Hlasy mužů) nebo jiné evidence. JSON. Pokud uvádí čísla, vždy s n a kontextem. */
 const insights = defineCollection({
   loader: json('research/insights'),
   schema: z.object({
     ...base,
-    claim: claimType.default('finding'),
+    claim: claimType.default('voices'),
     theme: z.string().default(''),
     sample: z.object({ n: z.number().int().positive(), denominator: z.string(), source: z.string(), method: z.string() }).optional(),
     quotes: z.array(z.object({ text: z.string(), respondent: z.string().default('') })).default([]),

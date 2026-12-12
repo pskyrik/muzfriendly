@@ -8,4 +8,6 @@ export default defineConfig({
   base: '/muzfriendly',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Sekce 03 se původně jmenovala Výzkumný atlas (/vyzkum/).
+  redirects: { '/vyzkum': '/muzfriendly/hlasy-muzu/' },
 });

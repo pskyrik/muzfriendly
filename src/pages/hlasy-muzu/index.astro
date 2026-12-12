@@ -1,0 +1,356 @@
+---
+/**
+ * Hlasy mužů – interaktivní průzkumník 159 rozhovorů.
+ * Převzato ze samostatné sekce (sections/hlasy-muzu), logika beze změny, vzhled podle designového systému.
+ * Data: public/data/hlasy-muzu.json (generuje data/hlasy-muzu/pipeline/code_data.py).
+ * Klíče localStorage (mf-pins, mf-notes, mf-tags, mf-team, mf-guess, mf-seen) a formát klíče citace R001|q3 se nesmí měnit.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { href } from '../../lib/site';
+
+const dataUrl = href('/data/hlasy-muzu.json');
+const questions = [
+  'Kdy jsi byl naposledy v knihovně a proč? Pokud nechodíš, proč ne?',
+  'Co tě napadne, když se řekne veřejná knihovna? Pro koho podle tebe je?',
+  'Co ti v současném životě nejvíc chybí nebo co bys chtěl zlepšit?',
+  'Je něco, kvůli čemu bys do knihovny přišel, i kdyby sis nechtěl půjčit knihu?',
+  'Jsou témata, o kterých muži nemají moc příležitostí mluvit? Mohla by knihovna vytvořit prostor?',
+  'Kdyby knihovna říkala, že je „MužFriendly“, co by sis pod tím představil? Co by ti vadilo?',
+];
+---
+<BaseLayout title="Hlasy mužů" description="159 rozhovorů s muži o knihovnách, které vedli realizátoři projektu, knihovníci a studenti KISK. Témata, citace a pracovní deska pro tým.">
+  <div class="hm">
+    <header class="hm-head">
+      <div class="wrap">
+        <p class="label hm-eyebrow"><span>03 /</span> Hlasy mužů</p>
+        <h1 class="h1 hm-title">Hlasy mužů: co si myslí o knihovnách</h1>
+        <p class="lead hm-lead">159 rozhovorů, které vedli realizátoři projektu, zapojení knihovníci a studenti KISK s muži ve svém okolí. Vyberte otázku, klikněte na téma a čtěte, co muži v rozhovorech řekli. Citace si můžete připnout, okomentovat a sdílet s týmem.</p>
+        <p class="hm-notice"><strong>Nejde o výzkum.</strong> Rozhovory vznikly jako cvičení v kladení otázek, ne jako reprezentativní šetření. <a href="#jak-cist">Jak data číst</a></p>
+        <div class="hm-figs" id="figs"></div>
+        <div class="hm-hbtns">
+          <button class="btn btn--primary" id="rnd" type="button">Náhodný hlas</button>
+          <button class="btn" id="deskBtn" type="button">Moje pracovní deska (<span id="pinN">0</span>)</button>
+        </div>
+        <div id="voice" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <nav class="hm-tabs" aria-label="Otázky"><div class="wrap" id="tabs" role="tablist"></div></nav>
+
+    <div class="wrap hm-main">
+      <div class="hm-qhead"><h2 id="qtext"></h2><p id="qsub"></p></div>
+      <div class="hm-ctrl">
+        <span class="hm-sw">Věk:</span><span id="ages"></span>
+        <input id="q" type="search" placeholder="Hledat ve výpovědích…" aria-label="Hledat ve výpovědích" />
+        <label class="hm-sw"><input type="checkbox" id="guess" /> Nejdřív si tipnout</label>
+        <label class="hm-sw"><input type="checkbox" id="noise" /> Zobrazit šum</label>
+      </div>
+      <div class="hm-cols">
+        <section aria-label="Témata">
+          <div id="themes"></div>
+          <div class="hm-team">
+            <h3>Pro poradu týmu</h3>
+            <div id="prompt"></div>
+            <textarea id="teamNote" aria-label="Poznámka týmu k této otázce" placeholder="Co z toho plyne pro naši knihovnu? Jeden malý pokus, který zkusíme…"></textarea>
+            <small>Ukládá se jen ve vašem prohlížeči. Do exportu se přidá k připnutým citacím.</small>
+          </div>
+        </section>
+        <section aria-label="Výpovědi">
+          <div class="hm-lhead"><h3 id="lt"></h3><span id="ln"></span></div>
+          <div id="list"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="section hm-about" id="jak-cist">
+      <div class="wrap hm-about__grid">
+        <div>
+          <p class="label">Jak rozhovory vznikly</p>
+          <h2 class="h2">Učili jsme se ptát</h2>
+          <p>Realizátoři projektu, zapojení knihovníci a knihovnice a studenti KISK oslovovali muže ve svém okolí. Cílem bylo naučit se klást otázky a naslouchat, ne změřit, co si myslí „muži“. Rozhovory vedli různí lidé různým stylem; některé odpovědi jsou přepisem, jiné shrnutím tazatele.</p>
+        </div>
+        <div>
+          <p class="label">Co z rozhovorů vyčtete a co ne</p>
+          <ul class="hm-list">
+            <li>Nejde o reprezentativní výzkum. Respondenti jsou muži ve věku zhruba 30 až 89 let z okolí tazatelů. Procenta ukazují, jak často se téma objevilo v rozhovorech, ne kolik mužů v populaci to tak vidí.</li>
+            <li>Jedna odpověď může patřit do více témat. Témata byla přiřazena poloautomaticky podle klíčových slov a namátkově zkontrolována; pokud s přiřazením nesouhlasíte, přidejte vlastní štítek.</li>
+            <li>Část odpovědí je shrnutím tazatele, ne přímou citací. Jsou označené štítkem „shrnutí tazatele“.</li>
+            <li>Šum je vyčleněn zvlášť: chybějící odpovědi, holé „ano/ne/nevím“, vtipy a provokace a odpovědi zapsané k jiné otázce. Vtipy nejsou chyba: ukazují, jaké stereotypy téma vyvolává.</li>
+            <li>Odpovědi jsou anonymizované. Uvádí se jen přibližný věk.</li>
+          </ul>
+          <details class="hm-details"><summary>Co se ukládá a kam</summary><p>Připnuté citace, poznámky, vlastní štítky a tipy se ukládají jen ve vašem prohlížeči. Nikdo jiný je nevidí. Sdílet je můžete z pracovní desky (kopírovat nebo stáhnout jako text).</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-arts hm-try" id="zkuste-to">
+      <div class="wrap hm-about__grid">
+        <div>
+          <p class="label">Zkuste to sami</p>
+          <h2 class="h2">Šest otázek pro muže ve vašem okolí</h2>
+          <p>Nejcennější na rozhovorech je samotné ptaní. Stejné otázky může položit kdokoli z vašeho týmu: sousedovi, kamarádovi, tátovi. Postup přípravy rozhovoru najdete v nástroji <a href={href('/nastrojovna/mf01-4/')}>MF01.4 Scénář uživatelského rozhovoru</a>.</p>
+        </div>
+        <ol class="hm-qs">{questions.map((q) => <li>{q}</li>)}</ol>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="dlg" class="hm-dlg"><div class="hm-dh"><h2 id="dt"></h2><button id="dx" class="btn" type="button" aria-label="Zavřít">Zavřít</button></div><div class="hm-db" id="dbody"></div></dialog>
+
+  <script is:inline define:vars={{ dataUrl }}>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('mf-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf-'+k,JSON.stringify(v))}catch(e){}}};
+const STATUS=['obsah','Bez odpovědi','Jen ano / ne / nevím','Vtip nebo provokace','Mimo otázku nebo duplicita'];
+const AGES=[['vše',0,200],['do 39',0,39],['40–49',40,49],['50–59',50,59],['60+',60,200]];
+const PROMPTS={
+ q1:'Kdo z mužů, kteří do knihovny nechodí, by si vaší nabídky vůbec všiml? Kde se s nimi potkáváte jinde: ve škole jejich dětí, v práci, ve spolcích?',
+ q2:'Který obraz knihovny tu převládá a co ho dnes ve vaší knihovně potvrzuje? Co jedno byste mohli změnit, aby ho to vyvracelo?',
+ q3:'Které z těchto potřeb už vaše knihovna nějak naplňuje, jen o tom muži nevědí? Jak by se to dalo říct jejich jazykem?',
+ q4:'Vyberte jeden formát, který můžete vyzkoušet do tří měsíců. V kolik by musel začínat, aby se dalo přijít po práci?',
+ q5:'Jak nabídnout prostor pro tato témata, aniž by to vypadalo jako „pomoc“ nebo terapie? Co by muže pozvalo: společná činnost, host, praktické téma?',
+ q6:'Jak pojmenovat nabídku, aby nevyčleňovala a nezněla jako marketing? Co by muselo stát za označením, aby mu muži věřili?'
+};
+const yrs=v=>/\d$/.test(v)?' let':'';
+let D,qi=0,age=0,theme=null,noiseSel=null,shown=30;
+let pins=LS.get('pins',[]),notes=LS.get('notes',{}),tags=LS.get('tags',{}),team=LS.get('team',{}),guesses=LS.get('guess',{});
+
+fetch(dataUrl).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('#list').innerHTML='<p class="hm-empty">Data se nepodařilo načíst.</p>'});
+
+function init(){
+ const ans=D.r.reduce((s,r)=>s+r[3].filter(a=>a[1]===0).length,0),tot=D.r.length*6;
+ const ages=D.r.map(r=>r[1]);
+ $('#figs').innerHTML=[[D.r.length,'rozhovorů'],[Math.min(...ages)+'–'+Math.max(...ages),'let věk mužů'],[6,'otevřených otázek'],[Math.round(ans/tot*100)+' %','odpovědí s obsahem']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+ $('#tabs').innerHTML=D.q.map((q,i)=>`<button type="button" role="tab" id="t${i}" aria-selected="${i===qi}">${i+1}. ${esc(q.short)}</button>`).join('');
+ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;qi=+b.id.slice(1);theme=null;noiseSel=null;shown=30;history.replaceState(null,'','#otazka-'+(qi+1));render()};
+ $('#ages').innerHTML=AGES.map((a,i)=>`<button type="button" class="hm-chip" data-a="${i}" aria-pressed="${i===age}">${a[0]}</button>`).join(' ');
+ $('#ages').onclick=e=>{const b=e.target.closest('button');if(!b)return;age=+b.dataset.a;shown=30;render()};
+ $('#q').oninput=()=>{shown=30;renderList()};
+ $('#guess').onchange=render;$('#noise').onchange=()=>{noiseSel=null;render()};
+ $('#teamNote').oninput=e=>{team[D.q[qi].id]=e.target.value;LS.set('team',team)};
+ $('#rnd').onclick=randomVoice;$('#deskBtn').onclick=openDesk;$('#dx').onclick=()=>$('#dlg').close();
+ const h=location.hash.match(/otazka-(\d)/);if(h)qi=Math.min(5,+h[1]-1);
+ $('#guess').checked=Object.keys(guesses).length===0&&LS.get('seen',false)===false;LS.set('seen',true);
+ render();
+}
+function inAge(r){const a=AGES[age];return r[1]>=a[1]&&r[1]<=a[2]}
+function ageGroup(v){for(let i=1;i<AGES.length;i++)if(v>=AGES[i][1]&&v<=AGES[i][2])return i;return 0}
+function render(){
+ const q=D.q[qi];
+ document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===qi));
+ const tb=$('#t'+qi);if(tb)$('#tabs').scrollLeft=tb.offsetLeft-20;
+ document.querySelectorAll('#ages button').forEach((b,i)=>b.setAttribute('aria-pressed',i===age));
+ $('#qtext').textContent=q.text;
+ $('#prompt').textContent=PROMPTS[q.id];
+ $('#teamNote').value=team[q.id]||'';
+ $('#pinN').textContent=pins.length;
+ renderThemes();renderList();
+}
+function counts(){
+ const rows=D.r.filter(inAge),q=qi,c=new Array(D.q[q].themes.length).fill(0),st=[0,0,0,0,0];
+ const byAge=[0,1,2,3,4].map(()=>({n:0,c:new Array(D.q[q].themes.length).fill(0)}));
+ D.r.forEach(r=>{const a=r[3][q];if(a[1]!==0)return;const g=byAge[ageGroup(r[1])];g.n++;a[2].forEach(t=>g.c[t]++)});
+ rows.forEach(r=>{const a=r[3][q];st[a[1]]++;if(a[1]===0)a[2].forEach(t=>c[t]++)});
+ return {rows,c,st,byAge,base:st[0]};
+}
+function renderThemes(){
+ const q=D.q[qi],k=counts(),order=q.themes.map((t,i)=>i).sort((a,b)=>k.c[b]-k.c[a]);
+ $('#qsub').textContent=`${k.base} odpovědí s obsahem${age?' ve věkové skupině '+AGES[age][0]:''}. Klikněte na téma a zobrazí se výpovědi.`;
+ const g=guesses[q.id];
+ if($('#guess').checked&&!g){
+  $('#themes').innerHTML=`<div class="hm-gbox"><h3>Nejdřív si tipněte</h3><p>Která tři témata muži u této otázky podle vás zmiňovali nejčastěji? Vyberte tři a pak se podívejte na data.</p><div class="hm-gl">${q.themes.map((t,i)=>`<button type="button" class="hm-chip" data-g="${i}" aria-pressed="false">${esc(t.name)}</button>`).join('')}</div><button type="button" class="btn btn--primary" id="gok" disabled>Ukázat data</button></div>`;
+  const sel=new Set();
+  $('#themes').onclick=e=>{const b=e.target.closest('[data-g]');if(b){const i=+b.dataset.g;sel.has(i)?sel.delete(i):sel.size<3&&sel.add(i);document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',sel.has(+x.dataset.g)));$('#gok').disabled=sel.size!==3;return}
+   if(e.target.id==='gok'){guesses[q.id]=[...sel];LS.set('guess',guesses);renderThemes();renderList()}};
+  return;
+ }
+ let gres='';
+ if(g){const top3=order.slice(0,3),hit=g.filter(i=>top3.includes(i)).length;gres=`<div class="hm-gres">Váš tip: trefili jste <b>${hit} ze 3</b> nejčastějších témat. <button type="button" class="hm-chip" id="greset">Tipnout znovu</button></div>`}
+ const mx=Math.max(1,...k.c);
+ const ageCells=i=>[1,2,3,4].map(a=>{const G=k.byAge[a],p=G.n?Math.round(G.c[i]/G.n*100):0;return `<span style="background:color-mix(in srgb,var(--arts-blue) ${Math.min(100,p*1.6)}%,transparent)" title="${AGES[a][0]}: ${p} %">${p}</span>`}).join('');
+ let h=gres+`<div class="hm-aghead"><span>Téma · podíl odpovědí</span><span>% podle věku: do 39 · 40–49 · 50–59 · 60+</span></div>`;
+ h+=order.map(i=>{const t=q.themes[i],n=k.c[i],p=k.base?Math.round(n/k.base*100):0;return `<button type="button" class="hm-th${g&&g.includes(i)?' mine':''}" data-t="${i}" aria-pressed="${theme===i}" title="${esc(t.desc)}"><span class="nm">${esc(t.name)}</span><span class="n">${n} · ${p} %</span><span class="tr"><i style="width:${n/mx*100}%"></i></span><span class="ag">${ageCells(i)}</span></button>`}).join('');
+ const other=k.rows.filter(r=>r[3][qi][1]===0&&!r[3][qi][2].length).length;
+ if(other)h+=`<button type="button" class="hm-th" data-t="-1" aria-pressed="${theme===-1}"><span class="nm">Nezařazené</span><span class="n">${other}</span><span class="tr"><i style="width:${other/mx*100}%"></i></span></button>`;
+ h+=`<p class="hm-note">Čísla v řádku pod pruhem: kolik procent mužů dané věkové skupiny (s odpovědí) téma v rozhovoru zmínilo.</p>`;
+ if($('#noise').checked){h+=`<div class="hm-noisebox"><h3>Šum a vtipy (mimo počty)</h3>${[1,2,3,4].map(s=>`<button type="button" class="hm-th" data-n="${s}" aria-pressed="${noiseSel===s}"><span class="nm">${STATUS[s]}</span><span class="n">${k.st[s]}</span></button>`).join('')}</div>`}
+ $('#themes').innerHTML=h;
+ $('#themes').onclick=e=>{if(e.target.id==='greset'){delete guesses[q.id];LS.set('guess',guesses);$('#guess').checked=true;renderThemes();renderList();return}
+  const b=e.target.closest('.hm-th');if(!b)return;shown=30;
+  if(b.dataset.n){noiseSel=noiseSel===+b.dataset.n?null:+b.dataset.n;theme=null}else{const t=+b.dataset.t;theme=theme===t?null:t;noiseSel=null}
+  renderThemes();renderList();if(innerWidth<860)$('#lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+}
+function key(r){return r[0]+'|'+D.q[qi].id}
+function hl(t,s){t=esc(t);if(!s)return t;const re=new RegExp('('+s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return t.replace(re,'<mark>$1</mark>')}
+function renderList(){
+ const q=D.q[qi],s=$('#q').value.trim().toLowerCase();
+ let rows=D.r.filter(inAge).filter(r=>{const a=r[3][qi];
+  if(noiseSel)return a[1]===noiseSel;
+  if(a[1]!==0)return false;
+  if(theme===-1)return !a[2].length;
+  if(theme!==null)return a[2].includes(theme);
+  return true});
+ if(s)rows=rows.filter(r=>r[3][qi][0].toLowerCase().includes(s)||(tags[key(r)]||[]).join(' ').toLowerCase().includes(s));
+ rows.sort((a,b)=>b[3][qi][0].length-a[3][qi][0].length);
+ if($('#guess').checked&&!guesses[q.id]&&!noiseSel){$('#lt').textContent='Výpovědi';$('#ln').textContent='';$('#list').innerHTML='<p class="hm-empty">Nejdřív si vlevo tipněte tři nejčastější témata. Pak se tu zobrazí, co muži v rozhovorech řekli.</p>';return}
+ $('#lt').textContent=noiseSel?STATUS[noiseSel]:theme===-1?'Nezařazené odpovědi':theme!==null?q.themes[theme].name:'Všechny odpovědi';
+ $('#ln').textContent=rows.length+' výpovědí';
+ const card=r=>{const a=r[3][qi],k=key(r),p=pins.includes(k);
+  return `<article class="hm-card${a[1]?' noise':''}"><blockquote>${hl(a[0]||'(bez odpovědi)',s)}</blockquote>
+  <div class="hm-meta"><span>${esc(r[2]||'věk neuveden')}${yrs(r[2])}</span>${a[3]?'<span class="hm-tag par">shrnutí tazatele</span>':''}${a[2].map(t=>`<span class="hm-tag">${esc(q.themes[t].name)}</span>`).join('')}${(tags[k]||[]).map(t=>`<span class="hm-tag own">${esc(t)}</span>`).join('')}</div>
+  <div class="hm-acts"><button type="button" data-pin="${esc(r[0])}" class="${p?'on':''}" aria-pressed="${p}">${p?'Připnuto':'Připnout'}</button><button type="button" data-full="${esc(r[0])}">Celý rozhovor</button><button type="button" data-tag="${esc(r[0])}">Vlastní štítek</button></div></article>`};
+ $('#list').innerHTML=rows.length?rows.slice(0,shown).map(card).join('')+(rows.length>shown?`<button type="button" class="btn hm-more" id="more">Zobrazit dalších ${Math.min(30,rows.length-shown)}</button>`:''):'<p class="hm-empty">Žádná výpověď neodpovídá výběru.</p>';
+ $('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='more'){shown+=30;renderList();return}
+  const r=D.r.find(x=>x[0]===(b.dataset.pin||b.dataset.full||b.dataset.tag));
+  if(!r)return;
+  if(b.dataset.pin){const k=key(r);pins=pins.includes(k)?pins.filter(x=>x!==k):[...pins,k];LS.set('pins',pins);$('#pinN').textContent=pins.length;renderList()}
+  if(b.dataset.full)openFull(r);
+  if(b.dataset.tag){const art=b.closest('.hm-card');if(art.querySelector('.hm-ownin'))return;art.insertAdjacentHTML('beforeend',`<form class="hm-ownin"><input placeholder="např. otcové, po rozvodu, nápad na akci" aria-label="Vlastní štítek"><button>Přidat</button></form>`);const f=art.querySelector('.hm-ownin');f.querySelector('input').focus();f.onsubmit=ev=>{ev.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;const k=key(r);tags[k]=[...new Set([...(tags[k]||[]),v])];LS.set('tags',tags);renderList()}}
+ };
+}
+function openFull(r){
+ $('#dt').textContent=`Rozhovor ${r[0]} · ${r[2]}${yrs(r[2])}`;
+ $('#dbody').innerHTML=D.q.map((q,i)=>`<h3>${i+1}. ${esc(q.text)}</h3><p>${esc(r[3][i][0]||'(bez odpovědi)')}</p>`).join('');
+ $('#dlg').showModal();
+}
+function randomVoice(){
+ const pool=[];D.r.forEach(r=>r[3].forEach((a,i)=>{if(a[1]===0&&a[0].length>60&&a[0].length<320&&!a[3])pool.push([r,i])}));
+ const [r,i]=pool[Math.floor(Math.random()*pool.length)];
+ const v=$('#voice');v.style.display='block';v.innerHTML=`„${esc(r[3][i][0])}“<small>Muž, ${esc(r[2])}${yrs(r[2])} · odpověď na otázku: ${esc(D.q[i].short.toLowerCase())}</small>`;
+}
+function exportText(){
+ let out='MužFriendly knihovny: pracovní deska\n\n';
+ D.q.forEach(q=>{const ps=pins.filter(p=>p.endsWith('|'+q.id));if(!ps.length&&!team[q.id])return;out+=`## ${q.text}\n\n`;
+  if(team[q.id])out+=`Poznámka týmu: ${team[q.id]}\n\n`;
+  ps.forEach(p=>{const [id]=p.split('|'),r=D.r.find(x=>x[0]===id),i=D.q.indexOf(q);if(!r)return;out+=`- „${r[3][i][0]}“ (${r[2]}${yrs(r[2])})${(tags[p]||[]).length?' [štítky: '+tags[p].join(', ')+']':''}${notes[p]?'\n  Poznámka: '+notes[p]:''}\n`});out+='\n'});
+ return out;
+}
+function download(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText()],{type:'text/markdown;charset=utf-8'}));
+ a.download='hlasy-muzu-pracovni-deska.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},0);
+}
+function openDesk(){
+ $('#dt').textContent='Moje pracovní deska';
+ const items=pins.map(p=>{const [id,qid]=p.split('|'),r=D.r.find(x=>x[0]===id),i=D.q.findIndex(q=>q.id===qid);return r&&i>=0?{p,r,i}:null}).filter(Boolean);
+ $('#dbody').innerHTML=(items.length?`<div class="hm-acts"><button type="button" id="cp">Kopírovat jako text</button><button type="button" id="dl">Stáhnout jako .md</button><button type="button" id="clr">Vyprázdnit desku</button></div>`:'')+
+  (items.length?items.map(o=>`<div class="hm-pin"><small>${esc(D.q[o.i].short)} · ${esc(o.r[2])}${yrs(o.r[2])}</small><p>„${esc(o.r[3][o.i][0])}“</p><textarea data-note="${esc(o.p)}" placeholder="Proč je to důležité pro naši knihovnu?" aria-label="Poznámka k citaci">${esc(notes[o.p]||'')}</textarea><div class="hm-acts"><button type="button" data-un="${esc(o.p)}">Odepnout</button></div></div>`).join(''):'<p class="hm-empty">Zatím nic. U výpovědí klikněte na „Připnout“ a sestavte si výběr pro poradu, prezentaci nebo návrh služby.</p>');
+ const db=$('#dbody');
+ db.oninput=e=>{const t=e.target.dataset.note;if(t){notes[t]=e.target.value;LS.set('notes',notes)}};
+ db.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='cp'){try{await navigator.clipboard.writeText(exportText());b.textContent='Zkopírováno'}catch(err){b.textContent='Kopírování se nepovedlo'}}
+  if(b.id==='dl')download();
+  if(b.id==='clr'){if(!confirm('Opravdu odepnout všechny citace? Poznámky zůstanou uložené.'))return;pins=[];LS.set('pins',pins);openDesk();render()}
+  if(b.dataset.un){pins=pins.filter(x=>x!==b.dataset.un);LS.set('pins',pins);openDesk();render()}};
+ if(!$('#dlg').open)$('#dlg').showModal();
+}
+addEventListener('hashchange',()=>{const h=location.hash.match(/otazka-(\d)/);if(h&&D){qi=Math.min(5,+h[1]-1);theme=null;render()}});
+}
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .hm button { cursor: pointer; }
+  .hm-head { padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) 2rem; border-bottom: 1px solid var(--line); }
+  .hm-eyebrow { color: var(--ink-2); margin-bottom: 1.25rem; }
+  .hm-eyebrow span { color: var(--muni-blue); font-weight: 700; }
+  .hm-title { max-width: 18ch; }
+  .hm-lead { margin-top: 1.25rem; max-width: 44rem; }
+  .hm-notice { margin-top: 1.25rem; max-width: 44rem; padding: 0.75rem 1rem; background: var(--arts-blue-soft); border-left: 4px solid var(--arts-blue); font-size: var(--fs-s); }
+  .hm-figs { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .hm-figs b { display: block; font-size: var(--fs-xl); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .hm-figs span { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
+  .hm-hbtns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .hm-hbtns .btn, .hm .hm-more, .hm-dlg .btn { min-height: 44px; }
+  #voice { display: none; margin-top: 1.5rem; max-width: 70ch; font-size: var(--fs-l); line-height: 1.4; border-left: 4px solid var(--muni-blue); padding: 0.25rem 0 0.25rem 1rem; }
+  #voice small { display: block; color: var(--ink-3); font-size: var(--fs-s); margin-top: 0.5rem; }
+
+  .hm-tabs { position: sticky; top: calc(4.25rem + 1px); z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .hm-tabs .wrap { display: flex; gap: 0; overflow-x: auto; }
+  .hm-tabs button { flex: none; min-height: 48px; padding: 0 1rem; border: 0; border-right: 1px solid var(--line-soft); background: transparent; color: var(--ink-2); font-weight: 700; font-size: var(--fs-s); }
+  .hm-tabs button:hover { color: var(--muni-blue); }
+  .hm-tabs button[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+
+  .hm-main { padding-block: 0 var(--section); }
+  .hm-qhead { padding: 2rem 0 0.5rem; }
+  .hm-qhead h2 { font-size: var(--fs-xl); max-width: 32ch; }
+  .hm-qhead p { color: var(--ink-3); margin: 0.6rem 0 0; }
+  .hm-ctrl { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 1rem 0 1.5rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+  .hm-chip { min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--ink); background: var(--paper); font-size: var(--fs-s); }
+  .hm-chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+  .hm #q { flex: 1 1 14rem; max-width: 22rem; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--ink); border-radius: 0; font-size: var(--fs-m); }
+  .hm-sw { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: var(--fs-s); color: var(--ink-2); }
+  .hm-sw input { width: 20px; height: 20px; accent-color: var(--muni-blue); }
+  .hm-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 1rem + 3vw, 4rem); }
+  @media (max-width: 860px) { .hm-cols { grid-template-columns: minmax(0, 1fr); } }
+
+  .hm-th { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; width: 100%; text-align: left; border: 0; border-left: 3px solid transparent; padding: 0.6rem 0.75rem; background: transparent; }
+  .hm-th:hover { background: var(--paper-2); }
+  .hm-th[aria-pressed='true'] { background: var(--paper-2); border-left-color: var(--muni-blue); }
+  .hm-th .nm { font-weight: 700; font-size: var(--fs-s); }
+  .hm-th .n { font-size: var(--fs-s); color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; }
+  .hm-th .tr { grid-column: 1 / -1; height: 10px; background: var(--line-soft); }
+  .hm-th .tr i { display: block; height: 100%; background: var(--ink); }
+  .hm-th[aria-pressed='true'] .tr i { background: var(--muni-blue); }
+  .hm-th.mine .nm::after { content: '  ● váš tip'; color: var(--muni-blue); font-size: var(--fs-xs); }
+  .hm-th .ag { grid-column: 1 / -1; display: flex; gap: 4px; font-size: 0.75rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .hm-th .ag span { flex: 1; text-align: center; padding: 1px 0; }
+  .hm-aghead { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); margin: 0.25rem 0.75rem 0.75rem; }
+  .hm-note { font-size: var(--fs-xs); color: var(--ink-3); margin: 0.75rem; }
+  .hm-gbox, .hm-team { background: var(--paper-2); padding: 1.25rem; border-top: 3px solid var(--ink); }
+  .hm-gbox h3, .hm-team h3 { font-size: var(--fs-m); margin-bottom: 0.5rem; }
+  .hm-gl { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+  .hm-gres { background: var(--arts-blue-soft); padding: 0.75rem 1rem; margin: 0 0 1rem; font-size: var(--fs-s); }
+  .hm-noisebox { margin-top: 1.5rem; border-top: 1px dashed var(--ink-3); padding-top: 1rem; }
+  .hm-noisebox h3 { font-size: var(--fs-s); margin: 0 0.75rem 0.5rem; }
+  .hm-team { margin-top: 2rem; }
+  .hm-team textarea { width: 100%; min-height: 96px; margin-top: 0.75rem; padding: 0.6rem; border: 1px solid var(--ink); border-radius: 0; font-size: var(--fs-m); }
+  .hm-team small { color: var(--ink-3); }
+
+  .hm-lhead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+  .hm-lhead h3 { font-size: var(--fs-l); }
+  .hm-lhead span { font-size: var(--fs-s); color: var(--ink-3); }
+  .hm-card { border-bottom: 1px solid var(--line-soft); padding: 1.25rem 0; }
+  .hm-card blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+  .hm-card.noise blockquote { color: var(--ink-2); }
+  .hm-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--ink-3); }
+  .hm-tag { border: 1px solid var(--line-soft); background: var(--paper-2); padding: 0.1rem 0.5rem; color: var(--ink); }
+  .hm-tag.own { background: transparent; border-color: var(--muni-blue); color: var(--muni-blue); }
+  .hm-tag.par { background: transparent; border-style: dashed; border-color: var(--ink-3); color: var(--ink-3); }
+  .hm-acts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .hm-acts button { min-height: 40px; padding: 0 0.8rem; border: 1px solid var(--ink); background: var(--paper); font-size: var(--fs-s); }
+  .hm-acts button:hover { background: var(--paper-2); }
+  .hm-acts button.on { background: var(--muni-blue); border-color: var(--muni-blue); color: #fff; }
+  .hm mark { background: var(--arts-blue-soft); color: var(--ink); box-shadow: 0 2px 0 var(--arts-blue); }
+  .hm-more { width: 100%; justify-content: center; margin-top: 1rem; }
+  .hm-ownin { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+  .hm-ownin input { flex: 1; min-height: 40px; padding: 0.4rem 0.6rem; border: 1px solid var(--ink); border-radius: 0; }
+  .hm-ownin button { min-height: 40px; padding: 0 0.8rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); }
+  .hm-empty { color: var(--ink-3); padding: 1.25rem 0; }
+
+  .hm-about { border-top: 1px solid var(--line); }
+  .hm-about__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 1rem + 4vw, 5rem); }
+  .hm-about .label, .hm-try .label { margin-bottom: 1rem; }
+  .hm-about h2, .hm-try h2 { margin-bottom: 1rem; }
+  .hm-list { padding-left: 1.2rem; }
+  .hm-list li { margin-bottom: 0.6rem; }
+  .hm-details { margin-top: 1rem; border-top: 1px solid var(--line-soft); padding-top: 0.75rem; }
+  .hm-details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  .hm-try a { color: var(--ink); font-weight: 700; }
+  .hm-qs { padding-left: 1.5rem; font-size: var(--fs-l); line-height: 1.35; }
+  .hm-qs li { padding: 0.6rem 0; border-bottom: 1px solid var(--ink); }
+  @media (max-width: 860px) { .hm-about__grid { grid-template-columns: 1fr; } }
+
+  .hm-dlg { border: 1px solid var(--ink); border-radius: 0; padding: 0; max-width: 46rem; width: calc(100% - 1.5rem); background: var(--paper); color: var(--ink); }
+  .hm-dlg::backdrop { background: rgb(0 0 0 / 0.6); }
+  .hm-dh { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); }
+  .hm-dh h2 { font-size: var(--fs-l); }
+  .hm-db { padding: 0.5rem 1.25rem 1.25rem; max-height: 70vh; overflow: auto; }
+  .hm-db h3 { font-size: var(--fs-s); color: var(--ink-3); margin: 1rem 0 0.25rem; }
+  .hm-db p { margin: 0; }
+  .hm-pin { border-bottom: 1px solid var(--line-soft); padding: 1rem 0; }
+  .hm-pin small { color: var(--ink-3); }
+  .hm-pin textarea { width: 100%; min-height: 60px; margin-top: 0.5rem; padding: 0.5rem; border: 1px solid var(--ink); border-radius: 0; font-size: var(--fs-s); }
+  @media print { .hm-tabs, .hm-ctrl, .hm-hbtns, .hm-acts { display: none !important; } }
+</style>

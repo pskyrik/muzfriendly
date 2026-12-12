@@ -4,9 +4,11 @@ import SectionHead from '../components/SectionHead.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { href } from '../lib/site';
 import { visible } from '../lib/content';
+import voicesData from '../../public/data/hlasy-muzu.json';
+
+const voices = voicesData as { q: { id: string; text: string; short: string }[]; r: unknown[] };
 
 const workshops = (await visible('workshops')).sort((a, b) => a.data.number.localeCompare(b.data.number));
-const insights = (await visible('insights')).filter((i) => i.data.status === 'published').slice(0, 3);
 const books = (await visible('books')).filter((b) => b.data.status === 'published').slice(0, 4);
 const cases = (await visible('caseStudies')).filter((c) => c.data.status === 'published').slice(0, 3);
 
@@ -82,18 +84,16 @@ const actions = [
     </ol>
   </section>
 
-  <!-- 4 / Co říkají muži -->
+  <!-- 4 / Hlasy mužů -->
   <section class="section surface-paper2">
     <div class="wrap">
-      <SectionHead no="03 / Co říkají muži?" title="Výzkumný atlas" lead="Zjištění z uživatelského výzkumu projektu, propojená s nástroji a prototypy." />
-      {insights.length === 0 ? (
-        <Placeholder source="data uživatelského výzkumu" id="home-research">
-          <p>Hlavní výzkumné vhledy se zobrazí po dodání a odborné kontrole dat. Web nezobrazuje žádná ilustrativní ani odhadovaná čísla.</p>
-        </Placeholder>
-      ) : (
-        <ul class="list-ruled">{insights.map((i) => <li><a class="row-link" href={href('/vyzkum/')}><span class="label">Vhled</span><span class="row-link__title">{i.data.title}</span></a></li>)}</ul>
-      )}
-      <p style="margin-top:1.5rem"><a href={href('/vyzkum/')}>Do výzkumného atlasu →</a></p>
+      <SectionHead no="03 / Hlasy mužů" title="Co říkají muži o knihovnách" lead={`${voices.r.length} rozhovorů, které vedli realizátoři projektu, knihovníci a studenti KISK s muži ve svém okolí. Nejde o výzkum, ale o pohledy, ze kterých se dá vyjít.`} />
+      <ol class="voices">
+        {voices.q.map((q, i) => (
+          <li><a href={href(`/hlasy-muzu/#otazka-${i + 1}`)}><span class="label">{String(i + 1).padStart(2, '0')}</span><span class="voices__q">{q.text}</span></a></li>
+        ))}
+      </ol>
+      <p style="margin-top:2rem"><a class="btn" href={href('/hlasy-muzu/')}>Prozkoumat hlasy mužů <span class="arrow" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -178,6 +178,14 @@ const actions = [
   .ws-step:not(:last-child) .ws-step__verb::after { content: ' →'; color: var(--ws); }
   @media (max-width: 60rem) { .ws-path { grid-template-columns: 1fr 1fr; } .ws-step:nth-child(3) { border-left: 0; } .ws-step:nth-child(n+3) { border-top: 1px solid var(--line); } }
   @media (max-width: 36rem) { .ws-path { grid-template-columns: 1fr; } .ws-step + .ws-step { border-left: 0; border-top: 1px solid var(--line); } }
+
+  .voices { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .voices li { border-bottom: 1px solid var(--line); }
+  .voices a { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.25rem 1.25rem 1.5rem 0; color: var(--ink); text-decoration: none; }
+  .voices__q { font-size: var(--fs-l); line-height: 1.3; }
+  .voices a:hover .voices__q { color: var(--muni-blue); text-decoration: underline; }
+  @media (max-width: 60rem) { .voices { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 36rem) { .voices { grid-template-columns: 1fr; } }
 
   .actions { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
   .actions li { border-bottom: 1px solid var(--line); }

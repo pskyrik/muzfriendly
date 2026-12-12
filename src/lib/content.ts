@@ -36,6 +36,7 @@ export const validationLabel: Record<string, string> = {
 
 export const claimLabel: Record<string, string> = {
   finding: 'Výzkumné zjištění',
+  voices: 'Z rozhovorů s muži',
   concept: 'Teoretický koncept',
   synthesis: 'Syntéza projektu',
   hypothesis: 'Pracovní hypotéza',

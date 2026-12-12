@@ -11,7 +11,7 @@ Web běží pod `https://pskyrik.github.io/muzfriendly/`. Všechny cesty níže 
 | `/porozumet/glosar/` | Glosář s vyhledáváním a filtrem | glossary |
 | `/porozumet/glosar/<id>/` | Heslo glosáře | glossary |
 | `/porozumet/bibliografie/` | Centrální bibliografie | references |
-| `/vyzkum/` | 03 Výzkumný atlas (`#metodologie`, `#respondenti`, `#limity`) | insights, visualizations |
+| `/hlasy-muzu/` | 03 Hlasy mužů (`#metodologie`, `#respondenti`, `#limity`) | insights, visualizations |
 | `/akademie/` | 04 Přehled workshopů | workshops |
 | `/akademie/<mf01…mf04>/` | Detail workshopu (`#uvod`, `#poznatky`, `#vzdelavani`, `#nastroje`, `#prototypy`, `#do-praxe`) | workshops a vazby |
 | `/nastrojovna/` | 05 Nástrojovna (`#checklisty`, `#pruvodce`, `#prototypy`, `#piloty`) | tools, checklists, prototypes, pilots |

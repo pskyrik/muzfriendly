@@ -9,7 +9,7 @@ export const site = {
 export const nav = [
   { no: '01', label: 'Proč MužFriendly?', href: '/proc/' },
   { no: '02', label: 'Porozumět maskulinitám', href: '/porozumet/' },
-  { no: '03', label: 'Co říkají muži?', href: '/vyzkum/' },
+  { no: '03', label: 'Hlasy mužů', href: '/hlasy-muzu/' },
   { no: '04', label: 'Akademie', href: '/akademie/' },
   { no: '05', label: 'Nástrojovna', href: '/nastrojovna/' },
   { no: '06', label: 'Inspirace a čítárna', href: '/inspirace/' },

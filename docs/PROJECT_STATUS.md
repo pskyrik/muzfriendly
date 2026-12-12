@@ -12,7 +12,7 @@ _Aktualizováno 2026-12-12_
 - [x] Akademie: přehled + jednotná šablona workshopu (MF01–MF04 strukturálně stejně)
 - [x] Šablony: odborná studie, heslo glosáře, nástroj, prototyp (12 bloků), pilot, případová studie
 - [x] Glosář s vyhledáváním a filtrem, Nástrojovna s filtry, zdroje s filtrem
-- [x] Výzkumný atlas s prázdnými stavy a komponentou grafu
+- [x] Hlasy mužů (/hlasy-muzu/): interaktivní průzkumník 159 rozhovorů, tipování, pracovní deska s exportem (nahradilo Výzkumný atlas, /vyzkum/ přesměrováno)
 - [x] 18 obsahových kolekcí se schématy a vazbami
 - [x] Obsahová kostra ze zadání: 4 workshopy, 20 nástrojů, 8 prototypů (stav placeholder)
 - [x] content-inbox: kontrola, import s rollbackem, publikace; vzorový balíček
