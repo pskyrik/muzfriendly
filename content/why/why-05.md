@@ -1,7 +1,7 @@
 ---
 title: "Vztahy potřebují místa."
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 5
 claim: finding

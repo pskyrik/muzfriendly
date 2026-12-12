@@ -31,10 +31,11 @@ const s = entry && isVisible(entry.data.status) ? entry.data : undefined;
 const persp = (await visible('perspectives')).sort((a, b) => a.data.order - b.data.order);
 const perspectives = await Promise.all(persp.map(async (p) => ({ p, C: (await render(p)).Content, sources: await src(p.data.references) })));
 
-const evidence = await Promise.all((await visible('evidence')).sort((a, b) => a.data.order - b.data.order).map(async (e) => ({
+/** Datová karta se zobrazí, jen když jsou zveřejněné všechny její zdroje (bez zdroje se číslo neukazuje). */
+const evidence = (await Promise.all((await visible('evidence')).sort((a, b) => a.data.order - b.data.order).map(async (e) => ({
   id: e.id, order: e.data.order, title: e.data.title, population: e.data.population, period: e.data.period, table: e.data.table,
-  bars: e.data.bars, interpretation: e.data.interpretation, limit: e.data.limit, sourceCheck: e.data.sourceCheck, sources: await src(e.data.references),
-})));
+  bars: e.data.bars, interpretation: e.data.interpretation, limit: e.data.limit, sourceCheck: e.data.sourceCheck, sources: await src(e.data.references), refCount: e.data.references.length,
+})))).filter((e) => e.sources.length === e.refCount);
 
 const args = await Promise.all((await visible('arguments')).sort((a, b) => a.data.order - b.data.order).map(async (a) => ({
   id: a.id, order: a.data.order, title: a.data.title, claims: a.data.claims.length ? a.data.claims : [a.data.claim],

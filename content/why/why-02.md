@@ -1,7 +1,7 @@
 ---
 title: "Univerzalita neznamená stejnost."
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 2
 claim: normative

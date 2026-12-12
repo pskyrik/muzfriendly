@@ -1,7 +1,7 @@
 ---
 title: "Mužství není neměnná kategorie"
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 1
 claim: concept

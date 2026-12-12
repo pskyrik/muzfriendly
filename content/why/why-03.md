@@ -1,7 +1,7 @@
 ---
 title: "Ne všechny muže knihovny oslovují."
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 3
 claim: finding

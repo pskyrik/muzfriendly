@@ -1,7 +1,7 @@
 ---
 title: "Navrhování pro konkrétní lidi může zlepšovat služby všem."
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 10
 claim: hypothesis

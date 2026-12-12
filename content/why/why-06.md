@@ -1,7 +1,7 @@
 ---
 title: "Život se neodehrává podle věkových kategorií."
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 6
 claim: concept

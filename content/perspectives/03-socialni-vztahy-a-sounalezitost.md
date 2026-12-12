@@ -1,7 +1,7 @@
 ---
 title: "Sociální vztahy a sounáležitost"
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 3
 claim: finding

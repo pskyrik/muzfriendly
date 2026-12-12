@@ -1,7 +1,7 @@
 ---
 title: "Muži nejsou pouze příjemci služeb."
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 8
 claim: method

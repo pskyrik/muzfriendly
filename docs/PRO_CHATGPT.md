@@ -56,7 +56,7 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 
 | | Oblast | Adresa | Stav |
 |---|---|---|---|
-| 01 | Proč MužFriendly? | /proc/ | obsah integrovaný (balíček proc-v1), ve stavu review |
+| 01 | Proč MužFriendly? | /proc/ | zveřejněno (nové zdroje čekají na kontrolu relevance, 4 tiskoviny na opravu) |
 | 02 | Porozumět maskulinitám | /porozumet/ | struktura pro studie, glosář a bibliografii |
 | 03 | Hlasy mužů | /hlasy-muzu/ | hotovo: průzkumník 159 rozhovorů |
 | 04 | Imaginace | /imaginace/ | všechny čtyři workshopy zveřejněné |

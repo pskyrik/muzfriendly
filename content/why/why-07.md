@@ -1,7 +1,7 @@
 ---
 title: "Knihovny mohou vytvářet podmínky pro wellbeing."
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 7
 claim: hypothesis

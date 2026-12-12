@@ -1,7 +1,7 @@
 ---
 title: "Zdraví, zranitelnost a vyhledávání podpory"
 summary: ''
-status: review
+status: published
 updated: '2026-12-12'
 order: 2
 claim: finding
