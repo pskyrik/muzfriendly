@@ -1,6 +1,6 @@
 # Stav implementace
 
-_Aktualizováno 2026-12-12_
+_Aktualizováno 2026-12-12. Souhrn pro ChatGPT a tým: [PREHLED_PRO_CHATGPT.md](PREHLED_PRO_CHATGPT.md)_
 
 ## Fáze 1 – produktová kostra ✅ (první verze)
 
