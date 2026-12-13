@@ -2,6 +2,14 @@
 
 _Aktualizováno 2026-12-13. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md)_
 
+## Nástrojovna v1a (větev `nastrojovna/v1a`, 2026-12-13, review)
+
+- [x] Balíček `nastrojovna-v1a`: slovník 12 situací (`content/toolbox/nastrojovna.json`, nová kolekce `toolbox`)
+- [x] Metadata 20 nástrojů (summary, purpose, output, whenToUse, inputs, phase, formats, nextStep, related, situations); názvy, adresy, postupy, čas, plátna a dokumenty beze změny
+- [x] Detail nástroje: doporučený další krok na prvním místě, u nástrojů z jiného workshopu označení Imaginace
+- [ ] Schválení a `status: published` (dokud jsou nástroje v review, produkční web je skrývá)
+- [ ] Dodávka v1b
+
 ## Laboratoř inspirace v2 ✅ zveřejněno 2026-12-13 (zkontrolováno týmem)
 
 - [x] Balíček `laborator-inspirace-v2`: 41 záznamů (31 nových, 10 sloučených podle ID, původní ID a odkazy zachované), vše `review`

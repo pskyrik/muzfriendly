@@ -37,6 +37,7 @@ content-inbox/mf01-v1/
   insights/*.json
   visualizations/*.json
   tools/*.md
+  toolbox/nastrojovna.json  slovník situací Nástrojovny (situations)
   checklists/*.json
   challenges/*.md
   dilemmas/*.json

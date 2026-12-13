@@ -1,0 +1,55 @@
+{
+  "title": "Nástrojovna: společná data",
+  "status": "review",
+  "updated": "2026-12-13",
+  "situations": [
+    {
+      "id": "nevidime-lidi",
+      "label": "Nevíme, koho naše knihovna přehlíží."
+    },
+    {
+      "id": "otevrit-tema",
+      "label": "Chceme otevřít téma v týmu."
+    },
+    {
+      "id": "naslouchat",
+      "label": "Chceme lépe poznat muže v našem okolí."
+    },
+    {
+      "id": "hledat-napady",
+      "label": "Máme poznatky, ale chybějí nám nápady."
+    },
+    {
+      "id": "rozpracovat-napad",
+      "label": "Máme nápad, ale nevíme, jak začít."
+    },
+    {
+      "id": "spoluvytvaret",
+      "label": "Chceme službu tvořit společně s lidmi."
+    },
+    {
+      "id": "oslovit-nove",
+      "label": "Naše služby se k některým lidem nedostávají."
+    },
+    {
+      "id": "komunikovat",
+      "label": "Nevíme, jak o službě mluvit."
+    },
+    {
+      "id": "overit-prinos",
+      "label": "Chceme zjistit, jakou hodnotu služba přináší."
+    },
+    {
+      "id": "kuratorovat",
+      "label": "Chceme vytvořit tematickou kulturní kolekci."
+    },
+    {
+      "id": "obhajit-hodnotu",
+      "label": "Potřebujeme vysvětlit přínos služby vedení nebo zřizovateli."
+    },
+    {
+      "id": "rozvoj-knihovny",
+      "label": "Chceme téma začlenit do dlouhodobého rozvoje knihovny."
+    }
+  ]
+}

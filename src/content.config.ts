@@ -173,6 +173,20 @@ const tools = defineCollection({
     downloads: z.array(reference('downloads')).default([]),
     related: z.array(reference('tools')).default([]),
     nextStep: reference('tools').optional(),
+    /** Situace knihovny (ID ze slovníku toolbox → situations; kontroluje lib/toolbox.ts při buildu). */
+    situations: z.array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)).default([]),
+  }),
+});
+
+/**
+ * Společná data Nástrojovny (jediný soubor content/toolbox/nastrojovna.json).
+ * Zatím jen slovník situací; Průvodce změnou a sjednocené Zrcadlo přibudou v dodávce v1b.
+ */
+const toolbox = defineCollection({
+  loader: json('toolbox'),
+  schema: z.object({
+    ...base,
+    situations: z.array(z.object({ id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), label: z.string().min(1) })).min(1),
   }),
 });
 
@@ -844,6 +858,7 @@ const sections = defineCollection({
 
 export const collections = {
   workshops,
+  toolbox,
   theoryCards,
   glossary,
   dimensions,

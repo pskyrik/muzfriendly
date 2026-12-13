@@ -27,7 +27,8 @@ Sloupec „Veřejný název“ je označení v rozhraní webu. Technické názvy
 | GlossaryTerm (`glossary`) | heslo glosáře | `glossary/` | MD | area, code (g01–g50), english, limitation (hranice pojmu), library (poznámka pro knihovny), origin, projectSource → related, workshops, theoryCards, references |
 | ResearchInsight (`insights`) | postřeh z rozhovorů (Hlasy mužů) | `research/insights/` | JSON | claim, theme, sample{n, denominator, source, method}, quotes → workshops, tools, prototypes |
 | Visualization (`visualizations`) | graf | `research/visualizations/` | JSON | kind, unit, sample (povinné), rows → insights |
-| ToolkitItem (`tools`) | pracovní nástroj (Nástrojovna) | `tools/` | MD | **urlSlug** (veřejná adresa), code, purpose, whenToUse, minutes, mode, phase, formats, inputs, output, canvas → workshop, downloads, related, nextStep |
+| ToolkitItem (`tools`) | pracovní nástroj (Nástrojovna) | `tools/` | MD | **urlSlug** (veřejná adresa), code, purpose, whenToUse, minutes, mode, phase, formats, inputs, output, canvas, situations[] (ID ze slovníku `toolbox`) → workshop, downloads, related, nextStep |
+| Toolbox (`toolbox`) | společná data Nástrojovny | `toolbox/nastrojovna.json` | JSON | situations[{id, label}]: jediný slovník situací knihovny; neznámé ID u nástroje zastaví build (`src/lib/toolbox.ts`) |
 | Checklist (`checklists`) | Zrcadlo knihovny | `checklists/` | JSON | items[{id, question, hint, recommendation}] → workshop |
 | Challenge (`challenges`) | Experiment do praxe | `challenges/` | MD | weeks → workshop |
 | Dilemma (`dilemmas`) | Otázka bez snadné odpovědi | `dilemmas/` | JSON | perspectiveA, perspectiveB, question → workshops |
