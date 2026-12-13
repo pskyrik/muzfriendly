@@ -10,7 +10,7 @@ const terms = (await visible('glossary')).sort((a, b) => a.data.title.localeComp
 const areas = [...new Set(terms.map((t) => t.data.area))].sort((a, b) => a.localeCompare(b, 'cs'));
 ---
 <BaseLayout title="Glosář" description="Interaktivní glosář pojmů z oblasti studií mužů a maskulinit, informační vědy, komunity a designu služeb.">
-  <PageHead no="02" eyebrow="Porozumět / Glosář" title="Glosář" lead="Pojmy, se kterými pracují studie, workshopy a nástroje. U každého hesla najdete hranice pojmu, poznámku pro knihovny a zdroj." />
+  <PageHead no="02" art="knowledge-glossary" artSize="icon" eyebrow="Porozumět / Glosář" title="Glosář" lead="Pojmy, se kterými pracují studie, workshopy a nástroje. U každého hesla najdete hranice pojmu, poznámku pro knihovny a zdroj." />
   <section class="wrap gl">
     {terms.length === 0 ? (
       <Placeholder source="balíček Glosář"><p>Přibližně 50 hesel. Každé heslo je samostatný soubor v content/glossary/ (šablona v content-inbox/_example/).</p></Placeholder>

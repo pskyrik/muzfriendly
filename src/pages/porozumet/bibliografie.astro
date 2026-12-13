@@ -7,7 +7,7 @@ import { visible } from '../../lib/content';
 const refs = (await visible('references')).sort((a, b) => a.data.authors[0].localeCompare(b.data.authors[0], 'cs'));
 ---
 <BaseLayout title="Bibliografie" description="Centrální bibliografie projektu MužFriendly knihovny.">
-  <PageHead no="02" eyebrow="Porozumět / Bibliografie" title="Akademická bibliografie" lead="Každá citace na webu odkazuje na jeden ověřený záznam. DOI a ISBN se nikdy nevymýšlejí." />
+  <PageHead no="02" art="knowledge-bibliography" artSize="icon" eyebrow="Porozumět / Bibliografie" title="Akademická bibliografie" lead="Každá citace na webu odkazuje na jeden ověřený záznam. DOI a ISBN se nikdy nevymýšlejí." />
   <section class="wrap bib">
     {refs.length === 0 ? <Placeholder source="centrální bibliografie"><p>Záznamy v content/bibliography/. Zobrazují se jen ověřené (stav published).</p></Placeholder> : (
       <ol class="bib__list">

@@ -15,6 +15,7 @@ import DimensionWheel from '../../components/porozumet/DimensionWheel.astro';
 import ConceptAtlas from '../../components/porozumet/ConceptAtlas.astro';
 import { visible, isVisible, citation, shortCite, claimLabel } from '../../lib/content';
 import { href } from '../../lib/site';
+import { siteArt } from '../../lib/sketchnotes';
 
 type RefLike = { id: string; collection: 'references' };
 const src = async (list: RefLike[] = []) =>
@@ -67,6 +68,11 @@ const blocks = {
   methodology: { label: 'Metodologie', href: '#metodologie', ok: !!ov },
 } as const;
 type BlockKey = keyof typeof blocks;
+/** Ikona typu poznání ke každému bloku (Sketchnotes); dekorativní, název nese text odkazu. */
+const blockArt: Partial<Record<BlockKey, string>> = {
+  guide: 'knowledge-theory', study: 'knowledge-study', definition: 'knowledge-values', dimensions: 'dimensions-overview',
+  atlas: 'knowledge-atlas', debates: 'knowledge-debate', glossary: 'knowledge-glossary', library: 'knowledge-bibliography',
+};
 const grid: { key: BlockKey; text: string }[] = [
   { key: 'guide', text: 'Co jsou mužská studia, jak vznikla a kdo je dělá u nás.' },
   { key: 'study', text: 'Devět kapitol od teorie maskulinit k veřejným knihovnám.' },
@@ -117,12 +123,14 @@ const no = (i: number) => String(i + 1).padStart(2, '0');
         <ol class="blocks__grid">
           {grid.map((g, i) => {
             const b = blocks[g.key];
+            const ic = blockArt[g.key] ? siteArt(blockArt[g.key]!) : undefined;
+            const icon = ic && <img class="blocks__icon" src={href(ic.src)} width={ic.width} height={ic.height} alt="" loading="lazy" decoding="async" />;
             return (
               <li class={`blocks__item${b.ok ? '' : ' is-off'}`}>
                 {b.ok ? (
-                  <a href={b.href}><span class="label">{no(i)}</span><span class="blocks__name">{b.label}</span><span class="blocks__text">{g.text}</span></a>
+                  <a href={b.href}>{icon}<span class="label">{no(i)}</span><span class="blocks__name">{b.label}</span><span class="blocks__text">{g.text}</span></a>
                 ) : (
-                  <div><span class="label">{no(i)}</span><span class="blocks__name">{b.label}</span><span class="blocks__text">{g.text}</span><span class="meta">Připravujeme</span></div>
+                  <div>{icon}<span class="label">{no(i)}</span><span class="blocks__name">{b.label}</span><span class="blocks__text">{g.text}</span><span class="meta">Připravujeme</span></div>
                 )}
               </li>
             );
@@ -273,10 +281,18 @@ const no = (i: number) => String(i + 1).padStart(2, '0');
   @media (max-width: 60rem) { .blocks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 30rem) { .blocks__grid { grid-template-columns: minmax(0, 1fr); } }
   .blocks__item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
-  .blocks__item > a, .blocks__item > div { display: grid; gap: 0.35rem; padding: 1.1rem 1.1rem 1.3rem; height: 100%; color: var(--ink); text-decoration: none; }
+  .blocks__item > a, .blocks__item > div { display: grid; align-content: start; gap: 0.35rem; padding: 1.1rem 1.1rem 1.3rem; height: 100%; color: var(--ink); text-decoration: none; }
   .blocks__item > a:hover { background: var(--muni-blue); color: #fff; }
   .blocks__item > a:hover .label, .blocks__item > a:hover .blocks__text { color: #fff; }
   .blocks__item .label { color: var(--ink-3); }
+  /* Ikona typu poznání v bílém kruhu: čitelná i na modrém podkladu při najetí */
+  .blocks__icon { width: 4.75rem; height: 4.75rem; object-fit: contain; padding: 0.55rem; margin: -0.35rem 0 0.35rem -0.55rem; border-radius: 50%; background: #fff; }
+  .blocks__item.is-off .blocks__icon { opacity: 0.5; }
+  @media (max-width: 30rem) {
+    .blocks__item > a, .blocks__item > div { grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 0.9rem; align-content: start; }
+    .blocks__item > a > :not(.blocks__icon), .blocks__item > div > :not(.blocks__icon) { grid-column: 2; }
+    .blocks__icon { grid-column: 1; grid-row: 1 / span 4; width: 3.5rem; height: 3.5rem; padding: 0.35rem; margin: 0; }
+  }
   .blocks__name { font-weight: 700; font-size: var(--fs-l); }
   .blocks__text { color: var(--ink-2); font-size: var(--fs-s); }
   .blocks__item.is-off { background: transparent; }

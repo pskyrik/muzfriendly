@@ -1,5 +1,5 @@
 {
-  "source": "MuzFriendly_Sketchnotes_v1/manifest.json (logo a ilustrace sekcí)",
+  "source": "MuzFriendly_Sketchnotes_v1/manifest.json (logo, ilustrace sekcí, dimenze, typy poznání)",
   "assets": {
     "brand-logo-round": {
       "src": "/images/sketchnotes/brand/brand-logo-round.webp",
@@ -48,6 +48,102 @@
       "width": 1280,
       "height": 1023,
       "alt": "Otevřený kruh spolupracujících knihovníků, akademiků a mužů u kulatého stolu s modely knihoven a knihami."
+    },
+    "dimension-01-sebepoznani": {
+      "src": "/images/sketchnotes/dimensions/dimension-01-sebepoznani.webp",
+      "width": 489,
+      "height": 471,
+      "alt": "Ilustrace muže hledícího do zrcadla s otazníkem."
+    },
+    "dimension-02-emocni-kompetence": {
+      "src": "/images/sketchnotes/dimensions/dimension-02-emocni-kompetence.webp",
+      "width": 471,
+      "height": 452,
+      "alt": "Ilustrace muže se symbolem srdce a komunikační bublinou."
+    },
+    "dimension-03-pece-o-sebe": {
+      "src": "/images/sketchnotes/dimensions/dimension-03-pece-o-sebe.webp",
+      "width": 474,
+      "height": 470,
+      "alt": "Ilustrace odpočívajícího muže se symbolem srdce v dlaních."
+    },
+    "dimension-04-vztahy": {
+      "src": "/images/sketchnotes/dimensions/dimension-04-vztahy.webp",
+      "width": 508,
+      "height": 428,
+      "alt": "Ilustrace dvou mužů sedících proti sobě v rovnocenném rozhovoru."
+    },
+    "dimension-05-odpovednost": {
+      "src": "/images/sketchnotes/dimensions/dimension-05-odpovednost.webp",
+      "width": 448,
+      "height": 456,
+      "alt": "Ilustrace dvou lidí společně nesoucích trám se symbolem rovnosti."
+    },
+    "dimension-06-komunita": {
+      "src": "/images/sketchnotes/dimensions/dimension-06-komunita.webp",
+      "width": 512,
+      "height": 407,
+      "alt": "Ilustrace skupiny různorodých mužů v otevřeném kruhu."
+    },
+    "dimension-07-flexibilita": {
+      "src": "/images/sketchnotes/dimensions/dimension-07-flexibilita.webp",
+      "width": 505,
+      "height": 455,
+      "alt": "Ilustrace rozvětvující se cesty se čtyřmi různými životními rolemi muže."
+    },
+    "dimension-08-smysl": {
+      "src": "/images/sketchnotes/dimensions/dimension-08-smysl.webp",
+      "width": 470,
+      "height": 452,
+      "alt": "Ilustrace kompasu a otevřené knihy, ze které vyrůstá rostlina."
+    },
+    "dimensions-overview": {
+      "src": "/images/sketchnotes/dimensions/dimensions-overview.webp",
+      "width": 1198,
+      "height": 1200,
+      "alt": "Otevřený kruh osmi tematických ilustrací zdravých maskulinit bez pořadí a hodnocení."
+    },
+    "knowledge-study": {
+      "src": "/images/sketchnotes/knowledge/knowledge-study.webp",
+      "width": 356,
+      "height": 340,
+      "alt": "Ikona odborné studie."
+    },
+    "knowledge-theory": {
+      "src": "/images/sketchnotes/knowledge/knowledge-theory.webp",
+      "width": 406,
+      "height": 338,
+      "alt": "Ikona teoretického konceptu."
+    },
+    "knowledge-values": {
+      "src": "/images/sketchnotes/knowledge/knowledge-values.webp",
+      "width": 349,
+      "height": 355,
+      "alt": "Ikona kompasu a hodnotového východiska."
+    },
+    "knowledge-debate": {
+      "src": "/images/sketchnotes/knowledge/knowledge-debate.webp",
+      "width": 481,
+      "height": 330,
+      "alt": "Ikona odborného sporu a diskuse."
+    },
+    "knowledge-glossary": {
+      "src": "/images/sketchnotes/knowledge/knowledge-glossary.webp",
+      "width": 392,
+      "height": 295,
+      "alt": "Ikona glosáře pojmů."
+    },
+    "knowledge-bibliography": {
+      "src": "/images/sketchnotes/knowledge/knowledge-bibliography.webp",
+      "width": 438,
+      "height": 325,
+      "alt": "Ikona bibliografie a literatury."
+    },
+    "knowledge-atlas": {
+      "src": "/images/sketchnotes/knowledge/knowledge-atlas.webp",
+      "width": 413,
+      "height": 339,
+      "alt": "Ikona konceptuálního atlasu."
     }
   }
 }

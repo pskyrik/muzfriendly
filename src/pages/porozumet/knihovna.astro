@@ -15,7 +15,7 @@ const items = (await Promise.all((await visible('annotations')).sort((a, b) => a
 const types = [...new Set(items.map((i) => i.a.data.studyType))].sort((a, b) => a.localeCompare(b, 'cs'));
 ---
 <BaseLayout title="Akademická knihovna" description="Klíčové odborné zdroje sekce Porozumět maskulinitám s anotací, omezením a citací.">
-  <PageHead no="02" eyebrow="Porozumět / Akademická knihovna" title="Akademická knihovna"
+  <PageHead no="02" art="knowledge-study" artSize="icon" eyebrow="Porozumět / Akademická knihovna" title="Akademická knihovna"
     lead="Klíčové zdroje studie s krátkou anotací, omezením a poznámkou, k čemu mohou knihovně posloužit. Úplný seznam záznamů je v centrální bibliografii." />
   <section class="wrap lib">
     {items.length === 0 ? (

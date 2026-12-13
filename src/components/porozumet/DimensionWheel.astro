@@ -11,6 +11,14 @@ interface Dim {
 }
 interface Props { items: Dim[] }
 const { items } = Astro.props;
+import { siteArt } from '../../lib/sketchnotes';
+import { href } from '../../lib/site';
+/** Ilustrace dimenze ze Sketchnotes podle kódu d01–d08 (dekorativní, název nese nadpis karty). */
+const dimArt = (code: string) => {
+  const n = code.replace(/\D/g, '').padStart(2, '0');
+  const id = ['', 'sebepoznani', 'emocni-kompetence', 'pece-o-sebe', 'vztahy', 'odpovednost', 'komunita', 'flexibilita', 'smysl'][Number(n)];
+  return id ? siteArt(`dimension-${n}-${id}`) : undefined;
+};
 
 const C = 200, R = 190, r = 62;
 const n = items.length;
@@ -56,6 +64,7 @@ const no = (i: number) => String(i + 1).padStart(2, '0');
   <div class="dw__cards">
     {items.map((d, i) => (
       <article class="dw__card" id={`dim-${d.id}`} data-i={i} tabindex="-1" aria-labelledby={`dim-${d.id}-t`}>
+        {(() => { const a = dimArt(d.code); return a && <img class="dw__art" src={href(a.src)} width={a.width} height={a.height} alt="" loading="lazy" decoding="async" />; })()}
         <p class="label dw__code">Dimenze {no(i)} · {d.frame}</p>
         <h3 class="h3" id={`dim-${d.id}-t`}>{d.title}</h3>
         <p class="dw__def">{d.definition}</p>
@@ -148,7 +157,8 @@ const no = (i: number) => String(i + 1).padStart(2, '0');
   .dw.is-js .dw__cards { grid-template-columns: minmax(0, 1fr); }
   .dw.is-js .dw__cards:has(.dw__card:not([hidden]) ~ .dw__card:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 52rem) { .dw__cards, .dw.is-js .dw__cards:has(.dw__card:not([hidden]) ~ .dw__card:not([hidden])) { grid-template-columns: minmax(0, 1fr); } }
-  .dw__card { border-top: 4px solid var(--muni-blue); padding-top: 1rem; max-width: 48rem; }
+  .dw__card { border-top: 4px solid var(--muni-blue); padding-top: 1rem; max-width: 48rem; display: flow-root; }
+  .dw__art { float: right; width: clamp(6rem, 4rem + 6vw, 9.5rem); height: auto; margin: 0 0 0.75rem 1.25rem; mix-blend-mode: multiply; }
   .dw__card:focus { outline: none; }
   .dw__card .h3 { margin: 0.25rem 0 0.5rem; }
   .dw__code { color: var(--ink-3); }
