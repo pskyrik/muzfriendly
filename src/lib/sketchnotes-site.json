@@ -252,6 +252,12 @@
       "width": 365,
       "height": 363,
       "alt": "Ikona tematické knihovní police."
+    },
+    "tool-experiment": {
+      "src": "/images/sketchnotes/knowledge/tool-experiment.webp",
+      "width": 370,
+      "height": 357,
+      "alt": "Ikona experimentu: baňka a model."
     }
   }
 }

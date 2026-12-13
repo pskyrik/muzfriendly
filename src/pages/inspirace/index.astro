@@ -5,6 +5,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import { visible, isVisible } from '../../lib/content';
 import { href } from '../../lib/site';
+import { siteArt } from '../../lib/sketchnotes';
+/** Symbol části ze Sketchnotes: Laboratoř = experiment, Knihovna pro knihovníky = police. Dekorativní. */
+const partArt: Record<string, string> = { praxe: 'tool-experiment', zdroje: 'media-bookshelf' };
 
 const texts = await getEntry('inspiration', 'inspirace');
 const t = texts && isVisible(texts.data.status) ? texts.data : undefined;
@@ -28,7 +31,7 @@ const unit = (n: number, id: string) => id === 'praxe' ? (n === 1 ? 'projekt' : 
     {parts.map((p) => (
       <li>
         <a href={href(p.to)}>
-          <span class="parts__mark" aria-hidden="true"><span class={`parts__shape parts__shape--${p.id}`}></span></span>
+          <span class="parts__mark" aria-hidden="true">{siteArt(partArt[p.id]) && <img class="parts__img" src={href(siteArt(partArt[p.id])!.src)} width={siteArt(partArt[p.id])!.width} height={siteArt(partArt[p.id])!.height} alt="" loading="lazy" decoding="async" />}</span>
           <span class="h2">{p.title}</span>
           <span class="parts__d">{p.lead}{p.n !== undefined && <span class="parts__n">Zveřejněno: {p.n} {unit(p.n, p.id)}</span>}</span>
           <span aria-hidden="true" class="parts__arrow">→</span>
@@ -45,14 +48,12 @@ const unit = (n: number, id: string) => id === 'praxe' ? (n === 1 ? 'projekt' : 
   .parts { list-style: none; padding-block: 0 3rem; }
   .insp__cit { padding-block: 0 var(--section); color: var(--ink-2); }
   .parts li { border-bottom: 1px solid var(--line); }
-  .parts a { display: grid; grid-template-columns: 3rem minmax(0, 5fr) minmax(0, 5fr) 2rem; gap: var(--gap); align-items: baseline; padding-block: 2.5rem; color: var(--ink); text-decoration: none; }
+  .parts a { display: grid; grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 5fr) 2rem; gap: var(--gap); align-items: baseline; padding-block: 2.5rem; color: var(--ink); text-decoration: none; }
   .parts a:hover .h2 { color: var(--muni-blue); text-decoration: underline; }
   .parts__mark { align-self: center; }
-  .parts__shape { display: block; width: 2rem; height: 2rem; background: var(--muni-blue); }
-  .parts__shape--zdroje { border-radius: 50%; }
-  .parts__shape--praxe { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .parts__img { display: block; width: 100%; height: auto; }
   .parts__d { color: var(--ink-2); display: grid; gap: 0.5rem; }
   .parts__n { font-size: var(--fs-s); color: var(--ink-3); }
   .parts__arrow { font-size: var(--fs-xl); }
-  @media (max-width: 48rem) { .parts a { grid-template-columns: 2.5rem 1fr; gap: 0.5rem 1rem; } .parts a { align-items: center; } .parts a > .parts__d { grid-column: 1 / -1; } .parts__arrow { display: none; } }
+  @media (max-width: 48rem) { .parts a { grid-template-columns: 3.5rem 1fr; gap: 0.5rem 1rem; } .parts a { align-items: center; } .parts a > .parts__d { grid-column: 1 / -1; } .parts__arrow { display: none; } }
 </style>
