@@ -5,7 +5,7 @@ status: published
 updated: 2026-12-13
 code: STR.3
 family: strategie
-summary: "Dohoda o spolupráci a odpovědnosti: pracovní plátno pro společnou rozvahu."
+summary: "Vyjasnění rolí, odpovědnosti, zdrojů a pravidel společného rozhodování."
 purpose: Vyjasnit role týmu, vedení, partnerů a spolupracujících lidí.
 output: Dohoda o rolích, zdrojích, hranicích a rozhodování.
 whenToUse: Před společným návrhem či realizací s více aktéry.

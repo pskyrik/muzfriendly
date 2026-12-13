@@ -5,7 +5,7 @@ status: published
 updated: 2026-12-13
 code: VH.4
 family: verejna-hodnota
-summary: "Příběh přínosu a jeho hranice: pracovní plátno pro společnou rozvahu."
+summary: "Zachycení doložitelné změny s rozlišením pozorování a interpretace."
 purpose: Sdílet zkušenost a odlišit pozorování od interpretace.
 output: Doložitelný příběh změny a jeho omezení.
 whenToUse: Po realizaci, před sdílením zkušeností.

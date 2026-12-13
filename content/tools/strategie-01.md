@@ -5,7 +5,7 @@ status: published
 updated: 2026-12-13
 code: STR.1
 family: strategie
-summary: "Mapa místních příležitostí: pracovní plátno pro společnou rozvahu."
+summary: "Propojení místních potřeb, existující nabídky a možných partnerů."
 purpose: Propojit místní potřeby, nabídku a partnery.
 output: Vybraná příležitost, předpoklady a partner k oslovení.
 whenToUse: Při hledání místa pro službu v místní nabídce.

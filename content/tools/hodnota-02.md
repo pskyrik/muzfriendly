@@ -5,7 +5,7 @@ status: published
 updated: 2026-12-13
 code: VH.2
 family: verejna-hodnota
-summary: "Argumentační karta pro zřizovatele: pracovní plátno pro společnou rozvahu."
+summary: "Příprava věcné žádosti o rozhodnutí či podporu ze strany zřizovatele."
 purpose: Převést podklady do věcné žádosti o rozhodnutí či podporu.
 output: Jednostránkový podklad s potřebou, návrhem, zdroji a žádostí.
 whenToUse: Před jednáním s vedením nebo zřizovatelem.

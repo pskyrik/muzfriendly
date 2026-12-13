@@ -5,7 +5,7 @@ status: published
 updated: 2026-12-13
 code: VH.1
 family: verejna-hodnota
-summary: "Mapa veřejné hodnoty: pracovní plátno pro společnou rozvahu."
+summary: "Zvážení očekávaných přínosů, rizik a potřeb opomenutých skupin."
 purpose: Zvážit přínosy, rizika a opomenuté skupiny.
 output: Přehled očekávaných přínosů, rizik a otázek.
 whenToUse: Když potřebujeme propojit službu s veřejným posláním.

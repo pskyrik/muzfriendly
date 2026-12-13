@@ -5,7 +5,7 @@ status: published
 updated: 2026-12-13
 code: VH.3
 family: verejna-hodnota
-summary: "Rozvaha nákladů a možností: pracovní plátno pro společnou rozvahu."
+summary: "Porovnání nároků na kapacity, dostupných alternativ a kompromisů."
 purpose: Porovnat kapacity a alternativy včetně stávající služby.
 output: Přehled nároků a kompromisů bez nepodložené návratnosti.
 whenToUse: Před rozhodnutím o rozsahu služby.

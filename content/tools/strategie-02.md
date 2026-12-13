@@ -5,7 +5,7 @@ status: published
 updated: 2026-12-13
 code: STR.2
 family: strategie
-summary: "Strategický kompas knihovny: pracovní plátno pro společnou rozvahu."
+summary: "Výběr priority s ohledem na poslání, koncepci a kapacity knihovny."
 purpose: Vztáhnout téma k poslání, koncepci a kapacitě.
 output: Jedna obhájená priorita a rozhodnutí, čemu se nyní nevěnovat.
 whenToUse: Při revizi koncepce či ročního plánu.

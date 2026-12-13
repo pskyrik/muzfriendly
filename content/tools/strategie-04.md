@@ -5,7 +5,7 @@ status: published
 updated: 2026-12-13
 code: STR.4
 family: strategie
-summary: "Plán rozvoje na 90 dní: pracovní plátno pro společnou rozvahu."
+summary: "Rozvržení kroků, odpovědností a termínů průběžné reflexe."
 purpose: Převést prioritu do realistických kroků s možností revize.
 output: Plán kroků, odpovědností a termínů reflexe.
 whenToUse: Po výběru priority a před zahájením práce.
