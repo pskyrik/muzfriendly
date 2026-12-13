@@ -20,12 +20,17 @@ phase:
   - define
   - prototype
 formats:
+  - pdf
+  - editable
   - interactive
 situations:
   - obhajit-hodnotu
   - rozvoj-knihovny
   - rozpracovat-napad
 nextStep: hodnota-02
+downloads:
+  - hodnota-03-list-a3-docx
+  - hodnota-03-list-a3-pdf
 related:
   - mf02-2
   - mf02-5

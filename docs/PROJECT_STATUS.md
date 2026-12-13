@@ -18,6 +18,7 @@ _Aktualizováno 2026-12-13. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Zrcadlo: přilepená navigace (4 oblasti + plán), počty zodpovězených otázek, zvýraznění aktuální části, odkazy na další oblast
 - [x] Ověřen tisk Zrcadla a pláten, ovládání klávesnicí a fokus
 - [ ] Nová summary osmi metod: čeká na tabulku (nebyla přiložena)
+- [x] Pracovní listy A3 osmi nových metod (PDF + DOCX, `public/downloads/nastrojovna/pracovni-listy/`, `content/downloads/<id>-list-a3-{pdf,docx}`); formats pdf, editable, interactive
 - [ ] Sketchnotes pro rozcestník, vstupní karty, přehled porad a čtyři týdny 30 dní: až při integraci Sketchnotes
 
 ## Nástrojovna v1b ✅ zveřejněno 2026-12-13

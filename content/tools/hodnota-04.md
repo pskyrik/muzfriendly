@@ -20,11 +20,16 @@ phase:
   - evaluate
   - communicate
 formats:
+  - pdf
+  - editable
   - interactive
 situations:
   - overit-prinos
   - obhajit-hodnotu
 nextStep: hodnota-01
+downloads:
+  - hodnota-04-list-a3-docx
+  - hodnota-04-list-a3-pdf
 related:
   - mf04-3
   - mf04-5

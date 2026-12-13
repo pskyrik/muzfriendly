@@ -19,11 +19,16 @@ phase:
   - define
   - prototype
 formats:
+  - pdf
+  - editable
   - interactive
 situations:
   - spoluvytvaret
   - rozvoj-knihovny
 nextStep: strategie-04
+downloads:
+  - strategie-03-list-a3-docx
+  - strategie-03-list-a3-pdf
 related:
   - mf02-2
   - mf02-3

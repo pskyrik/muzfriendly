@@ -19,10 +19,15 @@ mode:
 phase:
   - communicate
 formats:
+  - pdf
+  - editable
   - interactive
 situations:
   - obhajit-hodnotu
 nextStep: hodnota-03
+downloads:
+  - hodnota-02-list-a3-docx
+  - hodnota-02-list-a3-pdf
 related:
   - mf04-2
   - mf04-4

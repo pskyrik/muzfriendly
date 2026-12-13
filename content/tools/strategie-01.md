@@ -19,11 +19,16 @@ phase:
   - research
   - define
 formats:
+  - pdf
+  - editable
   - interactive
 situations:
   - rozvoj-knihovny
   - hledat-napady
 nextStep: strategie-02
+downloads:
+  - strategie-01-list-a3-docx
+  - strategie-01-list-a3-pdf
 related:
   - mf01-3
   - mf03-4

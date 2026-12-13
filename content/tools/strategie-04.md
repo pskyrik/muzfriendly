@@ -20,11 +20,16 @@ phase:
   - prototype
   - evaluate
 formats:
+  - pdf
+  - editable
   - interactive
 situations:
   - rozvoj-knihovny
   - rozpracovat-napad
 nextStep: strategie-03
+downloads:
+  - strategie-04-list-a3-docx
+  - strategie-04-list-a3-pdf
 related:
   - mf02-5
   - mf04-4

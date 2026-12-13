@@ -19,11 +19,16 @@ mode:
 phase:
   - define
 formats:
+  - pdf
+  - editable
   - interactive
 situations:
   - rozvoj-knihovny
   - obhajit-hodnotu
 nextStep: strategie-04
+downloads:
+  - strategie-02-list-a3-docx
+  - strategie-02-list-a3-pdf
 related:
   - mf01-1
   - mf04-1
