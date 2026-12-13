@@ -1,7 +1,7 @@
 ---
 title: Dohoda o spolupráci a odpovědnosti
 urlSlug: dohoda-o-spolupraci-a-odpovednosti
-status: review
+status: published
 updated: 2026-12-13
 code: STR.3
 family: strategie

@@ -1,7 +1,7 @@
 ---
 title: "MužFriendly: Jak navrhovat knihovny s muži a pro muže"
 summary: Digitální osnova s odkazy na nástroje, porady a program.
-status: review
+status: published
 updated: 2026-12-13
 kind: handbook
 section: nastrojovna

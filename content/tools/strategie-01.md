@@ -1,7 +1,7 @@
 ---
 title: Mapa místních příležitostí
 urlSlug: mapa-mistnich-prilezitosti
-status: review
+status: published
 updated: 2026-12-13
 code: STR.1
 family: strategie

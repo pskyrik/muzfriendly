@@ -1,7 +1,7 @@
 ---
 title: Mapa veřejné hodnoty
 urlSlug: mapa-verejne-hodnoty
-status: review
+status: published
 updated: 2026-12-13
 code: VH.1
 family: verejna-hodnota

@@ -1,7 +1,7 @@
 ---
 title: Argumentační karta pro zřizovatele
 urlSlug: argumentacni-karta-pro-zrizovatele
-status: review
+status: published
 updated: 2026-12-13
 code: VH.2
 family: verejna-hodnota

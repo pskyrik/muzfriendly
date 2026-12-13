@@ -1,7 +1,7 @@
 ---
 title: Strategický kompas knihovny
 urlSlug: strategicky-kompas-knihovny
-status: review
+status: published
 updated: 2026-12-13
 code: STR.2
 family: strategie

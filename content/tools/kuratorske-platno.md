@@ -1,7 +1,7 @@
 ---
 title: Kurátorské plátno
 urlSlug: kuratorske-platno
-status: review
+status: published
 updated: 2026-12-13
 code: KUR.1
 family: kuratorstvi

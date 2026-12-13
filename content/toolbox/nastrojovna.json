@@ -53,14 +53,14 @@
     }
   ],
   "lead": {
-    "status": "review",
+    "status": "published",
     "text": [
       "Nástroje, se kterými můžete začít hned.",
       "Vyberte situaci, prozkoumejte metody nebo si naplánujte společnou práci."
     ]
   },
   "guide": {
-    "status": "review",
+    "status": "published",
     "title": "Průvodce změnou",
     "intro": "Co právě řešíte ve své knihovně? Vyberte situaci a najděte první proveditelný krok.",
     "questions": [
@@ -549,7 +549,7 @@
     ]
   },
   "mirror": {
-    "status": "review",
+    "status": "published",
     "title": "Zrcadlo knihovny",
     "intro": "Čtyři oblasti, čtyřicet existujících otázek. Výsledkem jsou vlastní priority a kroky, nikoli skóre.",
     "areas": [

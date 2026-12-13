@@ -1,7 +1,7 @@
 ---
 title: Příběh přínosu a jeho hranice
 urlSlug: pribeh-prinosu-a-jeho-hranice
-status: review
+status: published
 updated: 2026-12-13
 code: VH.4
 family: verejna-hodnota

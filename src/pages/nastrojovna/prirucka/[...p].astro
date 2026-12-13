@@ -28,7 +28,9 @@ const named: Record<string, string> = {
 const link = (u: string) => {
   const t = tools.find((x) => `/nastrojovna/${x.data.urlSlug ?? x.id}/` === u);
   if (t) return isVisible(t.data.status) ? { href: href(u), label: t.data.title } : undefined;
-  return { href: href(u), label: named[u] ?? u };
+  // Přehled prototypů nemá vlastní stránku, je na rozcestníku
+  const target = u === '/nastrojovna/prototypy/' ? '/nastrojovna/#prototypy' : u;
+  return { href: href(target), label: named[u] ?? u };
 };
 ---
 <BaseLayout title={h.title} description={h.summary}>

@@ -1,7 +1,7 @@
 ---
 title: Rozvaha nákladů a možností
 urlSlug: rozvaha-nakladu-a-moznosti
-status: review
+status: published
 updated: 2026-12-13
 code: VH.3
 family: verejna-hodnota
