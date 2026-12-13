@@ -110,7 +110,7 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
             <div>
               <h3 class="h3">{p.data.title} <StatusBadge status={p.data.status} /></h3>
               <Claim type={p.data.claim}><C /></Claim>
-              {p.data.question && <p class="persp__q"><span class="label">Otázka pro knihovnu</span> {p.data.question}</p>}
+              {p.data.question && <p class="persp__q"><span class="visually-hidden">Otázka pro knihovnu: </span>{p.data.question}</p>}
               {sources.length > 0 && <p class="meta">Zdroje: {sources.map((r, i) => <>{i > 0 && '; '}<span title={r.full}>{r.short}</span></>)}</p>}
             </div>
           </li>
@@ -368,8 +368,8 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
   .persp__no { color: var(--ink-3); padding-top: 0.3rem; }
   .persp__item .h3 { margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
   .persp__item :global(.claim) { margin: 1rem 0; }
-  .persp__q { margin: 0 0 0.5rem; padding: 0.75rem 1rem; background: var(--arts-blue-soft); }
-  .persp__q .label { display: block; color: var(--ink-2); margin-bottom: 0.2rem; }
+  /* Otázka pro knihovnu: vyústění perspektivy. Typografií, ne boxem; zarovnaná s textem tvrzení nad ní. */
+  .persp__q { margin: 0 0 0.75rem; padding-left: calc(3px + 1rem); font-size: var(--fs-m); font-weight: 700; line-height: 1.35; max-width: var(--measure); }
 
   .def { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 4rem) var(--gap); }
   .def__lead { font-size: var(--fs-l); line-height: 1.4; margin-top: 0; }
