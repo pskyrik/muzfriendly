@@ -35,8 +35,7 @@ const pathIcon = citArt('media-itinerary');
 const dots = (n: number) => Array.from({ length: n }, (_, i) => 12 + i * 30);
 ---
 <BaseLayout title="Čítárna" description="Příběhy, které rozšiřují naše představy. Knihy, filmy, seriály, hry a podcasty o mužích, vztazích, péči a životních změnách – v tematických policích a cestách příběhy.">
-  <PageHead no="07" eyebrow="Čítárna" title="Čítárna" lead={c?.motto || 'Příběhy, které rozšiřují naše představy.'} />
-  {/* Místo pro hlavní ilustraci Čítárny (MužFriendly Sketchnotes). Balíček v1 ji zatím neobsahuje (sekce 00–07 bez Čítárny). */}
+  <PageHead no="07" art="section-06-inspirace" eyebrow="Čítárna" title="Čítárna" lead={c?.motto || 'Příběhy, které rozšiřují naše představy.'} />
   {c && (
     <div class="wrap cit-intro">
       {c.tagline && <p class="cit-intro__tagline">{c.tagline}</p>}

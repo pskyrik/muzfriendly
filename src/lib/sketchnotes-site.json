@@ -1,0 +1,59 @@
+{
+  "source": "MuzFriendly_Sketchnotes_v1/manifest.json (logo a ilustrace sekcí)",
+  "assets": {
+    "brand-logo-horizontal": {
+      "src": "/images/sketchnotes/brand/brand-logo-horizontal.webp",
+      "width": 1000,
+      "height": 306,
+      "alt": "Horizontální logo MužFriendly knihovny."
+    },
+    "section-00-homepage": {
+      "src": "/images/sketchnotes/sections/section-00-homepage.webp",
+      "width": 1280,
+      "height": 900,
+      "alt": "Ilustrace otevřené komunitní knihovny, kde muži různých generací čtou, mluví spolu, tvoří a tráví čas s dětmi."
+    },
+    "section-01-proc": {
+      "src": "/images/sketchnotes/sections/section-01-proc.webp",
+      "width": 1280,
+      "height": 907,
+      "alt": "Ilustrace vchodu do knihovny s otevřenými dveřmi, kolem kterého procházejí a zastavují se muži."
+    },
+    "section-02-porozumet": {
+      "src": "/images/sketchnotes/sections/section-02-porozumet.webp",
+      "width": 1280,
+      "height": 1108,
+      "alt": "Otevřená kniha, ze které vyrůstají větve s výjevy rozmanitých mužských životních rolí a témat."
+    },
+    "section-03-hlasy-muzu": {
+      "src": "/images/sketchnotes/sections/section-03-hlasy-muzu.webp",
+      "width": 1280,
+      "height": 933,
+      "alt": "Skupina pěti různorodých mužů v přirozeném rozhovoru u stolu s kávou a komunikačními bublinami."
+    },
+    "section-04-imaginace": {
+      "src": "/images/sketchnotes/sections/section-04-imaginace.webp",
+      "width": 1280,
+      "height": 878,
+      "alt": "Designový workshop v knihovně: knihovnice a muži společně skicují a prototypují novou službu."
+    },
+    "section-05-nastrojovna": {
+      "src": "/images/sketchnotes/sections/section-05-nastrojovna.webp",
+      "width": 1280,
+      "height": 951,
+      "alt": "Otevřená pracovní brašna plná metodických pomůcek, sešitů, karet a skic na pracovním stole."
+    },
+    "section-06-inspirace": {
+      "src": "/images/sketchnotes/sections/section-06-inspirace.webp",
+      "width": 1280,
+      "height": 1089,
+      "alt": "Muž čtoucí v křesle v knihovně obklopený knihami, sluchátky, mikrofonem, filmovým pásem a herním ovladačem."
+    },
+    "section-07-o-projektu": {
+      "src": "/images/sketchnotes/sections/section-07-o-projektu.webp",
+      "width": 1280,
+      "height": 1023,
+      "alt": "Otevřený kruh spolupracujících knihovníků, akademiků a mužů u kulatého stolu s modely knihoven a knihami."
+    }
+  }
+}

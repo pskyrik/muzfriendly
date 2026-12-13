@@ -8,6 +8,7 @@ import WorkshopMotif from '../components/imaginace/WorkshopMotif.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { href, wsHref } from '../lib/site';
+import { siteArt } from '../lib/sketchnotes';
 import { getEntry, getEntries } from 'astro:content';
 import { visible, allWorkshops, isVisible, shortCite } from '../lib/content';
 import { toolbox } from '../lib/toolbox';
@@ -15,6 +16,7 @@ import voicesData from '../../public/data/hlasy-muzu.json';
 
 const voices = voicesData as { q: { id: string; text: string; short: string }[]; r: unknown[] };
 
+const heroArt = siteArt('section-00-homepage');
 const workshops = await allWorkshops();
 const books = (await visible('culture')).filter((b) => b.data.status === 'published' && b.data.audiences.includes('public')).slice(0, 4);
 // Inspirace: nejdřív doporučený výběr Laboratoře, pak ostatní zveřejněné zahraniční projekty
@@ -69,6 +71,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
           <a class="btn" href={href('/proc/')}>Proč se tím zabývat? <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
+      {heroArt && <img class="hero__art" src={href(heroArt.src)} width={heroArt.width} height={heroArt.height} alt={heroArt.alt} decoding="async" fetchpriority="high" />}
     </div>
   </section>
 
@@ -220,11 +223,12 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
   .hero { border-bottom: 1px solid var(--line); }
   .hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: clamp(3rem, 2rem + 6vw, 8rem) clamp(2.5rem, 2rem + 3vw, 5rem); }
   .hero__eyebrow { grid-column: 1 / -1; color: var(--ink-2); }
-  .hero__title { grid-column: 1 / span 11; max-width: 16ch; }
+  .hero__title { grid-column: 1 / span 7; max-width: 16ch; }
   .hero__accent { color: var(--muni-blue); }
-  .hero__side { grid-column: 6 / span 7; margin-top: 1rem; }
+  .hero__side { grid-column: 1 / span 7; margin-top: 1rem; }
+  .hero__art { grid-column: 8 / span 5; grid-row: 2 / span 2; align-self: center; width: 100%; height: auto; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  @media (max-width: 48rem) { .hero__title, .hero__side { grid-column: 1 / -1; } }
+  @media (max-width: 56rem) { .hero__title, .hero__side, .hero__art { grid-column: 1 / -1; grid-row: auto; } .hero__art { max-width: 32rem; } }
 
   /* Tematický celek: velká římská číslice a název, pod ním sekce různé váhy */
   .part { padding-bottom: var(--section); }
