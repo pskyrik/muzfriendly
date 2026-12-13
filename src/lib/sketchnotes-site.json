@@ -38,10 +38,10 @@
       "alt": "Otevřená pracovní brašna plná metodických pomůcek, sešitů, karet a skic na pracovním stole."
     },
     "section-06-inspirace": {
-      "src": "/images/sketchnotes/sections/section-06-inspirace.webp",
+      "src": "/images/sketchnotes/sections/section-06-inspirace-v2.webp",
       "width": 1280,
-      "height": 1089,
-      "alt": "Muž čtoucí v křesle v knihovně obklopený knihami, sluchátky, mikrofonem, filmovým pásem a herním ovladačem."
+      "height": 960,
+      "alt": "Tři knihovníci u pracovního stolu s mapou světa, špendlíky, poznámkami a odbornou knihou; v pozadí police a nástěnka s lístky."
     },
     "section-07-o-projektu": {
       "src": "/images/sketchnotes/sections/section-07-o-projektu.webp",
@@ -258,6 +258,18 @@
       "width": 370,
       "height": 357,
       "alt": "Ikona experimentu: baňka a model."
+    },
+    "inspirace-zahranici": {
+      "src": "/images/sketchnotes/knowledge/inspirace-zahranici.webp",
+      "width": 379,
+      "height": 420,
+      "alt": "Ikona glóbu se špendlíky a tečkovanými trasami."
+    },
+    "inspirace-cesko": {
+      "src": "/images/sketchnotes/knowledge/inspirace-cesko.webp",
+      "width": 420,
+      "height": 267,
+      "alt": "Ikona mapy Česka se špendlíkem a budovou knihovny."
     }
   }
 }

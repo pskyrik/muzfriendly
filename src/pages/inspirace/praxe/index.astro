@@ -9,6 +9,7 @@
 import { getEntry, getEntries } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHead from '../../../components/PageHead.astro';
+import { siteArt } from '../../../lib/sketchnotes';
 import Placeholder from '../../../components/Placeholder.astro';
 import LabCard from '../../../components/inspirace/LabCard.astro';
 import { visible, isVisible } from '../../../lib/content';
@@ -42,9 +43,11 @@ const groups = [
 ];
 
 const experiments = (await visible('culture')).filter((i) => i.data.kind === 'experiment' && i.data.status !== 'placeholder').sort((a, b) => Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]));
+/** Ikona části ze Sketchnotes: dekorativní, název nese nadpis. */
+const ico = (id: string) => { const a = siteArt(id); return a ? `<img class="lab__ico" src="${href(a.src)}" width="${a.width}" height="${a.height}" alt="" loading="lazy" decoding="async" />` : ''; };
 ---
 <BaseLayout title="Laboratoř inspirace" description="Mezinárodní kurátorská kolekce projektů, které podporují zdravé a pečující podoby mužství, vztahy, péči a komunitní zapojení mužů.">
-  <PageHead no="06" eyebrow="Inspirace / Laboratoř inspirace" title={lab?.motto || part?.title || 'Laboratoř inspirace'} lead={lab?.lead[0] ?? part?.lead ?? 'České a zahraniční projekty a přenositelné principy.'} />
+  <PageHead art="tool-experiment" artSize="icon" eyebrow="Inspirace / Laboratoř inspirace" title={lab?.motto || part?.title || 'Laboratoř inspirace'} lead={lab?.lead[0] ?? part?.lead ?? 'České a zahraniční projekty a přenositelné principy.'} />
 
   {lab && (
     <div class="wrap lab__intro">
@@ -66,7 +69,7 @@ const experiments = (await visible('culture')).filter((i) => i.data.kind === 'ex
 
     {intl.length > 0 && (
       <section id="zahranici" aria-labelledby="lab-intl">
-        <h2 class="h2" id="lab-intl">{lab?.collections?.international ?? 'Zahraniční inspirace'}</h2>
+        <h2 class="h2 lab__h" id="lab-intl"><Fragment set:html={ico('inspirace-zahranici')} />{lab?.collections?.international ?? 'Zahraniční inspirace'}</h2>
         <form class="lf no-print" data-lab-filter hidden aria-label="Filtrovat projekty" onsubmit="return false">
           <label class="lf__search">Hledat <input type="search" name="q" autocomplete="off" /></label>
           <div class="lf__groups">
@@ -89,14 +92,14 @@ const experiments = (await visible('culture')).filter((i) => i.data.kind === 'ex
 
     {cz.length > 0 && (
       <section id="cesko" aria-labelledby="lab-cz">
-        <h2 class="h2" id="lab-cz">{lab?.collections?.cz ?? 'Inspirace z Česka'}</h2>
+        <h2 class="h2 lab__h" id="lab-cz"><Fragment set:html={ico('inspirace-cesko')} />{lab?.collections?.cz ?? 'Inspirace z Česka'}</h2>
         <ul class="lab__grid">{cz.map((c) => <LabCard entry={c} principleLabel={principleLabel} typeLabel={typeLabel} />)}</ul>
       </section>
     )}
 
     {experiments.length > 0 && (
       <section id="experimenty" aria-labelledby="exp-h">
-        <h2 class="h2" id="exp-h">Dobrovolné experimenty</h2>
+        <h2 class="h2 lab__h" id="exp-h"><Fragment set:html={ico('tool-experiment')} />Dobrovolné experimenty</h2>
         <p class="lab__sub">Malé podněty k vyzkoušení po přečtení nebo zhlédnutí. Vlastní návrhy projektu, ne ověřené intervence.</p>
         <ol class="lab__exp">{experiments.map((e) => <li><a href={href(itemPath(e.id))}>{e.data.title}</a>{e.data.summary && <span class="meta"> – {e.data.summary}</span>}</li>)}</ol>
       </section>
@@ -152,6 +155,9 @@ const experiments = (await visible('culture')).filter((i) => i.data.kind === 'ex
 </script>
 
 <style>
+  /* Ikona části vlevo od nadpisu; bílé pozadí kresby splyne s podkladem */
+  .lab__h { display: flex; align-items: center; gap: 0.9rem; }
+  .lab__h :global(.lab__ico) { height: clamp(2.75rem, 2rem + 1.5vw, 3.5rem); width: auto; max-width: 5.5rem; flex: none; mix-blend-mode: multiply; }
   .lab__intro { display: grid; gap: 1rem; padding-block: 0 1rem; font-size: var(--fs-m); color: var(--ink-2); }
   .lab__intro > * { max-width: 52rem; }
   .lab__notice { font-size: var(--fs-s); padding-top: 0.75rem; border-top: 1px solid var(--line); }
