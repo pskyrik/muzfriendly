@@ -2,6 +2,9 @@
 
 Záznam důležitých technických a produktových rozhodnutí. Nové přidávej nahoru.
 
+## 2026-12-13 · Plán rozšíření Nástrojovny: dvě dodávky a technické úpravy
+Plán `Nastrojovna_plan_k_revizi_v2` (ChatGPT) přijat jako základ s osmi úpravami ze stanoviska Claude: (1) obsah ve dvou dodávkách, `nastrojovna-v1a` jen metadata 20 stávajících nástrojů, `nastrojovna-v1b` nové prvky; (2) slovník situací jako `toolbox.situations`, jediný zdroj pro nástroje, porady i filtr; (3) situace `strategie` se jmenuje `rozvoj-knihovny`; (4) pravidla Průvodce změnou se vyhodnocují podle pořadí, platí první shoda, žádné skryté podmínky v kódu (17 pravidel); (5) čas a režim doporučený krok nemění, jen zobrazí upozornění; (6) mapování do Designového deníku jako `tools.journal: [{workshop, field}]`; (7) příručka jako `studies` s `kind: handbook` na `/nastrojovna/prirucka/`, mimo seznam studií; (8) limit tří priorit Zrcadla jen jako doporučení. Nové kolekce jen `toolbox`, `meetings`, `sprints`. Ilustrace Sketchnotes zatím bez referencí.
+
 ## 2026-12-13 · Osm hlavních sekcí: Inspirace a Čítárna samostatně
 Tým rozhodl oddělit Biblioterapeutickou čítárnu od Inspirace, protože mají jiné publikum a účel (Inspirace pro knihovníky, Čítárna pro knihovníky i veřejnost) a Čítárna se má dát propagovat a sdílet samostatně. Čítárna má adresu `/citarna/` (sekce 07), Kurátorské studio patří k ní (`/citarna/studio/`); Inspirace zůstává na `/inspirace/` (sekce 06), O projektu je 08. Staré adresy přesměrovávají statické stránky (GitHub Pages nemá serverová přesměrování). Kolekce se neduplikují: obě sekce dál čerpají z `culture` a `inspiration`. Titulní stránka je rozdělená do tří celků. Ilustrace Sketchnotes zatím nejsou; doplní se, až bude hotová vizuální identita.
 
