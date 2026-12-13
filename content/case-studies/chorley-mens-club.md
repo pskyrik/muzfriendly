@@ -1,7 +1,7 @@
 ---
 title: Men’s Club – Chorley Library
 summary: Regionální médium popsalo vznik mužského klubu v knihovně s cílem čelit osamělosti.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: Chorley Library (popis v Lancashire Post)

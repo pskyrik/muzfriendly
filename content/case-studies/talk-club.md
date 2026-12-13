@@ -1,7 +1,7 @@
 ---
 title: Talk Club
 summary: Organizace nabízí skupiny založené na rozhovoru, pohybu, aktivitách a otcovství vedle specializovaných služeb.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: Talk Club

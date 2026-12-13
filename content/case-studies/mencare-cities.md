@@ -1,7 +1,7 @@
 ---
 title: MenCare Cities
 summary: Iniciativa hledá možnosti, jak městské služby a veřejné prostředí podporují zapojení mužů do péče.
-status: review
+status: published
 updated: 2026-12-13
 country: Mezinárodní
 organisation: Equimundo a městští partneři

@@ -1,7 +1,7 @@
 ---
 title: RCSI Library × Men's Shed
 summary: Univerzitní knihovna popsala spolupráci s místní komunitní dílnou mužů.
-status: review
+status: published
 updated: 2026-12-13
 country: Irsko
 organisation: RCSI University of Medicine and Health Sciences

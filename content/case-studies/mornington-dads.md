@@ -1,7 +1,7 @@
 ---
 title: Library group for dads – Mornington Peninsula
 summary: Místní samospráva představila knihovní setkávání mužů pečujících o děti do čtyř let, s čtením, hrou a rozhovorem.
-status: review
+status: published
 updated: 2026-12-13
 country: Austrálie
 organisation: Mornington Peninsula Shire

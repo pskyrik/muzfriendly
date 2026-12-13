@@ -1,7 +1,7 @@
 ---
 title: Men’s Pie Club
 summary: Muži se scházejí při přípravě jídla, sdílejí dovednosti a mají příležitost k neformálním rozhovorům.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: Men’s Pie Club

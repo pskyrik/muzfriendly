@@ -1,7 +1,7 @@
 ---
 title: Reading Railroad
 summary: Iniciativa navazuje na Black Men Read Community Challenge a spolupráci s místními skupinami.
-status: review
+status: published
 updated: 2026-12-13
 country: USA
 organisation: Urban Libraries Council – databáze inovací

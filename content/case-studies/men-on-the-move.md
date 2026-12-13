@@ -1,7 +1,7 @@
 ---
 title: Men on the Move
 summary: Komunitní pohybový program pro muže byl rozvíjen ve spolupráci zdravotních, sportovních a akademických institucí.
-status: review
+status: published
 updated: 2026-12-13
 country: Irsko
 organisation: HSE a místní partneři / SETU

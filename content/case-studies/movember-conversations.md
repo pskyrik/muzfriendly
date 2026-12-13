@@ -1,7 +1,7 @@
 ---
 title: Movember Conversations
 summary: Online nástroj připravuje lidi na citlivý rozhovor s mužem, který prochází obtížemi.
-status: review
+status: published
 updated: 2026-12-13
 country: Mezinárodní
 organisation: Movember

@@ -1,7 +1,7 @@
 ---
 title: Caring Men in Media
 summary: Iniciativa nabízí jednoduchý podnět k debatě o zobrazování pečujících mužů v médiích.
-status: review
+status: published
 updated: 2026-12-13
 country: Mezinárodní
 organisation: Equimundo / Geena Davis Institute / Stephanie Tholand

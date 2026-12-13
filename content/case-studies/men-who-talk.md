@@ -1,7 +1,7 @@
 ---
 title: Men Who Talk
 summary: Charita nabízí online skupiny pro nehodnotící rozhovor mezi muži.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: Men Who Talk

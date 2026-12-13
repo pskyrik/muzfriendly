@@ -1,7 +1,7 @@
 ---
 title: Férová domácnost
 summary: Organizace nabízí nástroje k rozhovoru o neplacené domácí práci, včetně Auditu domácnosti.
-status: review
+status: published
 updated: 2026-12-13
 country: Česko
 organisation: Férová domácnost

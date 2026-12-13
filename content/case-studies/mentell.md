@@ -1,7 +1,7 @@
 ---
 title: Mentell
 summary: Organizace provozuje místní i online kruhy pro muže a zveřejňuje pravidla jejich fungování.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: Mentell

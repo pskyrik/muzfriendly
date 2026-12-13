@@ -1,7 +1,7 @@
 ---
 title: Mandem Meetup
 summary: Organizace nabízí bezplatné komunitní aktivity a podporu duševního zdraví mužů.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: Mandem Meetup

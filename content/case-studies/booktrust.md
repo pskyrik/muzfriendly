@@ -1,7 +1,7 @@
 ---
 title: BookTrust
 summary: Organizace spolupracuje s knihovnami na podpoře rodinného čtení; příkladem je BookTrust Storytime.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: BookTrust

@@ -1,7 +1,7 @@
 ---
 title: Na cestě k mužům
 summary: Web zveřejňuje vlastní výběr kulturních a odborných inspirací týkajících se mužství a přechodových zkušeností.
-status: review
+status: published
 updated: 2026-12-13
 country: Česko / Slovensko
 organisation: Na cestě k mužům

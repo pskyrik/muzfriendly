@@ -1,7 +1,7 @@
 ---
 title: Equimundo
 summary: Organizace rozvíjí výzkum a programy zaměřené na péči, rovnost a odpovědnost mužů a chlapců.
-status: review
+status: published
 updated: 2026-12-13
 country: Mezinárodní
 organisation: Equimundo

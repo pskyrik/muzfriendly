@@ -1,7 +1,7 @@
 ---
 title: ENGAGE – National Men’s Health Training
 summary: Program vzdělává pracovníky v citlivém oslovování mužů a porozumění jejich potřebám v oblasti zdraví.
-status: review
+status: published
 updated: 2026-12-13
 country: Irsko
 organisation: Men’s Health Forum in Ireland a partneři

@@ -1,7 +1,7 @@
 ---
 title: Liga otevřených mužů
 summary: LOM nabízí programy aktivního otcovství, zvládání vzteku bez násilí a poradenství.
-status: review
+status: published
 updated: 2026-12-13
 country: Česko
 organisation: LOM

@@ -1,7 +1,7 @@
 ---
 title: Irish Men’s Sheds Association
 summary: Asociace poskytuje informace a organizační podporu místním dílnám na irském ostrově.
-status: review
+status: published
 updated: 2026-12-13
 country: Irsko
 organisation: IMSA

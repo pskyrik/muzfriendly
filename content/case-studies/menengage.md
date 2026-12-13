@@ -1,7 +1,7 @@
 ---
 title: MenEngage Alliance
 summary: Síť organizací sdílí přístupy k práci s muži a chlapci v tématech rovnosti, péče a prevence násilí.
-status: review
+status: published
 updated: 2026-12-13
 country: Mezinárodní
 organisation: MenEngage Alliance

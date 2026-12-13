@@ -1,7 +1,7 @@
 ---
 title: MenCare
 summary: Mezinárodní iniciativa propojuje programy, veřejnou komunikaci a advokacii aktivního otcovství a péče.
-status: review
+status: published
 updated: 2026-12-13
 country: Mezinárodní
 organisation: Equimundo a partneři MenCare

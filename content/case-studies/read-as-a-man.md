@@ -1,7 +1,7 @@
 ---
 title: Read as a Man (Læs som en mand)
 summary: Projekt vyvíjí a zkoumá formát společného čtení pro muže před odchodem do důchodu.
-status: review
+status: published
 updated: 2026-12-13
 country: Dánsko
 organisation: University of Southern Denmark

@@ -1,7 +1,7 @@
 ---
 title: Australian Men’s Shed Association
 summary: Síť podporuje komunitní dílny mužů, jejich zakládání, zdroje a vzájemné učení.
-status: review
+status: published
 updated: 2026-12-13
 country: Austrálie
 organisation: AMSA

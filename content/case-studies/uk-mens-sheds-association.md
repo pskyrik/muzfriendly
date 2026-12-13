@@ -1,7 +1,7 @@
 ---
 title: UK Men’s Sheds Association
 summary: Asociace poskytuje zdroje k zakládání a fungování místních dílen, kde se lidé věnují opravám a tvorbě.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: UKMSA

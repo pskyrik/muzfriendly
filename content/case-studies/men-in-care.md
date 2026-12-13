@@ -1,7 +1,7 @@
 ---
 title: Men in Care
 summary: Evropský projekt se zaměřuje na podmínky, které mužům umožňují zapojovat se do péče v souvislosti s pracovním životem.
-status: review
+status: published
 updated: 2026-12-13
 country: Evropa
 organisation: WWP European Network a partneři

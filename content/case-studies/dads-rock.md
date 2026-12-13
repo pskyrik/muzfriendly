@@ -1,7 +1,7 @@
 ---
 title: Dads Rock
 summary: Organizace nabízí podporu otcům a mužským pečujícím včetně komunitního a online kontaktu.
-status: review
+status: published
 updated: 2026-12-13
 country: Skotsko
 organisation: Dads Rock

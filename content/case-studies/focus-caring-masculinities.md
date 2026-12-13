@@ -1,7 +1,7 @@
 ---
 title: FOCUS – Fostering Caring Masculinities
 summary: Projekt se věnuje pečujícím maskulinitám a podmínkám slaďování pracovního a osobního života.
-status: review
+status: published
 updated: 2026-12-13
 country: Evropa
 organisation: Peace Institute a partneři

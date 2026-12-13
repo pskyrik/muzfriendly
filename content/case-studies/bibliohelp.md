@@ -1,7 +1,7 @@
 ---
 title: BiblioHelp
 summary: Web nabízí výběr knih podle životních situací pro biblioterapeutickou praxi.
-status: review
+status: published
 updated: 2026-12-13
 country: Česko
 organisation: BiblioHelp

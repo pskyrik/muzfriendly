@@ -1,7 +1,7 @@
 ---
 title: Global Boyhood Initiative
 summary: Iniciativa připravuje zdroje pro rodiče a pedagogy k podpoře zdravých vztahů a rovnosti u chlapců.
-status: review
+status: published
 updated: 2026-12-13
 country: Mezinárodní
 organisation: Equimundo a partneři

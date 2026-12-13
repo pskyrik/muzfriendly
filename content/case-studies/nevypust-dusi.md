@@ -1,7 +1,7 @@
 ---
 title: Nevypusť duši
 summary: Organizace nabízí preventivní vzdělávání a informace o péči o duševní zdraví.
-status: review
+status: published
 updated: 2026-12-13
 country: Česko
 organisation: Nevypusť duši

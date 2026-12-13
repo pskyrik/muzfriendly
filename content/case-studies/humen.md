@@ -1,7 +1,7 @@
 ---
 title: HUMEN
 summary: Organizace usiluje o dostupnost podpory a změnu kultury rozhovoru o duševním zdraví před krizí.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: HUMEN

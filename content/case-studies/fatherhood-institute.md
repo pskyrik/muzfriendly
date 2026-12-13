@@ -1,7 +1,7 @@
 ---
 title: Fatherhood Institute
 summary: Institut propojuje poznání o otcovství s praxí a veřejnými politikami.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: Fatherhood Institute

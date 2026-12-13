@@ -1,7 +1,7 @@
 ---
 title: Výzva mužům
 summary: Autorská výzva otevírá odpovědnost mužů za sdílení péče, genderovou rovnost a vzory pro mladé lidi.
-status: review
+status: published
 updated: 2026-12-13
 country: Česko
 organisation: Michal Berg

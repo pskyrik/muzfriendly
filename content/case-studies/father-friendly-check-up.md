@@ -1,7 +1,7 @@
 ---
 title: Father Friendly Check-Up
 summary: Nástroj organizacím nabízí reflexi toho, jak zapojují otce ve vedení, programech a komunitní spolupráci.
-status: review
+status: published
 updated: 2026-12-13
 country: USA
 organisation: National Fatherhood Initiative

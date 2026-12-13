@@ -1,7 +1,7 @@
 ---
 title: Program P
 summary: Metodika pracuje s otci a jejich partnerkami na rovnocenné, nenásilné péči v období těhotenství a raného rodičovství.
-status: review
+status: published
 updated: 2026-12-13
 country: Mezinárodní
 organisation: Equimundo a partneři

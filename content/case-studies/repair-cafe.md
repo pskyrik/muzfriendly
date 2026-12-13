@@ -1,7 +1,7 @@
 ---
 title: Repair Café
 summary: Mezinárodní iniciativa propojuje lidi při opravování věcí a sdílení praktických znalostí.
-status: review
+status: published
 updated: 2026-12-13
 country: Mezinárodní
 organisation: Repair Café International

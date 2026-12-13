@@ -1,7 +1,7 @@
 ---
 title: ECaRoM – Early Care and the Role of Men
 summary: Projekt vytvořil vzdělávací materiály k pečujícím maskulinitám v předškolním a raném školním vzdělávání.
-status: review
+status: published
 updated: 2026-12-13
 country: Evropa
 organisation: Projektové konsorcium ECaRoM

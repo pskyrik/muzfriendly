@@ -1,7 +1,7 @@
 ---
 title: North Bridlington Library – Dads Sharing Stories
 summary: Knihovna využila sobotní předčítání k zapojování otců a rodin s malými dětmi.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: North Bridlington Library / BookTrust

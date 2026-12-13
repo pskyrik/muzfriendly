@@ -1,7 +1,7 @@
 ---
 title: Boys in Care
 summary: Projekt připravoval pomůcky pro vzdělávání a kariérové poradenství podporující vstup chlapců do pečujících profesí.
-status: review
+status: published
 updated: 2026-12-13
 country: Evropa
 organisation: Projektové konsorcium Boys in Care

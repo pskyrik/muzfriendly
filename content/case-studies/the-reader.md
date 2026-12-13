@@ -1,7 +1,7 @@
 ---
 title: The Reader – Shared Reading
 summary: Organizace rozvíjí společné čtení nahlas s facilitovanou diskusí a spolupracuje na výzkumu.
-status: review
+status: published
 updated: 2026-12-13
 country: Spojené království
 organisation: The Reader
