@@ -9,8 +9,8 @@ import SectionHead from '../components/SectionHead.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { href, wsHref } from '../lib/site';
 import { siteArt } from '../lib/sketchnotes';
-import { getEntry, getEntries } from 'astro:content';
-import { visible, allWorkshops, isVisible, shortCite } from '../lib/content';
+import { getEntry } from 'astro:content';
+import { visible, allWorkshops, isVisible } from '../lib/content';
 import { toolbox } from '../lib/toolbox';
 import voicesData from '../../public/data/hlasy-muzu.json';
 
@@ -28,9 +28,11 @@ const toolCount = (await visible('tools')).filter((t) => t.data.status === 'publ
 // 01 Proč: úvod manifestu a jedno číslo se zdrojem (jen když je obojí zveřejněné)
 const procEntry = await getEntry('sections', 'proc');
 const manifest = procEntry && isVisible(procEntry.data.status) ? procEntry.data.manifest : undefined;
-const figEntry = (await visible('evidence')).find((e) => e.id === 'e01');
-const figRefs = figEntry ? (await getEntries(figEntry.data.references)).filter((r) => r && isVisible(r.data.status)) : [];
-const fig = figEntry && figRefs.length === figEntry.data.references.length ? { ...figEntry.data, cite: figRefs.map((r) => shortCite(r)).join('; ') } : undefined;
+/** Časté otázky a námitky: tři úvodní otázky z content/objections, zbytek na /proc/#namitky. */
+const FAQ_HOME = [1, 3, 8];
+const faqAll = (await visible('objections')).sort((a, b) => a.data.order - b.data.order);
+const faqTotal = faqAll.length;
+const faq = faqAll.filter((o) => FAQ_HOME.includes(o.data.order));
 
 // 02 Porozumět maskulinitám
 const ovEntry = await getEntry('overviews', 'porozumet');
@@ -81,7 +83,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
 
     <div class="section part__first">
       <div class="wrap">
-        <SectionHead level={3} no="01 / Proč MužFriendly?" title="Pro koho může být knihovna ještě relevantnější?" />
+        <SectionHead level={3} no="Proč MužFriendly?" title="Pro koho může být knihovna ještě relevantnější?" />
         <div class="grid">
           <div class="why__text">
             {manifest ? (
@@ -91,16 +93,20 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
                 <p>Stručný společenský kontext projektu a výběr z argumentace „10 PROČ“.</p>
               </Placeholder>
             )}
-            <p class="why__more"><a href={href('/proc/')}>Celá argumentace a časté námitky →</a><br /><a href={href('/proc/#porada')}>Otevřít téma na třicetiminutové poradě →</a></p>
+            <p class="why__more"><a href={href('/proc/')}>Celá argumentace →</a><br /><a href={href('/proc/#porada')}>Otevřít téma na třicetiminutové poradě →</a></p>
           </div>
           <div class="why__data">
-            {fig && (
-              <figure class="why__fig">
-                <figcaption class="why__cap">{fig.table.caption} ({fig.population}, {fig.period})</figcaption>
-                <dl class="why__nums">{fig.table.rows.filter((r) => r.label !== 'Celkem').map((r) => <div><dt>{r.label}</dt><dd>{r.cells[0]}</dd></div>)}</dl>
-                <p class="why__src">Zdroj: {fig.cite}. {fig.limit}</p>
-                <p><a href={href('/proc/#v-cislech')}>Další čísla →</a></p>
-              </figure>
+            {faq.length > 0 && (
+              <div class="faq-home">
+                <h4 class="faq-home__title">Časté otázky a námitky</h4>
+                <p class="faq-home__lead">Patnáct otázek, které v týmu nebo od veřejnosti pravděpodobně zazní, a krátké odpovědi k další diskusi.</p>
+                <ul class="faq-home__list">
+                  {faq.map((o) => (
+                    <li><details><summary>{o.data.title}</summary><p>{o.data.answer}</p></details></li>
+                  ))}
+                </ul>
+                <p class="faq-home__more"><a href={href('/proc/#namitky')}>Všech {faqTotal} otázek a odpovědí →</a></p>
+              </div>
             )}
           </div>
         </div>
@@ -109,14 +115,14 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
 
     <div class="wrap pair">
       <div class="pair__a">
-        <p class="label pair__no">02 / Porozumět maskulinitám</p>
+        <p class="label pair__no">Porozumět maskulinitám</p>
         <h3 class="h2 pair__title">{ov?.motto || 'Odborné zázemí projektu'}</h3>
         <p class="pair__lead">{ov?.lead || 'Přehled mužských studií, koncept zdravých maskulinit, glosář pojmů a akademická bibliografie.'}</p>
         {dims.length > 0 && <p class="pair__dims"><strong>Osm dimenzí zdravých maskulinit:</strong> {dims.join(', ').toLocaleLowerCase('cs')}.</p>}
         <p><a href={href('/porozumet/')}>Odborné zázemí, glosář a bibliografie →</a></p>
       </div>
       <div class="pair__b">
-        <p class="label pair__no">03 / Hlasy mužů</p>
+        <p class="label pair__no">Hlasy mužů</p>
         <h3 class="h2 pair__title">Co nám muži vyprávějí?</h3>
         <p class="pair__lead">{voices.r.length} rozhovorů, které vedli realizátoři projektu, knihovníci a studenti KISK s muži ve svém okolí. Nejde o výzkum, ale o pohledy, ze kterých se dá vyjít.</p>
         <ol class="voices">
@@ -130,12 +136,12 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
   </section>
 
   <!-- II / Měnit knihovny -->
-  <section class="part" aria-labelledby="part-2">
+  <section class="part part--flush" aria-labelledby="part-2">
     <div class="wrap part__head"><span class="part__no" aria-hidden="true">II</span><h2 class="part__title" id="part-2">Rozvíjet nové možnosti</h2></div>
 
     <div class="section part__first workshops-home">
       <div class="wrap">
-        <SectionHead level={3} no="04 / Imaginace" title="Představujme si, co všechno může knihovna nabídnout." lead="Čtyři navazující workshopy: poznávat, zpochybňovat vlastní předpoklady, navrhovat služby a ověřovat jejich hodnotu. Každý lze projít celý (210 min), samostudiem (60 min) nebo jako krátkou verzi na poradě (30 min)." />
+        <SectionHead level={3} no="Imaginace" title="Představujme si, co všechno může knihovna nabídnout." lead="Čtyři navazující workshopy: poznávat, zpochybňovat vlastní předpoklady, navrhovat služby a ověřovat jejich hodnotu. Každý lze projít celý (210 min), samostudiem (60 min) nebo jako krátkou verzi na poradě (30 min)." />
       </div>
       <ol class="wrap ws-path">
         {workshops.map((w) => (
@@ -156,7 +162,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
     <div class="section surface-paper2 tools-home">
       <div class="wrap grid">
         <div class="tools-home__intro">
-          <p class="label pair__no">05 / Nástrojovna</p>
+          <p class="label pair__no">Nástrojovna</p>
           <h3 class="h2">Od dobrých otázek k novým službám.</h3>
           <p class="pair__lead">Pracovní plátna, sebereflexe týmu a deník návrhu služby. Nemusíte absolvovat workshop.</p>
           <p><a class="btn" href={href('/nastrojovna/')}>Do Nástrojovny <span class="arrow" aria-hidden="true">→</span></a></p>
@@ -182,7 +188,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
 
     <div class="wrap pair pair--even">
       <div class="pair__a">
-        <p class="label pair__no">06 / Inspirace</p>
+        <p class="label pair__no">Inspirace</p>
         <h3 class="h2 pair__title">{insp?.motto || 'Inspirace, která otevírá další možnosti.'}</h3>
         <p class="pair__lead">Pro knihovníky: české a zahraniční příklady praxe, inspirativní projekty, odborná literatura, podcasty a metodiky.</p>
         {cases.length > 0 ? (
@@ -193,7 +199,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
         <p class="pair__go"><a class="btn" href={href('/inspirace/')}>Do Inspirace <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
       <div class="pair__b">
-        <p class="label pair__no">07 / Čítárna</p>
+        <p class="label pair__no">Čítárna</p>
         <h3 class="h2 pair__title">{insp?.citarna?.motto || 'Příběhy, které rozšiřují naše představy.'}</h3>
         <p class="pair__lead">Knihy, filmy, seriály, hry a podcasty o mužích, vztazích, péči a životních změnách: ve čtrnácti tematických policích a cestách příběhy.</p>
         {books.length > 0 ? (
@@ -206,10 +212,10 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
     </div>
   </section>
 
-  <!-- 08 / O projektu -->
+  <!-- O projektu -->
   <section class="section surface-arts about-home">
     <div class="wrap grid">
-      <p class="label about-home__no">08 / O projektu</p>
+      <p class="label about-home__no">O projektu</p>
       <div class="about-home__text">
         <p class="h3">Na příkladu mužů se učíme vytvářet lepší knihovny pro všechny.</p>
         <p style="margin-top:1.5rem">Projekt Muži 35+ v knihovnách realizuje Katedra informačních studií a knihovnictví FF MU s podporou Ministerstva kultury ČR (VISK 2).</p>
@@ -238,26 +244,38 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
   .part__no { font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem); font-weight: 700; line-height: 1; color: var(--muni-blue); letter-spacing: -0.03em; }
   .part__title { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
   .part__first { padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .part__first :global(.section-head) { margin-bottom: clamp(1.5rem, 1rem + 1vw, 2rem); }
+  /* celek končící šedým blokem: bez další bílé mezery před dalším celkem */
+  .part--flush { padding-bottom: 0; }
 
   .why__text { grid-column: 4 / span 5; }
-  .why__data { grid-column: 10 / span 3; }
+  .why__data { grid-column: 9 / span 4; }
   @media (max-width: 60rem) { .why__text, .why__data { grid-column: 1 / -1; } }
   .why__lead p { font-size: 1.125rem; line-height: 1.6; max-width: var(--measure); }
   .why__lead p + p { margin-top: 1rem; }
   .why__more { margin-top: 1.5rem; line-height: 1.9; }
-  .why__fig { margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
-  .why__cap { font-size: var(--fs-s); color: var(--ink-2); }
-  .why__nums { display: flex; gap: 2rem; margin: 1rem 0; }
-  .why__nums dt { font-size: var(--fs-s); color: var(--ink-2); }
-  .why__nums dd { margin: 0; font-size: var(--fs-xl); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
-  .why__src { font-size: var(--fs-xs); color: var(--ink-3); margin-bottom: 0.75rem; }
+  /* Časté otázky a námitky: náhled tří otázek, odpověď po rozbalení */
+  .faq-home { padding-top: 1rem; border-top: 1px solid var(--ink); }
+  .faq-home__title { font-size: var(--fs-m); font-weight: 700; line-height: 1.25; }
+  .faq-home__lead { margin-top: 0.4rem; font-size: var(--fs-s); color: var(--ink-2); }
+  .faq-home__list { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .faq-home__list li { border-bottom: 1px solid var(--line); }
+  .faq-home__list summary { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; font-weight: 700; cursor: pointer; list-style: none; }
+  .faq-home__list summary::-webkit-details-marker { display: none; }
+  .faq-home__list summary::after { content: '+'; color: var(--muni-blue); font-weight: 400; }
+  .faq-home__list details[open] summary::after { content: '−'; }
+  .faq-home__list summary:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .faq-home__list details p { padding-bottom: 0.9rem; font-size: var(--fs-s); color: var(--ink-2); }
+  .faq-home__more { margin-top: 1rem; }
 
   /* Dvojice sekcí vedle sebe: 02 + 03 (nerovnoměrně), 06 + 07 (rovnocenně) */
   .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 5rem); border-top: 1px solid var(--line); padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
-  .pair--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 0; margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .pair--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 0; padding-top: 0; margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
   .pair--even .pair__b { border-left: 1px solid var(--line); padding-left: clamp(2rem, 1rem + 4vw, 5rem); margin-left: calc(-1 * clamp(1rem, 0.5rem + 2vw, 2.5rem)); }
   .pair > div { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
   .pair__no { color: var(--ink-3); }
+  /* nadtitul patří k nadpisu: blíž než nadpis k textu */
+  .pair__no + .pair__title, .tools-home__intro .pair__no + .h2 { margin-top: -0.5rem; }
   .pair__title { max-width: 20ch; }
   .pair__lead { color: var(--ink-2); font-size: 1.0625rem; max-width: var(--measure); }
   .pair__dims { font-size: var(--fs-s); color: var(--ink-2); max-width: var(--measure); }
@@ -287,7 +305,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
   @media (max-width: 60rem) { .ws-path { grid-template-columns: 1fr 1fr; } .ws-step:nth-child(3) { border-left: 0; } .ws-step:nth-child(n+3) { border-top: 1px solid var(--line); } }
   @media (max-width: 36rem) { .ws-path { grid-template-columns: 1fr; } .ws-step + .ws-step { border-left: 0; border-top: 1px solid var(--line); } }
 
-  .tools-home { margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .tools-home { margin-top: 0; }
   .tools-home__intro { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
   .tools-home__list { grid-column: 7 / span 6; list-style: none; border-top: 1px solid var(--line); }
   .tools-home__list li { border-bottom: 1px solid var(--line); }

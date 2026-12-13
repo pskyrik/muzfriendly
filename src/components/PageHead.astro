@@ -1,17 +1,17 @@
 ---
 /**
- * Záhlaví obsahové stránky: číslo oblasti, titul, perex, volitelně ilustrace (Sketchnotes).
+ * Záhlaví obsahové stránky: nadtitul (číslo oblasti se nezobrazuje), titul, perex, volitelně ilustrace (Sketchnotes).
  * artSize 'icon': menší ikona podstránky (dekorativní, název nese nadpis), 'section': ilustrace sekce s alt textem.
  */
 import { siteArt } from '../lib/sketchnotes';
 import { href } from '../lib/site';
 interface Props { no?: string; eyebrow?: string; title: string; lead?: string; art?: string; artSize?: 'section' | 'icon' }
-const { no, eyebrow, title, lead, art: artId, artSize = 'section' } = Astro.props;
+const { eyebrow, title, lead, art: artId, artSize = 'section' } = Astro.props;
 const art = artId ? siteArt(artId) : undefined;
 ---
 <header class:list={['page-head wrap', { 'page-head--art': art, 'page-head--icon': art && artSize === 'icon' }]}>
   <div class="page-head__text">
-    <p class="label page-head__eyebrow">{no && <span>{no} /</span>} {eyebrow}</p>
+    {eyebrow && <p class="label page-head__eyebrow">{eyebrow}</p>}
     <h1 class="h1 page-head__title">{title}</h1>
     {lead && <p class="lead page-head__lead">{lead}</p>}
     <slot />
