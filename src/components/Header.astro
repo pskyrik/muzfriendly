@@ -57,7 +57,9 @@ const isActive = (h: string) => path.startsWith(href(h));
   .site-nav a.site-nav__gold[aria-current='page'] { color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
   .site-nav a:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
   .menu-toggle { display: none; background: none; border: 1px solid var(--ink); padding: 0.55rem 0.9rem; cursor: pointer; }
-  @media (max-width: 80rem) {
+  /* Užší desktop: plné menu se vejde i na 1152–1280 px */
+  @media (max-width: 90rem) { .site-nav ul { gap: 0 0.85rem; } .site-nav a.site-nav__gold { padding-inline: 0.65rem; } }
+  @media (max-width: 70rem) {
     .menu-toggle { display: inline-block; }
     .site-nav { display: none; position: absolute; inset: 100% 0 auto 0; background: var(--paper); border-bottom: 1px solid var(--line); }
     .site-nav.is-open { display: block; }

@@ -1,8 +1,8 @@
 {
   "title": "Druhá směna",
-  "summary": "Sociologická perspektiva na práci po návratu z placeného zaměstnání; české vydání ověřit.",
+  "summary": "Sociologická perspektiva na práci, která čeká doma po návratu z placeného zaměstnání.",
   "status": "published",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "kind": "book",
   "creator": "Arlie Russell Hochschild a Anne Machung",
   "shelves": [
@@ -22,7 +22,8 @@
   "audiences": [
     "public"
   ],
-  "languageStatus": "unverified",
+  "languageStatus": "not-cs",
   "metadataStatus": "pending",
-  "verificationNote": ""
+  "verificationNote": "Bez českého vydání podle katalogu knihovny.cz (ověřeno 13. 12. 2026).",
+  "originalTitle": "The Second Shift"
 }

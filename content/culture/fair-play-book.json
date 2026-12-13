@@ -1,8 +1,8 @@
 {
-  "title": "Fair Play",
-  "summary": "Praktický rámec pro rozdělení odpovědnosti v domácnosti; české vydání ověřit.",
+  "title": "Supermatky nemusí být šílené",
+  "summary": "Praktický rámec pro rozdělení odpovědnosti v domácnosti.",
   "status": "published",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "kind": "book",
   "creator": "Eve Rodsky",
   "shelves": [
@@ -22,7 +22,15 @@
   "audiences": [
     "public"
   ],
-  "languageStatus": "unverified",
-  "metadataStatus": "pending",
-  "verificationNote": ""
+  "languageStatus": "cs-edition",
+  "metadataStatus": "catalogue",
+  "verificationNote": "",
+  "originalTitle": "Fair Play",
+  "edition": {
+    "publisher": "Euromedia Group",
+    "year": "2020",
+    "isbn": "978-80-242-6679-4",
+    "catalogueUrl": "https://www.knihovny.cz/Record/mkmost.1018890",
+    "note": "Česky vyšlo pod názvem Supermatky nemusí být šílené: jak rozdělit práci v rodině spravedlivě a bez hádek, překlad Kateřina Knišová."
+  }
 }

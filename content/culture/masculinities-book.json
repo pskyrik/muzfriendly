@@ -17,10 +17,10 @@
   "audiences": [
     "librarians"
   ],
-  "languageStatus": "unverified",
+  "languageStatus": "not-cs",
   "reference": "connell-1995",
   "metadataStatus": "catalogue",
-  "verificationNote": "Původní údaj o zahraničním vydání byl veden jako české vydání. Přesunut do oddělené evidence; český překlad neověřen.",
+  "verificationNote": "Bez českého vydání podle katalogu knihovny.cz (ověřeno 13. 12. 2026).",
   "foreignEdition": {
     "publisher": "University of California Press",
     "year": "2005",

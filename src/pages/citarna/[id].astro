@@ -5,7 +5,7 @@
  * → otázka → vstupní epizody (pořady) → souvislosti → Jak dílo využít v knihovně → zdroje a ověření.
  * Prázdná pole se nezobrazují. Odkazy na jiné položky jen na zveřejněné.
  */
-import { getEntries, getEntry } from 'astro:content';
+import { getCollection, getEntries, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import Claim from '../../components/Claim.astro';
@@ -20,6 +20,9 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const d = entry.data;
+/** Stejnojmenná díla (kniha a film) rozliší titulek stránky médiem. */
+const namesake = (await getCollection('culture')).some((e) => e.id !== entry.id && e.data.title === d.title);
+const pageTitle = namesake ? `${d.title} (${kindLabel[d.kind].toLowerCase()})` : d.title;
 const shown = (x: { data: { status: string } } | undefined) => !!x && isVisible(x.data.status) && x.data.status !== 'placeholder';
 const shelves = (await gatedVisible('shelves')).filter((s) => s.data.items.some((r) => r.id === entry.id) || d.shelves.some((r) => r.id === s.id)).sort((a, b) => a.data.order - b.data.order);
 const itineraries = (await gatedVisible('itineraries')).filter((t) => t.data.steps.some((s) => s.item.id === entry.id));
@@ -40,7 +43,7 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
 const av = d.availability;
 const hasFacts = d.year || d.originalTitle || languageLabel[d.languageStatus] || av || d.episode || d.audiences.length;
 ---
-<BaseLayout title={d.title} description={d.summary || `${kindLabel[d.kind]} v Biblioterapeutické čítárně MužFriendly.`}>
+<BaseLayout title={pageTitle} description={d.summary || `${kindLabel[d.kind]} v Biblioterapeutické čítárně MužFriendly.`}>
   <article class="wrap item">
     <p class="label item__crumbs"><a href={href('/citarna/')}>Čítárna</a> / <a href={href('/citarna/katalog/')}>Katalog Čítárny</a> / {kindLabel[d.kind]}</p>
 
