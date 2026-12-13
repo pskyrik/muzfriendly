@@ -37,9 +37,13 @@ const schema = { areas: areas.map((a) => ({ id: a.id, label: a.label, items: a.i
   </PageHead>
 
   <div class="mr" data-mr={JSON.stringify(schema)}>
-    <nav class="wrap mr__nav no-print" aria-label="Oblasti Zrcadla">
-      <ol>{areas.map((a) => <li><a href={`#${a.id}`}>{a.label}</a> <span class="meta" data-left={a.id}></span></li>)}<li><a href="#plan">Priority a plán</a></li></ol>
-    </nav>
+    <!-- Přilepená navigace: čtyři oblasti a plán, počet zodpovězených otázek, zvýraznění aktuální části -->
+    <nav class="mr__nav no-print" aria-label="Oblasti Zrcadla" id="mr-nav"><div class="wrap">
+      <ol>
+        {areas.map((a, i) => <li><a href={`#${a.id}`} data-nav={a.id}><span class="mr__nav-no">{i + 1}</span> {a.label} <span class="mr__nav-left" data-left={a.id}></span></a></li>)}
+        <li><a href="#plan" data-nav="plan"><span class="mr__nav-no">{areas.length + 1}</span> Priority a plán <span class="mr__nav-left" data-left="plan"></span></a></li>
+      </ol>
+    </div></nav>
 
     {areas.map((a) => (
       <section class="section mr__area" id={a.id} aria-labelledby={`${a.id}-h`}><div class="wrap">
@@ -64,6 +68,10 @@ const schema = { areas: areas.map((a) => ({ id: a.id, label: a.label, items: a.i
             </li>
           ))}
         </ol>
+        <nav class="mr__next no-print" aria-label={`Po oblasti ${a.label}`}>
+          {(() => { const n = areas[areas.indexOf(a) + 1]; return n ? <a href={`#${n.id}`}>Další oblast: {n.label} →</a> : <a href="#plan">Pokračovat na priority a plán →</a>; })()}
+          <a href="#mr-nav" class="meta">Zpět na přehled oblastí ↑</a>
+        </nav>
       </div></section>
     ))}
 
@@ -120,10 +128,17 @@ const schema = { areas: areas.map((a) => ({ id: a.id, label: a.label, items: a.i
         li.querySelector<HTMLElement>('[data-rec]')!.hidden = !st[it.id] || st[it.id] === 'yes' || !it.recommendation;
         li.dataset.state = st[it.id] ?? 'none';
       }
-      root.querySelector(`[data-left="${area.id}"]`)!.textContent = left ? `nezodpovězeno ${left}` : 'vše zodpovězeno';
+      const done = area.items.length - left;
+      const el = root.querySelector<HTMLElement>(`[data-left="${area.id}"]`)!;
+      el.textContent = `${done}/${area.items.length}`;
+      el.title = left ? `nezodpovězeno ${left}` : 'vše zodpovězeno';
+      el.dataset.complete = String(left === 0);
+      el.setAttribute('aria-label', left ? `zodpovězeno ${done} z ${area.items.length}` : 'vše zodpovězeno');
     }
     root.querySelectorAll<HTMLInputElement>('[data-prio]').forEach((c) => (c.checked = plan.priorities.includes(c.dataset.prio!)));
     const n = plan.priorities.length;
+    const pl = root.querySelector<HTMLElement>('[data-left="plan"]')!;
+    pl.textContent = n ? `${n} ${n === 1 ? 'priorita' : n < 5 ? 'priority' : 'priorit'}` : '';
     root.querySelector('[data-count]')!.textContent = n === 0 ? 'Zatím nemáte vybrané priority. Označte u otázek „Prioritní“.'
       : n > schema.max ? `Vybráno ${n} ${n < 5 ? 'priority' : 'priorit'}. Doporučujeme nejvýše ${schema.max}, abyste je zvládli; nejde ale o limit.` : `Vybráno ${n} z doporučených ${schema.max}.`;
     root.querySelector('[data-chosen]')!.replaceChildren(...plan.priorities.map((k) => Object.assign(document.createElement('li'), { textContent: itemText(k) })));
@@ -197,13 +212,37 @@ const schema = { areas: areas.map((a) => ({ id: a.id, label: a.label, items: a.i
     render();
   });
   render();
+
+  // Zvýraznění části, ve které se čtenář právě nachází (aria-current)
+  const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+  const parts = links.map((l) => document.getElementById(l.dataset.nav!)!).filter(Boolean);
+  const mark = () => {
+    const y = window.innerHeight * 0.35;
+    let cur = parts[0];
+    for (const p of parts) if (p.getBoundingClientRect().top <= y) cur = p;
+    links.forEach((l) => (l.dataset.nav === cur.id ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current')));
+    root.querySelector<HTMLAnchorElement>('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  let t: number | undefined;
+  window.addEventListener('scroll', () => { clearTimeout(t); t = window.setTimeout(mark, 60); }, { passive: true });
+  mark();
 </script>
 
 <style>
   .mr__status { margin-top: 1rem; }
-  .mr__nav { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
-  .mr__nav ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; padding: 0; }
-  .mr__nav a { font-weight: 700; }
+  .mr__nav { position: sticky; top: calc(4.25rem + 1px); z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .mr__nav ol { list-style: none; display: flex; gap: 0.25rem; padding: 0; margin: 0; overflow-x: auto; scrollbar-width: thin; }
+  .mr__nav li { flex: 0 0 auto; }
+  .mr__nav a { display: flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.4rem 0.75rem; font-weight: 700; text-decoration: none; color: var(--ink); border-bottom: 3px solid transparent; white-space: nowrap; }
+  .mr__nav a:hover { color: var(--muni-blue); }
+  .mr__nav a:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: -3px; }
+  .mr__nav a[aria-current] { color: var(--muni-blue); border-bottom-color: var(--muni-blue); }
+  .mr__nav-no { font-size: var(--fs-s); color: var(--ink-3); }
+  .mr__nav-left { font-size: var(--fs-s); font-weight: 400; color: var(--ink-2); }
+  .mr__nav-left[data-complete='true'] { color: var(--muni-blue); font-weight: 700; }
+  .mr__area, #plan { scroll-margin-top: 3.75rem; } /* + scroll-padding-top 5rem z global.css */
+  .mr__next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; margin-top: 1.5rem; }
+  .mr__next a:first-child { font-weight: 700; }
   .mr__area + .mr__area { border-top: 1px solid var(--line); }
   .mr__head { max-width: var(--measure); margin-bottom: 1.5rem; display: grid; gap: 0.5rem; }
   .mr__list { list-style: none; padding: 0; border-top: 1px solid var(--line); }

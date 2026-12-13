@@ -92,11 +92,17 @@ const data = { guide: { questions: guide.questions, rules: guide.rules, fallback
     invalidEl.hidden = !res.fallback;
     recsEl.replaceChildren(...res.recommend.map((r: { type: string; id: string; why: string }) => {
       const t = data.targets[`${r.type}:${r.id}`];
+      // Oddělené části: název, zdůvodnění, časová náročnost, režim práce, odkaz
       const li = document.createElement('li');
-      li.innerHTML = `<a class="gd__rec-title"></a><span class="gd__why"></span><span class="label gd__meta"></span>`;
-      const a = li.querySelector('a')!; a.href = url(t.href); a.textContent = t.title;
-      li.querySelector('.gd__why')!.textContent = r.why;
-      li.querySelector('.gd__meta')!.textContent = t.meta;
+      li.className = 'gd__rec';
+      li.innerHTML = `<h3 class="gd__rec-title"></h3><p class="gd__why"><span class="label">Proč tento krok</span><span data-why></span></p><dl class="gd__meta"><div><dt class="label">Časová náročnost</dt><dd data-time></dd></div><div><dt class="label">Režim práce</dt><dd data-mode></dd></div></dl><p class="gd__go"><a></a></p>`;
+      li.querySelector('h3')!.textContent = t.title;
+      li.querySelector('[data-why]')!.textContent = r.why;
+      li.querySelector('[data-time]')!.textContent = t.time || '–';
+      li.querySelector('[data-mode]')!.textContent = t.mode || '–';
+      const a = li.querySelector('a')!; a.href = url(t.href);
+      a.textContent = ({ tool: 'Otevřít nástroj', meeting: 'Otevřít poradu', mirror: 'Otevřít oblast Zrcadla' } as Record<string, string>)[t.kind] + ' →';
+      a.setAttribute('aria-label', `${a.textContent.replace(' →', '')}: ${t.title}`);
       return li;
     }));
     notesEl.replaceChildren(...res.notes.map((n: { id: string; text: string }) => {
@@ -157,11 +163,17 @@ const data = { guide: { questions: guide.questions, rules: guide.rules, fallback
   .gd__form .ia-actions { margin: 0.5rem 0 1rem; }
   .gd__out { position: sticky; top: 5.5rem; padding: 1.5rem; border: 1px solid var(--ink); border-top: 8px solid var(--muni-blue); background: var(--paper); }
   .gd__out:focus { outline: 3px solid var(--muni-blue); outline-offset: 3px; }
-  .gd__recs { margin: 1rem 0; padding-left: 1.25rem; display: grid; gap: 1rem; }
-  .gd__recs li::marker { font-weight: 700; }
-  .gd__rec-title { display: block; font-weight: 700; font-size: var(--fs-l); }
-  .gd__why { display: block; margin-top: 0.2rem; }
-  .gd__meta { display: block; margin-top: 0.3rem; color: var(--ink-3); }
+  /* Položky výsledku vznikají ve skriptu, proto :global (scoped styly na ně nedosáhnou) */
+  .gd__recs { margin: 1rem 0; padding-left: 1.25rem; display: grid; gap: 1.25rem; }
+  .gd__recs :global(.gd__rec + .gd__rec) { padding-top: 1.25rem; border-top: 1px solid var(--line-soft); }
+  .gd__recs :global(li::marker) { font-weight: 700; font-size: var(--fs-l); }
+  .gd__recs :global(.gd__rec-title) { font-size: var(--fs-l); line-height: 1.2; font-weight: 700; margin: 0; }
+  .gd__recs :global(.gd__why) { display: grid; gap: 0.15rem; margin-top: 0.6rem; }
+  .gd__recs :global(.gd__why .label), .gd__recs :global(.gd__meta dt) { color: var(--ink-2); }
+  .gd__recs :global(.gd__meta) { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0.6rem 0 0; }
+  .gd__recs :global(.gd__meta dd) { margin: 0.1rem 0 0; font-weight: 700; }
+  .gd__recs :global(.gd__go) { margin-top: 0.75rem; }
+  .gd__recs :global(.gd__go a) { font-weight: 700; }
   .gd__notes { margin: 0 0 1rem; padding: 0.75rem 1rem 0.75rem 2rem; background: var(--arts-blue-soft); }
   .gd__notes:empty { display: none; }
   .gd__notes li + li { margin-top: 0.4rem; }

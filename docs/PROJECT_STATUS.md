@@ -11,6 +11,15 @@ _Aktualizováno 2026-12-13. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Schváleno a zveřejněno
 - [ ] Hlavní ilustrace Čítárny (v balíčku Sketchnotes v1 není)
 
+## Nástrojovna v1b – dokončení po společné kontrole (větev `nastrojovna/v1b-dokonceni`)
+
+- [x] B1: výsledek Průvodce změnou odděluje název, zdůvodnění, časovou náročnost, režim práce a odkaz
+- [x] Doporučený další krok na detailu nástroje je „Možné pokračování“ s poznámkou, že nejde o povinný krok (smyčky v datech ponechány)
+- [x] Zrcadlo: přilepená navigace (4 oblasti + plán), počty zodpovězených otázek, zvýraznění aktuální části, odkazy na další oblast
+- [x] Ověřen tisk Zrcadla a pláten, ovládání klávesnicí a fokus
+- [ ] Nová summary osmi metod: čeká na tabulku (nebyla přiložena)
+- [ ] Sketchnotes pro rozcestník, vstupní karty, přehled porad a čtyři týdny 30 dní: až při integraci Sketchnotes
+
 ## Nástrojovna v1b ✅ zveřejněno 2026-12-13
 
 - [x] Rozcestník /nastrojovna/ (kotvy zachované, návrh služby na #navrh-sluzby), katalog /nastrojovna/katalog/ s filtry v adrese

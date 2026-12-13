@@ -36,10 +36,11 @@ export async function toolbox() {
 /** Cesta k cíli doporučení (nástroj, porada, oblast Zrcadla). */
 export async function targetInfo() {
   const { visible, isVisible, toolPath } = await import('./content');
-  const out: Record<string, { title: string; href: string; meta: string }> = {};
-  for (const t of await visible('tools')) out[`tool:${t.id}`] = { title: t.data.title, href: toolPath(t), meta: [t.data.minutes ? `${t.data.minutes} min` : '', t.data.mode.map((m) => (m === 'team' ? 'tým' : 'jednotlivec')).join(', ')].filter(Boolean).join(' · ') };
-  for (const m of await visible('meetings')) out[`meeting:${m.id}`] = { title: m.data.title, href: `/nastrojovna/porady/${m.id}/`, meta: 'Porada · 30 minut' };
+  /** kind: typ cíle pro text odkazu; time a mode se ve výsledku průvodce zobrazují odděleně. */
+  const out: Record<string, { title: string; href: string; kind: 'tool' | 'meeting' | 'mirror'; time: string; mode: string }> = {};
+  for (const t of await visible('tools')) out[`tool:${t.id}`] = { title: t.data.title, href: toolPath(t), kind: 'tool', time: t.data.minutes ? `${t.data.minutes} min` : '', mode: t.data.mode.map((m) => (m === 'team' ? 'tým' : 'jednotlivec')).join(', ') };
+  for (const m of await visible('meetings')) out[`meeting:${m.id}`] = { title: m.data.title, href: `/nastrojovna/porady/${m.id}/`, kind: 'meeting', time: '30 min', mode: 'porada týmu' };
   const tb = await toolbox();
-  if (tb.mirror && isVisible(tb.mirror.status)) for (const a of tb.mirror.areas) out[`mirror:${a.checklist.id}`] = { title: `${tb.mirror.title}: ${a.label}`, href: `/nastrojovna/zrcadlo/#${a.checklist.id}`, meta: '10 otázek' };
+  if (tb.mirror && isVisible(tb.mirror.status)) for (const a of tb.mirror.areas) out[`mirror:${a.checklist.id}`] = { title: `${tb.mirror.title}: ${a.label}`, href: `/nastrojovna/zrcadlo/#${a.checklist.id}`, kind: 'mirror', time: '10 otázek', mode: 'jednotlivec nebo tým' };
   return out;
 }

@@ -102,3 +102,13 @@ Platí i pro zbývající workshopy.
 - Kotvy zůstávají: `#dilemata` vede na Co byste udělali vy?, `#namitky` na Časté otázky a námitky, `#porada` na Pojďme o tom mluvit, `#v-cislech` na Životy mužů v číslech.
 - „Pojďme o tom mluvit“ je nově název týmové aktivity (dříve „Otevřete téma na poradě“); FAQ se jmenuje „Časté otázky a námitky“.
 - Ikony karet jsou existující ilustrace Sketchnotes podle manifestu; nové ilustrace pro situace zatím nevznikají.
+
+## 2026-12-13 · Nástrojovna v1b schválena, fáze dokončování
+Koncepce a informační architektura schváleny (společná kontrola s Adou). Nástrojovna se už nerozšiřuje, jen dokončuje.
+- Nové metody se zatím nemapují do Designového deníku; Průvodce neukládá rozhodnutí; Zrcadlo nepřenáší plán do deníku.
+- Kurátorské plátno zůstává propojené s Kurátorským studiem.
+- Tiskové PDF a DOCX osmi nových metod se připraví samostatně.
+- Metodická příručka zůstává osnovou; kapitola Zkušenosti z praxe až po skutečných pilotních realizacích.
+- Smyčky doporučených kroků (strategie-03 ↔ 04, hodnota-02 ↔ 03) zůstávají jako možná iterace; rozhraní je nabízí jako „Možné pokračování“, ne povinný krok.
+- Sketchnotes pro rozcestník, vstupní karty, přehled porad a týdny programu 30 dní až při integraci Sketchnotes.
+- Globální jazyková revize nadále odložena.
