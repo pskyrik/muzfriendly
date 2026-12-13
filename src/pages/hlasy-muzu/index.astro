@@ -9,6 +9,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getEntry } from 'astro:content';
 import { href, wsHref } from '../../lib/site';
 import { isVisible, toolPath } from '../../lib/content';
+import { siteArt } from '../../lib/sketchnotes';
+
+const art = siteArt('section-03-hlasy-muzu');
 
 const dataUrl = href('/data/hlasy-muzu.json');
 const interview = await getEntry('tools', 'mf01-4');
@@ -26,9 +29,14 @@ const questions = [
   <div class="hm">
     <header class="hm-head">
       <div class="wrap">
+        <div class="hm-intro">
+        <div>
         <p class="label hm-eyebrow"><span>03 /</span> Hlasy mužů</p>
         <h1 class="h1 hm-title">Hlasy mužů: co si myslí o knihovnách</h1>
         <p class="lead hm-lead">159 rozhovorů, které vedli realizátoři projektu, zapojení knihovníci a studenti KISK s muži ve svém okolí. Vyberte otázku, klikněte na téma a čtěte, co muži v rozhovorech řekli. Citace si můžete připnout, okomentovat a sdílet s týmem. <strong>Nejde o reprezentativní výzkum:</strong> rozhovory vznikly jako cvičení v kladení otázek. <a href="#jak-cist">Jak data číst</a></p>
+        </div>
+        {art && <img class="hm-art" src={href(art.src)} width={art.width} height={art.height} alt={art.alt} decoding="async" fetchpriority="high" />}
+        </div>
         <div class="hm-figs" id="figs"></div>
         <div class="hm-hbtns">
           <button class="btn btn--primary" id="rnd" type="button">Náhodný hlas</button>
@@ -260,6 +268,9 @@ addEventListener('hashchange',()=>{const h=location.hash.match(/otazka-(\d)/);if
   .hm-eyebrow span { color: var(--muni-blue); font-weight: 700; }
   .hm-title { max-width: 18ch; }
   .hm-lead { margin-top: 1.25rem; max-width: 44rem; }
+  .hm-intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: center; }
+  .hm-art { width: 100%; max-width: 35rem; height: auto; justify-self: end; }
+  @media (max-width: 56rem) { .hm-intro { grid-template-columns: 1fr; } .hm-art { justify-self: start; max-width: min(100%, 28rem); } }
   .hm-figs { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   .hm-figs b { display: block; font-size: var(--fs-xl); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
   .hm-figs span { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }

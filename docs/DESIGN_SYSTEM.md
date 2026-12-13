@@ -129,7 +129,7 @@ Námitky jsou nativní `<details>` s tlačítkem „Rozbalit všechny“; při t
 
 ### Ilustrace (MužFriendly Sketchnotes)
 
-Vizuální identita MužFriendly Sketchnotes se připravuje; na webu zatím nejsou žádné ilustrace a nic se negeneruje ani nepřebírá z pracovních archů. Až budou hotové: jedna významová ilustrace na hlavní sekci (Inspirace a Čítárna rozdílné), soubory `public/images/sketchnotes/sk-<sekce>-<nn>.svg`, vždy s alternativním textem nebo `alt=""` u čistě dekorativních. Ilustrace doplňují typografii a bílé plochy, nenahrazují nadpisy ani nenesou informace, které nejsou v textu.
+Ilustrace a logo pocházejí z balíčku MužFriendly Sketchnotes v1 (soubory WebP ze složky `web/` beze změny, v `public/images/sketchnotes/<kategorie>/`). Výběr, rozměry a alternativní texty z manifestu jsou v `src/lib/sketchnotes-*.json` (`site` = logo a sekce, `citarna`, `proc`). Logo: v hlavičce zůstává textový název; kulaté logo `brand-logo-round` je na úvodní stránce vedle hlavního nadpisu (není certifikátem kvality). Favicona: `public/favicon-32.png` a `apple-touch-icon.png`, zmenšené z `brand-favicon`. Ilustrace sekcí: `PageHead` s parametrem `art` (text 7 : ilustrace 5, pod 56 rem pod sebou), Hlasy mužů a úvodní stránka mají vlastní hlavičku se stejným rozvržením. Inspirace zatím ilustraci nemá; `section-06-inspirace` je u Čítárny. Ilustrace doplňují typografii a bílé plochy, nenahrazují nadpisy ani nenesou informace, které nejsou v textu; u čistě dekorativních `alt=""`.
 
 ## Sekce Inspirace a Čítárna (`src/components/inspirace/`, `src/pages/inspirace/`, `src/pages/citarna/`)
 
