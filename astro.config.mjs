@@ -172,7 +172,7 @@ const czechHyphenFix = {
           // Jen text mezi značkami, mimo script, style, pre a code
           const out = html.replace(/(<(script|style|pre|code|textarea)\b[\s\S]*?<\/\2>)|>([^<]+)</g, (m, skip, _t, text) => {
             if (skip) return m;
-            return '>' + text.replace(word, (_, pre, nej) => { n++; return pre + nej + '\u00AD'; }) + '<';
+            return '>' + text.replace(word, /** @param {string} _ @param {string} pre @param {string} nej */ (_, pre, nej) => { n++; return pre + nej + '\u00AD'; }) + '<';
           });
           if (n) { writeFileSync(join(dist, r), out); pages++; words += n; }
         }
