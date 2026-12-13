@@ -19,18 +19,16 @@ const fallback: Record<string, { title: string; lead: string }> = {
   praxe: { title: 'Laboratoř inspirace', lead: 'Projekty a přenositelné principy, nikoli katalog prokázaných účinků.' },
 };
 const routes: Record<string, string> = { zdroje: '/inspirace/zdroje/', praxe: '/inspirace/praxe/' };
-const parts = ['praxe', 'zdroje'].map((id, i) => ({ id, no: String.fromCharCode(65 + i), ...(t?.parts.find((p) => p.id === id) ?? fallback[id]), to: routes[id], n: count[id as keyof typeof count] }));
+const parts = ['praxe', 'zdroje'].map((id) => ({ id, ...(t?.parts.find((p) => p.id === id) ?? fallback[id]), to: routes[id], n: count[id as keyof typeof count] }));
 const unit = (n: number, id: string) => id === 'praxe' ? (n === 1 ? 'projekt' : n >= 2 && n <= 4 ? 'projekty' : 'projektů') : n === 1 ? 'položka' : n >= 2 && n <= 4 ? 'položky' : 'položek';
 ---
 <BaseLayout title="Inspirace" description="Inspirace, která otevírá další možnosti: české a zahraniční příklady praxe, inspirativní projekty, odborná literatura, podcasty a metodiky pro knihovníky.">
   <PageHead art="section-06-inspirace" eyebrow="Inspirace" title={t?.motto || 'Inspirace, která otevírá další možnosti.'} />
-  {t && <div class="wrap insp__lead">{t.lead.map((p) => <p>{p}</p>)}</div>}
   <ul class="wrap parts">
     {parts.map((p) => (
       <li>
         <a href={href(p.to)}>
           <span class="parts__mark" aria-hidden="true"><span class={`parts__shape parts__shape--${p.id}`}></span></span>
-          <span class="label">{p.no}</span>
           <span class="h2">{p.title}</span>
           <span class="parts__d">{p.lead}{p.n !== undefined && <span class="parts__n">Zveřejněno: {p.n} {unit(p.n, p.id)}</span>}</span>
           <span aria-hidden="true" class="parts__arrow">→</span>
@@ -43,13 +41,11 @@ const unit = (n: number, id: string) => id === 'praxe' ? (n === 1 ? 'projekt' : 
   </aside>
 </BaseLayout>
 <style>
-  .insp__lead > *, .insp__cit > * { max-width: 52rem; }
-  .insp__lead { display: grid; gap: 1rem; padding-block: 0 2rem; font-size: var(--fs-m); color: var(--ink-2); }
+  .insp__cit > * { max-width: 52rem; }
   .parts { list-style: none; padding-block: 0 3rem; }
   .insp__cit { padding-block: 0 var(--section); color: var(--ink-2); }
   .parts li { border-bottom: 1px solid var(--line); }
-  .parts li:first-child { border-top: 1px solid var(--line); }
-  .parts a { display: grid; grid-template-columns: 3rem 3rem minmax(0, 5fr) minmax(0, 5fr) 2rem; gap: var(--gap); align-items: baseline; padding-block: 2.5rem; color: var(--ink); text-decoration: none; }
+  .parts a { display: grid; grid-template-columns: 3rem minmax(0, 5fr) minmax(0, 5fr) 2rem; gap: var(--gap); align-items: baseline; padding-block: 2.5rem; color: var(--ink); text-decoration: none; }
   .parts a:hover .h2 { color: var(--muni-blue); text-decoration: underline; }
   .parts__mark { align-self: center; }
   .parts__shape { display: block; width: 2rem; height: 2rem; background: var(--muni-blue); }
@@ -58,5 +54,5 @@ const unit = (n: number, id: string) => id === 'praxe' ? (n === 1 ? 'projekt' : 
   .parts__d { color: var(--ink-2); display: grid; gap: 0.5rem; }
   .parts__n { font-size: var(--fs-s); color: var(--ink-3); }
   .parts__arrow { font-size: var(--fs-xl); }
-  @media (max-width: 48rem) { .parts a { grid-template-columns: 2.5rem 1fr; gap: 0.5rem 1rem; } .parts a > .h2, .parts a > .parts__d { grid-column: 1 / -1; } .parts__arrow { display: none; } }
+  @media (max-width: 48rem) { .parts a { grid-template-columns: 2.5rem 1fr; gap: 0.5rem 1rem; } .parts a { align-items: center; } .parts a > .parts__d { grid-column: 1 / -1; } .parts__arrow { display: none; } }
 </style>
