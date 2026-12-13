@@ -100,6 +100,7 @@ const methodology = dl('methodology');
           <p class="ws-head__verb"><span class="label">{w.number} /</span> {w.verb}</p>
           <h1 class="h1 ws-head__title">{w.title}</h1>
           <p class="ws-head__q">„{w.mainQuestion}“</p>
+          {open && w.summary && <p class="ws-head__sum">{w.summary}</p>}
         </div>
         <div class="ws-head__side">
         {wArt && <img class="ws-head__art" src={href(wArt.src)} width={wArt.width} height={wArt.height} alt="" loading="lazy" decoding="async" />}
@@ -511,6 +512,7 @@ const methodology = dl('methodology');
   .ws-head__verb .label { font-size: var(--fs-s); letter-spacing: 0.12em; vertical-align: top; }
   .ws-head__title { font-size: var(--fs-xl); }
   .ws-head__q { font-size: var(--fs-l); color: var(--ink-2); margin-top: 1rem; }
+  .ws-head__sum { max-width: var(--measure); margin-top: 1.25rem; }
   .ws-head__side { grid-column: 9 / span 4; display: grid; gap: 1.5rem; align-content: space-between; }
   .ws-head__art { width: 100%; max-width: 20rem; height: auto; justify-self: end; }
   .ws-head__meta { margin: 0; border-top: 1px solid var(--line); }
