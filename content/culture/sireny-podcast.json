@@ -9,7 +9,7 @@
   ],
   "title": "Sirény",
   "summary": "Nabízí kritickou perspektivu na společenské normy.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-13",
   "kind": "podcast-series",
   "creator": "Linda Bartošová, Aneta Martínková, Hana Řičicová",
@@ -21,7 +21,12 @@
   "languageStatus": "cs",
   "fullContentReviewed": false,
   "claim": "interpretation",
-  "curationApproved": false,
-  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdrojová stránka dohledána; další údaje ověřit.",
-  "description": "Rozhovory o kulturních stereotypech a mediálních debatách."
+  "curationApproved": true,
+  "verificationNote": "Zveřejněno se souhlasem kurátora projektu (13. 12. 2026). Základní údaje (rok, tvůrce, dostupnost) zatím nebyly ověřeny proti knihovnímu katalogu ani distributorovi a celé dílo redakce neprošla. Před použitím v programu ověřte dostupnost, licenci a upozornění na citlivý obsah.",
+  "description": "Rozhovory o kulturních stereotypech a mediálních debatách.",
+  "availability": {
+    "access": "preview-paid",
+    "note": "Ukázky zdarma, celé epizody pro předplatitele.",
+    "url": "https://herohero.co/sireny"
+  }
 }

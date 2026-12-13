@@ -9,7 +9,7 @@
   ],
   "title": "Návrat do Remeše",
   "summary": "Otevírá vztah identity, vzdělání a třídní zkušenosti.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-13",
   "kind": "book",
   "creator": "Didier Eribon",
@@ -20,7 +20,7 @@
   "languageStatus": "unverified",
   "fullContentReviewed": false,
   "claim": "interpretation",
-  "curationApproved": false,
-  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "curationApproved": true,
+  "verificationNote": "Zveřejněno se souhlasem kurátora projektu (13. 12. 2026). Základní údaje (rok, tvůrce, dostupnost) zatím nebyly ověřeny proti knihovnímu katalogu ani distributorovi a celé dílo redakce neprošla. Před použitím v programu ověřte dostupnost, licenci a upozornění na citlivý obsah.",
   "description": "Autor reflektuje návrat k rodině, sociální původ a vlastní životní dráhu."
 }

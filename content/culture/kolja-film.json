@@ -9,7 +9,7 @@
   ],
   "title": "Kolja",
   "summary": "Neheroická proměna muže skrze každodenní péči o dítě; široce známý a laskavý český film.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-13",
   "kind": "film",
   "creator": "Jan Svěrák, Zdeněk Svěrák",
@@ -20,7 +20,7 @@
   "languageStatus": "unverified",
   "fullContentReviewed": false,
   "claim": "interpretation",
-  "curationApproved": false,
-  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Kurátorsky vybráno; údaje z návrhu Gemini nejsou samy o sobě ověřením. Ověřit před publikací.",
+  "curationApproved": true,
+  "verificationNote": "Zveřejněno se souhlasem kurátora projektu (13. 12. 2026). Základní údaje (rok, tvůrce, dostupnost) zatím nebyly ověřeny proti knihovnímu katalogu ani distributorovi a celé dílo redakce neprošla. Před použitím v programu ověřte dostupnost, licenci a upozornění na citlivý obsah.",
   "description": "Starý mládenec a violoncellista se shodou okolností musí postarat o pětiletého chlapce, se kterým si zpočátku ani nerozumí jazykově."
 }

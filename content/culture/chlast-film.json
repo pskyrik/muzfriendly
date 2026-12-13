@@ -9,7 +9,7 @@
   ],
   "title": "Chlast (Druk)",
   "summary": "Přátelství a hledání životní radosti ve středním věku; ambivalentní role alkoholu, nikoli návod k řešení krize.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-13",
   "kind": "film",
   "creator": "Thomas Vinterberg",
@@ -21,7 +21,7 @@
   "languageStatus": "unverified",
   "fullContentReviewed": false,
   "claim": "interpretation",
-  "curationApproved": false,
-  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Kurátorsky vybráno; údaje z návrhu Gemini nejsou samy o sobě ověřením. Ověřit před publikací.",
+  "curationApproved": true,
+  "verificationNote": "Zveřejněno se souhlasem kurátora projektu (13. 12. 2026). Základní údaje (rok, tvůrce, dostupnost) zatím nebyly ověřeny proti knihovnímu katalogu ani distributorovi a celé dílo redakce neprošla. Před použitím v programu ověřte dostupnost, licenci a upozornění na citlivý obsah.",
   "description": "Čtyři středoškolští učitelé ve středním věku testují teorii o udržování mírné hladiny alkoholu v krvi, aby znovu našli životní jiskru."
 }

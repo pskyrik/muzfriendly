@@ -10,7 +10,7 @@
   ],
   "title": "Rozchod Nadera a Simin",
   "summary": "Nabízí různé perspektivy rodinného konfliktu.",
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-13",
   "kind": "film",
   "creator": "Asghar Farhadi",
@@ -21,7 +21,7 @@
   "languageStatus": "unverified",
   "fullContentReviewed": false,
   "claim": "interpretation",
-  "curationApproved": false,
-  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "curationApproved": true,
+  "verificationNote": "Zveřejněno se souhlasem kurátora projektu (13. 12. 2026). Základní údaje (rok, tvůrce, dostupnost) zatím nebyly ověřeny proti knihovnímu katalogu ani distributorovi a celé dílo redakce neprošla. Před použitím v programu ověřte dostupnost, licenci a upozornění na citlivý obsah.",
   "description": "Rozpad manželství se prolíná s péčí o rodiče a konfliktem dvou rodin."
 }
