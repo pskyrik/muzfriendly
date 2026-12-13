@@ -1,5 +1,5 @@
 ---
-title: "Knihovny, čtenářství a neuživatelé"
+title: "Knihovny, čtenářství a lidé, kteří knihovny nenavštěvují"
 summary: ''
 status: published
 updated: '2026-12-12'

@@ -1,5 +1,5 @@
 ---
-title: "Otevřené dveře nestačí."
+title: "Otevřené dveře jsou začátek."
 summary: ''
 status: published
 updated: '2026-12-12'

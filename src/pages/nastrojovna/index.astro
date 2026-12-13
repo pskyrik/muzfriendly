@@ -37,8 +37,8 @@ const starts = [
   sprint && { href: '/nastrojovna/30-dni/', title: sprint.data.title, text: sprint.data.goal, status: sprint.data.status },
 ].filter((x) => !!x) as { href: string; title: string; text: string; status?: string }[];
 ---
-<BaseLayout title="Nástrojovna a pilotní služby" description="Pracovní nástroje, Průvodce změnou, Zrcadlo knihovny, porady, Designový deník, Možné budoucnosti a skutečné pilotní služby knihoven.">
-  <PageHead no="05" art="section-05-nastrojovna" eyebrow="Nástrojovna a pilotní služby" title="Nástroje, se kterými můžete začít hned"
+<BaseLayout title="Nástrojovna" description="Pracovní nástroje, Průvodce změnou, Zrcadlo knihovny, porady, Designový deník, Možné budoucnosti a skutečné pilotní služby knihoven.">
+  <PageHead no="05" art="section-05-nastrojovna" eyebrow="Nástrojovna" title="Nástroje, se kterými můžete začít hned"
     lead={lead ? lead.text.slice(1).join(' ') : 'Dvacet metodických nástrojů ze čtyř workshopů. Každý lze použít samostatně, bez absolvování workshopu.'} />
 
   <section class="section" id="pruvodce" aria-labelledby="pruvodce-h">
@@ -111,7 +111,7 @@ const starts = [
 
   <section class="section" id="prototypy">
     <div class="wrap">
-      <SectionHead no="Možné budoucnosti" title="Ukázkové prototypy knihovnických služeb" lead="Koncepty služeb určené k inspiraci a ověřování. Nejde o existující ani pilotní služby." />
+      <SectionHead no="Možné budoucnosti" title="Modelové návrhy knihovnických služeb" lead="Koncepty služeb určené k inspiraci a ověřování. Nejde o existující ani pilotní služby." />
       <ul class="list-ruled">
         {prototypes.map((p) => (
           <li style={`--ws:${accent[p.data.workshop.id]}`}>
@@ -128,7 +128,7 @@ const starts = [
 
   <section class="section" id="piloty">
     <div class="wrap">
-      <SectionHead no="Skutečné piloty" title="Pilotní služby knihoven" lead="Dokumentace služeb, které knihovny skutečně vyzkoušely: kontext, proces, náklady, výsledky i neúspěchy." />
+      <SectionHead no="Služby ověřované v praxi" title="Pilotní služby knihoven" lead="Dokumentace služeb, které knihovny skutečně vyzkoušely: kontext, proces, náklady, výsledky i neúspěchy." />
       {pilots.length ? (
         <ul class="list-ruled">{pilots.map((p) => <li><a class="row-link" href={href(`/nastrojovna/piloty/${p.id}/`)}><span class="label">{p.data.library}</span><span class="row-link__title">{p.data.title}</span><StatusBadge validation={p.data.validation} /></a></li>)}</ul>
       ) : <Placeholder source="spolupracující knihovny"><p>Minimálně čtyři skutečné pilotní služby budou zdokumentovány po realizaci pilotů.</p></Placeholder>}

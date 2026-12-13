@@ -8,7 +8,7 @@ claim: finding
 claims: [finding]
 example: "Rozhovory s neuživateli mimo knihovnu."
 limit: "Neusilovat o paritu za každou cenu."
-question: "Jak dobře známe neuživatele?"
+question: "Co víme o lidech, kteří knihovnu nenavštěvují?"
 references: [travnicek-2024, dcms-ipsos-2025, applegate-2008]
 ---
 

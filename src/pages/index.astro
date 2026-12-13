@@ -1,7 +1,7 @@
 ---
 /**
- * Titulní stránka: tři tematické celky (I Porozumět světu mužů, II Měnit knihovny,
- * III Objevovat nové možnosti) a O projektu. Čísla sekcí odpovídají hlavní navigaci (lib/site.ts).
+ * Titulní stránka: tři tematické celky (I Hledat nové perspektivy, II Rozvíjet nové možnosti,
+ * III Objevovat inspiraci) a O projektu. Čísla sekcí odpovídají hlavní navigaci (lib/site.ts).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkshopMotif from '../components/imaginace/WorkshopMotif.astro';
@@ -68,7 +68,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
         </p>
         <div class="hero__cta">
           <a class="btn btn--primary" href={href('/imaginace/')}>Vstoupit do Imaginace <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href={href('/proc/')}>Proč se tím zabývat? <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href={href('/proc/')}>Proč MužFriendly? <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
       {heroArt && <img class="hero__art" src={href(heroArt.src)} width={heroArt.width} height={heroArt.height} alt={heroArt.alt} decoding="async" fetchpriority="high" />}
@@ -77,11 +77,11 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
 
   <!-- I / Porozumět světu mužů -->
   <section class="part" aria-labelledby="part-1">
-    <div class="wrap part__head"><span class="part__no" aria-hidden="true">I</span><h2 class="part__title" id="part-1">Porozumět světu mužů</h2></div>
+    <div class="wrap part__head"><span class="part__no" aria-hidden="true">I</span><h2 class="part__title" id="part-1">Hledat nové perspektivy</h2></div>
 
     <div class="section part__first">
       <div class="wrap">
-        <SectionHead level={3} no="01 / Proč MužFriendly?" title="Koho naše knihovna nevidí?" />
+        <SectionHead level={3} no="01 / Proč MužFriendly?" title="Pro koho může být knihovna ještě relevantnější?" />
         <div class="grid">
           <div class="why__text">
             {manifest ? (
@@ -117,7 +117,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
       </div>
       <div class="pair__b">
         <p class="label pair__no">03 / Hlasy mužů</p>
-        <h3 class="h2 pair__title">Co říkají muži o knihovnách</h3>
+        <h3 class="h2 pair__title">Co nám muži vyprávějí?</h3>
         <p class="pair__lead">{voices.r.length} rozhovorů, které vedli realizátoři projektu, knihovníci a studenti KISK s muži ve svém okolí. Nejde o výzkum, ale o pohledy, ze kterých se dá vyjít.</p>
         <ol class="voices">
           {voices.q.map((q, i) => (
@@ -131,11 +131,11 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
 
   <!-- II / Měnit knihovny -->
   <section class="part" aria-labelledby="part-2">
-    <div class="wrap part__head"><span class="part__no" aria-hidden="true">II</span><h2 class="part__title" id="part-2">Měnit knihovny</h2></div>
+    <div class="wrap part__head"><span class="part__no" aria-hidden="true">II</span><h2 class="part__title" id="part-2">Rozvíjet nové možnosti</h2></div>
 
     <div class="section part__first workshops-home">
       <div class="wrap">
-        <SectionHead level={3} no="04 / Imaginace" title="Představujme si knihovny, které ještě neexistují." lead="Čtyři navazující workshopy: poznávat, zpochybňovat vlastní předpoklady, navrhovat služby a ověřovat jejich hodnotu. Každý lze projít celý (210 min), samostudiem (60 min) nebo jako krátkou verzi na poradě (30 min)." />
+        <SectionHead level={3} no="04 / Imaginace" title="Představujme si, co všechno může knihovna nabídnout." lead="Čtyři navazující workshopy: poznávat, zpochybňovat vlastní předpoklady, navrhovat služby a ověřovat jejich hodnotu. Každý lze projít celý (210 min), samostudiem (60 min) nebo jako krátkou verzi na poradě (30 min)." />
       </div>
       <ol class="wrap ws-path">
         {workshops.map((w) => (
@@ -157,7 +157,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
       <div class="wrap grid">
         <div class="tools-home__intro">
           <p class="label pair__no">05 / Nástrojovna</p>
-          <h3 class="h2">Nástroje, se kterými můžete začít hned</h3>
+          <h3 class="h2">Od dobrých otázek k novým službám.</h3>
           <p class="pair__lead">Pracovní plátna, sebereflexe týmu a deník návrhu služby. Nemusíte absolvovat workshop.</p>
           <p><a class="btn" href={href('/nastrojovna/')}>Do Nástrojovny <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
@@ -178,12 +178,12 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
 
   <!-- III / Objevovat nové možnosti -->
   <section class="part" aria-labelledby="part-3">
-    <div class="wrap part__head"><span class="part__no" aria-hidden="true">III</span><h2 class="part__title" id="part-3">Objevovat nové možnosti</h2></div>
+    <div class="wrap part__head"><span class="part__no" aria-hidden="true">III</span><h2 class="part__title" id="part-3">Objevovat inspiraci</h2></div>
 
     <div class="wrap pair pair--even">
       <div class="pair__a">
         <p class="label pair__no">06 / Inspirace</p>
-        <h3 class="h2 pair__title">{insp?.motto || 'Knihovny mohou být i jiné.'}</h3>
+        <h3 class="h2 pair__title">{insp?.motto || 'Inspirace, která otevírá další možnosti.'}</h3>
         <p class="pair__lead">Pro knihovníky: české a zahraniční příklady praxe, inspirativní projekty, odborná literatura, podcasty a metodiky.</p>
         {cases.length > 0 ? (
           <ul class="list-ruled">{cases.map((c) => <li><a class="row-link" href={href(`/inspirace/praxe/${c.id}/`)}><span class="label">{c.data.country}</span><span class="row-link__title">{c.data.title}</span></a></li>)}</ul>
@@ -211,7 +211,7 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
     <div class="wrap grid">
       <p class="label about-home__no">08 / O projektu</p>
       <div class="about-home__text">
-        <p class="h3">Nevytváříme web o tom, že se konal projekt. Vytváříme web, díky němuž může knihovna začít dělat něco jinak.</p>
+        <p class="h3">Na příkladu mužů se učíme vytvářet lepší knihovny pro všechny.</p>
         <p style="margin-top:1.5rem">Projekt Muži 35+ v knihovnách realizuje Katedra informačních studií a knihovnictví FF MU s podporou Ministerstva kultury ČR (VISK 2).</p>
         <a class="btn" href={href('/projekt/')}>O projektu a kontakty <span class="arrow" aria-hidden="true">→</span></a>
       </div>
