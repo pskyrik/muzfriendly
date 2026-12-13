@@ -6,6 +6,7 @@
 import { getEntries, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
+import { siteArt } from '../../lib/sketchnotes';
 import Placeholder from '../../components/Placeholder.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { visible, isVisible, citation } from '../../lib/content';
@@ -26,16 +27,18 @@ const programs = await Promise.all((await gatedVisible('programs')).sort((a, b) 
 const support = t ? (await Promise.all(t.methodology.support.map(async (s) => ({ ...s, r: await getEntry(s.reference) })))).filter((s) => s.r && isVisible(s.r.data.status)) : [];
 // Profesní organizace a metodiky (záznamy Laboratoře s collection: professional)
 const professional = (await visible('caseStudies')).filter((c) => c.data.collection === 'professional' && c.data.status !== 'placeholder').sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
+/** Ikona skupiny ze Sketchnotes: dekorativní, název skupiny nese nadpis. */
+const ico = (id: string) => { const a = siteArt(id); return a ? `<img class="zd__ico" src="${href(a.src)}" width="${a.width}" height="${a.height}" alt="" loading="lazy" decoding="async" />` : ''; };
 const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()}`;
 ---
 <BaseLayout title="Knihovna pro knihovníky" description="Četba, pořady, programy a metodika kulturního kurátorství pro knihovny.">
-  <PageHead no="06" eyebrow="Inspirace / Knihovna pro knihovníky" title={part?.title ?? 'Knihovna pro knihovníky'} lead={part?.lead ?? 'Odborná a popularizační četba, podcasty a texty pro profesní reflexi.'} />
+  <PageHead art="media-bookshelf" artSize="icon" eyebrow="Inspirace / Knihovna pro knihovníky" title={part?.title ?? 'Knihovna pro knihovníky'} lead={part?.lead ?? 'Odborná a popularizační četba, podcasty a texty pro profesní reflexi.'} />
 
   <section class="wrap zd">
     <p class="zd__count"><strong>{published}</strong> zveřejněných titulů a pořadů · odborné studie najdete v <a href={href('/porozumet/knihovna/')}>Akademické knihovně</a> sekce Porozumět maskulinitám.</p>
 
     <section aria-labelledby="cteni-h">
-      <h2 class="h2" id="cteni-h">Četba a texty</h2>
+      <h2 class="h2 zd__h" id="cteni-h"><Fragment set:html={ico('media-book')} />Četba a texty</h2>
       {reading.length ? (
         <ul class="list-ruled">
           {reading.map((i) => (
@@ -51,7 +54,7 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
     </section>
 
     <section aria-labelledby="poslech-h">
-      <h2 class="h2" id="poslech-h">Pořady a epizody</h2>
+      <h2 class="h2 zd__h" id="poslech-h"><Fragment set:html={ico('media-podcast')} />Pořady a epizody</h2>
       {audio.length ? (
         <ul class="list-ruled">
           {audio.map((i) => (
@@ -68,13 +71,13 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
 
     {professional.length > 0 && (
       <section id="organizace" aria-labelledby="org-h">
-        <h2 class="h2" id="org-h">Profesní organizace a metodiky</h2>
+        <h2 class="h2 zd__h" id="org-h"><Fragment set:html={ico('media-practical-tool')} />Profesní organizace a metodiky</h2>
         <ul class="list-ruled">{professional.map((c) => <li><a class="row-link" href={href(`/inspirace/praxe/${c.id}/`)}><span class="label">{c.data.country}</span><span class="row-link__title">{c.data.title}</span>{c.data.summary && <span class="meta">{c.data.summary}</span>}</a></li>)}</ul>
       </section>
     )}
 
     <section id="programy" aria-labelledby="prog-h">
-      <h2 class="h2" id="prog-h">Programy pro knihovny</h2>
+      <h2 class="h2 zd__h" id="prog-h"><Fragment set:html={ico('media-discussion')} />Programy pro knihovny</h2>
       <p class="lead">Návrhy setkání ke každé polici. Jde o koncepty k vyzkoušení, ne o ověřené pilotní programy.</p>
       {programs.length ? (
         <div class="zd__progs">
@@ -99,7 +102,7 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
 
     {t && (
       <section id="metodika" aria-labelledby="met-h">
-        <h2 class="h2" id="met-h">{t.methodology.title}</h2>
+        <h2 class="h2 zd__h" id="met-h"><Fragment set:html={ico('media-bookshelf')} />{t.methodology.title}</h2>
         <p class="zd__intro">{t.methodology.intro}</p>
         <details class="zd__met">
           <summary>Postup v sedmi krocích a odborná opora</summary>
@@ -118,6 +121,9 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
 </BaseLayout>
 <style>
   .zd { padding-block: 2rem var(--section); display: grid; gap: 3.5rem; }
+  /* Ikona skupiny vlevo od nadpisu, opticky na střed prvního řádku */
+  .zd__h { display: flex; align-items: center; gap: 0.9rem; }
+  .zd__h :global(.zd__ico) { width: clamp(2.75rem, 2rem + 1.5vw, 3.5rem); height: auto; flex: none; }
   .zd > section { display: grid; gap: 1rem; }
   .zd__count { font-size: var(--fs-l); max-width: 52rem; }
   .zd__row { display: grid; gap: 0.3rem; padding-block: 1rem; justify-items: start; }

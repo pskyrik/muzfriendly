@@ -23,7 +23,7 @@ const parts = ['praxe', 'zdroje'].map((id, i) => ({ id, no: String.fromCharCode(
 const unit = (n: number, id: string) => id === 'praxe' ? (n === 1 ? 'projekt' : n >= 2 && n <= 4 ? 'projekty' : 'projektů') : n === 1 ? 'položka' : n >= 2 && n <= 4 ? 'položky' : 'položek';
 ---
 <BaseLayout title="Inspirace" description="Inspirace, která otevírá další možnosti: české a zahraniční příklady praxe, inspirativní projekty, odborná literatura, podcasty a metodiky pro knihovníky.">
-  <PageHead no="06" eyebrow="Inspirace" title={t?.motto || 'Inspirace, která otevírá další možnosti.'} />
+  <PageHead art="section-06-inspirace" eyebrow="Inspirace" title={t?.motto || 'Inspirace, která otevírá další možnosti.'} />
   {t && <div class="wrap insp__lead">{t.lead.map((p) => <p>{p}</p>)}</div>}
   <ul class="wrap parts">
     {parts.map((p) => (

@@ -222,6 +222,36 @@
       "width": 1280,
       "height": 952,
       "alt": "Skupina čtyř lidí u stolu s velkou mapou propojující knihovnu s místní komunitou a spolky."
+    },
+    "media-practical-tool": {
+      "src": "/images/sketchnotes/media/media-practical-tool.webp",
+      "width": 326,
+      "height": 371,
+      "alt": "Ikona praktického nástroje."
+    },
+    "media-discussion": {
+      "src": "/images/sketchnotes/media/media-discussion.webp",
+      "width": 356,
+      "height": 311,
+      "alt": "Ikona diskuse ve skupině."
+    },
+    "media-book": {
+      "src": "/images/sketchnotes/media/media-book.webp",
+      "width": 384,
+      "height": 289,
+      "alt": "Ikona knihy."
+    },
+    "media-podcast": {
+      "src": "/images/sketchnotes/media/media-podcast.webp",
+      "width": 384,
+      "height": 327,
+      "alt": "Ikona podcastu."
+    },
+    "media-bookshelf": {
+      "src": "/images/sketchnotes/media/media-bookshelf.webp",
+      "width": 365,
+      "height": 363,
+      "alt": "Ikona tematické knihovní police."
     }
   }
 }
