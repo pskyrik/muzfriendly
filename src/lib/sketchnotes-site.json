@@ -270,6 +270,12 @@
       "width": 420,
       "height": 267,
       "alt": "Ikona mapy Česka se špendlíkem a budovou knihovny."
+    },
+    "inspirace-studio": {
+      "src": "/images/sketchnotes/knowledge/inspirace-studio.webp",
+      "width": 420,
+      "height": 311,
+      "alt": "Ikona kurátorského stolu s rozloženými kartami, lupou, tužkou a zápisníkem."
     }
   }
 }

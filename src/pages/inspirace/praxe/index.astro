@@ -106,7 +106,7 @@ const ico = (id: string) => { const a = siteArt(id); return a ? `<img class="lab
     )}
 
     <section class="lab__studio surface-paper2" aria-labelledby="studio-h">
-      <h2 class="h2" id="studio-h">Kurátorské studio</h2>
+      <h2 class="h2 lab__h" id="studio-h"><Fragment set:html={ico('inspirace-studio')} />Kurátorské studio</h2>
       <p>Vlastní kulturní kolekci, kurátorské plátno na A3 a Atlas péče najdete v Čítárně. Vše zůstává jen ve vašem prohlížeči.</p>
       <p><a class="btn btn--primary" href={href('/citarna/studio/')}>Otevřít Kurátorské studio <span class="arrow" aria-hidden="true">→</span></a></p>
     </section>
