@@ -69,10 +69,13 @@ for (const list of [sectionSources, ...perspectives.map((p) => p.sources), ...ev
   for (const r of list) allRefIds.set(r.id, r);
 const bibliography = [...allRefIds.values()].sort((a, b) => a.full.localeCompare(b.full, 'cs'));
 
-const toc = [
-  ['manifest', 'Manifest'], ['kontext', 'Společenský kontext'], ['co-je', 'Co je a co není'], ['argumenty', '10 PROČ'],
-  ['namitky', 'Otázky a námitky'], ['dilemata', 'Co byste udělali vy?'], ['v-cislech', 'Životy mužů v číslech'], ['porada', 'Pojďme o tom mluvit'],
-  ['charta', 'Charta'], ['teorie-zmeny', 'Teorie změny'], ['zdroje', 'Metodologie a zdroje'],
+/** Obsah stránky ve skupinách podle pořadí sekcí: rychlá orientace místo jednoho dlouhého řádku. */
+const toc: { label: string; items: [string, string][] }[] = [
+  { label: 'Východiska', items: [['manifest', 'Manifest'], ['kontext', 'Společenský kontext'], ['co-je', 'Co je a co není']] },
+  { label: 'Argumenty', items: [['argumenty', '10 PROČ'], ['namitky', 'Otázky a námitky']] },
+  { label: 'Praxe a data', items: [['dilemata', 'Co byste udělali vy?'], ['v-cislech', 'Životy mužů v číslech']] },
+  { label: 'Pro váš tým', items: [['porada', 'Pojďme o tom mluvit'], ['charta', 'Charta'], ['teorie-zmeny', 'Teorie změny']] },
+  { label: 'Zdroje', items: [['zdroje', 'Metodologie a zdroje']] },
 ];
 const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 'voices'] as const;
 ---
@@ -81,7 +84,15 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
     lead="Pro knihovnu, která chce být pro všechny. Kontext, data, argumenty a otázky, se kterými můžete otevřít téma ve svém týmu." />
 
   <nav class="wrap proc-toc no-print" aria-label="Obsah stránky">
-    <ol>{toc.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ol>
+    <h2 class="label proc-toc__h">Na této stránce</h2>
+    <div class="proc-toc__groups">
+      {toc.map((g) => (
+        <div class="proc-toc__g">
+          <h3 class="proc-toc__gl">{g.label}</h3>
+          <ul>{g.items.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
   </nav>
 
   <!-- Manifest -->
@@ -348,9 +359,16 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
   .sit-meet__steps { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
   .sit-meet__steps li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
   .sit-meet__steps .label { color: var(--muni-blue); font-weight: 700; }
-  .proc-toc { padding-bottom: 1.5rem; }
-  .proc-toc ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
-  .proc-toc a { display: inline-flex; gap: 0.4rem; align-items: baseline; min-height: 44px; align-items: center; color: var(--ink); text-decoration: none; font-size: var(--fs-s); }
+  /* Obsah stránky: pět skupin vedle sebe, linka nad stránkou patří záhlaví (bez druhé čáry) */
+  .proc-toc { padding-block: 2rem 1rem; }
+  .proc-toc__h { color: var(--ink-3); margin: 0 0 1.25rem; }
+  .proc-toc__groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem var(--gap); }
+  .proc-toc__g { border-top: 2px solid var(--arts-blue); padding-top: 0.75rem; }
+  .proc-toc__gl { font-size: var(--fs-s); font-weight: 700; margin: 0 0 0.35rem; }
+  .proc-toc ul { list-style: none; padding: 0; margin: 0; }
+  .proc-toc a { display: flex; align-items: center; min-height: 40px; color: var(--ink); text-decoration: none; font-size: var(--fs-s); }
+  @media (max-width: 64rem) { .proc-toc__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { .proc-toc__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .proc-toc a:hover { color: var(--muni-blue); text-decoration: underline; }
   .proc-toc .label { color: var(--ink-3); }
 
