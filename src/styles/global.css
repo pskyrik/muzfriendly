@@ -14,6 +14,8 @@
   --muni-white: #fff;
   --arts-blue: #4bc8ff; /* Filozofická fakulta – jen jako plocha, NIKDY text na bílé (kontrast 1,9:1) */
   --arts-blue-soft: #dbf3ff;
+  --gold: #f5c542; /* zlatá ze Sketchnotes – jen plocha pod černým textem (kontrast 12:1) */
+  --gold-strong: #e6ae1a;
 
   /* --- Neutrální editorialistická základna --- */
   --paper: #fff;

@@ -14,7 +14,7 @@ const isActive = (h: string) => path.startsWith(href(h));
       <ul>
         {nav.map((item) => (
           <li>
-            <a href={href(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <a href={href(item.href)} class:list={[{ 'site-nav__gold': 'featured' in item && item.featured }]} aria-current={isActive(item.href) ? 'page' : undefined}>
               <span>{item.label}</span>
             </a>
           </li>
@@ -51,6 +51,11 @@ const isActive = (h: string) => path.startsWith(href(h));
   .site-nav a { display: flex; gap: 0.4rem; align-items: baseline; padding: 0.5rem 0; color: var(--ink); text-decoration: none; font-size: var(--fs-s); }
   .site-nav a:hover span:last-child, .site-nav a[aria-current='page'] span:last-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
   .site-nav a[aria-current='page'] { color: var(--muni-blue); }
+  /* Klíčové sekce (Imaginace, Čítárna): zlaté tlačítko, černý text */
+  .site-nav a.site-nav__gold { padding: 0.4rem 0.85rem; margin-block: 0.1rem; background: var(--gold); color: var(--ink); font-weight: 700; }
+  .site-nav a.site-nav__gold:hover { background: var(--gold-strong); }
+  .site-nav a.site-nav__gold[aria-current='page'] { color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .site-nav a:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
   .menu-toggle { display: none; background: none; border: 1px solid var(--ink); padding: 0.55rem 0.9rem; cursor: pointer; }
   @media (max-width: 80rem) {
     .menu-toggle { display: inline-block; }
@@ -58,5 +63,6 @@ const isActive = (h: string) => path.startsWith(href(h));
     .site-nav.is-open { display: block; }
     .site-nav ul { flex-direction: column; padding: 0.5rem var(--gap) 1.5rem; }
     .site-nav a { font-size: var(--fs-l); padding: 0.6rem 0; border-bottom: 1px solid var(--line-soft); }
+    .site-nav a.site-nav__gold { padding: 0.6rem 0.85rem; margin-block: 0.35rem; border-bottom: 0; }
   }
 </style>

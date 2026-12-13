@@ -10,10 +10,10 @@ export const nav = [
   { no: '01', label: 'Proč MužFriendly?', href: '/proc/' },
   { no: '02', label: 'Porozumět maskulinitám', href: '/porozumet/' },
   { no: '03', label: 'Hlasy mužů', href: '/hlasy-muzu/' },
-  { no: '04', label: 'Imaginace', href: '/imaginace/' },
+  { no: '04', label: 'Imaginace', href: '/imaginace/', featured: true },
   { no: '05', label: 'Nástrojovna', href: '/nastrojovna/' },
   { no: '06', label: 'Inspirace', href: '/inspirace/' },
-  { no: '07', label: 'Čítárna', href: '/citarna/' },
+  { no: '07', label: 'Čítárna', href: '/citarna/', featured: true },
   { no: '08', label: 'O projektu', href: '/projekt/' },
 ] as const;
 
