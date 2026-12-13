@@ -1,35 +1,101 @@
 ---
-/** Projekt v Laboratoři inspirace (kolekce caseStudies): /inspirace/praxe/<id>/. */
-import { getEntries, render } from 'astro:content';
+/**
+ * Projekt v Laboratoři inspirace (kolekce caseStudies): /inspirace/praxe/<id>/.
+ * Popis skutečného projektu je oddělený od kurátorského návrhu využití v knihovně.
+ */
+import { getEntry, getEntries, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
 import { visible, isVisible, citation } from '../../../lib/content';
-import { href } from '../../../lib/site';
+import { href, wsHref, wsLabel } from '../../../lib/site';
 export async function getStaticPaths() {
   return (await visible('caseStudies')).filter((e) => e.data.status !== 'placeholder').map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const c = entry.data;
+const texts = await getEntry('inspiration', 'inspirace');
+const lab = texts && isVisible(texts.data.status) ? texts.data.lab : undefined;
+const label = (list: { id: string; label: string }[] | undefined, id: string) => list?.find((x) => x.id === id)?.label ?? id;
 const concepts = (await getEntries(c.concepts)).filter((g) => isVisible(g.data.status));
 const refs = (await getEntries(c.references)).filter((r) => isVisible(r.data.status));
+const dims = (await getEntries(c.dimensions)).filter((d) => d && isVisible(d.data.status));
+const workshops = (await getEntries(c.workshops)).filter((w) => w && isVisible(w.data.status));
+const related = (await getEntries(c.related)).filter((r) => r && isVisible(r.data.status) && r.data.status !== 'placeholder');
+const kind = c.kindLabel || (c.type ? label(lab?.types, c.type) : '');
+const back = c.collection === 'professional' ? { to: '/inspirace/zdroje/', label: 'Knihovna pro knihovníky' } : { to: c.collection === 'cz' ? '/inspirace/praxe/#cesko' : '/inspirace/praxe/', label: 'Laboratoř inspirace' };
 const { Content } = await render(entry);
 ---
 <BaseLayout title={c.title} description={c.summary}>
   <article class="wrap case">
-    <p class="label"><a href={href('/inspirace/praxe/')}>Laboratoř inspirace</a> / {c.country}</p>
+    <p class="label"><a href={href(back.to)}>{back.label}</a> / {c.country}</p>
     <h1 class="h1">{c.title}</h1>
-    <p class="meta">{c.organisation !== c.title && c.organisation}{c.url && <a href={c.url}>web projektu</a>}</p>
+    <p class="case__meta">
+      {c.organisation && c.organisation !== c.title && <span>{c.organisation}</span>}
+      {kind && <span>{kind}</span>}
+      {c.historical && !/histor|ukončen/.test(kind) && <span>historický příklad</span>}
+    </p>
     <StatusBadge status={c.status} />
-    {c.transfer && <section><h2 class="label">Co lze přenést do knihovny</h2><p class="lead">{c.transfer}</p></section>}
-    {c.evidence && <section class="case__ev"><h2 class="label">Co je a není doloženo</h2><p>{c.evidence}</p></section>}
-    <div class="prose"><Content /></div>
+
+    <section class="case__fact" aria-labelledby="fact-h">
+      <h2 class="h3" id="fact-h">O projektu</h2>
+      {c.summary && <p class="lead">{c.summary}</p>}
+      {c.insight && <p><strong>Co projekt ukazuje:</strong> {c.insight}</p>}
+      <div class="prose"><Content /></div>
+      <p class="case__links">
+        {c.url && <a href={c.url} rel="noopener">Web projektu</a>}
+        {c.sources.map((u, i) => <a href={u} rel="noopener">Další zdroj{c.sources.length > 1 ? ` ${i + 1}` : ''}</a>)}
+      </p>
+    </section>
+
+    {(c.transfer || c.question) && (
+      <section class="case__ours" aria-labelledby="ours-h">
+        <h2 class="h3" id="ours-h">Náš návrh pro knihovny</h2>
+        <p class="meta">Kurátorská inspirace MužFriendly, ne popis projektu ani ověřený pilot.</p>
+        {c.transfer && <p class="lead">{c.transfer}</p>}
+        {c.question && <p><strong>Otázka pro tým:</strong> {c.question}</p>}
+      </section>
+    )}
+
+    {(c.limits || c.evidence) && (
+      <section class="case__ev" aria-labelledby="ev-h">
+        <h2 class="h3" id="ev-h">Hranice a doloženost</h2>
+        {c.limits && <p>{c.limits}</p>}
+        {c.evidence && <p class="meta">{c.evidence}</p>}
+      </section>
+    )}
+
+    {(c.themes.length > 0 || c.principles.length > 0 || dims.length > 0 || workshops.length > 0) && (
+      <dl class="case__tags">
+        {c.themes.length > 0 && <div><dt>Téma</dt><dd>{c.themes.map((x) => <a href={href(`/inspirace/praxe/?tema=${x}#zahranici`)}>{label(lab?.themes, x)}</a>)}</dd></div>}
+        {c.principles.length > 0 && <div><dt>Inspirační princip</dt><dd>{c.principles.map((x) => <a href={href(`/inspirace/praxe/?princip=${x}#zahranici`)}>{label(lab?.principles, x)}</a>)}</dd></div>}
+        {dims.length > 0 && <div><dt>Dimenze zdravých maskulinit</dt><dd>{dims.map((d) => <a href={href(`/porozumet/#dim-${d.id}`)}>{d.data.title}</a>)}</dd></div>}
+        {workshops.length > 0 && <div><dt>Workshopy Imaginace</dt><dd>{workshops.map((w) => <a href={wsHref(w.id)}>{wsLabel(w.data)}</a>)}</dd></div>}
+      </dl>
+    )}
+
+    {related.length > 0 && (
+      <section aria-labelledby="rel-h">
+        <h2 class="h3" id="rel-h">Souvisí</h2>
+        <p class="meta">Stejná organizace nebo síť, nejde o nezávislé příklady.</p>
+        <ul class="case__rel">{related.map((r) => <li><a href={href(`/inspirace/praxe/${r.id}/`)}>{r.data.title}</a> <span class="meta">{r.data.country}</span></li>)}</ul>
+      </section>
+    )}
+
     {concepts.length > 0 && <p><span class="label">Související pojmy</span><br />{concepts.map((g, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/glosar/${g.id}/`)}>{g.data.title}</a></>)}</p>}
     {refs.length > 0 && <ul class="meta">{refs.map((r) => <li><a href={href(`/porozumet/bibliografie/#${r.id}`)}>{citation(r)}</a></li>)}</ul>}
     <p class="meta">Příklad z jiné organizace, ne pilot projektu MužFriendly.</p>
   </article>
 </BaseLayout>
 <style>
-  .case { padding-block: 2.5rem var(--section); display: grid; gap: 1.25rem; max-width: 52rem; }
+  .case { padding-block: 2.5rem var(--section); display: grid; gap: 1.5rem; max-width: 52rem; }
   .case > p:first-child a { color: inherit; }
-  .case__ev { border-left: 3px dashed var(--ink); padding-left: 1rem; }
+  .case__meta { display: flex; flex-wrap: wrap; gap: 0 1.25rem; color: var(--ink-2); }
+  .case section { display: grid; gap: 0.6rem; }
+  .case__links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .case__ours { border-left: 10px solid var(--arts-blue); padding-left: 1.25rem; }
+  .case__ev { padding-top: 0.75rem; border-top: 1px solid var(--line); }
+  .case__tags { display: grid; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .case__tags dt { font-size: var(--fs-s); font-weight: 700; }
+  .case__tags dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .case__rel { list-style: none; display: grid; gap: 0.4rem; }
 </style>

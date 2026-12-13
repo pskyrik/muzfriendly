@@ -2,6 +2,9 @@
 
 Záznam důležitých technických a produktových rozhodnutí. Nové přidávej nahoru.
 
+## 2026-12-13 · Laboratoř inspirace jako mezinárodní kurátorská kolekce
+Laboratoř (06 / Inspirace) je mezinárodní kurátorská kolekce projektů podporujících zdravé a pečující maskulinity (balíček `laborator-inspirace-v2`, autoři Petr Škyřík a Ada). Zůstává v kolekci `caseStudies`, rozšířené o kolekci, typ, témata, principy, dimenze, workshopy a související položky; slovníky jsou v `inspiration/inspirace.json` → `lab`. Popis projektu se na kartě i v detailu odděluje od kurátorského návrhu pro knihovny. Filtr: sjednocení uvnitř skupiny, průnik mezi skupinami. Typ iniciativy je šest skupin (`type`), podrobný popis zůstává v `kindLabel`. IFLA a Design Thinking for Libraries se zobrazují v Knihovně pro knihovníky (`collection: professional`) se zachovanými adresami. Sloučené záznamy přešly do `review`, proto se větev sloučí až po schválení, aby z webu nezmizely.
+
 ## 2026-12-13 · Plán rozšíření Nástrojovny: dvě dodávky a technické úpravy
 Plán `Nastrojovna_plan_k_revizi_v2` (ChatGPT) přijat jako základ s osmi úpravami ze stanoviska Claude: (1) obsah ve dvou dodávkách, `nastrojovna-v1a` jen metadata 20 stávajících nástrojů, `nastrojovna-v1b` nové prvky; (2) slovník situací jako `toolbox.situations`, jediný zdroj pro nástroje, porady i filtr; (3) situace `strategie` se jmenuje `rozvoj-knihovny`; (4) pravidla Průvodce změnou se vyhodnocují podle pořadí, platí první shoda, žádné skryté podmínky v kódu (17 pravidel); (5) čas a režim doporučený krok nemění, jen zobrazí upozornění; (6) mapování do Designového deníku jako `tools.journal: [{workshop, field}]`; (7) příručka jako `studies` s `kind: handbook` na `/nastrojovna/prirucka/`, mimo seznam studií; (8) limit tří priorit Zrcadla jen jako doporučení. Nové kolekce jen `toolbox`, `meetings`, `sprints`. Ilustrace Sketchnotes zatím bez referencí.
 

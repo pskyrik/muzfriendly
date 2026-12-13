@@ -17,6 +17,8 @@ const texts = await getEntry('inspiration', 'inspirace');
 const t = texts && isVisible(texts.data.status) ? texts.data : undefined;
 const part = t?.parts.find((p) => p.id === 'citarna');
 const studio = t?.parts.find((p) => p.id === 'studio');
+// Historická inspirace BiblioHelp v Laboratoři inspirace (odkaz jen pokud je karta viditelná)
+const biblioHelp = (await visible('caseStudies')).find((c) => c.id === 'bibliohelp' && c.data.status !== 'placeholder');
 const items = (await visible('culture')).filter((i) => i.data.status !== 'placeholder' && i.data.audiences.includes('public')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
 const published = items.filter((i) => i.data.status === 'published').length;
 const shelves = (await gatedVisible('shelves')).sort((a, b) => a.data.order - b.data.order);
@@ -30,6 +32,7 @@ const isDev = import.meta.env.DEV;
   {t?.citarna && (
     <div class="wrap cit__intro">
       {t.citarna.lead.map((p) => <p>{p}</p>)}
+      {biblioHelp && <p class="cit__how">Více o projektu BiblioHelp najdete v <a href={href('/inspirace/praxe/bibliohelp/')}>Laboratoři inspirace</a>.</p>}
       {part?.lead && <p class="cit__how">{part.lead}</p>}
       <p class="cit__jump"><a href="#police">Čtrnáct tematických polic</a> · <a href="#itinerare">Kulturní itineráře</a> · <a href={href('/citarna/studio/')}>Kurátorské studio a Atlas péče</a></p>
     </div>

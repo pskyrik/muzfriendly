@@ -1,0 +1,58 @@
+---
+/**
+ * Karta projektu Laboratoře inspirace. Nahoře popis skutečného projektu,
+ * v rozbalovací části zvlášť náš kurátorský návrh využití v knihovně.
+ * Data atributy slouží filtru na stránce Laboratoře.
+ */
+import type { CollectionEntry } from 'astro:content';
+import StatusBadge from '../StatusBadge.astro';
+import { href } from '../../lib/site';
+
+interface Props {
+  entry: CollectionEntry<'caseStudies'>;
+  principleLabel: Record<string, string>;
+  typeLabel: Record<string, string>;
+  headingLevel?: 'h3' | 'h4';
+}
+const { entry, principleLabel, typeLabel, headingLevel = 'h3' } = Astro.props;
+const c = entry.data;
+const H = headingLevel;
+const kind = c.kindLabel || (c.type ? typeLabel[c.type] : '');
+const search = [c.title, c.organisation, c.country, c.summary, c.insight, kind].join(' ').toLocaleLowerCase('cs');
+---
+<li class="lc"
+  data-themes={c.themes.join(' ')}
+  data-principles={c.principles.join(' ')}
+  data-country={c.country}
+  data-type={c.type ?? ''}
+  data-search={search}>
+  <p class="lc__meta"><span>{c.country}</span>{kind && <span>{kind}</span>}{c.historical && !/histor|ukončen/.test(kind) && <span>historický příklad</span>}</p>
+  <H class="lc__title"><a href={href(`/inspirace/praxe/${entry.id}/`)}>{c.title}</a></H>
+  {c.summary && <p class="lc__text">{c.summary}</p>}
+  {c.principles.length > 0 && <p class="lc__principles"><strong>Princip:</strong> {c.principles.map((p) => principleLabel[p] ?? p).join(', ')}</p>}
+  {(c.transfer || c.question) && (
+    <details class="lc__more">
+      <summary>Co z toho pro knihovnu</summary>
+      {c.insight && <p><strong>Co projekt ukazuje:</strong> {c.insight}</p>}
+      {c.transfer && <p><strong>Náš návrh pro knihovny:</strong> {c.transfer}</p>}
+      {c.question && <p><strong>Otázka pro tým:</strong> {c.question}</p>}
+      {c.limits && <p class="lc__limits"><strong>Hranice:</strong> {c.limits}</p>}
+    </details>
+  )}
+  <p class="lc__links">{c.url && <a href={c.url} rel="noopener">Web projektu<span class="visually-hidden"> {c.title}</span></a>}<a href={href(`/inspirace/praxe/${entry.id}/`)}>Detail<span class="visually-hidden"> {c.title}</span></a></p>
+  <StatusBadge status={c.status} />
+</li>
+<style>
+  .lc { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem 0 1.5rem; border-bottom: 1px solid var(--line); min-width: 0; }
+  .lc__meta { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: var(--fs-s); color: var(--ink-2); }
+  .lc__title { font-size: var(--fs-l); font-weight: 700; line-height: 1.25; }
+  .lc__title a { color: var(--ink); text-decoration: none; }
+  .lc__title a:hover { color: var(--muni-blue); text-decoration: underline; }
+  .lc__text { max-width: var(--measure); }
+  .lc__principles { font-size: var(--fs-s); color: var(--ink-2); }
+  .lc__more { font-size: var(--fs-s); }
+  .lc__more summary { cursor: pointer; font-weight: 700; color: var(--muni-blue); }
+  .lc__more p { margin-top: 0.5rem; max-width: var(--measure); }
+  .lc__limits { color: var(--ink-2); }
+  .lc__links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: var(--fs-s); margin-top: auto; }
+</style>

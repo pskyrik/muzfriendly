@@ -1,48 +1,103 @@
 ---
 /**
- * Laboratoř inspirace: projekty s přenositelnými principy (kolekce caseStudies) a dobrovolné experimenty.
+ * Laboratoř inspirace (06 / Inspirace): mezinárodní kurátorská kolekce projektů (kolekce caseStudies).
+ * Úvod a slovníky v inspiration/inspirace.json → lab. Pořadí: úvod, doporučený výběr,
+ * filtrovatelná zahraniční kolekce, inspirace z Česka, dobrovolné experimenty, odkaz na Kurátorské studio.
+ * Záznamy s collection: professional (IFLA, Design Thinking for Libraries) jsou v Knihovně pro knihovníky.
  * Nejde o katalog prokázaných účinků ani o pilotní služby projektu.
  */
-import { getEntry } from 'astro:content';
+import { getEntry, getEntries } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Placeholder from '../../../components/Placeholder.astro';
-import StatusBadge from '../../../components/StatusBadge.astro';
+import LabCard from '../../../components/inspirace/LabCard.astro';
 import { visible, isVisible } from '../../../lib/content';
 import { itemPath } from '../../../lib/inspirace';
 import { href } from '../../../lib/site';
+
 const texts = await getEntry('inspiration', 'inspirace');
-const part = texts && isVisible(texts.data.status) ? texts.data.parts.find((p) => p.id === 'praxe') : undefined;
-const cases = (await visible('caseStudies')).filter((c) => c.data.status !== 'placeholder');
-const order = ['ČR', 'ČR/SR', 'UK', 'Mezinárodní'];
-const groups = [...new Set(cases.map((c) => c.data.country))].sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99).map((country) => ({ country, items: cases.filter((c) => c.data.country === country) }));
+const t = texts && isVisible(texts.data.status) ? texts.data : undefined;
+const part = t?.parts.find((p) => p.id === 'praxe');
+const lab = t?.lab;
+const principleLabel = Object.fromEntries((lab?.principles ?? []).map((p) => [p.id, p.label]));
+const typeLabel = Object.fromEntries((lab?.types ?? []).map((p) => [p.id, p.label]));
+
+const all = (await visible('caseStudies')).filter((c) => c.data.status !== 'placeholder' && c.data.collection !== 'professional')
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
+const featured = (lab ? (await getEntries(lab.featured)) : []).filter((c) => c && all.some((a) => a.id === c.id));
+const intl = all.filter((c) => c.data.collection === 'international');
+const cz = all.filter((c) => c.data.collection === 'cz');
+
+// Možnosti filtrů jen z toho, co je na stránce
+const used = (pick: (c: (typeof intl)[number]) => string[]) => [...new Set(intl.flatMap(pick))];
+const fThemes = (lab?.themes ?? []).filter((x) => used((c) => c.data.themes).includes(x.id));
+const fPrinciples = (lab?.principles ?? []).filter((x) => used((c) => c.data.principles).includes(x.id));
+const fTypes = (lab?.types ?? []).filter((x) => used((c) => (c.data.type ? [c.data.type] : [])).includes(x.id));
+const fCountries = used((c) => [c.data.country]).filter(Boolean).sort((a, b) => a.localeCompare(b, 'cs'));
+const groups = [
+  { key: 'tema', attr: 'themes', legend: 'Téma', options: fThemes.map((x) => ({ v: x.id, l: x.label })) },
+  { key: 'princip', attr: 'principles', legend: 'Inspirační princip', options: fPrinciples.map((x) => ({ v: x.id, l: x.label })) },
+  { key: 'zeme', attr: 'country', legend: 'Země', options: fCountries.map((x) => ({ v: x, l: x })) },
+  { key: 'typ', attr: 'type', legend: 'Typ iniciativy', options: fTypes.map((x) => ({ v: x.id, l: x.label })) },
+];
+
 const experiments = (await visible('culture')).filter((i) => i.data.kind === 'experiment' && i.data.status !== 'placeholder').sort((a, b) => Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]));
-const published = cases.filter((c) => c.data.status === 'published').length;
 ---
-<BaseLayout title="Laboratoř inspirace" description="Projekty a přenositelné principy pro knihovny, dobrovolné experimenty a Kurátorské studio.">
-  <PageHead no="06" eyebrow="Inspirace / Laboratoř inspirace" title={part?.title ?? 'Laboratoř inspirace'} lead={part?.lead ?? 'České a zahraniční projekty a přenositelné principy.'} />
-  <section class="wrap lab">
-    <p class="lab__count"><strong>{published}</strong> zveřejněných projektů. Uvádíme, co lze přenést, a zvlášť, co je a není doloženo. Žádný z projektů není pilotem MužFriendly.</p>
-    {cases.length ? groups.map((g) => (
-      <section aria-labelledby={`lab-${g.country}`}>
-        <h2 class="h3" id={`lab-${g.country}`}>{g.country}</h2>
-        <ul class="list-ruled">
-          {g.items.map((c) => (
-            <li class="lab__row">
-              <a class="lab__title" href={href(`/inspirace/praxe/${c.id}/`)}>{c.data.title}</a>
-              {c.data.transfer && <p><span class="label">Co přenést</span> {c.data.transfer}</p>}
-              {c.data.evidence && <p class="meta"><span class="label">Doloženost</span> {c.data.evidence}</p>}
-              <StatusBadge status={c.data.status} />
-            </li>
-          ))}
-        </ul>
+<BaseLayout title="Laboratoř inspirace" description="Mezinárodní kurátorská kolekce projektů, které podporují zdravé a pečující podoby mužství, vztahy, péči a komunitní zapojení mužů.">
+  <PageHead no="06" eyebrow="Inspirace / Laboratoř inspirace" title={lab?.motto || part?.title || 'Laboratoř inspirace'} lead={lab?.lead[0] ?? part?.lead ?? 'České a zahraniční projekty a přenositelné principy.'} />
+
+  {lab && (
+    <div class="wrap lab__intro">
+      {lab.lead.slice(1).map((p) => <p>{p}</p>)}
+      {lab.notice && <p class="lab__notice"><strong>Jak číst karty:</strong> {lab.notice}</p>}
+    </div>
+  )}
+
+  <div class="wrap lab">
+    {all.length === 0 && <Placeholder source="balíček Laboratoř inspirace"><p>Projekty procházejí redakční kontrolou.</p></Placeholder>}
+
+    {featured.length > 0 && (
+      <section aria-labelledby="lab-featured">
+        <h2 class="h2" id="lab-featured">Doporučený výběr</h2>
+        <p class="lab__sub">Začněte příklady přímo z knihoven a iniciativami, které se dají do knihovny snadno přenést.</p>
+        <ul class="lab__grid">{featured.map((c) => <LabCard entry={c!} principleLabel={principleLabel} typeLabel={typeLabel} />)}</ul>
       </section>
-    )) : <Placeholder source="balíček Inspirace"><p>Projekty procházejí kontrolou odkazů a aktuální činnosti.</p></Placeholder>}
+    )}
+
+    {intl.length > 0 && (
+      <section id="zahranici" aria-labelledby="lab-intl">
+        <h2 class="h2" id="lab-intl">{lab?.collections?.international ?? 'Zahraniční inspirace'}</h2>
+        <form class="lf no-print" data-lab-filter hidden aria-label="Filtrovat projekty" onsubmit="return false">
+          <label class="lf__search">Hledat <input type="search" name="q" autocomplete="off" /></label>
+          <div class="lf__groups">
+            {groups.filter((g) => g.options.length > 1).map((g) => (
+              <details class="lf__group">
+                <summary>{g.legend} <span class="lf__n" data-count={g.key}></span></summary>
+                <fieldset>
+                  <legend class="visually-hidden">{g.legend}</legend>
+                  {g.options.map((o) => <label><input type="checkbox" name={g.key} value={o.v} data-attr={g.attr} /> {o.l}</label>)}
+                </fieldset>
+              </details>
+            ))}
+          </div>
+          <p class="lf__status"><span data-live aria-live="polite"></span> <button type="button" class="lf__reset" data-reset>Zrušit filtry</button></p>
+        </form>
+        <ul class="lab__grid" data-lab-grid>{intl.map((c) => <LabCard entry={c} principleLabel={principleLabel} typeLabel={typeLabel} />)}</ul>
+        <p class="meta" data-empty hidden>Filtru neodpovídá žádný projekt. Zkuste některý filtr zrušit.</p>
+      </section>
+    )}
+
+    {cz.length > 0 && (
+      <section id="cesko" aria-labelledby="lab-cz">
+        <h2 class="h2" id="lab-cz">{lab?.collections?.cz ?? 'Inspirace z Česka'}</h2>
+        <ul class="lab__grid">{cz.map((c) => <LabCard entry={c} principleLabel={principleLabel} typeLabel={typeLabel} />)}</ul>
+      </section>
+    )}
 
     {experiments.length > 0 && (
       <section id="experimenty" aria-labelledby="exp-h">
         <h2 class="h2" id="exp-h">Dobrovolné experimenty</h2>
-        <p class="lead">Malé podněty k vyzkoušení po přečtení nebo zhlédnutí. Vlastní návrhy projektu, ne ověřené intervence.</p>
+        <p class="lab__sub">Malé podněty k vyzkoušení po přečtení nebo zhlédnutí. Vlastní návrhy projektu, ne ověřené intervence.</p>
         <ol class="lab__exp">{experiments.map((e) => <li><a href={href(itemPath(e.id))}>{e.data.title}</a>{e.data.summary && <span class="meta"> – {e.data.summary}</span>}</li>)}</ol>
       </section>
     )}
@@ -52,15 +107,71 @@ const published = cases.filter((c) => c.data.status === 'published').length;
       <p>Vlastní kulturní kolekci, kurátorské plátno na A3 a Atlas péče najdete v Čítárně. Vše zůstává jen ve vašem prohlížeči.</p>
       <p><a class="btn btn--primary" href={href('/citarna/studio/')}>Otevřít Kurátorské studio <span class="arrow" aria-hidden="true">→</span></a></p>
     </section>
-  </section>
+  </div>
 </BaseLayout>
+
+<script>
+  // Filtr: uvnitř jedné skupiny stačí shoda s jednou volbou (sjednocení), mezi skupinami musí platit všechny (průnik).
+  const form = document.querySelector<HTMLFormElement>('[data-lab-filter]');
+  const grid = document.querySelector<HTMLElement>('[data-lab-grid]');
+  if (form && grid) {
+    form.hidden = false;
+    const cards = [...grid.querySelectorAll<HTMLElement>('.lc')];
+    const live = form.querySelector<HTMLElement>('[data-live]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const q = form.querySelector<HTMLInputElement>('[name="q"]')!;
+    const boxes = [...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    const keys = [...new Set(boxes.map((b) => b.name))];
+    const params = new URLSearchParams(location.search);
+    boxes.forEach((b) => { b.checked = params.getAll(b.name).includes(b.value); });
+    q.value = params.get('q') ?? '';
+    const values = (el: HTMLElement, attr: string) => attr === 'country' ? [el.dataset.country ?? ''] : (el.dataset[attr] ?? '').split(' ').filter(Boolean);
+    const apply = () => {
+      const chosen = keys.map((k) => ({ k, attr: boxes.find((b) => b.name === k)!.dataset.attr!, v: boxes.filter((b) => b.name === k && b.checked).map((b) => b.value) }));
+      const text = q.value.trim().toLocaleLowerCase('cs');
+      let n = 0;
+      for (const c of cards) {
+        const ok = chosen.every((g) => !g.v.length || values(c, g.attr).some((x) => g.v.includes(x))) && (!text || (c.dataset.search ?? '').includes(text));
+        c.hidden = !ok; if (ok) n++;
+      }
+      chosen.forEach((g) => { const el = form.querySelector<HTMLElement>(`[data-count="${g.k}"]`); if (el) el.textContent = g.v.length ? `(${g.v.length})` : ''; });
+      empty.hidden = n > 0;
+      live.textContent = n === cards.length ? `Zobrazeno všech ${n} projektů.` : `Zobrazeno ${n} z ${cards.length} projektů.`;
+      const p = new URLSearchParams();
+      chosen.forEach((g) => g.v.forEach((v) => p.append(g.k, v)));
+      if (text) p.set('q', q.value.trim());
+      history.replaceState(null, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
+    };
+    form.addEventListener('change', apply);
+    q.addEventListener('input', apply);
+    form.querySelector('[data-reset]')!.addEventListener('click', () => { boxes.forEach((b) => (b.checked = false)); q.value = ''; apply(); });
+    window.addEventListener('beforeprint', () => cards.forEach((c) => (c.hidden = false)));
+    window.addEventListener('afterprint', apply);
+    apply();
+  }
+</script>
+
 <style>
-  .lab { padding-block: 2rem var(--section); display: grid; gap: 3rem; }
-  .lab > section { display: grid; gap: 1rem; }
-  .lab__count { font-size: var(--fs-l); max-width: 52rem; }
-  .lab__row { display: grid; gap: 0.4rem; padding-block: 1.1rem; justify-items: start; }
-  .lab__row p { max-width: var(--measure); }
-  .lab__title { font-weight: 700; font-size: var(--fs-m); }
+  .lab__intro { display: grid; gap: 1rem; padding-block: 0 1rem; font-size: var(--fs-m); color: var(--ink-2); }
+  .lab__intro > * { max-width: 52rem; }
+  .lab__notice { font-size: var(--fs-s); padding-top: 0.75rem; border-top: 1px solid var(--line); }
+  .lab { padding-block: 2rem var(--section); display: grid; gap: 4rem; }
+  .lab > section { display: grid; gap: 1.25rem; min-width: 0; }
+  .lab__sub { color: var(--ink-2); max-width: 52rem; }
+  .lab__grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); column-gap: var(--gap); border-top: 1px solid var(--line); }
   .lab__exp { padding-left: 1.5rem; display: grid; gap: 0.6rem; columns: 2 22rem; }
   .lab__studio { padding: 2rem; }
+
+  .lf { display: grid; gap: 1rem; }
+  .lf__search { display: grid; gap: 0.35rem; max-width: 28rem; font-size: var(--fs-s); font-weight: 700; }
+  .lf__search input { font: inherit; font-weight: 400; padding: 0.6rem 0.75rem; border: 1px solid var(--ink); background: var(--paper); }
+  .lf__groups { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; }
+  .lf__group { border: 1px solid var(--line); background: var(--paper); }
+  .lf__group[open] { flex-basis: 100%; }
+  .lf__group summary { cursor: pointer; padding: 0.55rem 0.9rem; font-size: var(--fs-s); font-weight: 700; }
+  .lf__group fieldset { border: 0; margin: 0; padding: 0.25rem 0.9rem 0.9rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.4rem 1rem; font-size: var(--fs-s); }
+  .lf__group label { display: flex; gap: 0.5rem; align-items: baseline; }
+  .lf__n { color: var(--muni-blue); }
+  .lf__status { font-size: var(--fs-s); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; }
+  .lf__reset { font: inherit; background: none; border: 0; padding: 0; color: var(--muni-blue); text-decoration: underline; cursor: pointer; }
 </style>

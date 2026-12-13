@@ -1,14 +1,32 @@
 ---
-title: "Na cestě k mužům"
-summary: "Přechodové zkušenosti; kriticky posoudit teoretické předpoklady."
-status: published
-updated: "2026-12-12"
-country: "ČR/SR"
-organisation: "Na cestě k mužům"
-url: "https://nacestekmuzum.cz/inspirace"
-transfer: "Přechodové zkušenosti; kriticky posoudit teoretické předpoklady."
-evidence: "Účinek v českých knihovnách zatím není doložen."
-linkStatus: "link-checked"
+title: Na cestě k mužům
+summary: Web zveřejňuje vlastní výběr kulturních a odborných inspirací týkajících se mužství a přechodových zkušeností.
+status: review
+updated: 2026-12-13
+country: Česko / Slovensko
+organisation: Na cestě k mužům
+url: https://nacestekmuzum.cz/inspirace
+collection: cz
+type: community
+kindLabel: kritická inspirace
+historical: false
+themes:
+  - podoby
+principles:
+  - reflexe
+  - cteni
+insight: Porovnat rozdílné představy o mužských životních rolích.
+transfer: Diskutujte nad různými pojetími mužství v kurátorské kolekci.
+question: Kde určité pojetí mužství otevírá možnosti a kde je zužuje?
+limits: Některé archetypální a normativní přístupy vyžadují kritický odstup; nejde o doporučení všech aktivit.
+evidence: Popis projektu podle uvedeného zdroje. Přenos do knihoven je kurátorský návrh, nikoli ověřený dopad.
+dimensions:
+  - sebepoznani-a-autenticita
+  - flexibilita-identity
+  - smysl-a-rozvoj
+workshops:
+  - mf01
+linkStatus: link-checked
 activity: ""
-checked: "2026-12-12"
+checked: 2026-12-12
 ---

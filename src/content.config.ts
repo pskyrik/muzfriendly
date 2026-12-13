@@ -248,7 +248,18 @@ const pilots = defineCollection({
   }),
 });
 
-/** Případová studie / příklad praxe. Markdown. */
+/** Témata Laboratoře inspirace (popisky v inspiration/inspirace.json → lab.themes). */
+export const labTheme = z.enum(['knihovny', 'pece', 'vztahy', 'zdravi', 'podoby', 'instituce']);
+/** Inspirační principy Laboratoře (popisky v lab.principles). */
+export const labPrinciple = z.enum(['cteni', 'rodicovstvi', 'reprezentace', 'oslovovani', 'spolecna-cinnost', 'partnerstvi', 'dialog', 'vzdelavani', 'institucionalni-podpora', 'reflexe']);
+/** Typ iniciativy pro filtr (podrobnější popis je v `kindLabel`). */
+export const labType = z.enum(['library', 'community', 'network', 'organisation', 'learning', 'project']);
+
+/**
+ * Projekt Laboratoře inspirace (dříve případová studie). Markdown, tělo volitelné.
+ * Odděluje popis skutečného projektu (summary, insight, evidence, limits) od kurátorského
+ * návrhu využití v knihovnách (transfer, question).
+ */
 const caseStudies = defineCollection({
   loader: md('case-studies'),
   schema: z.object({
@@ -256,6 +267,27 @@ const caseStudies = defineCollection({
     country: z.string().default(''),
     organisation: z.string().default(''),
     url: z.url().optional(),
+    /** Kolekce: zahraniční, česká, nebo profesní zdroj zobrazovaný v Knihovně pro knihovníky (mimo výpis Laboratoře). */
+    collection: z.enum(['international', 'cz', 'professional']).default('international'),
+    type: labType.optional(),
+    /** Podrobný typ, jak ho zobrazuje karta (např. „městská iniciativa“). */
+    kindLabel: z.string().default(''),
+    /** Ukončený nebo historický projekt. */
+    historical: z.boolean().default(false),
+    themes: z.array(labTheme).default([]),
+    principles: z.array(labPrinciple).default([]),
+    /** Co projekt ukazuje (popis skutečnosti, ne náš návrh). */
+    insight: z.string().default(''),
+    /** Otázka pro tým knihovny. */
+    question: z.string().default(''),
+    /** Hranice přenositelnosti a doloženosti. */
+    limits: z.string().default(''),
+    dimensions: z.array(reference('dimensions')).default([]),
+    workshops: z.array(reference('workshops')).default([]),
+    /** Související položky téže organizace či sítě (nejsou nezávislé příklady). */
+    related: z.array(reference('caseStudies')).default([]),
+    /** Další zdroje k projektu (podstránky, zprávy); hlavní odkaz je `url`. */
+    sources: z.array(z.url()).default([]),
     /** Co lze přenést do české knihovny (princip, ne doložený účinek). */
     transfer: z.string().default(''),
     /** Co je a není doloženo. */
@@ -341,6 +373,17 @@ const inspiration = defineCollection({
     /** Úvod sekce 07 Biblioterapeutická čítárna. */
     citarna: z.object({ motto: z.string().default(''), lead: z.array(z.string()).default([]) }).optional(),
     parts: z.array(z.object({ id: z.enum(['citarna', 'zdroje', 'praxe', 'studio']), title: z.string(), lead: z.string() })).default([]),
+    /** Úvod a slovníky Laboratoře inspirace. */
+    lab: z.object({
+      motto: z.string().default(''),
+      lead: z.array(z.string()).default([]),
+      notice: z.string().default(''),
+      featured: z.array(reference('caseStudies')).default([]),
+      themes: z.array(z.object({ id: labTheme, label: z.string() })).default([]),
+      principles: z.array(z.object({ id: labPrinciple, label: z.string() })).default([]),
+      types: z.array(z.object({ id: labType, label: z.string() })).default([]),
+      collections: z.object({ international: z.string(), cz: z.string() }).optional(),
+    }).optional(),
     methodology: z.object({
       title: z.string(),
       intro: z.string().default(''),

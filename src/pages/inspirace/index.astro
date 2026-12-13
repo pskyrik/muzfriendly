@@ -9,7 +9,7 @@ import { href } from '../../lib/site';
 const texts = await getEntry('inspiration', 'inspirace');
 const t = texts && isVisible(texts.data.status) ? texts.data : undefined;
 const culture = (await visible('culture')).filter((i) => i.data.status === 'published');
-const cases = (await visible('caseStudies')).filter((c) => c.data.status === 'published');
+const cases = (await visible('caseStudies')).filter((c) => c.data.status === 'published' && c.data.collection !== 'professional');
 const count = {
   zdroje: culture.filter((i) => i.data.audiences.includes('librarians') || i.data.kind.startsWith('podcast')).length,
   praxe: cases.length,

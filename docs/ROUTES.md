@@ -42,8 +42,8 @@ Titulní stránka je rozdělená do tří celků: **I Porozumět světu mužů**
 | `/nastrojovna/prototypy/<urlSlug>/` | Možná budoucnost s demonstrátorem, např. `/nastrojovna/prototypy/dilna-dobrych-veci/` | prototypes, kits (`demos`) |
 | `/nastrojovna/piloty/<id>/` | Skutečná pilotní služba | pilots |
 | `/inspirace/` | 06 Inspirace: rozcestník (Laboratoř inspirace, Knihovna pro knihovníky) | inspiration, culture, caseStudies |
-| `/inspirace/praxe/` + `/<id>/` | Laboratoř inspirace: příklady praxe a projekty (`#experimenty`) | caseStudies, culture |
-| `/inspirace/zdroje/` | Knihovna pro knihovníky: literatura, podcasty, programy, metodika (`#programy`, `#program-N`, `#metodika`) | culture, programs, inspiration |
+| `/inspirace/praxe/` + `/<id>/` | Laboratoř inspirace: úvod, doporučený výběr, zahraniční kolekce s filtrem (`?tema=&princip=&zeme=&typ=&q=`, více hodnot opakováním parametru, `#zahranici`), `#cesko`, `#experimenty`. Detail: O projektu, Náš návrh pro knihovny, Hranice a doloženost, zařazení, Souvisí | caseStudies, culture, inspiration (`lab`), dimensions, workshops |
+| `/inspirace/zdroje/` | Knihovna pro knihovníky: literatura, podcasty, profesní organizace (`#organizace`, caseStudies s `collection: professional`), programy, metodika (`#programy`, `#program-N`, `#metodika`) | culture, caseStudies, programs, inspiration |
 | `/citarna/` | 07 Biblioterapeutická čítárna MužFriendly (`?police=&medium=&publikum=&jazyk=`, `#police`, `#itinerare`) | culture, shelves, itineraries, inspiration |
 | `/citarna/<id>/` | Detail kulturní položky (ID z content/culture) | culture |
 | `/citarna/police/<slug>/` | Tematická police | shelves |

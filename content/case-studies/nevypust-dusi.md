@@ -1,14 +1,32 @@
 ---
-title: "Nevypusť duši"
-summary: "Duševní gramotnost a předávání kontaktů na odbornou pomoc."
-status: published
-updated: "2026-12-12"
-country: "ČR"
-organisation: "Nevypusť duši"
-url: "https://nevypustdusi.cz/"
-transfer: "Duševní gramotnost a předávání kontaktů na odbornou pomoc."
-evidence: "Účinek v českých knihovnách zatím není doložen."
-linkStatus: "link-checked"
+title: Nevypusť duši
+summary: Organizace nabízí preventivní vzdělávání a informace o péči o duševní zdraví.
+status: review
+updated: 2026-12-13
+country: Česko
+organisation: Nevypusť duši
+url: https://nevypustdusi.cz/
+collection: cz
+type: organisation
+kindLabel: organizace
+historical: false
+themes:
+  - zdravi
+principles:
+  - vzdelavani
+  - partnerstvi
+insight: Normalizovat rozhovor o podpoře a nabídnout ověřené kontakty.
+transfer: Připravte dostupný informační výběr a spolupracujte s odborníky.
+question: Jak návštěvník zjistí, kam se může obrátit?
+limits: Není specificky pro muže; knihovna neposkytuje léčbu.
+evidence: Popis projektu podle uvedeného zdroje. Přenos do knihoven je kurátorský návrh, nikoli ověřený dopad.
+dimensions:
+  - emocni-kompetence
+  - pece-o-sebe-a-zdravi
+workshops:
+  - mf01
+  - mf03
+linkStatus: link-checked
 activity: ""
-checked: "2026-12-12"
+checked: 2026-12-12
 ---

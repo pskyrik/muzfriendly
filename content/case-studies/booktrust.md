@@ -1,14 +1,37 @@
 ---
-title: "BookTrust"
-summary: "Rodinné čtení a oslovování pečujících osob."
-status: published
-updated: "2026-12-12"
-country: "UK"
-organisation: "BookTrust"
-url: "https://www.booktrust.org.uk/"
-transfer: "Rodinné čtení a oslovování pečujících osob."
-evidence: "Účinek v českých knihovnách zatím není doložen."
-linkStatus: "link-checked"
+title: BookTrust
+summary: Organizace spolupracuje s knihovnami na podpoře rodinného čtení; příkladem je BookTrust Storytime.
+status: review
+updated: 2026-12-13
+country: Spojené království
+organisation: BookTrust
+url: https://www.booktrust.org.uk/
+collection: international
+type: organisation
+kindLabel: organizace / program
+historical: false
+themes:
+  - knihovny
+  - pece
+principles:
+  - cteni
+  - oslovovani
+insight: Oslovování rodin, které knihovnu běžně nenavštěvují.
+transfer: Propojte místní rodinná centra a knihovnu při pozvání na čtení.
+question: Které rodiny běžná pozvánka míjí?
+limits: Obecný program, nikoli výhradně pro muže; souvisí s příkladem Bridlington.
+evidence: Popis projektu podle uvedeného zdroje. Přenos do knihoven je kurátorský návrh, nikoli ověřený dopad.
+dimensions:
+  - vztahy-a-vzajemnost
+  - komunita-a-sounalezitost
+  - smysl-a-rozvoj
+workshops:
+  - mf02
+  - mf03
+related:
+  - north-bridlington-dads
+sources:
+  - https://www.booktrust.org.uk/resources/find-resources/just-go-for-it-because-its-so-much-fun-librarian-paul-on-dads-sharing-stories/
+linkStatus: pending-link-check
 activity: ""
-checked: "2026-12-12"
 ---

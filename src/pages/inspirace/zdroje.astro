@@ -24,6 +24,8 @@ const programs = await Promise.all((await gatedVisible('programs')).sort((a, b) 
   p, shelf: await getEntry(p.data.shelf), items: (await getEntries(p.data.items)).filter((i) => isVisible(i.data.status)), exp: p.data.experiment ? await getEntry(p.data.experiment) : undefined,
 })));
 const support = t ? (await Promise.all(t.methodology.support.map(async (s) => ({ ...s, r: await getEntry(s.reference) })))).filter((s) => s.r && isVisible(s.r.data.status)) : [];
+// Profesní organizace a metodiky (záznamy Laboratoře s collection: professional)
+const professional = (await visible('caseStudies')).filter((c) => c.data.collection === 'professional' && c.data.status !== 'placeholder').sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
 const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()}`;
 ---
 <BaseLayout title="Knihovna pro knihovníky" description="Četba, pořady, programy a metodika kulturního kurátorství pro knihovny.">
@@ -63,6 +65,13 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
         </ul>
       ) : <Placeholder source="balíček Inspirace"><p>Pořady a epizody procházejí kontrolou názvu, data, délky a obsahu.</p></Placeholder>}
     </section>
+
+    {professional.length > 0 && (
+      <section id="organizace" aria-labelledby="org-h">
+        <h2 class="h2" id="org-h">Profesní organizace a metodiky</h2>
+        <ul class="list-ruled">{professional.map((c) => <li><a class="row-link" href={href(`/inspirace/praxe/${c.id}/`)}><span class="label">{c.data.country}</span><span class="row-link__title">{c.data.title}</span>{c.data.summary && <span class="meta">{c.data.summary}</span>}</a></li>)}</ul>
+      </section>
+    )}
 
     <section id="programy" aria-labelledby="prog-h">
       <h2 class="h2" id="prog-h">Programy pro knihovny</h2>

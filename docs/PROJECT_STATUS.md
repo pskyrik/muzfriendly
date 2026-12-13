@@ -2,6 +2,17 @@
 
 _Aktualizováno 2026-12-13. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md)_
 
+## Laboratoř inspirace v2 (větev `inspirace/laborator-v2`, 2026-12-13, čeká na redakci)
+
+- [x] Balíček `laborator-inspirace-v2`: 41 záznamů (31 nových, 10 sloučených podle ID, původní ID a odkazy zachované), vše `review`
+- [x] Schéma `caseStudies` rozšířeno (kolekce, typ, témata, principy, co projekt ukazuje, otázka, hranice, dimenze, workshopy, související, další zdroje); žádná nová kolekce
+- [x] Úvod, doporučený výběr (8), slovníky témat, principů a typů v `inspiration/inspirace.json` → `lab`
+- [x] Laboratoř: doporučený výběr, zahraniční kolekce s filtrem (téma, princip, země, typ, hledání), Inspirace z Česka; nový detail projektu
+- [x] IFLA a Design Thinking for Libraries v Knihovně pro knihovníky (`#organizace`), adresy zachované; Reading Well beze změny; BiblioHelp odkazován z Čítárny
+- [ ] Redakční kontrola všech 41 záznamů (zdroj, aktuálnost, překlad, anotace), seznam v předávací zprávě týmu
+- [ ] Ručně ověřit 10 odkazů, které automatickým klientům vracejí 403
+- [ ] Schválení týmem, pak `status: published` a sloučení větve
+
 ## Osm hlavních sekcí (větev `ia/osm-sekci`, 2026-12-13)
 
 - [x] Čítárna oddělena od Inspirace: 07 Čítárna na `/citarna/` (rozcestník, položky, police, itineráře, Kurátorské studio), 06 Inspirace na `/inspirace/` (Laboratoř inspirace, Knihovna pro knihovníky); staré adresy přesměrovány

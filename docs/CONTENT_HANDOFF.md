@@ -42,12 +42,12 @@ content-inbox/mf01-v1/
   dilemmas/*.json
   prototypes/*.md
   pilots/*.md
-  case-studies/*.md
+  case-studies/*.md       projekty Laboratoře inspirace (popis projektu odděleně od návrhu pro knihovny)
   culture/*.json          kulturní položky Inspirace (kniha, film, seriál, hra, podcast, text, experiment)
   shelves/*.json          police čítárny
   itineraries/*.json      kulturní itineráře
   programs/*.json         programy pro knihovny (koncepty)
-  inspiration/*.json      texty sekce Inspirace a podklady pro Studio
+  inspiration/*.json      úvody Inspirace a Čítárny, Laboratoř (lab: úvod, výběr, témata, principy, typy), podklady pro Studio
   references/*.json
   downloads/*.json
   studies/*.md

@@ -28,7 +28,7 @@
     {
       "id": "praxe",
       "title": "Laboratoř inspirace",
-      "lead": "Projekty a přenositelné principy, nikoli katalog prokázaných účinků."
+      "lead": "Mezinárodní kurátorská kolekce projektů, které podporují zdravé a pečující podoby mužství, vztahy, péči a komunitní zapojení mužů. Popis projektu oddělujeme od našeho návrhu jeho využití v knihovně."
     },
     {
       "id": "studio",
@@ -113,6 +113,124 @@
     ],
     "nomination": {
       "notice": "Nevkládejte osobní příběhy, zdravotní údaje ani údaje třetích osob. Nominace není automaticky publikována."
+    }
+  },
+  "lab": {
+    "motto": "Co se můžeme naučit od druhých?",
+    "lead": [
+      "Jak vznikají příležitosti pro setkávání mužů? Jak lze podporovat aktivní otcovství, pečující vztahy, vzájemnost, osobní rozvoj nebo komunitní zapojení? A jakou roli v tom mohou hrát veřejné knihovny?",
+      "Laboratoř inspirace představuje české a zahraniční projekty, které různými způsoby podporují zdravé a pečující podoby mužství, rozmanitost mužských životů a zapojení mužů do života společnosti. Inspiraci hledáme v knihovnách, komunitních organizacích, vzdělávacích institucích, kulturních projektech i občanských iniciativách.",
+      "Nejde o návody, které je potřeba jednoduše převzít. Zajímá nás, na jakých principech jednotlivé projekty fungují, jaké otázky otevírají a co z jejich zkušeností může být relevantní pro naše vlastní knihovny.",
+      "Objevujte, propojujte, přemýšlejte a hledejte možnosti, které dávají smysl právě ve vašem prostředí."
+    ],
+    "notice": "Popisy vycházejí ze zdrojů jednotlivých projektů. Návrhy využití v knihovnách jsou naší kurátorskou interpretací, nikoli důkazem účinnosti. Některé příklady jsou historické.",
+    "featured": [
+      "read-as-a-man",
+      "north-bridlington-dads",
+      "reading-railroad",
+      "mornington-dads",
+      "rcsi-library-mens-shed",
+      "mens-pie-club",
+      "father-friendly-check-up",
+      "mencare-cities"
+    ],
+    "themes": [
+      {
+        "id": "knihovny",
+        "label": "Přímo z knihoven a čtenářství"
+      },
+      {
+        "id": "pece",
+        "label": "Otcovství a péče"
+      },
+      {
+        "id": "vztahy",
+        "label": "Vztahy a sounáležitost"
+      },
+      {
+        "id": "zdravi",
+        "label": "Zdraví a wellbeing"
+      },
+      {
+        "id": "podoby",
+        "label": "Rozmanité podoby mužství"
+      },
+      {
+        "id": "instituce",
+        "label": "Instituce podporující péči"
+      }
+    ],
+    "principles": [
+      {
+        "id": "cteni",
+        "label": "Společné čtení a kurátorství"
+      },
+      {
+        "id": "rodicovstvi",
+        "label": "Péče a rodičovství"
+      },
+      {
+        "id": "reprezentace",
+        "label": "Kulturní reprezentace"
+      },
+      {
+        "id": "oslovovani",
+        "label": "Komunitní oslovování"
+      },
+      {
+        "id": "spolecna-cinnost",
+        "label": "Společná činnost"
+      },
+      {
+        "id": "partnerstvi",
+        "label": "Partnerství a spolutvorba"
+      },
+      {
+        "id": "dialog",
+        "label": "Rozhovor a naslouchání"
+      },
+      {
+        "id": "vzdelavani",
+        "label": "Vzdělávání"
+      },
+      {
+        "id": "institucionalni-podpora",
+        "label": "Institucionální podpora"
+      },
+      {
+        "id": "reflexe",
+        "label": "Reflexe a sebereflexe"
+      }
+    ],
+    "types": [
+      {
+        "id": "library",
+        "label": "Knihovní praxe"
+      },
+      {
+        "id": "community",
+        "label": "Komunitní iniciativa"
+      },
+      {
+        "id": "network",
+        "label": "Síť"
+      },
+      {
+        "id": "organisation",
+        "label": "Organizace"
+      },
+      {
+        "id": "learning",
+        "label": "Vzdělávání a metodické nástroje"
+      },
+      {
+        "id": "project",
+        "label": "Projekt"
+      }
+    ],
+    "collections": {
+      "international": "Zahraniční inspirace",
+      "cz": "Inspirace z Česka"
     }
   }
 }
