@@ -4,32 +4,44 @@
   "status": "published",
   "updated": "2026-12-13",
   "shelf": "byt-spolu",
+  "question": "Můžeme si zůstat blízcí, i když se neshodneme?",
+  "lead": "Od péče a kontroly přes různé perspektivy konfliktu k respektu k hranicím.",
   "steps": [
     {
       "week": 1,
       "item": "umeni-milovat-book",
-      "prompt": "Jak se liší péče od kontroly?",
-      "optional": true
+      "prompt": "Kdy se snaha pomoci může změnit v omezování druhého?",
+      "optional": true,
+      "role": "Rozlišit péči a kontrolu",
+      "rationale": "Fromm nabízí filozofické východisko, ne univerzální návod."
     },
     {
       "week": 2,
       "item": "manzelska-historie-film",
-      "prompt": "Jak se mění příběh při změně perspektivy?",
-      "optional": true
+      "prompt": "Co každý z partnerů potřebuje a co nemůže rozhodnout za druhého?",
+      "optional": true,
+      "role": "Změnit perspektivu",
+      "rationale": "Film umožňuje sledovat různé zkušenosti rozpadu vztahu."
     },
     {
       "week": 3,
       "item": "drzme-se-pevne-book",
-      "prompt": "Jak sdělit potřebu blízkosti bez obviňování?",
-      "optional": true
+      "prompt": "Jak lze sdělit potřebu bez požadavku, aby ji druhý splnil?",
+      "optional": true,
+      "role": "Pojmenovat potřebu",
+      "rationale": "Kniha nabízí jeden odborně orientovaný přístup k partnerské blízkosti."
     },
     {
       "week": 4,
       "item": "experiment-6",
-      "prompt": "Respektujte odmítnutí a nesnažte se vynutit rozhovor.",
-      "optional": true
+      "prompt": "Kdy je lepší rozhovor odložit nebo vůbec neotevírat?",
+      "optional": true,
+      "role": "Respektovat hranici",
+      "rationale": "Rozhovor lze nabídnout, ne vynutit."
     }
   ],
-  "closingQuestion": "Jak respektovat odlišné potřeby?",
-  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+  "closingQuestion": "Jak lze respektovat nesouhlas i rozhodnutí vztah ukončit?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police.",
+  "safety": "V případě nátlaku či násilí není společný rozhovor povinností ani vhodným řešením.",
+  "optionalCandidate": "rozchod-nadera-a-simin-film"
 }

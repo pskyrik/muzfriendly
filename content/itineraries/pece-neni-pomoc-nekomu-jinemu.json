@@ -4,32 +4,44 @@
   "status": "published",
   "updated": "2026-12-13",
   "shelf": "domov-tvorime-spolecne",
+  "question": "Jak se učíme pečovat a přijímat péči?",
+  "lead": "Od společenských rolí přes každodenní péči k odpovědnosti za její organizaci.",
   "steps": [
     {
       "week": 1,
       "item": "v-pasti-pohlavi-book",
-      "prompt": "Kdo nese odpovědnost za plánování?",
-      "optional": true
+      "prompt": "Kdo si všímá potřeb domácnosti a plánuje jejich naplnění?",
+      "optional": true,
+      "role": "Vidět neviditelné",
+      "rationale": "Kniha otevírá otázku genderových očekávání."
     },
     {
       "week": 2,
       "item": "kramerova-versus-kramer-film",
-      "prompt": "Co se o péči učíme praxí?",
-      "optional": true
+      "prompt": "Co potřebuje dítě a jak se to liší od potřeb rodičů?",
+      "optional": true,
+      "role": "Učit se péči",
+      "rationale": "Film dovoluje zkoumat péči očima více členů rodiny."
     },
     {
       "week": 3,
       "item": "v-pasti-pohlavi-jsme-uvizli-vsichni",
-      "prompt": "Které role nám pomáhají a které nás omezují?",
-      "optional": true
+      "prompt": "Jak pracovní podmínky nebo dostupnost služeb ovlivňují péči?",
+      "optional": true,
+      "role": "Rozšířit kontext",
+      "rationale": "Rozhovor navazuje na téma společenských rolí."
     },
     {
       "week": 4,
       "item": "experiment-5",
-      "prompt": "Domluvte jednu spravedlivější změnu a později ji společně zhodnoťte.",
-      "optional": true
+      "prompt": "Jakou změnu by všichni zúčastnění považovali za přijatelnou?",
+      "optional": true,
+      "role": "Domluvit se",
+      "rationale": "Audit domácnosti je pozvánka ke společné reflexi, nikoli kontrola partnera."
     }
   ],
-  "closingQuestion": "Kdo plánuje a kdo vykonává péči?",
-  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+  "closingQuestion": "Jak rozlišujeme vykonání úkolu od převzetí odpovědnosti?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police.",
+  "safety": "Vše dobrovolné; osobní sdílení není podmínkou.",
+  "optionalCandidate": "kim-cijong-book"
 }

@@ -1,0 +1,49 @@
+{
+  "title": "Poslechový klub",
+  "summary": "Společný poslech a navazující rozhovor.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "order": 2,
+  "aim": "Společný poslech a navazující rozhovor.",
+  "preparation": "Poslechněte předem konkrétní epizodu; vyberte úsek do 25 minut, ověřte přímý odkaz, práva a přepis nebo textovou alternativu.",
+  "minutes": 75,
+  "durationLabel": "75 min",
+  "group": "4–12",
+  "agenda": [
+    {
+      "minutes": 5,
+      "activity": "Uvedení"
+    },
+    {
+      "minutes": 25,
+      "activity": "Poslech"
+    },
+    {
+      "minutes": 5,
+      "activity": "Reflexe"
+    },
+    {
+      "minutes": 25,
+      "activity": "Rozhovor"
+    },
+    {
+      "minutes": 15,
+      "activity": "Doporučení a zakončení"
+    }
+  ],
+  "questions": [
+    "Co vás překvapilo?",
+    "Které pohledy se v rozhovoru liší?",
+    "Na co byste se hosta zeptali?"
+  ],
+  "works": [
+    "bojs-podcast",
+    "balanc-podcast",
+    "aloisovy-otazky-podcast"
+  ],
+  "worksNote": "",
+  "invitation": "Dobrý podcast nemusí skončit poslední minutou nahrávky. Přijďte pokračovat v rozhovoru.",
+  "boundary": "Pokud nelze přehrávat veřejně, nabídněte individuální legální poslech před setkáním.",
+  "evaluation": "Byl výběr úseku srozumitelný i bez znalosti pořadu?",
+  "validation": "concept"
+}

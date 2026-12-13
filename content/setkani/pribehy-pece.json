@@ -1,0 +1,53 @@
+{
+  "title": "Příběhy péče",
+  "summary": "Kulturní setkání o péči a přijímání podpory.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "order": 6,
+  "aim": "Kulturní setkání o péči a přijímání podpory.",
+  "preparation": "Vyberte přiměřený úryvek; ověřte místní možnosti podpory, případně pozvěte organizaci pro pečující.",
+  "minutes": 90,
+  "durationLabel": "90 min",
+  "group": "4–12",
+  "agenda": [
+    {
+      "minutes": 10,
+      "activity": "Uvedení"
+    },
+    {
+      "minutes": 20,
+      "activity": "Kulturní podnět"
+    },
+    {
+      "minutes": 10,
+      "activity": "Reflexe"
+    },
+    {
+      "minutes": 30,
+      "activity": "Rozhovor"
+    },
+    {
+      "minutes": 15,
+      "activity": "Možnosti podpory"
+    },
+    {
+      "minutes": 5,
+      "activity": "Zakončení"
+    }
+  ],
+  "questions": [
+    "Jaké podoby péče příběh ukazuje?",
+    "Která práce zůstává skrytá?",
+    "Co by mohlo pečujícím usnadnit život?"
+  ],
+  "works": [
+    "aloisovy-otazky-podcast",
+    "pecuje-cele-cesko-podcast",
+    "kramerova-versus-kramer-film"
+  ],
+  "worksNote": "",
+  "invitation": "Péče má mnoho podob. Přijďte objevovat příběhy lidí, kteří pečují i přijímají pomoc.",
+  "boundary": "Nejde o podpůrnou terapii. Nabídněte přestávku, možnost odejít a ověřené kontakty.",
+  "evaluation": "Byly informace o místní podpoře užitečné?",
+  "validation": "concept"
+}

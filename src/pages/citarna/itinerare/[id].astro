@@ -21,16 +21,21 @@ const t = entry.data;
 const shelf = await getEntry(t.shelf);
 const shelfOk = shelf && isVisible(shelf.data.status);
 const steps = (await Promise.all(t.steps.map(async (s) => ({ ...s, entry: await getEntry(s.item) })))).filter((s) => s.entry);
+const cand = t.optionalCandidate ? await getEntry(t.optionalCandidate) : undefined;
+/** Volitelné pokračování jen u zveřejněného, kurátorsky schváleného a veřejného díla. */
+const candOk = !!cand && cand.data.status === 'published' && cand.data.curationApproved && cand.data.audiences.includes('public');
 const others = all.filter((o) => o.id !== entry.id).sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
 ---
-<BaseLayout title={`${t.title} – Cesta příběhy`} description={`${t.summary} ${t.closingQuestion}`}>
+<BaseLayout title={`${t.title} – Cesta příběhy`} description={`${t.question ?? t.summary} ${t.lead ?? ''}`.trim()}>
   <article class="trail">
     <header class="wrap trail__head">
       <p class="label"><a href={href('/citarna/')}>Čítárna</a> / <a href={href('/citarna/#itinerare')}>Cesty příběhy</a></p>
       <h1 class="h1">{cz(t.title)}</h1>
-      <p class="lead">{t.summary}</p>
+      {t.question && <p class="trail__q">{t.question}</p>}
+      <p class="lead">{t.lead ?? t.summary}</p>
       <p class="meta">{plural(steps.length, ['zastavení', 'zastavení', 'zastavení'])}{shelfOk && <> · z police <a href={href(shelfPath(shelf.id))}>{shelf.data.title}</a></>}</p>
       <StatusBadge status={t.status} />
+      {t.safety && <p class="trail__safety"><strong>Bezpečí:</strong> {t.safety}</p>}
       {t.note && <p class="trail__note">{t.note}</p>}
       <nav class="trail__jump" aria-label="Zastavení cesty">
         {steps.map((s, i) => <a href={`#zastaveni-${i + 1}`}><span aria-hidden="true">{i + 1}</span><span class="visually-hidden">Zastavení {i + 1}: </span>{s.entry!.data.title}</a>)}
@@ -45,9 +50,11 @@ const others = all.filter((o) => o.id !== entry.id).sort((a, b) => a.data.title.
             <span class="stop__dot" aria-hidden="true">{i + 1}</span>
             <div class="stop__body">
               <a class="stop__art" href={href(itemPath(s.entry!.id))} tabindex="-1" aria-hidden="true"><CultureArtwork item={s.entry!} size="thumb" /></a>
+              {s.role && <p class="stop__role">{s.role}</p>}
               <p class="label stop__meta">Zastavení {i + 1} · {kindLabel[d.kind]}{d.creator && ` · ${d.creator}`}{languageLabel[d.languageStatus] && ` · ${languageLabel[d.languageStatus]}`}</p>
               <h2 class="stop__title"><a href={href(itemPath(s.entry!.id))}>{d.title}</a></h2>
               {d.summary && <p class="stop__comment">{d.summary}</p>}
+              {s.rationale && <p class="stop__why"><span class="visually-hidden">Proč toto zastavení: </span>{s.rationale}</p>}
               <div class="stop__q">
                 <h3 class="label">Otázka na cestě</h3>
                 <p>{s.prompt}</p>
@@ -58,6 +65,14 @@ const others = all.filter((o) => o.id !== entry.id).sort((a, b) => a.data.title.
         );
       })}
     </ol>
+
+    {candOk && (
+      <aside class="wrap trail__cand" aria-labelledby="tc">
+        <h2 class="label" id="tc">Chcete pokračovat? Volitelně</h2>
+        <p><a href={href(itemPath(cand!.id))}>{cand!.data.title}</a>{cand!.data.creator && ` · ${cand!.data.creator}`} <span class="meta">· {kindLabel[cand!.data.kind]}</span></p>
+        {cand!.data.contentNote && <p class="meta">Upozornění na obsah: {cand!.data.contentNote}</p>}
+      </aside>
+    )}
 
     {t.closingQuestion && (
       <section class="wrap trail__end" aria-labelledby="te">
@@ -88,6 +103,13 @@ const others = all.filter((o) => o.id !== entry.id).sort((a, b) => a.data.title.
   .trail__head > * { max-width: 52rem; }
   .trail__head .label a { color: inherit; }
   .trail__note { font-size: var(--fs-s); color: var(--ink-2); }
+  .trail__q { font-size: var(--fs-xl); font-weight: 700; line-height: 1.2; color: var(--muni-blue); max-width: 32ch; margin: 0; }
+  .trail__q + .lead { margin-top: -0.25rem; }
+  .trail__safety { font-size: var(--fs-s); padding-left: 0.9rem; border-left: 3px solid var(--ink); }
+  .stop__role { font-weight: 700; color: var(--muni-blue); }
+  .stop__why { color: var(--ink-2); }
+  .trail__cand { display: grid; gap: 0.4rem; padding-block: 0 2rem; }
+  .trail__cand a { font-weight: 700; }
   .trail__jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
   .trail__jump a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.35rem 0.8rem 0.35rem 0.4rem; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-size: var(--fs-s); }
   .trail__jump a:hover { background: var(--paper-2); }

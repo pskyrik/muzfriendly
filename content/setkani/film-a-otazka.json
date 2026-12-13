@@ -1,0 +1,48 @@
+{
+  "title": "Film a otázka",
+  "summary": "Projekce a otevřená reflexe.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "order": 3,
+  "aim": "Projekce a otevřená reflexe.",
+  "preparation": "Zajistěte licenci pro veřejnou projekci, vhodné titulky a přístupný prostor; ověřte citlivý obsah.",
+  "minutes": null,
+  "durationLabel": "délka filmu + 45 min",
+  "group": "6–25",
+  "agenda": [
+    {
+      "minutes": 5,
+      "activity": "Uvedení"
+    },
+    {
+      "minutes": null,
+      "activity": "Projekce podle délky"
+    },
+    {
+      "minutes": 10,
+      "activity": "Přestávka"
+    },
+    {
+      "minutes": 25,
+      "activity": "Rozhovor"
+    },
+    {
+      "minutes": 5,
+      "activity": "Zakončení"
+    }
+  ],
+  "questions": [
+    "Co vás zaujalo na jednání postav?",
+    "Jak se liší jejich perspektivy?",
+    "Jakou otázku film nechává otevřenou?"
+  ],
+  "works": [
+    "dokonale-dny-film",
+    "pribeh-alvina-straighta-film"
+  ],
+  "worksNote": "",
+  "invitation": "Dobrý film, dobrá otázka a prostor pro různé názory.",
+  "boundary": "Celkový čas je délka filmu + 45 minut. Soukromé předplatné není licencí k projekci.",
+  "evaluation": "Chtěli by lidé přijít na další film a proč?",
+  "validation": "concept"
+}

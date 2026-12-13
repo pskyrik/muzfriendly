@@ -1,0 +1,50 @@
+{
+  "title": "Hraní jinýma očima",
+  "summary": "Herní zkušenost a různé způsoby rozhodování.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "order": 4,
+  "aim": "Herní zkušenost a různé způsoby rozhodování.",
+  "preparation": "Připravte funkční zařízení, uloženou pozici nebo krátkou hru, ověřte licenci a jazyk; nabídněte role hráče a pozorovatele.",
+  "minutes": 90,
+  "durationLabel": "90 min",
+  "group": "4–8",
+  "agenda": [
+    {
+      "minutes": 10,
+      "activity": "Seznámení"
+    },
+    {
+      "minutes": 40,
+      "activity": "Hraní"
+    },
+    {
+      "minutes": 10,
+      "activity": "Přestávka"
+    },
+    {
+      "minutes": 20,
+      "activity": "Reflexe"
+    },
+    {
+      "minutes": 10,
+      "activity": "Doporučení"
+    }
+  ],
+  "questions": [
+    "Podle čeho jste se rozhodovali?",
+    "Co viděl pozorovatel jinak než hráč?",
+    "Kde se objevila péče nebo spolupráce?"
+  ],
+  "works": [
+    "spiritfarer-game",
+    "a-short-hike-game",
+    "unravel-two-game",
+    "dorfromantik-game"
+  ],
+  "worksNote": "",
+  "invitation": "Hry mohou vyprávět příběhy a spojovat lidi. Přijďte si to vyzkoušet.",
+  "boundary": "Střídejte ovládání; netlačte na rychlost ani dokončení hry.",
+  "evaluation": "Měl každý přístup ke smysluplné roli?",
+  "validation": "concept"
+}

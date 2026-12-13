@@ -14,7 +14,7 @@ const groups = Object.entries(kinds).map(([k, l]) => ({ k, l, items: all.filter(
   <section class="wrap" style="padding-block:2.5rem var(--section)">
     {groups.length ? groups.map((g) => (
       <section style="margin-bottom:3rem"><h2 class="h3" style="margin-bottom:1rem">{g.l}</h2>
-        <ul class="list-ruled">{g.items.map((d) => <li><a class="row-link" href={href(`/downloads/${d.data.file}`)} download><span class="label">{d.data.format}</span><span class="row-link__title">{d.data.title}</span>{d.data.workshop && <span class="label">{wsName[d.data.workshop.id]}</span>}{d.data.section === 'proc' && <span class="label">Proč MužFriendly?</span>}{d.data.section === 'porozumet' && <span class="label">Porozumět maskulinitám</span>}</a></li>)}</ul>
+        <ul class="list-ruled">{g.items.map((d) => <li><a class="row-link" href={href(`/downloads/${d.data.file}`)} download><span class="label">{d.data.format}</span><span class="row-link__title">{d.data.title}</span>{d.data.workshop && <span class="label">{wsName[d.data.workshop.id]}</span>}{d.data.section === 'proc' && <span class="label">Proč MužFriendly?</span>}{d.data.section === 'porozumet' && <span class="label">Porozumět maskulinitám</span>}{d.data.section === 'citarna' && <span class="label">Čítárna</span>}</a></li>)}</ul>
       </section>
     )) : <Placeholder source="obsahové balíčky"><p>Dokumenty se zde objeví automaticky, jakmile budou zařazeny do content/downloads/ a soubory nahrány do public/downloads/.</p></Placeholder>}
   </section>

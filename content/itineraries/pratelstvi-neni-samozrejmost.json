@@ -4,32 +4,44 @@
   "status": "published",
   "updated": "2026-12-13",
   "shelf": "mit-nekoho-komu-zavolam",
+  "question": "Co potřebují přátelství, aby přetrvala?",
+  "lead": "Od nenápadných kontaktů k hranicím, dlouhodobým vztahům a dobrovolné iniciativě.",
   "steps": [
     {
       "week": 1,
       "item": "muz-jmenem-ove-book",
-      "prompt": "Jak může vzniknout kontakt bez nucení?",
-      "optional": true
+      "prompt": "Jak vzniká kontakt bez nátlaku?",
+      "optional": true,
+      "role": "Potkat se",
+      "rationale": "Ove otevírá možnost blízkosti skrze všední setkávání."
     },
     {
       "week": 2,
       "item": "vily-z-inisherinu-film",
-      "prompt": "Jak respektovat hranice druhého?",
-      "optional": true
+      "prompt": "Jak respektovat rozhodnutí druhého, i když bolí?",
+      "optional": true,
+      "role": "Respektovat odstup",
+      "rationale": "Film ukazuje bolestný rozpad vztahu, nikoli návod k jednání."
     },
     {
       "week": 3,
       "item": "dobry-zivot-book",
-      "prompt": "Který vztah bych chtěl udržovat?",
-      "optional": true
+      "prompt": "Co pomáhá udržovat kontakt v různých životních situacích?",
+      "optional": true,
+      "role": "Vnímat souvislosti",
+      "rationale": "Kniha nabízí perspektivu významu mezilidských vztahů."
     },
     {
       "week": 4,
       "item": "experiment-3",
-      "prompt": "Pokud chcete, nabídněte jednomu konkrétní společný čas.",
-      "optional": true
+      "prompt": "Komu bych mohl nabídnout společnou činnost bez očekávání odpovědi?",
+      "optional": true,
+      "role": "Nabídnout čas",
+      "rationale": "Mapa vztahů je soukromý podnět, ne test počtu přátel."
     }
   ],
-  "closingQuestion": "Které vztahy chci rozvíjet?",
-  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+  "closingQuestion": "Jaké vztahy bych rád rozvíjel a co je v mých možnostech?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police.",
+  "safety": "Vše dobrovolné; osobní sdílení není podmínkou.",
+  "optionalCandidate": "nedotknutelni-film"
 }

@@ -4,32 +4,44 @@
   "status": "published",
   "updated": "2026-12-13",
   "shelf": "mam-co-nabidnout",
+  "question": "Co předáváme druhým každodenním jednáním?",
+  "lead": "Od dlouhodobé péče přes vzájemné učení k odpovědnosti za společný svět.",
   "steps": [
     {
       "week": 1,
       "item": "muz-ktery-sazel-stromy-book",
-      "prompt": "Co lze dělat pro druhé bez okamžité odměny?",
-      "optional": true
+      "prompt": "Co má smysl, i když výsledek neuvidíme?",
+      "optional": true,
+      "role": "Jednat bez odměny",
+      "rationale": "Příběh sázení stromů nabízí obraz dlouhodobé péče."
     },
     {
       "week": 2,
       "item": "stazista-film",
-      "prompt": "Co se mohou generace naučit navzájem?",
-      "optional": true
+      "prompt": "Co mohou různé generace nabídnout jedna druhé?",
+      "optional": true,
+      "role": "Učit se navzájem",
+      "rationale": "Stážista otevírá mezigenerační spolupráci."
     },
     {
       "week": 3,
       "item": "tovarna-na-absolutno-book",
-      "prompt": "Jak zvažovat dopad vlastních nápadů?",
-      "optional": true
+      "prompt": "Kdo může nést důsledky našich dobrých úmyslů?",
+      "optional": true,
+      "role": "Domýšlet následky",
+      "rationale": "Čapkova satira umožňuje přemýšlet o nezamýšlených dopadech."
     },
     {
       "week": 4,
       "item": "experiment-11",
-      "prompt": "Zeptejte se druhých, zda o ni stojí, a respektujte odpověď.",
-      "optional": true
+      "prompt": "Co mohu nabídnout bez nároku na přijetí?",
+      "optional": true,
+      "role": "Nabídnout zkušenost",
+      "rationale": "Dobrovolné předávání začíná otázkou, zda o ně druhý stojí."
     }
   ],
-  "closingQuestion": "Co mohu předat dobrovolně?",
-  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+  "closingQuestion": "Jakou stopu bych chtěl zanechávat ve vztazích a komunitě?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police.",
+  "safety": "Vše dobrovolné; osobní sdílení není podmínkou.",
+  "optionalCandidate": "pride-film"
 }

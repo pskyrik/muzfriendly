@@ -4,32 +4,44 @@
   "status": "published",
   "updated": "2026-12-13",
   "shelf": "umeni-starnout",
+  "question": "Jaké možnosti se otevírají s přibývajícím věkem?",
+  "lead": "Od vytrvalosti přes obnovování vztahů ke zkušenosti závislosti a předávání.",
   "steps": [
     {
       "week": 1,
       "item": "starec-a-more-book",
-      "prompt": "Kdy vytrvat a kdy přijmout pomoc?",
-      "optional": true
+      "prompt": "Kdy je vytrvalost zdrojem smyslu a kdy nás omezuje?",
+      "optional": true,
+      "role": "Promyslet vytrvalost",
+      "rationale": "Příběh rybáře umožňuje zkoumat důstojnost i limity soběstačnosti."
     },
     {
       "week": 2,
       "item": "pribeh-alvina-straighta-film",
-      "prompt": "Co může znamenat udělat první krok?",
-      "optional": true
+      "prompt": "Co může znamenat přiblížit se druhému bez záruky výsledku?",
+      "optional": true,
+      "role": "Udělat první krok",
+      "rationale": "Cesta za bratrem otevírá otázku obnovování vztahů."
     },
     {
       "week": 3,
       "item": "uterky-s-morriem-book",
-      "prompt": "Co bych chtěl předat dál?",
-      "optional": true
+      "prompt": "Co se můžeme učit od člověka, který potřebuje pomoc?",
+      "optional": true,
+      "role": "Naslouchat zkušenosti",
+      "rationale": "Rozhovory s Morriem nabízejí pohled na životní priority a konečnost."
     },
     {
       "week": 4,
       "item": "experiment-12",
-      "prompt": "Dopis nemusíte nikomu ukazovat.",
-      "optional": true
+      "prompt": "Jaké možnosti bych chtěl mít i v dalších životních etapách?",
+      "optional": true,
+      "role": "Představit si budoucnost",
+      "rationale": "Soukromý dopis není závazný plán."
     }
   ],
-  "closingQuestion": "Jaké nové role jsou možné?",
-  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+  "closingQuestion": "Co se s věkem mění a co bych si chtěl uchovat?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police.",
+  "safety": "Vše dobrovolné; osobní sdílení není podmínkou.",
+  "optionalCandidate": "otec-2020-film"
 }

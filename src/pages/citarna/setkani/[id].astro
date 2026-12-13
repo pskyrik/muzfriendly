@@ -1,0 +1,114 @@
+---
+/**
+ * Příběhy, které nás spojují: detail autorského modelového scénáře setkání (/citarna/setkani/<id>/).
+ * Nejde o terapeutickou intervenci ani ověřený pilot. Díla se odkazují jen zveřejněná a veřejná.
+ * Tisk: celá stránka je připravená na A4 (tlačítko Vytisknout), PDF se sedmi kartami ke stažení.
+ */
+import { getEntries } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FacilitationPrinciples from '../../../components/citarna/FacilitationPrinciples.astro';
+import { visible } from '../../../lib/content';
+import { kindLabel, itemPath, meetingPath, meetingsPdf } from '../../../lib/inspirace';
+import { href } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const all = (await visible('storyMeetings')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({ params: { id: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const m = entry.data;
+const works = (await getEntries(m.works)).filter((w) => w && w.data.status === 'published' && w.data.curationApproved && w.data.audiences.includes('public'));
+const i = all.findIndex((x) => x.id === entry.id);
+const prev = all[i - 1], next = all[i + 1];
+const no = String(m.order).padStart(2, '0');
+---
+<BaseLayout title={`${m.title} – Příběhy, které nás spojují`} description={`${m.aim} Modelový scénář setkání nad kulturním dílem, ${m.durationLabel}, ${m.group} účastníků.`}>
+  <article class="mt wrap">
+    <header class="mt__head">
+      <p class="label"><a href={href('/citarna/')}>Čítárna</a> / <a href={href('/citarna/#setkani')}>Příběhy, které nás spojují</a> / Scénář {no}</p>
+      <h1 class="h1">{m.title}</h1>
+      <p class="lead">{m.aim}</p>
+      <dl class="mt__facts">
+        <div><dt>Čas</dt><dd>{m.durationLabel}</dd></div>
+        <div><dt>Skupina</dt><dd>{m.group} účastníků</dd></div>
+        <div><dt>Stav</dt><dd>Autorský modelový scénář, zatím neověřený v praxi</dd></div>
+      </dl>
+      <div class="mt__actions no-print">
+        <button type="button" class="btn btn--primary" data-print>Vytisknout scénář</button>
+        <a class="btn" href={href(`/downloads/${meetingsPdf}`)} download>Stáhnout všech 7 karet (PDF, A4)</a>
+      </div>
+    </header>
+
+    <section class="mt__sec" aria-labelledby="mt-prep"><h2 class="h3" id="mt-prep">Příprava</h2><p>{m.preparation}</p></section>
+
+    <section class="mt__sec" aria-labelledby="mt-run">
+      <h2 class="h3" id="mt-run">Průběh setkání</h2>
+      <table class="mt__agenda">
+        <caption class="visually-hidden">Průběh setkání {m.title}, celkem {m.durationLabel}</caption>
+        <thead><tr><th scope="col">Čas</th><th scope="col">Část</th></tr></thead>
+        <tbody>{m.agenda.map((a) => <tr><td>{a.minutes === null ? 'podle délky díla' : `${a.minutes} min`}</td><td>{a.activity}</td></tr>)}</tbody>
+      </table>
+    </section>
+
+    <section class="mt__sec" aria-labelledby="mt-q">
+      <h2 class="h3" id="mt-q">Otázky k rozhovoru</h2>
+      <ul class="mt__qs">{m.questions.map((q) => <li>{q}</li>)}</ul>
+    </section>
+
+    <section class="mt__sec" aria-labelledby="mt-w">
+      <h2 class="h3" id="mt-w">Doporučená díla</h2>
+      {works.length > 0 ? (
+        <ul class="mt__works">{works.map((w) => <li><a href={href(itemPath(w!.id))}>{w!.data.title}</a> <span class="meta">· {kindLabel[w!.data.kind]}{w!.data.creator && ` · ${w!.data.creator}`}</span>{w!.data.contentNote && <span class="meta mt__cn">Upozornění na obsah: {w!.data.contentNote}</span>}</li>)}</ul>
+      ) : <p>{m.worksNote || 'Díla vyberte podle tématu a skupiny.'}</p>}
+    </section>
+
+    <section class="mt__sec" aria-labelledby="mt-inv">
+      <h2 class="h3" id="mt-inv">Pozvánka</h2>
+      <blockquote class="mt__inv"><p>{m.invitation}</p></blockquote>
+    </section>
+
+    <section class="mt__sec" aria-labelledby="mt-b"><h2 class="h3" id="mt-b">Hranice</h2><p>{m.boundary}</p></section>
+    <section class="mt__sec" aria-labelledby="mt-e"><h2 class="h3" id="mt-e">Zpětná vazba</h2><p>{m.evaluation}</p></section>
+
+    <FacilitationPrinciples headingId="mt-fac" />
+
+    <nav class="mt__nav no-print" aria-label="Další scénáře">
+      {prev ? <a href={href(meetingPath(prev.id))}><span aria-hidden="true">←</span> {prev.data.title}</a> : <span></span>}
+      <a href={href('/citarna/#setkani')}>Všech {all.length} scénářů</a>
+      {next ? <a href={href(meetingPath(next.id))}>{next.data.title} <span aria-hidden="true">→</span></a> : <span></span>}
+    </nav>
+  </article>
+</BaseLayout>
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+<style>
+  .mt { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) var(--section); }
+  .mt > * { max-width: 52rem; }
+  .mt__head { display: grid; gap: 1rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .mt__head .label a { color: inherit; }
+  .mt__facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; }
+  .mt__facts dt { font-size: var(--fs-s); color: var(--ink-3); }
+  .mt__facts dd { font-weight: 700; margin: 0; }
+  .mt__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .mt__actions .btn { min-height: 44px; }
+  .mt__sec { display: grid; gap: 0.6rem; }
+  .mt__agenda { border-collapse: collapse; width: 100%; max-width: 36rem; }
+  .mt__agenda th, .mt__agenda td { text-align: left; padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  .mt__agenda th { font-size: var(--fs-s); color: var(--ink-3); font-weight: 400; }
+  .mt__agenda td:first-child { white-space: nowrap; color: var(--ink-2); width: 9rem; }
+  .mt__qs { padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+  .mt__qs li { font-size: var(--fs-m); font-weight: 700; }
+  .mt__works { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+  .mt__works a { font-weight: 700; }
+  .mt__cn { display: block; }
+  .mt__inv { margin: 0; padding-left: 1rem; border-left: 3px solid var(--muni-blue); font-size: var(--fs-m); }
+  .mt__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .mt__nav a { font-weight: 700; }
+  @media print {
+    .mt { padding: 0; gap: 5mm; }
+    .mt__head { padding-bottom: 3mm; }
+    .mt__sec { break-inside: avoid; }
+    .mt a { color: inherit; text-decoration: none; }
+  }
+</style>
