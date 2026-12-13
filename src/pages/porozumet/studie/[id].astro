@@ -17,7 +17,11 @@ const docx = await file(s.docx);
 const refs = (await getEntries(s.references)).filter((r) => r && isVisible(r.data.status)).sort((a, b) => citation(a).localeCompare(citation(b), 'cs'));
 const { Content, headings } = await render(entry);
 const toc = s.chapters.length ? s.chapters.map((c, i) => ({ slug: c.id, text: `${i + 1}. ${c.title}` })) : headings.filter((h) => h.depth === 2);
-const kindLabel = s.kind === 'guide' ? 'Průvodce oborem' : 'Studie';
+const kindLabel = s.kind === 'guide' ? 'Průvodce oborem' : 'Podkladový přehled';
+/** K čemu text slouží: aby nepůsobil jako vydávaný odborný článek. */
+const purpose = s.kind === 'guide'
+  ? 'Stručný úvod do mužských studií pro knihovníky: odkud obor vychází, jaké otázky si klade a kdo se mu věnuje u nás. Není to učebnice ani úplný přehled oboru.'
+  : 'Tento text jsme sepsali jako zázemí pro celý web MužFriendly. Shrnuje, co o mužství, maskulinitách a péči říká dostupná literatura, a ukazuje, z čeho vycházejí osm dimenzí, workshopy i Čítárna. Nejde o recenzovaný odborný článek ani o vlastní výzkum, ale o pracovní podklad projektu: vraťte se k němu, když chcete vědět, proč web něco tvrdí.';
 ---
 <BaseLayout title={s.title} description={s.summary}>
   <article class="wrap study">
@@ -25,6 +29,7 @@ const kindLabel = s.kind === 'guide' ? 'Průvodce oborem' : 'Studie';
       <p class="label"><a href={href('/porozumet/')}>Porozumět</a> / {kindLabel}</p>
       <h1 class="h1">{s.title}</h1>
       {s.authors.length > 0 && <p class="meta">{s.authors.join(', ')}</p>}
+      <p class="study__purpose">{purpose}</p>
       <StatusBadge status={s.status} />
       {s.note && <p class="study__note">{s.note}</p>}
       {(pdf || docx) && (
@@ -58,7 +63,16 @@ const kindLabel = s.kind === 'guide' ? 'Průvodce oborem' : 'Studie';
   .study__text :global(h2) { scroll-margin-top: 6rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .study__text :global(h2:first-child) { border-top: 0; padding-top: 0; }
   .study__text :global(h3) { scroll-margin-top: 6rem; }
-  .study__text :global(table) { display: block; max-width: 100%; overflow-x: auto; font-size: var(--fs-s); }
+  .study__purpose { max-width: 46rem; margin: 0; font-size: var(--fs-m); color: var(--ink-2); }
+  /* Tabulky: jemné modré linky mezi řádky, silnější pod záhlavím; na úzkých displejích vodorovný posun */
+  .study__text :global(table) { width: 100%; margin-block: 1.5rem 2rem; border-collapse: collapse; font-size: var(--fs-s); line-height: 1.45; hyphens: manual; }
+  .study__text :global(th), .study__text :global(td) { padding: 0.55rem 0.75rem; vertical-align: top; text-align: left; border-bottom: 1px solid color-mix(in srgb, var(--arts-blue) 45%, white); }
+  .study__text :global(th:first-child), .study__text :global(td:first-child) { padding-left: 0; }
+  .study__text :global(th:last-child), .study__text :global(td:last-child) { padding-right: 0; }
+  .study__text :global(thead th) { font-weight: 700; border-bottom: 2px solid var(--arts-blue); }
+  .study__text :global(tbody tr:last-child td) { border-bottom-color: var(--arts-blue); }
+  .study__text :global(td[align='right']), .study__text :global(th[align='right']) { text-align: right; }
+  @media (max-width: 48rem) { .study__text :global(table) { display: block; overflow-x: auto; } }
   .study__text :global(a), .study__refs { overflow-wrap: anywhere; }
   .study__refs { max-width: var(--measure); margin-left: calc(16rem + clamp(2rem, 1rem + 4vw, 5rem)); border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 3rem; font-size: var(--fs-s); }
   .study__refs li { margin-bottom: 0.4rem; }

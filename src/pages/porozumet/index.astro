@@ -59,7 +59,7 @@ const blocks = {
   insights: { label: 'Pět poznatků', href: '#poznatky', ok: !!ov },
   definition: { label: 'Pracovní definice', href: '#definice', ok: !!ov },
   guide: { label: 'Průvodce oborem', href: guide ? href(`/porozumet/studie/${guide.id}/`) : '', ok: !!guide },
-  study: { label: 'Odborná studie', href: study ? href(`/porozumet/studie/${study.id}/`) : '', ok: !!study },
+  study: { label: 'Podkladový přehled', href: study ? href(`/porozumet/studie/${study.id}/`) : '', ok: !!study },
   dimensions: { label: 'Osm dimenzí', href: '#dimenze', ok: dims.length > 0 },
   atlas: { label: 'Konceptuální atlas', href: '#atlas', ok: !!atlas },
   debates: { label: 'Spory a kritika', href: '#spory', ok: debates.length > 0 },
@@ -91,7 +91,7 @@ const bibliography = [...pageSources.values()].sort((a, b) => a.full.localeCompa
 const claimLegend = ['finding', 'concept', 'normative', 'synthesis', 'hypothesis'] as const;
 const no = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<BaseLayout title="Porozumět maskulinitám" description="Mužská studia, odborná studie o zdravých maskulinitách, osm dimenzí, konceptuální atlas, spory, glosář a akademická knihovna.">
+<BaseLayout title="Porozumět maskulinitám" description="Mužská studia, podkladový přehled o zdravých maskulinitách, osm dimenzí, konceptuální atlas, spory, glosář a akademická knihovna.">
   <PageHead no="02" art="section-02-porozumet" eyebrow="Porozumět maskulinitám" title={ov?.motto || 'Odborné zázemí projektu'}
     lead={ov?.lead || 'Přehled mužských studií, koncept zdravých maskulinit, glosář pojmů a akademická bibliografie.'} />
 
@@ -171,10 +171,10 @@ const no = (i: number) => String(i + 1).padStart(2, '0');
   )}
 
   <section class="section" id="studie"><div class="wrap">
-    <SectionHead no="Studie" title="Odborná studie a průvodce oborem" lead="Čitelné přímo na webu jako vysázený odborný text; studie i ke stažení v PDF a DOCX." />
+    <SectionHead no="Zázemí" title="Podkladový přehled a průvodce oborem" lead="Pracovní texty, ze kterých celý web vychází. Podkladový přehled shrnuje, co o mužství a péči říká dostupná literatura a z čeho vycházejí dimenze, workshopy i Čítárna. Nejde o recenzovaný článek ani vlastní výzkum. Průvodce oborem stručně představuje mužská studia." />
     {studies.length ? (
       <ul class="list-ruled">{[study, guide, ...otherStudies].filter((s) => !!s).map((s) => (
-        <li><a class="row-link" href={href(`/porozumet/studie/${s!.id}/`)}><span class="label">{s!.data.kind === 'guide' ? 'Průvodce' : 'Studie'}</span><span><span class="row-link__title">{s!.data.title}</span>{s!.data.summary && <span class="meta" style="display:block">{s!.data.summary}</span>}</span><StatusBadge status={s!.data.status} /></a></li>
+        <li><a class="row-link" href={href(`/porozumet/studie/${s!.id}/`)}><span class="label">{s!.data.kind === 'guide' ? 'Průvodce' : 'Přehled'}</span><span><span class="row-link__title">{s!.data.title}</span>{s!.data.summary && <span class="meta" style="display:block">{s!.data.summary}</span>}</span><StatusBadge status={s!.data.status} /></a></li>
       ))}</ul>
     ) : <Placeholder source="balíček Odborná studie"><p>Přehledová studie mužských studií a konceptu zdravých maskulinit.</p></Placeholder>}
   </div></section>
