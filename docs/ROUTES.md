@@ -49,7 +49,7 @@ Titulní stránka je rozdělená do tří celků: **I Porozumět světu mužů**
 | `/citarna/police/<slug>/` | Tematická police | shelves |
 | `/citarna/itinerare/<id>/` | Kulturní itinerář | itineraries |
 | `/citarna/studio/` | Kurátorské studio, Atlas péče, návrh díla (jen localStorage) | culture, inspiration |
-| `/projekt/` | 08 O projektu | statický text |
+| `/projekt/` | 08 O projektu: vizitka projektu (`#proc-muzi`, `#proc-knihovny`, `#kontakt`, `#financovani`) | statický text |
 | `/sitemap.xml` | Mapa webu: všechny stránky kromě přesměrování a `noindex`, generuje se při buildu | dist |
 | `/ke-stazeni/` | Všechny dokumenty | downloads |
 | `/downloads/…` | Soubory ke stažení, např. `/downloads/imaginace/porozumet/MF01_Metodika.pdf` | `public/downloads/` |

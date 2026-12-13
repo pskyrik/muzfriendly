@@ -1,54 +1,106 @@
 ---
+/**
+ * 08 / O projektu: stručná redakční a institucionální vizitka.
+ * Text je finální (schválený týmem 2026-12-13); neměnit bez souhlasu odpovědného řešitele.
+ * Ilustrace Sketchnotes zatím nejsou k dispozici; až budou, patří sem jediná
+ * (spolupráce knihoven a univerzity) vedle úvodu, viz DESIGN_SYSTEM.md.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import Placeholder from '../../components/Placeholder.astro';
-import { href } from '../../lib/site';
-const pending = [
-  { id: 'tym', t: 'Projektový tým', d: 'Členové týmu a jejich role.' },
-  { id: 'garance', t: 'Odborná garance', d: 'Odborní garanti a recenzenti.' },
-  { id: 'partneri', t: 'Spolupracující knihovny a instituce', d: 'Partneři projektu a pilotní knihovny.' },
-  { id: 'aktivity', t: 'Realizované vzdělávací aktivity', d: 'Přehled workshopů a akcí s daty a místy konání.' },
-  { id: 'publikace', t: 'Metodická publikace', d: 'Metodická publikace projektu ke stažení.' },
-  { id: 'dopady', t: 'Závěrečná zpráva o dopadech', d: 'Zpráva o dopadech projektu.' },
-  { id: 'prezentace', t: 'Odborné prezentace', d: 'Dokumentace konferenčních a odborných vystoupení.' },
+
+const email = 'pskyrik@phil.muni.cz';
+const potential = [
+  'oslovovat lidi, kteří v současné nabídce knihoven nenacházejí dostatečnou hodnotu;',
+  'vytvářet příležitosti pro setkávání, učení a smysluplnou společnou činnost;',
+  'podporovat mezilidské vztahy, vzájemnost a pocit sounáležitosti;',
+  'otevírat prostřednictvím kultury a vzdělávání nové perspektivy mužství;',
+  'zapojovat muže nejen jako uživatele služeb, ale také jako jejich spolutvůrce a aktivní členy komunity.',
 ];
 ---
-<BaseLayout title="O projektu" description="Projekt Muži 35+ v knihovnách: redesign služeb pro novou maskulinitu (VISK 2).">
-  <PageHead no="07" eyebrow="O projektu" title="Muži 35+ v knihovnách"
-    lead="Redesign služeb pro novou maskulinitu. Vzdělávací a metodický projekt pro pracovníky veřejných knihoven." />
+<BaseLayout title="O projektu" description="MužFriendly knihovny: vzdělávací a metodická iniciativa KISK FF MU. Knihovna pro všechny. I pro muže, kteří do ní dnes nechodí.">
+  <PageHead no="08" eyebrow="O projektu" title="Knihovna pro všechny. I pro muže, kteří do ní dnes nechodí." />
 
-  <section class="section"><div class="wrap grid">
-    <div class="ctx">
-      <h2 class="h3">Kontext a cíle</h2>
-      <p style="margin-top:1rem">MužFriendly knihovny je vzdělávací a metodický projekt zaměřený na rozvoj kompetencí pracovníků veřejných knihoven při práci s muži 35+ jako specifickou, často nedostatečně oslovovanou uživatelskou skupinou.</p>
-      <p>Projekt propojuje kritická studia mužů a maskulinit, sociologii a psychologii, informační vědu a knihovnictví, uživatelský výzkum, human-centered a participativní design služeb, komunitní knihovnictví a evaluaci dopadů veřejných služeb.</p>
-    </div>
-    <aside class="funding surface-arts" id="financovani">
-      <p class="label">Financování a publicita</p>
-      <p>Projekt <strong>Muži 35+ v knihovnách: redesign služeb pro novou maskulinitu</strong> (VISK2/1522000028) byl v roce 2026 podpořen Ministerstvem kultury ČR v rámci programu VISK 2.</p>
-      <p>Realizátorem projektu je Katedra informačních studií a knihovnictví Filozofické fakulty Masarykovy univerzity, odpovědným řešitelem je Petr Škyřík.</p>
-    </aside>
-  </div></section>
-
-  <section class="section"><div class="wrap">
-    <SectionHead no="Dokumentace" title="Tým, partneři a výsledky" />
-    <div class="pending">
-      {pending.map((p) => <div id={p.id}><h3 class="pending__t">{p.t}</h3><Placeholder source="projektový tým"><p>{p.d}</p></Placeholder></div>)}
+  <section class="section"><div class="wrap ab">
+    <div class="ab__text ab__intro">
+      <p class="lead">MužFriendly knihovny jsou vzdělávací a metodickou iniciativou Katedry informačních studií a knihovnictví Filozofické fakulty Masarykovy univerzity. Vycházejí z projektu <em>Muži 35+ v knihovnách: redesign služeb pro novou maskulinitu</em>, který byl v roce 2026 podpořen Ministerstvem kultury České republiky v rámci programu VISK 2.</p>
+      <p>Naším cílem je pomáhat veřejným knihovnám lépe porozumět rozmanitým životním situacím, potřebám a zkušenostem mužů, zejména mužů středního a vyššího věku, a společně s nimi hledat nové možnosti rozvoje knihovnických služeb.</p>
+      <p>Projekt propojuje poznatky mužských studií, komunitní psychologie, informační vědy a knihovnictví s participativním designem služeb. Zaměřuje se na rozvoj profesních kompetencí knihovníků v oblasti porozumění maskulinitám, uživatelského poznávání, komunikace, navrhování služeb a evaluace jejich přínosu.</p>
     </div>
   </div></section>
 
-  <section class="section surface-paper2" id="kontakt"><div class="wrap">
-    <SectionHead no="Kontakt" title="Kontakty" />
-    <Placeholder source="projektový tým"><p>Kontaktní údaje doplní projektový tým. Do té doby: Katedra informačních studií a knihovnictví FF MU.</p></Placeholder>
-    <p style="margin-top:1.5rem"><a href={href('/ke-stazeni/')}>Všechny dokumenty ke stažení →</a></p>
+  <section class="section ab__sec" aria-labelledby="proc-muzi"><div class="wrap ab">
+    <h2 class="h2 ab__h" id="proc-muzi">Proč se věnujeme právě mužům?</h2>
+    <div class="ab__text">
+      <p>Veřejné knihovny jsou instituce otevřené všem. Ne všichni lidé v nich však nacházejí stejnou hodnotu, stejné příležitosti nebo stejný pocit sounáležitosti.</p>
+      <p>Muži patří mezi skupiny, které veřejné knihovny využívají méně než ženy. Zajímá nás, nakolik to souvisí s jejich životními okolnostmi, kulturními očekáváními, představami o knihovnách a podobou samotných knihovnických služeb.</p>
+      <p>Současně se proměňují společenské představy o mužství, otcovství, práci, péči, partnerských vztazích i osobní identitě. Tyto proměny přinášejí nové příležitosti, ale také nejistoty a výzvy. Otázky duševního zdraví, sociální izolace, mezilidských vztahů, celoživotního učení nebo hledání smyslu se přirozeně dotýkají také životů mužů.</p>
+      <p>Nechceme definovat jediný správný způsob, jak být mužem. Zajímá nás, jak mohou veřejné instituce podporovat rozmanité, zdravé, respektující a pečující podoby mužství.</p>
+    </div>
+  </div></section>
+
+  <section class="section ab__sec" aria-labelledby="proc-knihovny"><div class="wrap ab">
+    <h2 class="h2 ab__h" id="proc-knihovny">Proč by to mělo zajímat knihovny?</h2>
+    <div class="ab__text">
+      <p>Knihovny nejsou pouze místy, kde si lidé půjčují knihy. Jsou součástí sociální a kulturní infrastruktury našich měst a obcí. Nabízejí přístup k informacím, vzdělávání, příběhům, mezilidským kontaktům a příležitostem k aktivnímu zapojení do života komunity.</p>
+      <p>Právě proto mají potenciál:</p>
+      <ul class="ab__list">{potential.map((p) => <li>{p}</li>)}</ul>
+      <p>MužFriendly neznamená vytvářet knihovny výhradně pro muže ani upřednostňovat jednu skupinu obyvatel před jinou. Je to příležitost kriticky přemýšlet o dostupnosti veřejných služeb, zpochybňovat vlastní předpoklady a učit se navrhovat knihovny společně s lidmi, kterým mají sloužit.</p>
+    </div>
+  </div></section>
+
+  <section class="ab__claim surface-arts"><div class="wrap">
+    <p class="ab__claim-text">Na příkladu mužů se učíme vytvářet lepší knihovny pro&nbsp;všechny.</p>
+  </div></section>
+
+  <section class="section" id="kontakt" aria-labelledby="mluvit"><div class="wrap ab">
+    <h2 class="h2 ab__h" id="mluvit">Pojďme o tom mluvit</h2>
+    <div class="ab__text">
+      <p>Zajímá vás téma zdravých maskulinit, rozvoj komunitní role knihoven nebo navrhování služeb pro muže? Máte vlastní zkušenost, zajímavý nápad, pochybnost či kritický podnět?</p>
+      <p>Budu rád, když se mi ozvete. MužFriendly chápu jako otevřené prostředí pro profesní dialog, společné učení a hledání nových možností veřejných knihoven.</p>
+      <address class="ab__contact">
+        <p class="ab__name">Petr Škyřík</p>
+        <p>Odpovědný řešitel projektu<br />Katedra informačních studií a knihovnictví<br />Filozofická fakulta Masarykovy univerzity</p>
+        <p><a class="ab__mail" href={`mailto:${email}`}>{email}</a></p>
+      </address>
+    </div>
+  </div></section>
+
+  <section class="ab__funding surface-paper2" id="financovani" aria-label="Údaje o projektu"><div class="wrap ab">
+    <dl class="ab__text ab__dl">
+      <div><dt class="label">Oficiální název projektu</dt><dd>Muži 35+ v knihovnách: redesign služeb pro novou maskulinitu</dd></div>
+      <div><dt class="label">Identifikátor projektu</dt><dd>VISK2/1522000028</dd></div>
+      <div><dt class="label">Realizátor</dt><dd>Masarykova univerzita, Filozofická fakulta, Katedra informačních studií a knihovnictví</dd></div>
+    </dl>
+    <p class="ab__text ab__support">Projekt byl v roce 2026 podpořen Ministerstvem kultury České republiky v rámci programu VISK 2.</p>
   </div></section>
 </BaseLayout>
 <style>
-  .ctx { grid-column: 1 / span 7; max-width: var(--measure); }
-  .funding { grid-column: 9 / span 4; padding: 1.5rem; align-self: start; }
-  .funding .label { margin-bottom: 1rem; }
-  .pending { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--gap); }
-  .pending__t { font-size: var(--fs-m); margin-bottom: 0.75rem; }
-  @media (max-width: 60rem) { .ctx, .funding { grid-column: 1 / -1; } .pending { grid-template-columns: 1fr; } }
+  /* Dva sloupce: nadpis vlevo, text v čitelné šířce vpravo; na mobilu pod sebou */
+  .ab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem var(--gap); }
+  .ab__h { grid-column: 1 / span 4; font-size: var(--fs-xl); line-height: 1.15; max-width: 14ch; }
+  .ab__text { grid-column: 6 / span 7; max-width: var(--measure); }
+  .ab__text > * + * { margin-top: 1.1rem; }
+  .ab__intro .lead { margin-bottom: 0.4rem; }
+  .ab__sec { border-top: 1px solid var(--line); }
+  .ab__list { padding-left: 1.25rem; }
+  .ab__list li + li { margin-top: 0.5rem; }
+  .ab__list li::marker { color: var(--muni-blue); }
+
+  .ab__claim { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem); }
+  .ab__claim-text { font-size: var(--fs-3xl); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; max-width: 17ch; text-wrap: balance; }
+
+  .ab__contact { font-style: normal; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 8px solid var(--ink); }
+  .ab__contact > * + * { margin-top: 0.75rem; }
+  .ab__name { font-size: var(--fs-l); font-weight: 700; }
+  .ab__mail { font-size: var(--fs-l); font-weight: 700; overflow-wrap: anywhere; }
+
+  .ab__funding { padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .ab__dl { display: grid; gap: 1rem; }
+  .ab__dl dt { color: var(--ink-3); margin-bottom: 0.25rem; }
+  .ab__support { color: var(--ink-2); }
+
+  @media (max-width: 60rem) {
+    .ab__h, .ab__text { grid-column: 1 / -1; }
+    .ab__h { max-width: none; }
+  }
 </style>

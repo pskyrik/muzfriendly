@@ -2,6 +2,12 @@
 
 _Aktualizováno 2026-12-13. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md)_
 
+## 08 / O projektu ✅ 2026-12-13
+
+- [x] Finální text (redakční a institucionální vizitka), zvýrazněná myšlenka, kontakt na odpovědného řešitele, povinné údaje o podpoře
+- [x] Odstraněny zástupné bloky (tým, partneři, výsledky)
+- [ ] Ilustrace Sketchnotes (spolupráce knihoven a univerzity), až bude hotová; portrét jen oficiální s oprávněním
+
 ## Nástrojovna v1a ✅ zveřejněno 2026-12-13
 
 - [x] Balíček `nastrojovna-v1a`: slovník 12 situací (`content/toolbox/nastrojovna.json`, nová kolekce `toolbox`)
