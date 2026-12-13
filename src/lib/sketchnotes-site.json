@@ -1,11 +1,11 @@
 {
   "source": "MuzFriendly_Sketchnotes_v1/manifest.json (logo a ilustrace sekcí)",
   "assets": {
-    "brand-logo-horizontal": {
-      "src": "/images/sketchnotes/brand/brand-logo-horizontal.webp",
-      "width": 1000,
-      "height": 306,
-      "alt": "Horizontální logo MužFriendly knihovny."
+    "brand-logo-round": {
+      "src": "/images/sketchnotes/brand/brand-logo-round.webp",
+      "width": 793,
+      "height": 800,
+      "alt": "Kulaté logo projektu MužFriendly knihovny se skupinou mužů v rozhovoru."
     },
     "section-00-homepage": {
       "src": "/images/sketchnotes/sections/section-00-homepage.webp",

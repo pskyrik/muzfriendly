@@ -1,14 +1,13 @@
 ---
 import { nav, href } from '../lib/site';
-import { siteArt } from '../lib/sketchnotes';
-const logo = siteArt('brand-logo-horizontal')!;
 const path = Astro.url.pathname;
 const isActive = (h: string) => path.startsWith(href(h));
 ---
 <header class="site-header">
   <div class="wrap site-header__bar">
-    <a class="wordmark" href={href('/')}>
-      <img class="wordmark__logo" src={href(logo.src)} width={logo.width} height={logo.height} alt="MužFriendly knihovny – úvodní stránka" decoding="async" />
+    <a class="wordmark" href={href('/')} aria-label="MužFriendly knihovny – úvodní stránka">
+      <span class="label wordmark__top">MužFriendly</span>
+      <span class="label wordmark__bottom">knihovny</span>
     </a>
     <button class="menu-toggle label" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Hlavní navigace">
@@ -46,10 +45,9 @@ const isActive = (h: string) => path.startsWith(href(h));
 <style>
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); }
   .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); min-height: 4.25rem; }
-  .wordmark { display: flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
-  .wordmark:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 3px; }
-  .wordmark__logo { display: block; height: 3rem; width: auto; }
-  @media (max-width: 30rem) { .wordmark__logo { height: 2.5rem; } }
+  .wordmark { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; line-height: 1.15; }
+  .wordmark__top { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.2em; }
+  .wordmark__bottom { font-size: 0.95rem; letter-spacing: 0.2em; }
   .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
   .site-nav a { display: flex; gap: 0.4rem; align-items: baseline; padding: 0.5rem 0; color: var(--ink); text-decoration: none; font-size: var(--fs-s); }
   .site-nav a:hover span:last-child, .site-nav a[aria-current='page'] span:last-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
