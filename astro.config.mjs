@@ -6,7 +6,7 @@ import { join } from 'node:path';
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
 /** Vlastní doména: web běží v kořeni. Na adrese pskyrik.github.io/muzfriendly/ GitHub přesměruje na doménu se stejnou cestou. */
-const SITE = 'https://muzu.budoucnosti.cz';
+const SITE = 'https://muzi.budoucnosti.cz';
 const BASE = '';
 const PUBLIC_STATUSES = ['published', 'placeholder'];
 const DEV = process.argv.includes('dev');
