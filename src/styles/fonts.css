@@ -1,8 +1,8 @@
 /* Aktivuj po dodání licencovaných souborů do public/fonts/ (viz docs/DESIGN_SYSTEM.md).
-   Cesty jsou relativní k base path /muzfriendly/. */
+   Cesty jsou od kořene vlastní domény. */
 /*
-@font-face { font-family: 'MUNI'; src: url('/muzfriendly/fonts/muni-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'MUNI'; src: url('/muzfriendly/fonts/muni-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Neue Haas Unica'; src: url('/muzfriendly/fonts/neuehaasunica-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Neue Haas Unica'; src: url('/muzfriendly/fonts/neuehaasunica-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'MUNI'; src: url('/fonts/muni-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'MUNI'; src: url('/fonts/muni-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Neue Haas Unica'; src: url('/fonts/neuehaasunica-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Neue Haas Unica'; src: url('/fonts/neuehaasunica-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 */

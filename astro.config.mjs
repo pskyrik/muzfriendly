@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
-const BASE = '/muzfriendly';
+/** Vlastní doména: web běží v kořeni. Na adrese pskyrik.github.io/muzfriendly/ GitHub přesměruje na doménu se stejnou cestou. */
+const SITE = 'https://muzu.budoucnosti.cz';
+const BASE = '';
 const PUBLIC_STATUSES = ['published', 'placeholder'];
 const DEV = process.argv.includes('dev');
 
@@ -133,7 +135,7 @@ const sitemap = {
           if (name !== 'index.html') continue;
           const html = readFileSync(join(dist, r), 'utf8');
           if (/http-equiv="refresh"/i.test(html) || /<meta name="robots" content="[^"]*noindex/i.test(html)) continue;
-          urls.push(`https://pskyrik.github.io${BASE}/${rel ? rel + '/' : ''}`);
+          urls.push(`${SITE}${BASE}/${rel ? rel + '/' : ''}`);
         }
       };
       walk('');
@@ -147,8 +149,8 @@ const sitemap = {
 // Web běží na GitHub Pages pod https://pskyrik.github.io/muzfriendly/.
 // Při přechodu na vlastní doménu změň `site` a nastav `base` na '/'.
 export default defineConfig({
-  site: 'https://pskyrik.github.io',
-  base: BASE,
+  site: SITE,
+  base: BASE || '/',
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [pruneUnpublishedDownloads, redirectBase, sitemap],
