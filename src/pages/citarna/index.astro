@@ -11,8 +11,9 @@ import { getEntries, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CultureArtwork from '../../components/inspirace/CultureArtwork.astro';
 import CultureCard from '../../components/inspirace/CultureCard.astro';
+import FacilitationPrinciples from '../../components/citarna/FacilitationPrinciples.astro';
 import { visible, isVisible } from '../../lib/content';
-import { kindLabel, shelfPath, itineraryPath, itemPath, gatedVisible, catalogPath, shelfArt, citArt, plural, cz } from '../../lib/inspirace';
+import { kindLabel, shelfPath, itineraryPath, itemPath, gatedVisible, catalogPath, shelfArt, citArt, plural, cz, meetingPath, meetingsPdf } from '../../lib/inspirace';
 import { href } from '../../lib/site';
 
 const texts = await getEntry('inspiration', 'inspirace');
@@ -43,6 +44,7 @@ const featured = f && pub(fItem) ? {
 } : undefined;
 // Co si poslechnout?: zveřejněné pořady pro veřejnost, nejvýš čtyři
 const listen = (await getEntries(c?.listen ?? [])).filter((x) => pub(x) && x.data.audiences.includes('public')).slice(0, 4);
+const meetings = (await visible('storyMeetings')).sort((a, b) => a.data.order - b.data.order);
 const hero = citArt('citarna-hero');
 const shelfIcon = citArt('media-bookshelf');
 const pathIcon = citArt('media-itinerary');
@@ -187,6 +189,26 @@ const dots = (n: number) => Array.from({ length: n }, (_, i) => 12 + i * 30);
         <span class="cit-box__cta">Otevřít Atlas péče <span aria-hidden="true">→</span></span>
       </a>
     </div>
+
+    {meetings.length > 0 && (
+      <div class="cit-meet" id="setkani">
+        <h3 class="h2 cit-meet__h" id="setkani-h">Příběhy, které nás spojují</h3>
+        <p class="cit-sec__lead">{meetings.length === 7 ? 'Sedm' : meetings.length} autorských modelových scénářů setkání nad knihou, filmem, podcastem nebo hrou. Nejde o terapii ani o ověřené pilotní služby: berte je jako výchozí návrh, který přizpůsobíte své knihovně.</p>
+        <ol class="cit-meet__list" aria-labelledby="setkani-h">
+          {meetings.map((m) => (
+            <li>
+              <a class="cit-meet__card" href={href(meetingPath(m.id))}>
+                <span class="label">{m.data.durationLabel} · {m.data.group} účastníků</span>
+                <span class="cit-meet__title">{m.data.title}</span>
+                <span class="cit-meet__aim">{m.data.aim}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p class="cit-meet__pdf"><a href={href(`/downloads/${meetingsPdf}`)} download>Stáhnout všech 7 metodických karet (PDF, A4)</a></p>
+        <FacilitationPrinciples headingId="fac-h" compact />
+      </div>
+    )}
   </section>
 
   <section class="wrap section cit-about" id="o-citarne" aria-labelledby="about-h">
@@ -301,6 +323,18 @@ const dots = (n: number) => Array.from({ length: n }, (_, i) => 12 + i * 30);
   .cit-box:hover .cit-box__cta { text-decoration: underline; }
   .cit-box:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
   .cit-box__cta { font-weight: 700; color: var(--muni-blue); }
+  .cit-meet { display: grid; gap: 1rem; margin-top: clamp(3rem, 2rem + 2vw, 4.5rem); scroll-margin-top: 6rem; }
+  .cit-meet__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+  .cit-meet__list li { border-bottom: 1px solid var(--line); }
+  @media (min-width: 40rem) { .cit-meet__list li { border-right: 1px solid var(--line); } }
+  .cit-meet__card { display: grid; gap: 0.45rem; align-content: start; height: 100%; padding: 1.25rem 1.25rem 1.5rem 0; color: var(--ink); text-decoration: none; }
+  @media (min-width: 40rem) { .cit-meet__list li .cit-meet__card { padding-left: 1.25rem; } }
+  .cit-meet__card .label { color: var(--ink-3); }
+  .cit-meet__title { font-size: var(--fs-l); font-weight: 700; line-height: 1.2; }
+  .cit-meet__aim { color: var(--ink-2); }
+  .cit-meet__card:hover .cit-meet__title { color: var(--muni-blue); text-decoration: underline; }
+  .cit-meet__card:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: -3px; }
+  .cit-meet__pdf a { font-weight: 700; }
   .cit-about { border-top: 1px solid var(--line); }
   .cit-about__body { display: grid; gap: 0.9rem; margin-top: 1rem; max-width: var(--measure); color: var(--ink-2); }
 </style>

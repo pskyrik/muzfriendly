@@ -4,32 +4,44 @@
   "status": "published",
   "updated": "2026-12-13",
   "shelf": "co-citim-a-co-s-tim",
+  "question": "Kdy může být přijetí pomoci projevem odvahy?",
+  "lead": "Od kulturních očekávání přes nevyřčené zkušenosti k možnostem podpory.",
   "steps": [
     {
       "week": 1,
       "item": "vule-ke-zmene-book",
-      "prompt": "Jaké emoce se učíme skrývat?",
-      "optional": true
+      "prompt": "Jaké emoce se lidé učí skrývat a proč?",
+      "optional": true,
+      "role": "Pojmenovat normy",
+      "rationale": "bell hooks nabízí kritickou perspektivu očekávání spojených s mužstvím."
     },
     {
       "week": 2,
       "item": "aftersun-film",
-      "prompt": "Co může zůstat nevysloveno?",
-      "optional": true
+      "prompt": "Co můžeme z příběhu vědět a co zůstává nejasné?",
+      "optional": true,
+      "role": "Připustit nejistotu",
+      "rationale": "Aftersun vybízí k opatrnému čtení vztahu otce a dítěte."
     },
     {
       "week": 3,
       "item": "muzsky-prostor-muzi-a-emoce",
-      "prompt": "Jak pojmenovat potřebu podpory?",
-      "optional": true
+      "prompt": "Jak lze nabídnout podporu bez nátlaku?",
+      "optional": true,
+      "role": "Naslouchat",
+      "rationale": "Podcast otevírá téma emocí; ověřte konkrétní epizodu před použitím."
     },
     {
       "week": 4,
       "item": "experiment-2",
-      "prompt": "Zkuste jednu větu v první osobě.",
-      "optional": true
+      "prompt": "Jaké slovo by vám pomohlo popsat zkušenost, pokud o ní chcete mluvit?",
+      "optional": true,
+      "role": "Najít slova",
+      "rationale": "Slovník emocí je dobrovolná soukromá pomůcka."
     }
   ],
-  "closingQuestion": "Jak pojmenovat pocity bez hodnocení?",
-  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+  "closingQuestion": "Jak by vypadala podpora, která respektuje moje hranice?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police.",
+  "safety": "Vše dobrovolné; osobní sdílení není podmínkou.",
+  "optionalCandidate": "bojs-podcast"
 }

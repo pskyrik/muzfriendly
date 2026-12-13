@@ -1,0 +1,49 @@
+{
+  "title": "Jeden příběh, různé pohledy",
+  "summary": "Společné čtení bez domácí přípravy.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "order": 1,
+  "aim": "Společné čtení bez domácí přípravy.",
+  "preparation": "Vyberte krátký samostatně srozumitelný úryvek; zajistěte čitelný text a oprávnění k použití.",
+  "minutes": 60,
+  "durationLabel": "60 min",
+  "group": "4–12",
+  "agenda": [
+    {
+      "minutes": 5,
+      "activity": "Přivítání"
+    },
+    {
+      "minutes": 15,
+      "activity": "Čtení"
+    },
+    {
+      "minutes": 5,
+      "activity": "Tiché přemýšlení"
+    },
+    {
+      "minutes": 25,
+      "activity": "Rozhovor"
+    },
+    {
+      "minutes": 10,
+      "activity": "Další doporučení"
+    }
+  ],
+  "questions": [
+    "Co vás v textu zaujalo?",
+    "Jak by situaci popsala jiná postava?",
+    "Která otázka zůstala otevřená?"
+  ],
+  "works": [
+    "o-rodicich-a-detech-book",
+    "pro-muze-book",
+    "muz-ktery-sazel-stromy-book"
+  ],
+  "worksNote": "",
+  "invitation": "Jedna kniha, mnoho pohledů. Přijďte společně číst; nic nemusíte mít přečteno předem.",
+  "boundary": "Nabídněte možnost pouze poslouchat. Nevyžadujte čtení nahlas.",
+  "evaluation": "Která otázka byla pro účastníky zajímavá?",
+  "validation": "concept"
+}

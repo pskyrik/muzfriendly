@@ -1,0 +1,48 @@
+{
+  "title": "Mezigenerační dialog",
+  "summary": "Společná kulturní zkušenost různých generací.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "order": 5,
+  "aim": "Společná kulturní zkušenost různých generací.",
+  "preparation": "Vyberte krátký podnět přístupný různým věkovým skupinám; u nezletilých respektujte pravidla bezpečí knihovny.",
+  "minutes": 60,
+  "durationLabel": "60 min",
+  "group": "6–16",
+  "agenda": [
+    {
+      "minutes": 10,
+      "activity": "Seznámení"
+    },
+    {
+      "minutes": 15,
+      "activity": "Podnět"
+    },
+    {
+      "minutes": 15,
+      "activity": "Dvojice nebo trojice"
+    },
+    {
+      "minutes": 15,
+      "activity": "Sdílení"
+    },
+    {
+      "minutes": 5,
+      "activity": "Zakončení"
+    }
+  ],
+  "questions": [
+    "Jak se liší zkušenosti postav?",
+    "Co se mohou generace učit navzájem?",
+    "Která očekávání se mění?"
+  ],
+  "works": [
+    "o-rodicich-a-detech-book",
+    "pribeh-alvina-straighta-film"
+  ],
+  "worksNote": "",
+  "invitation": "Stejný příběh, různé generace. Přijďte objevovat, co máme společného.",
+  "boundary": "Nenuťte nikoho reprezentovat celou generaci ani sdílet rodinné zážitky.",
+  "evaluation": "Dostaly různé věkové skupiny prostor?",
+  "validation": "concept"
+}

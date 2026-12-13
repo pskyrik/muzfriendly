@@ -1,0 +1,20 @@
+---
+/**
+ * Společné zásady facilitace pro scénáře Příběhy, které nás spojují (balíček Čítárna – živá služba v1).
+ * Zobrazuje se na každém detailu scénáře a v bloku Čítárna v knihovně.
+ */
+interface Props { headingId?: string; compact?: boolean }
+const { headingId = 'zasady-h', compact = false } = Astro.props;
+---
+<section class:list={['fac', { 'fac--compact': compact }]} aria-labelledby={headingId}>
+  <h2 class="h3" id={headingId}>Společné zásady facilitace</h2>
+  <p>Účast i osobní sdílení jsou dobrovolné. Mluvte o díle, nehodnoťte člověka. Respektujte nesouhlas a zastavte ponižování. Neslibujte terapeutický účinek. Neshromažďujte citlivé výpovědi; zpětná vazba může být anonymní.</p>
+  <p><strong>Autorská práva:</strong> předem ověřte dostupnost díla, citlivý obsah a oprávnění k jeho veřejnému užití. Soukromé předplatné není licencí k veřejné projekci ani přehrávání.</p>
+  <p>Při rozrušení nabídněte klidné místo, možnost odejít a ověřené kontakty na odbornou podporu. Neslibujte absolutní důvěrnost ve skupině. Při bezprostředním ohrožení postupujte podle krizových pravidel knihovny.</p>
+  {!compact && <p class="meta">Pro pilot si zaznamenejte počet účastníků, co fungovalo, bariéry a jednu změnu pro příště; nevyvozujte účinky na duševní zdraví.</p>}
+</section>
+<style>
+  .fac { display: grid; gap: 0.75rem; max-width: var(--measure); padding-top: 1.25rem; border-top: 1px solid var(--ink); }
+  .fac p { color: var(--ink-2); }
+  @media print { .fac { break-inside: avoid; } }
+</style>

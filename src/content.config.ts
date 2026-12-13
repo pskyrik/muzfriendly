@@ -616,9 +616,40 @@ const itineraries = defineCollection({
   schema: z.object({
     ...base,
     shelf: reference('shelves'),
-    steps: z.array(z.object({ week: z.number().int(), item: reference('culture'), prompt: z.string(), optional: z.boolean().default(true) })).min(1),
+    /** Hlavní otázka cesty a perex (dramaturgická revize, volitelné). */
+    question: z.string().optional(),
+    lead: z.string().optional(),
+    /** role = dramaturgická funkce zastavení, rationale = kurátorské zdůvodnění (volitelné). */
+    steps: z.array(z.object({ week: z.number().int(), item: reference('culture'), prompt: z.string(), optional: z.boolean().default(true), role: z.string().optional(), rationale: z.string().optional() })).min(1),
     closingQuestion: z.string().default(''),
     note: z.string().default(''),
+    /** Bezpečnostní poznámka cesty (např. konflikt není řešením násilí). */
+    safety: z.string().optional(),
+    /** Volitelné pokračování mimo zastavení; zobrazí se jen u zveřejněného a kurátorsky schváleného díla. */
+    optionalCandidate: reference('culture').optional(),
+  }),
+});
+
+/** Příběhy, které nás spojují: autorské modelové scénáře setkání nad kulturními díly (nejsou ověřené piloty). JSON. */
+const storyMeetings = defineCollection({
+  loader: json('setkani'),
+  schema: z.object({
+    ...base,
+    order: z.number().int(),
+    aim: z.string(),
+    preparation: z.string(),
+    /** null = závisí na délce díla (film: délka filmu + 45 min). */
+    minutes: z.number().int().nullable(),
+    durationLabel: z.string(),
+    group: z.string(),
+    agenda: z.array(z.object({ minutes: z.number().int().nullable(), activity: z.string() })).min(1),
+    questions: z.array(z.string()).min(1),
+    works: z.array(reference('culture')).default([]),
+    worksNote: z.string().default(''),
+    invitation: z.string(),
+    boundary: z.string(),
+    evaluation: z.string(),
+    validation: validationStatus.default('concept'),
   }),
 });
 
@@ -673,7 +704,7 @@ const downloads = defineCollection({
     kind: z.enum(['presentation', 'methodology', 'self-study', 'team-guide', 'worksheet', 'passport', 'publication', 'report']),
     workshop: reference('workshops').optional(),
     /** Dokument sekce webu mimo workshopy (např. Proč MužFriendly?). */
-    section: z.enum(['proc', 'porozumet']).optional(),
+    section: z.enum(['proc', 'porozumet', 'citarna']).optional(),
   }),
 });
 
@@ -1056,6 +1087,7 @@ export const collections = {
   culture,
   shelves,
   itineraries,
+  storyMeetings,
   programs,
   inspiration,
   references,

@@ -40,6 +40,9 @@ export const availabilityStatusLabel: Record<string, string> = { active: 'Vychá
 export const itemPath = (id: string) => `/citarna/${id}/`;
 export const shelfPath = (id: string) => `/citarna/police/${id}/`;
 export const itineraryPath = (id: string) => `/citarna/itinerare/${id}/`;
+/** Příběhy, které nás spojují: modelový scénář setkání. */
+export const meetingPath = (id: string) => `/citarna/setkani/${id}/`;
+export const meetingsPdf = 'citarna/pribehy-ktere-nas-spojuji-metodicke-karty.pdf';
 export const programAnchor = (id: string) => `/inspirace/zdroje/#${id}`;
 
 /**

@@ -1,0 +1,41 @@
+{
+  "title": "Kniha, kterou bych ti doporučil",
+  "summary": "Návštěvníci jako spolukurátoři kulturní kolekce.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "order": 7,
+  "aim": "Návštěvníci jako spolukurátoři kulturní kolekce.",
+  "preparation": "Připravte kartičky s názvem díla a důvodem doporučení; umožněte přinést i film, hru či podcast.",
+  "minutes": 45,
+  "durationLabel": "45 min",
+  "group": "4–15",
+  "agenda": [
+    {
+      "minutes": 5,
+      "activity": "Uvedení"
+    },
+    {
+      "minutes": 20,
+      "activity": "Doporučení ve dvojicích či skupinách"
+    },
+    {
+      "minutes": 10,
+      "activity": "Společná témata"
+    },
+    {
+      "minutes": 10,
+      "activity": "Sestavení kolekce"
+    }
+  ],
+  "questions": [
+    "Proč právě toto dílo?",
+    "Komu by mohlo být zajímavé?",
+    "Jakou otázku otevírá?"
+  ],
+  "works": [],
+  "worksNote": "Vlastní doporučení účastníků. Ověřte dostupnost.",
+  "invitation": "Máte knihu, film, hru nebo podcast, který by měli objevit i ostatní? Přijďte se podělit.",
+  "boundary": "Zveřejňujte osobní doporučení se jménem pouze se souhlasem; anonymní variantu nabídněte vždy.",
+  "evaluation": "Vznikla kolekce, kterou mohou další lidé využít?",
+  "validation": "concept"
+}

@@ -9,7 +9,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Placeholder from '../../../components/Placeholder.astro';
 import { visible, isVisible } from '../../../lib/content';
-import { kindLabel, languageLabel, cultureKinds } from '../../../lib/inspirace';
+import { kindLabel, languageLabel, cultureKinds, meetingPath } from '../../../lib/inspirace';
+import { href } from '../../../lib/site';
 
 const texts = await getEntry('inspiration', 'inspirace');
 const t = texts && isVisible(texts.data.status) ? texts.data : undefined;
@@ -22,6 +23,8 @@ const fields = t?.studio.fields ?? [];
 const care = t?.studio.care ?? [];
 const notice = t?.studio.nomination.notice ?? 'Nevkládejte osobní příběhy, zdravotní údaje ani údaje třetích osob.';
 const part = t?.parts.find((p) => p.id === 'studio');
+// Od kolekce k setkání: nabídka formátů z Příběhů, které nás spojují (jen zveřejněné scénáře).
+const formats = (await visible('storyMeetings')).sort((a, b) => a.data.order - b.data.order).map((m) => ({ id: m.id, title: m.data.title, time: m.data.durationLabel, group: m.data.group, url: href(meetingPath(m.id)) }));
 ---
 <BaseLayout title="Kurátorské studio" description="Sestavte kolekci, vyplňte kurátorské plátno a vytiskněte je na A3. Vše zůstává jen ve vašem prohlížeči.">
   <PageHead no="07" eyebrow="Čítárna / Studio" title={part?.title ?? 'Kurátorské studio'} lead={part?.lead ?? 'Kolekce, plátno, atlas péče a návrh nominace. Jen ve vašem prohlížeči.'} />
@@ -80,6 +83,35 @@ const part = t?.parts.find((p) => p.id === 'studio');
         <button type="button" class="btn" data-clear>Vymazat kolekci</button>
       </div>
       <p class="meta no-print" role="status" aria-live="polite" data-msg></p>
+
+      <details class="st__meet no-print" data-meet data-formats={JSON.stringify(formats)}>
+        <summary><span class="h3">Od kolekce k setkání</span> <span class="meta">volitelné</span></summary>
+        <p class="meta">Z kolekce můžete připravit podklad pro setkání v knihovně. Ukládá se jen v tomto prohlížeči, odděleně od kolekce; kolekce ani její export se nemění. Nevkládejte jména účastníků ani citlivé údaje.</p>
+        <div class="st__meetgrid">
+          <div class="st__field"><label class="ia-label" for="mt-topic">Téma</label><input id="mt-topic" type="text" maxlength="160" autocomplete="off" data-meet-field="topic" /></div>
+          <div class="st__field">
+            <label class="ia-label" for="mt-format">Formát</label>
+            <select id="mt-format" data-meet-field="format">
+              <option value="">Vyberte formát…</option>
+              {formats.map((x) => <option value={x.id}>{x.title} ({x.time}, {x.group} účastníků)</option>)}
+              <option value="vlastni">Vlastní formát</option>
+            </select>
+            <p class="meta" data-meet-link hidden><a href="#">Otevřít scénář</a></p>
+          </div>
+          <div class="st__field"><label class="ia-label" for="mt-audience">Cílová skupina</label><input id="mt-audience" type="text" maxlength="160" autocomplete="off" data-meet-field="audience" /></div>
+          <div class="st__field"><label class="ia-label" for="mt-aim">Záměr setkání</label><textarea id="mt-aim" rows="3" maxlength="1000" data-meet-field="aim"></textarea></div>
+        </div>
+        <h3 class="label">Zvolená díla z kolekce</h3>
+        <ol class="st__meetworks" data-meet-works></ol>
+        <p class="meta" data-meet-empty>Kolekce je zatím prázdná. Díla přidáte výše.</p>
+        <p class="meta">Před setkáním ověřte dostupnost děl, citlivý obsah a oprávnění k veřejnému užití. Účast i osobní sdílení jsou dobrovolné.</p>
+        <div class="ia-actions">
+          <button type="button" class="btn btn--primary" data-meet-print>Vytisknout podklad (A4)</button>
+          <button type="button" class="btn" data-meet-copy>Kopírovat jako text</button>
+          <button type="button" class="btn" data-meet-clear>Vymazat podklad</button>
+        </div>
+        <p class="meta" role="status" aria-live="polite" data-meet-msg></p>
+      </details>
     </section>
 
     <section class="st__care no-print" aria-labelledby="care-h" data-care>
@@ -120,7 +152,7 @@ const part = t?.parts.find((p) => p.id === 'studio');
 </BaseLayout>
 
 <script>
-  import { load, save, remove, copyText, downloadJson } from '../../../scripts/local';
+  import { load, save, remove, copyText, downloadJson, printSheet } from '../../../scripts/local';
   type Item = { id: string; title: string; kind: string; creator: string; lang: string };
   type State = { version: 1; title: string; items: string[]; fields: Record<string, string> };
   const KEY = 'studio-v1', CARE = 'pece-v1';
@@ -234,6 +266,52 @@ const part = t?.parts.find((p) => p.id === 'studio');
   });
   renderAll();
 
+  // Od kolekce k setkání: samostatný klíč, kolekce (studio-v1) ani její JSON export se nemění.
+  const meet = root.querySelector<HTMLElement>('[data-meet]');
+  if (meet) {
+    type Fmt = { id: string; title: string; time: string; group: string; url: string };
+    type Meet = { version: 1; topic: string; format: string; audience: string; aim: string };
+    const MEET = 'setkani-v1';
+    const formats: Fmt[] = JSON.parse(meet.dataset.formats || '[]');
+    const blankMeet = (): Meet => ({ version: 1, topic: '', format: '', audience: '', aim: '' });
+    let mt = { ...blankMeet(), ...load<Partial<Meet>>(MEET, {}) } as Meet;
+    const els = [...meet.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[data-meet-field]')];
+    const worksEl = meet.querySelector<HTMLOListElement>('[data-meet-works]')!;
+    const emptyMeet = meet.querySelector<HTMLElement>('[data-meet-empty]')!;
+    const linkP = meet.querySelector<HTMLElement>('[data-meet-link]')!;
+    const meetMsg = meet.querySelector<HTMLElement>('[data-meet-msg]')!;
+    const key = (el: Element) => (el as HTMLElement).dataset.meetField as keyof Omit<Meet, 'version'>;
+    const fmt = () => formats.find((x) => x.id === mt.format);
+    const renderLink = () => { const x = fmt(); linkP.hidden = !x; if (x) { const a = linkP.querySelector('a')!; a.href = x.url; a.textContent = `Otevřít scénář ${x.title}`; } };
+    const renderWorks = () => {
+      worksEl.innerHTML = '';
+      st.items.forEach((id) => { const it = byId.get(id); if (!it) return; const li = document.createElement('li'); li.textContent = it.title + (it.creator ? ` – ${it.creator}` : ''); worksEl.append(li); });
+      emptyMeet.hidden = st.items.length > 0;
+    };
+    const renderMeet = () => { els.forEach((el) => (el.value = String(mt[key(el)] ?? ''))); renderLink(); renderWorks(); };
+    els.forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { mt[key(el)] = el.value; save(MEET, mt); if (el.tagName === 'SELECT') renderLink(); }));
+    meet.addEventListener('toggle', () => { if ((meet as HTMLDetailsElement).open) renderWorks(); });
+    listEl.addEventListener('click', () => setTimeout(renderWorks));
+    root.querySelector('[data-add]')?.addEventListener('click', () => setTimeout(renderWorks));
+    const meetText = () => {
+      const x = fmt();
+      const lines = [`# ${mt.topic.trim() || 'Setkání nad příběhy'}`, ''];
+      lines.push(`Formát: ${x ? `${x.title} (${x.time}, ${x.group} účastníků)` : mt.format === 'vlastni' ? 'vlastní formát' : '–'}`);
+      lines.push(`Cílová skupina: ${mt.audience.trim() || '–'}`, '', '## Záměr', mt.aim.trim() || '–', '', '## Díla');
+      if (st.items.length) st.items.forEach((id) => { const it = byId.get(id); if (it) lines.push(`- ${it.title}${it.creator ? ` – ${it.creator}` : ''}`); }); else lines.push('(zatím žádná)');
+      lines.push('', '## Před setkáním', '- Ověřte dostupnost děl, citlivý obsah a oprávnění k veřejnému užití.', '- Účast i osobní sdílení jsou dobrovolné.');
+      if (x) lines.push('', `Scénář: ${location.origin}${x.url}`);
+      return lines.join('\n');
+    };
+    meet.querySelector('[data-meet-print]')!.addEventListener('click', () => printSheet(meetText()));
+    meet.querySelector<HTMLButtonElement>('[data-meet-copy]')!.addEventListener('click', (e) => copyText(e.currentTarget as HTMLButtonElement, meetText()));
+    meet.querySelector('[data-meet-clear]')!.addEventListener('click', () => {
+      if (!confirm('Opravdu vymazat podklad pro setkání? Kolekce zůstane beze změny.')) return;
+      mt = blankMeet(); remove(MEET); renderMeet(); meetMsg.textContent = 'Podklad pro setkání je vymazaný. Kolekce zůstala beze změny.';
+    });
+    renderMeet();
+  }
+
   // Atlas péče
   const care = document.querySelector<HTMLElement>('[data-care]')!;
   const careEls = [...care.querySelectorAll<HTMLTextAreaElement>('[data-care-field]')];
@@ -295,6 +373,12 @@ const part = t?.parts.find((p) => p.id === 'studio');
   .st__consent { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; max-width: 40rem; }
   .st__consent input { width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; }
   .st__nommsg { font-weight: 700; }
+  .st__meet { display: grid; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); max-width: 52rem; }
+  .st__meet[open] { gap: 1rem; }
+  .st__meet > summary { cursor: pointer; display: flex; align-items: baseline; gap: 0.75rem; min-height: 44px; list-style-position: outside; }
+  .st__meet > :not(summary) { margin-top: 1rem; }
+  .st__meetgrid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }
+  .st__meetworks { padding-left: 1.5rem; display: grid; gap: 0.25rem; }
   .print-only { display: none; }
   @media (max-width: 40rem) { .st__li { grid-template-columns: 1fr; } .st__liacts { grid-column: 1; grid-row: auto; } }
   @media print {
@@ -312,4 +396,7 @@ const part = t?.parts.find((p) => p.id === 'studio');
 </style>
 <style is:global>
   @page { size: A3 landscape; margin: 12mm; }
+  /* Podklad Od kolekce k setkání se tiskne na A4 na výšku */
+  @page meet { size: A4 portrait; margin: 15mm; }
+  html.print-sheet .print-sheet-root { page: meet; }
 </style>

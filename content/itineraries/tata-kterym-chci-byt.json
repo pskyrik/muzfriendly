@@ -4,32 +4,44 @@
   "status": "published",
   "updated": "2026-12-13",
   "shelf": "byt-tatou",
+  "question": "Jak prožívají naše otcovství samotné děti?",
+  "lead": "Od představ otce přes samostatnost dítěte k různým rodinným zkušenostem.",
   "steps": [
     {
       "week": 1,
       "item": "co-by-muj-syn-mel-vedet-o-svete-book",
-      "prompt": "Co chci dítěti předat?",
-      "optional": true
+      "prompt": "Co je přání rodiče a co potřeba dítěte?",
+      "optional": true,
+      "role": "Předávat",
+      "rationale": "Literární hlas otce zve k reflexi vlastních představ."
     },
     {
       "week": 2,
       "item": "tohle-je-nas-svet-film",
-      "prompt": "Kdy má dítě právo nesouhlasit?",
-      "optional": true
+      "prompt": "Kdy má dítě možnost nesouhlasit?",
+      "optional": true,
+      "role": "Naslouchat dítěti",
+      "rationale": "Film otevírá napětí mezi rodičovskou vizí a autonomií dětí."
     },
     {
       "week": 3,
       "item": "tatu-nikdy-nepoznal-po-triceti-letech-ho-vyrazil-hledat",
-      "prompt": "Jaké vztahy formují naše představy o rodičovství?",
-      "optional": true
+      "prompt": "Jaké další vztahy mohou člověka formovat?",
+      "optional": true,
+      "role": "Poznat jinou zkušenost",
+      "rationale": "Rozhovor o hledání otce připomíná rozmanité rodinné příběhy."
     },
     {
       "week": 4,
       "item": "experiment-4",
-      "prompt": "Nechte dítě vybrat a na konci se zeptejte, co se mu líbilo.",
-      "optional": true
+      "prompt": "Co se změní, když program neurčuje dospělý?",
+      "optional": true,
+      "role": "Přenechat prostor",
+      "rationale": "Dítě může dobrovolně spoluurčit společný čas."
     }
   ],
-  "closingQuestion": "Co si mají děti pamatovat?",
-  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police."
+  "closingQuestion": "Co bych chtěl, aby dítě ve vztahu se mnou mohlo zažívat?",
+  "note": "Volitelné pořadí, bez povinného osobního sdílení; lze použít dostupnou alternativu ze stejné police.",
+  "safety": "Vše dobrovolné; osobní sdílení není podmínkou.",
+  "optionalCandidate": "mlcenliva-divka-film"
 }
