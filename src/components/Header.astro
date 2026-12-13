@@ -55,7 +55,7 @@ const isActive = (h: string) => path.startsWith(href(h));
   /* Klíčové sekce (Imaginace, Čítárna): zlaté tlačítko, černý text */
   .site-nav a.site-nav__gold { padding: 0.4rem 0.85rem; margin-block: 0.1rem; background: var(--gold); color: var(--ink); font-weight: 700; }
   /* Podtitul klíčové sekce: pod názvem, popiskovým písmem */
-  .site-nav__sub { font-family: var(--font-label); font-weight: 400; font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; }
+  .site-nav__sub { font-family: var(--font-label); font-weight: 400; font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; }
   .site-nav a:has(.site-nav__sub) { flex-direction: column; align-items: flex-start; gap: 0.2rem; padding-block: 0.3rem; }
   .site-nav a.site-nav__gold:hover { background: var(--gold-strong); }
   .site-nav a.site-nav__gold[aria-current='page'] { color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
@@ -63,7 +63,8 @@ const isActive = (h: string) => path.startsWith(href(h));
   .menu-toggle { display: none; background: none; border: 1px solid var(--ink); padding: 0.55rem 0.9rem; cursor: pointer; }
   /* Užší desktop: plné menu se vejde i na 1152–1280 px */
   @media (max-width: 90rem) { .site-nav ul { gap: 0 0.85rem; } .site-nav a.site-nav__gold { padding-inline: 0.65rem; } }
-  @media (max-width: 70rem) {
+  @media (max-width: 80rem) { .site-nav ul { gap: 0 0.7rem; } }
+  @media (max-width: 72rem) {
     .menu-toggle { display: inline-block; }
     .site-nav { display: none; position: absolute; inset: 100% 0 auto 0; background: var(--paper); border-bottom: 1px solid var(--line); }
     .site-nav.is-open { display: block; }

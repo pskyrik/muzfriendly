@@ -13,7 +13,7 @@ export const nav = [
   { no: '04', label: 'Imaginace', sub: 'workshopy', href: '/imaginace/', featured: true },
   { no: '05', label: 'Nástrojovna', href: '/nastrojovna/' },
   { no: '06', label: 'Inspirace', href: '/inspirace/' },
-  { no: '07', label: 'Čítárna', href: '/citarna/', featured: true },
+  { no: '07', label: 'Čítárna', sub: 'biblioterapie', href: '/citarna/', featured: true },
   { no: '08', label: 'O projektu', href: '/projekt/' },
 ] as const;
 
