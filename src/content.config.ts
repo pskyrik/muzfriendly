@@ -550,7 +550,25 @@ const inspiration = defineCollection({
     motto: z.string().default(''),
     lead: z.array(z.string()).default([]),
     /** Úvod sekce 07 Biblioterapeutická čítárna. */
-    citarna: z.object({ motto: z.string().default(''), tagline: z.string().default(''), lead: z.array(z.string()).default([]), about: z.array(z.string()).default([]) }).optional(),
+    citarna: z.object({
+      motto: z.string().default(''), tagline: z.string().default(''), lead: z.array(z.string()).default([]), about: z.array(z.string()).default([]),
+      /** Čítárna v3: úvodní věta pod mottem. */
+      intro: z.string().default(''),
+      /** Redakční blok „Jedno dílo, mnoho otázek“: obměňuje se jen daty (item a vazby musí být zveřejněné, jinak se blok nezobrazí). */
+      featured: z.object({
+        item: reference('culture'),
+        heading: z.string(),
+        question: z.string(),
+        intro: z.string().default(''),
+        relatedPodcast: reference('culture').optional(),
+        shelves: z.array(reference('shelves')).default([]),
+        cta: z.string(),
+      }).optional(),
+      /** Blok „Co si poslechnout?“: 3–4 zveřejněné pořady z různých perspektiv. */
+      listen: z.array(reference('culture')).default([]),
+      /** Blok „Čítárna v knihovně“. */
+      library: z.object({ heading: z.string(), text: z.string() }).optional(),
+    }).optional(),
     parts: z.array(z.object({ id: z.enum(['citarna', 'zdroje', 'praxe', 'studio']), title: z.string(), lead: z.string() })).default([]),
     /** Úvod a slovníky Laboratoře inspirace. */
     lab: z.object({

@@ -20,7 +20,32 @@
       "Knihovny mohou police a cesty využít ve čtenářských skupinách, při kulturních akcích, promítáních s diskusí nebo komunitních setkáních.",
       "Čítárna nabízí kulturní inspiraci, ne léčbu ani hodnocení mužství. Jednotlivým dílům nepřisuzuje terapeutické účinky a nenahrazuje psychologickou, terapeutickou ani zdravotní péči. Anotace jsou kurátorské interpretace, ne empirické důkazy. Před použitím ověřte dostupnost, licence pro veřejné promítání či čtení ukázek a upozornění na citlivý obsah.",
       "Čítárna volně navazuje na tradici projektu BiblioHelp.cz, nikoli na jeho oficiální obnovení."
-    ]
+    ],
+    "intro": "Nabízíme příběhy, ve kterých se můžeme poznat, ale také příběhy, ve kterých můžeme poznat druhé.",
+    "featured": {
+      "item": "pro-muze-book",
+      "heading": "Jedno dílo, mnoho otázek",
+      "question": "Kolik různých způsobů, jak být mužem, si dokážeme představit?",
+      "intro": "Jedna kniha může otevřít mnoho životních témat. Rozhovory o mužství nás mohou přivést k přemýšlení o vlastních zkušenostech, ale také k naslouchání lidem, jejichž životy se od toho našeho liší. Nemusíme hledat správné odpovědi. Můžeme objevovat nové otázky.",
+      "relatedPodcast": "pochlap-se-podcast",
+      "shelves": [
+        "kdo-vlastne-jsem",
+        "co-citim-a-co-s-tim",
+        "byt-tatou",
+        "muzstvi-jinak"
+      ],
+      "cta": "Objevte knihu a její souvislosti."
+    },
+    "listen": [
+      "bojs-podcast",
+      "aloisovy-otazky-podcast",
+      "pot-podcast",
+      "balanc-podcast"
+    ],
+    "library": {
+      "heading": "Přeneste příběhy do života knihovny.",
+      "text": "Společné čtení, poslech, filmové večery, herní zkušenosti a vlastní kulturní kolekce mohou otevírat nové příležitosti pro setkávání lidí v knihovně."
+    }
   },
   "parts": [
     {

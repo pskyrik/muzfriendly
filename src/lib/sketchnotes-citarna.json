@@ -96,6 +96,54 @@
       "width": 365,
       "height": 363,
       "alt": "Ikona tematické knihovní police."
+    },
+    "media-book": {
+      "src": "/images/sketchnotes/media/media-book.webp",
+      "width": 384,
+      "height": 289,
+      "alt": "Ikona knihy."
+    },
+    "media-film": {
+      "src": "/images/sketchnotes/media/media-film.webp",
+      "width": 361,
+      "height": 362,
+      "alt": "Ikona filmu."
+    },
+    "media-tv-series": {
+      "src": "/images/sketchnotes/media/media-tv-series.webp",
+      "width": 357,
+      "height": 367,
+      "alt": "Ikona televizního seriálu."
+    },
+    "media-video-game": {
+      "src": "/images/sketchnotes/media/media-video-game.webp",
+      "width": 381,
+      "height": 272,
+      "alt": "Ikona videohry."
+    },
+    "media-podcast": {
+      "src": "/images/sketchnotes/media/media-podcast.webp",
+      "width": 384,
+      "height": 327,
+      "alt": "Ikona podcastu."
+    },
+    "tool-experiment": {
+      "src": "/images/sketchnotes/knowledge/tool-experiment.webp",
+      "width": 370,
+      "height": 357,
+      "alt": "Ikona experimentu a testování prototypu."
+    },
+    "knowledge-evidence": {
+      "src": "/images/sketchnotes/knowledge/knowledge-evidence.webp",
+      "width": 395,
+      "height": 329,
+      "alt": "Ikona empirického poznání a dat."
+    },
+    "citarna-hero": {
+      "src": "/images/sketchnotes/reading-room/citarna-hero.webp",
+      "width": 1280,
+      "height": 1089,
+      "alt": "Muž čtoucí v křesle v knihovně obklopený knihami, sluchátky, mikrofonem, filmovým pásem a herním ovladačem."
     }
   }
 }

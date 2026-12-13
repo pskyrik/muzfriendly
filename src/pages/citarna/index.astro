@@ -1,15 +1,18 @@
 ---
 /**
  * 07 Čítárna: objevování kulturních děl přes životní témata.
- * Pořadí: úvod → dvě vstupní brány → Tematické police → Cesty příběhy → Katalog Čítárny → Kurátorské studio → O Čítárně.
+ * Pořadí (v3): úvod se dvěma vstupními branami → Jedno dílo, mnoho otázek → Tematické police → Cesty příběhy
+ * → Co si poslechnout? → Katalog Čítárny → Čítárna v knihovně (Kurátorské studio, Atlas péče) → O Čítárně.
+ * Redakční bloky (featured, listen) se skryjí, pokud by odkazovaly na nezveřejněné dílo.
  * Katalog s filtry je na /citarna/katalog/; staré odkazy /citarna/?police=… sem doputují a skript je přesměruje.
  * Interní názvy (shelves, itineraries, adresy /citarna/police/, /citarna/itinerare/) zůstávají.
  */
 import { getEntries, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHead from '../../components/PageHead.astro';
+import CultureArtwork from '../../components/inspirace/CultureArtwork.astro';
+import CultureCard from '../../components/inspirace/CultureCard.astro';
 import { visible, isVisible } from '../../lib/content';
-import { kindLabel, shelfPath, itineraryPath, gatedVisible, catalogPath, shelfArt, citArt, plural, cz } from '../../lib/inspirace';
+import { kindLabel, shelfPath, itineraryPath, itemPath, gatedVisible, catalogPath, shelfArt, citArt, plural, cz } from '../../lib/inspirace';
 import { href } from '../../lib/site';
 
 const texts = await getEntry('inspiration', 'inspirace');
@@ -29,14 +32,33 @@ const paths = await Promise.all((await gatedVisible('itineraries')).sort((a, b) 
 // Pořadí cest podle pořadí jejich police, aby se četly souběžně s policemi
 const shelfOrder = new Map(shelves.map(({ s }) => [s.id, s.data.order]));
 paths.sort((a, b) => (shelfOrder.get(a.p.data.shelf.id) ?? 99) - (shelfOrder.get(b.p.data.shelf.id) ?? 99));
+const pub = (x: { data: { status: string; audiences?: string[] } } | undefined) => !!x && x.data.status === 'published';
+// Jedno dílo, mnoho otázek: jen se zveřejněným dílem; podcast a police jen zveřejněné
+const f = c?.featured;
+const fItem = f ? await getEntry(f.item) : undefined;
+const featured = f && pub(fItem) ? {
+  ...f, item: fItem!,
+  podcast: f.relatedPodcast ? await getEntry(f.relatedPodcast).then((x) => (pub(x) ? x : undefined)) : undefined,
+  shelves: shelves.filter(({ s }) => f.shelves.some((r) => r.id === s.id)).map(({ s }) => s),
+} : undefined;
+// Co si poslechnout?: zveřejněné pořady pro veřejnost, nejvýš čtyři
+const listen = (await getEntries(c?.listen ?? [])).filter((x) => pub(x) && x.data.audiences.includes('public')).slice(0, 4);
+const hero = citArt('citarna-hero');
 const shelfIcon = citArt('media-bookshelf');
 const pathIcon = citArt('media-itinerary');
 /** Grafická cesta: tolik zastavení, kolik jich cesta skutečně má (svisle, jako na detailu cesty). */
 const dots = (n: number) => Array.from({ length: n }, (_, i) => 12 + i * 30);
 ---
 <BaseLayout title="Čítárna" description="Příběhy, které rozšiřují naše představy. Knihy, filmy, seriály, hry a podcasty o mužích, vztazích, péči a životních změnách – v tematických policích a cestách příběhy.">
-  <PageHead no="07" eyebrow="Čítárna" title="Čítárna" lead={c?.motto || 'Příběhy, které rozšiřují naše představy.'} />
-  {/* Místo pro hlavní ilustraci Čítárny (MužFriendly Sketchnotes). Balíček v1 ji zatím neobsahuje (sekce 00–07 bez Čítárny). */}
+  <header class="wrap cit-hero">
+    <div class="cit-hero__text">
+      <p class="label cit-hero__eyebrow"><span>07 /</span> Čítárna</p>
+      <h1 class="h1">Čítárna</h1>
+      <p class="cit-hero__motto">{c?.motto || 'Příběhy, které rozšiřují naše představy.'}</p>
+      {c?.intro && <p class="lead cit-hero__intro">{c.intro}</p>}
+    </div>
+    {hero && <img class="cit-hero__art" src={href(hero.src)} width={hero.width} height={hero.height} alt="" fetchpriority="high" decoding="async" />}
+  </header>
   {c && (
     <div class="wrap cit-intro">
       {c.tagline && <p class="cit-intro__tagline">{c.tagline}</p>}
@@ -61,6 +83,25 @@ const dots = (n: number) => Array.from({ length: n }, (_, i) => 12 + i * 30);
     </a>
     <p class="cit-gates__more">Hledáte konkrétní dílo? <a href={href(catalogPath)}>Katalog Čítárny ({items.length})</a></p>
   </nav>
+
+  {featured && (
+    <section class="wrap section cit-feat" aria-labelledby="feat-h">
+      <a class="cit-feat__art" href={href(itemPath(featured.item.id))} tabindex="-1" aria-hidden="true"><CultureArtwork item={featured.item} size="detail" /></a>
+      <div class="cit-feat__body">
+        <p class="label">{featured.heading}</p>
+        <h2 class="h2" id="feat-h">{featured.question}</h2>
+        {featured.intro && <p class="cit-feat__intro">{featured.intro}</p>}
+        <p class="cit-feat__work"><span class="meta">{kindLabel[featured.item.data.kind]}</span><br /><a href={href(itemPath(featured.item.id))}><strong>{featured.item.data.title}</strong></a>{featured.item.data.creator && <>, {featured.item.data.creator}</>}</p>
+        {(featured.shelves.length > 0 || featured.podcast) && (
+          <dl class="cit-feat__links">
+            {featured.shelves.length > 0 && <><dt class="label">Témata</dt><dd>{featured.shelves.map((s, i) => <>{i > 0 && ' · '}<a href={href(shelfPath(s.id))}>{cz(s.data.title)}</a></>)}</dd></>}
+            {featured.podcast && <><dt class="label">K poslechu</dt><dd><a href={href(itemPath(featured.podcast.id))}>{featured.podcast.data.title}</a></dd></>}
+          </dl>
+        )}
+        <p><a class="btn" href={href(itemPath(featured.item.id))}>{featured.cta} <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+  )}
 
   {shelves.length > 0 && (
     <section class="wrap section cit-shelves" id="police" aria-labelledby="police-h">
@@ -111,19 +152,42 @@ const dots = (n: number) => Array.from({ length: n }, (_, i) => 12 + i * 30);
     </section>
   )}
 
-  <div class="wrap cit-side">
-    <section class="cit-box" aria-labelledby="katalog-h">
-      <h2 class="h3" id="katalog-h">Katalog Čítárny</h2>
-      <p>Hledáte konkrétní knihu, film, hru nebo podcast? Procházejte všechna díla a využijte vyhledávání nebo tematické filtry.</p>
-      <p><a class="btn" href={href(catalogPath)}>Procházet celý katalog <span class="arrow" aria-hidden="true">→</span></a></p>
+  {listen.length > 0 && (
+    <section class="wrap section cit-listen" id="poslech" aria-labelledby="listen-h">
+      <h2 class="h2" id="listen-h">Co si poslechnout?</h2>
+      <p class="cit-sec__lead">Podcasty, ve kterých muži i ženy mluví o otcovství, péči, vztazích a o tom, co se v životě mění. Každý pořad nabízí jinou perspektivu a v detailu najdete epizody, kterými můžete začít.</p>
+      <ul class="listen-grid">
+        {listen.map((p) => <CultureCard item={p} variant="horizontal" />)}
+      </ul>
+      <p class="cit-listen__more"><a href={href(`${catalogPath}?medium=podcast-series`)}>Všechny podcasty v katalogu <span aria-hidden="true">→</span></a></p>
     </section>
-    <section class="cit-box" aria-labelledby="studio-h">
-      <p class="label">Pro knihovníky a kulturní kurátory</p>
-      <h2 class="h3" id="studio-h">Vytvořte vlastní tematickou kolekci.</h2>
-      <p>Inspirujte se existujícími policemi nebo si připravte vlastní výběr kulturních děl pro konkrétní životní téma, komunitu či knihovní program. Ve studiu je i Atlas péče.</p>
-      <p><a class="btn" href={href('/citarna/studio/')}>Kurátorské studio <span class="arrow" aria-hidden="true">→</span></a></p>
-    </section>
-  </div>
+  )}
+
+  <section class="wrap section cit-cat" aria-labelledby="katalog-h">
+    <div>
+      <h2 class="h2" id="katalog-h">Katalog Čítárny</h2>
+      <p class="cit-sec__lead">Hledáte konkrétní knihu, film, hru nebo podcast? Procházejte všechna díla ({items.length}) a využijte vyhledávání nebo tematické filtry.</p>
+    </div>
+    <p><a class="btn" href={href(catalogPath)}>Procházet celý katalog <span class="arrow" aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="wrap section cit-lib" id="v-knihovne" aria-labelledby="lib-h">
+    <p class="label">Čítárna v knihovně</p>
+    <h2 class="h2" id="lib-h">{c?.library?.heading ?? 'Přeneste příběhy do života knihovny.'}</h2>
+    {c?.library?.text && <p class="cit-sec__lead">{c.library.text}</p>}
+    <div class="cit-lib__grid">
+      <a class="cit-box" href={href('/citarna/studio/')}>
+        <span class="h3">Kurátorské studio</span>
+        <span>Připravte si vlastní výběr kulturních děl pro konkrétní životní téma, komunitu či knihovní program. Kolekce zůstává jen ve vašem prohlížeči.</span>
+        <span class="cit-box__cta">Otevřít studio <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="cit-box" href={href('/citarna/studio/#care-h')}>
+        <span class="h3">Atlas péče</span>
+        <span>Zmapujte, o koho a o co se v životě staráte a kdo pečuje o vás. Podklad pro rozhovor ve skupině i pro vlastní přemýšlení.</span>
+        <span class="cit-box__cta">Otevřít Atlas péče <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
 
   <section class="wrap section cit-about" id="o-citarne" aria-labelledby="about-h">
     <h2 class="h2" id="about-h">O Čítárně</h2>
@@ -146,6 +210,15 @@ const dots = (n: number) => Array.from({ length: n }, (_, i) => 12 + i * 30);
 </script>
 
 <style>
+  .cit-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(2rem, 1.5rem + 2vw, 3rem); border-bottom: 1px solid var(--line); }
+  .cit-hero__text { display: grid; gap: 1.25rem; align-content: center; }
+  .cit-hero__eyebrow { color: var(--ink-2); }
+  .cit-hero__eyebrow span { color: var(--accent); font-weight: 700; }
+  .cit-hero__motto { font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; max-width: 22ch; }
+  .cit-hero__intro { max-width: 36rem; }
+  .cit-hero__art { width: min(100%, 26rem); height: auto; mix-blend-mode: multiply; justify-self: end; align-self: center; }
+  @media (min-width: 56rem) { .cit-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+  @media (max-width: 55.99rem) { .cit-hero__art { width: 14rem; justify-self: start; } }
   .cit-intro { display: grid; gap: 1rem; padding-block: 2rem 0; color: var(--ink-2); }
   .cit-intro > * { max-width: 46rem; }
   .cit-intro__tagline { font-size: var(--fs-l); color: var(--ink); font-weight: 700; line-height: 1.35; }
@@ -198,11 +271,36 @@ const dots = (n: number) => Array.from({ length: n }, (_, i) => 12 + i * 30);
   .path-card__desc { color: var(--ink-2); font-size: var(--fs-m); max-width: 36rem; }
   .path-card__cta { margin-top: 0.25rem; font-weight: 700; color: var(--muni-blue); }
 
-  /* Katalog a studio: sekundární, menší váha než police a cesty */
-  .cit-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); padding-block: var(--section); border-top: 1px solid var(--line); }
-  @media (min-width: 48rem) { .cit-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .cit-box { display: grid; gap: 0.75rem; align-content: start; max-width: 40rem; }
-  .cit-box p:not(.label) { color: var(--ink-2); }
+  /* Jedno dílo, mnoho otázek */
+  .cit-feat { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: center; background: var(--arts-blue-soft); padding: clamp(1.5rem, 1rem + 3vw, 3.5rem); }
+  .cit-feat__art { display: block; width: min(100%, 15rem); }
+  .cit-feat__body { display: grid; gap: 1rem; max-width: 42rem; }
+  .cit-feat__intro { color: var(--ink-2); font-size: var(--fs-m); }
+  .cit-feat__work { padding-top: 0.75rem; border-top: 1px solid var(--ink); }
+  .cit-feat__links { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; align-items: baseline; }
+  .cit-feat__links dd { margin: 0; }
+  @media (min-width: 48rem) { .cit-feat { grid-template-columns: 15rem minmax(0, 1fr); } }
+  @media (max-width: 47.99rem) { .cit-feat__art { width: 11rem; } }
+
+  /* Co si poslechnout? */
+  .listen-grid { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 56rem) { .listen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cit-listen__more { margin-top: 1.25rem; font-weight: 700; }
+
+  .cit-cat { display: grid; gap: 1rem 2rem; align-items: end; border-top: 1px solid var(--line); }
+  @media (min-width: 56rem) { .cit-cat { grid-template-columns: minmax(0, 1fr) auto; } }
+
+  /* Čítárna v knihovně */
+  .cit-lib { border-top: 1px solid var(--line); }
+  .cit-lib .h2 { margin-top: 0.5rem; }
+  .cit-lib__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); margin-top: 2rem; }
+  @media (min-width: 48rem) { .cit-lib__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cit-box { display: grid; gap: 0.6rem; align-content: start; padding: 1.25rem 1.5rem 1.4rem; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
+  .cit-box > span:not(.h3):not(.cit-box__cta) { color: var(--ink-2); }
+  .cit-box:hover { background: var(--paper-2); }
+  .cit-box:hover .cit-box__cta { text-decoration: underline; }
+  .cit-box:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .cit-box__cta { font-weight: 700; color: var(--muni-blue); }
   .cit-about { border-top: 1px solid var(--line); }
   .cit-about__body { display: grid; gap: 0.9rem; margin-top: 1rem; max-width: var(--measure); color: var(--ink-2); }
 </style>

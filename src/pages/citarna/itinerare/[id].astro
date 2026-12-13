@@ -7,6 +7,7 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
+import CultureArtwork from '../../../components/inspirace/CultureArtwork.astro';
 import { isVisible } from '../../../lib/content';
 import { gatedVisible, kindLabel, languageLabel, itemPath, shelfPath, itineraryPath, plural, cz } from '../../../lib/inspirace';
 import { href } from '../../../lib/site';
@@ -43,6 +44,7 @@ const others = all.filter((o) => o.id !== entry.id).sort((a, b) => a.data.title.
           <li class="stop" id={`zastaveni-${i + 1}`}>
             <span class="stop__dot" aria-hidden="true">{i + 1}</span>
             <div class="stop__body">
+              <a class="stop__art" href={href(itemPath(s.entry!.id))} tabindex="-1" aria-hidden="true"><CultureArtwork item={s.entry!} size="thumb" /></a>
               <p class="label stop__meta">Zastavení {i + 1} · {kindLabel[d.kind]}{d.creator && ` · ${d.creator}`}{languageLabel[d.languageStatus] && ` · ${languageLabel[d.languageStatus]}`}</p>
               <h2 class="stop__title"><a href={href(itemPath(s.entry!.id))}>{d.title}</a></h2>
               {d.summary && <p class="stop__comment">{d.summary}</p>}
@@ -97,7 +99,10 @@ const others = all.filter((o) => o.id !== entry.id).sort((a, b) => a.data.title.
   .stop::before { content: ''; position: absolute; left: 1.5rem; top: 3rem; bottom: 0; border-left: 2px dashed var(--ink); transform: translateX(-1px); }
   .stop:last-child::before { display: none; }
   .stop__dot { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--muni-blue); background: var(--paper); font-weight: 700; font-size: var(--fs-l); color: var(--muni-blue); position: relative; }
-  .stop__body { display: grid; gap: 0.6rem; max-width: 46rem; padding-top: 0.4rem; }
+  .stop__body { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: clamp(1rem, 0.5rem + 2vw, 2.5rem); row-gap: 0.6rem; max-width: 56rem; padding-top: 0.4rem; }
+  .stop__body > :not(.stop__art) { grid-column: 1; }
+  .stop__art { grid-column: 2; grid-row: 1 / span 5; align-self: start; display: block; }
+  @media (max-width: 40rem) { .stop__body { grid-template-columns: minmax(0, 1fr); } .stop__art { grid-column: 1; grid-row: auto; width: 5.5rem; order: -1; } }
   .stop__meta { color: var(--ink-2); }
   .stop__title { font-size: var(--fs-xl); line-height: 1.15; overflow-wrap: break-word; }
   .stop__comment { color: var(--ink-2); font-size: var(--fs-m); }

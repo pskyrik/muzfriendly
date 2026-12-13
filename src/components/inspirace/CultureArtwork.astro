@@ -1,0 +1,74 @@
+---
+/**
+ * Obraz díla v Čítárně. Pořadí: lokální obrázek s doloženým oprávněním (data.image) → vlastní typografický
+ * náhled Čítárny (HTML/CSS + motiv média ze Sketchnotes). Cizí obálky ani plakáty se nestahují ani neodkazují.
+ * Náhled je pro čtečky skrytý (název čte karta nebo nadpis), skutečný obrázek dostane alt jen na detailu.
+ * slot: karta drží stabilní čtvercový rámec, do kterého se náhled vejde (contain) bez ohledu na poměr stran.
+ */
+import { href } from '../../lib/site';
+import { kindLabel, kindArt, artRatio, artVariant, titleSize } from '../../lib/inspirace';
+interface Props {
+  item: { id: string; data: { kind: string; title: string; creator?: string; image?: { src: string; width: number; height: number; alt: string } } };
+  size?: 'card' | 'detail' | 'thumb';
+  slot?: boolean;
+  priority?: boolean;
+}
+const { item, size = 'card', slot = size !== 'detail', priority = false } = Astro.props;
+const d = item.data;
+const icon = kindArt(d.kind);
+const ratio = artRatio(d.kind);
+const variant = artVariant(item.id);
+const img = d.image;
+---
+<div class:list={['cart', `cart--${size}`, { 'cart--slot': slot }]} aria-hidden={size === 'detail' && img ? undefined : 'true'}>
+  <div class:list={['cart__cover', `cart__cover--${ratio}`, `cart__cover--${variant}`]}>
+    <div class="cart__in">
+    <span class="cart__kind">{kindLabel[d.kind]}</span>
+    {icon && <span class="cart__disc"><img class="cart__icon" src={href(icon.src)} width={icon.width} height={icon.height} alt="" loading={priority ? 'eager' : 'lazy'} decoding="async" /></span>}
+    {size !== 'thumb' && <span class={`cart__title cart__title--${titleSize(d.title)}`}>{d.title}</span>}
+    {size !== 'thumb' && d.creator && <span class="cart__creator">{d.creator}</span>}
+    {size !== 'thumb' && <span class="cart__brand">Čítárna MužFriendly</span>}
+    </div>
+    {img && <img class="cart__img" src={href(img.src)} width={img.width} height={img.height} alt={size === 'detail' ? img.alt : ''} loading={priority ? 'eager' : 'lazy'} decoding="async" onerror="this.remove()" />}
+  </div>
+</div>
+<style>
+  .cart { display: grid; place-items: center; }
+  .cart--slot { aspect-ratio: 1 / 1; padding: 8%; background: var(--paper-2); align-self: start; }
+  .cart--slot > .cart__cover { max-height: 100%; }
+  .cart--thumb.cart--slot { padding: 5%; }
+  .cart__cover { position: relative; container-type: inline-size; display: grid; width: 100%; overflow: hidden; --frame: color-mix(in srgb, currentColor 18%, transparent); }
+  .cart__in { display: flex; flex-direction: column; align-items: flex-start; gap: 4cqi; height: 100%; padding: 8cqi 8cqi 7cqi; box-shadow: inset 0 0 0 1.5cqi var(--frame); }
+  /* Rozměry krytu ve slotu: vždy celý uvnitř rámce (contain) */
+  .cart--slot .cart__cover--tall { width: auto; height: 100%; aspect-ratio: 2 / 3; }
+  .cart--slot .cart__cover--square { width: 100%; aspect-ratio: 1 / 1; }
+  .cart--slot .cart__cover--wide { width: 100%; aspect-ratio: 4 / 3; }
+  .cart--detail .cart__cover--tall { aspect-ratio: 2 / 3; }
+  .cart--detail .cart__cover--square { aspect-ratio: 1 / 1; }
+  .cart--detail .cart__cover--wide { aspect-ratio: 4 / 3; }
+  .cart__cover--blue { background: var(--muni-blue); color: #fff; }
+  .cart__cover--sky { background: #4bc8ff; color: var(--ink); }
+  .cart__cover--paper { background: #fff; color: var(--ink); --frame: var(--ink); }
+  .cart__cover--ink { background: var(--ink); color: #fff; --frame: #4bc8ff; }
+  .cart__kind { font-family: var(--font-label); font-size: max(0.6rem, 5cqi); letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.2; }
+  .cart__disc { display: grid; place-items: center; width: 34cqi; aspect-ratio: 1; border-radius: 50%; background: #fff; flex: none; }
+  .cart__cover--paper .cart__disc { background: var(--arts-blue-soft); }
+  .cart__cover--square .cart__disc { width: 26cqi; }
+  .cart__cover--wide .cart__disc { width: 20cqi; }
+  .cart__icon { width: 78%; height: auto; }
+  .cart__title { margin-top: auto; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
+  .cart__title--xl { font-size: 13cqi; }
+  .cart__title--l { font-size: 10.5cqi; }
+  .cart__title--m { font-size: 8.5cqi; }
+  .cart__title--s { font-size: 7cqi; }
+  .cart__title--xs { font-size: 6cqi; }
+  .cart__cover--wide .cart__title { margin-top: 0; }
+  .cart__creator { font-size: 5.5cqi; line-height: 1.25; opacity: 0.9; }
+  .cart__brand { font-family: var(--font-label); font-size: max(0.5rem, 3.6cqi); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+  .cart__cover--wide .cart__brand { position: absolute; right: 8cqi; bottom: 6cqi; }
+  .cart--thumb .cart__in { justify-content: center; align-items: center; gap: 6cqi; }
+  .cart--thumb .cart__kind { display: none; }
+  .cart--thumb .cart__disc { width: 62cqi; }
+  .cart__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media print { .cart__cover { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>

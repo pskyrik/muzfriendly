@@ -33,6 +33,9 @@ export const metadataLabel: Record<string, string> = {
   catalogue: 'Vydání ověřeno v knihovním katalogu',
 };
 export const audienceLabel: Record<string, string> = { public: 'Pro veřejnost', librarians: 'Pro knihovníky' };
+/** Přístup k pořadu nebo epizodě; neznámý přístup se nevydává za bezplatný. */
+export const accessLabel: Record<string, string> = { free: 'Zdarma', paid: 'Placené', 'preview-paid': 'Ukázka zdarma, celé placené', unknown: 'Přístup neověřen' };
+export const availabilityStatusLabel: Record<string, string> = { active: 'Vychází', archive: 'Archiv (pořad skončil)', complete: 'Uzavřená série', unknown: '' };
 
 export const itemPath = (id: string) => `/citarna/${id}/`;
 export const shelfPath = (id: string) => `/citarna/police/${id}/`;
@@ -70,7 +73,27 @@ export const shelfArt = (code: string): Art | undefined => {
   const key = Object.keys(art).find((k) => k.startsWith(`shelf-${code.replace('s', '')}-`));
   return key ? art[key] : undefined;
 };
-export const citArt = (id: 'media-bookshelf' | 'media-itinerary'): Art | undefined => art[id];
+export const citArt = (id: 'media-bookshelf' | 'media-itinerary' | 'citarna-hero'): Art | undefined => art[id];
+
+/**
+ * Vlastní náhled Čítárny (CultureArtwork): motiv média ze Sketchnotes, poměr stran podle média
+ * a barevná varianta odvozená deterministicky z ID díla (stejné dílo má vždy stejný náhled).
+ */
+export const kindArtId: Record<string, string> = {
+  book: 'media-book', film: 'media-film', series: 'media-tv-series', game: 'media-video-game',
+  'podcast-episode': 'media-podcast', 'podcast-series': 'media-podcast', article: 'knowledge-evidence', experiment: 'tool-experiment',
+};
+export const kindArt = (kind: string): Art | undefined => art[kindArtId[kind]];
+/** Poměr stran náhledu: knihy, filmy, seriály, texty a experimenty 2 : 3, podcasty 1 : 1, hry 4 : 3. */
+export const artRatio = (kind: string) => (kind.startsWith('podcast') ? 'square' : kind === 'game' ? 'wide' : 'tall');
+export const artVariants = ['blue', 'sky', 'paper', 'ink'] as const;
+export const artVariant = (id: string) => {
+  let h = 2166136261;
+  for (const ch of id) h = Math.imul(h ^ ch.codePointAt(0)!, 16777619);
+  return artVariants[(h >>> 0) % artVariants.length];
+};
+/** Délková třída názvu pro velikost písma v náhledu (dlouhé názvy se nezkracují, jen zmenší). */
+export const titleSize = (title: string) => (title.length <= 16 ? 'xl' : title.length <= 30 ? 'l' : title.length <= 50 ? 'm' : title.length <= 70 ? 's' : 'xs');
 
 /** České tvary počtu: plural(5, ['dílo', 'díla', 'děl']). */
 export const plural = (n: number, [one, few, many]: [string, string, string]) => `${n} ${n === 1 ? one : n >= 2 && n <= 4 ? few : many}`;

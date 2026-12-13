@@ -77,7 +77,7 @@ const isDev = import.meta.env.DEV;
     const live = form.querySelector<HTMLElement>('[data-live]')!;
     const empty = document.querySelector<HTMLElement>('[data-empty]')!;
     const fold = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
-    const text = new Map(cards.map((c) => [c, fold(c.textContent ?? '')]));
+    const text = new Map(cards.map((c) => [c, fold(c.dataset.search ?? c.textContent ?? '')]));
     const q = form.querySelector<HTMLInputElement>('[name="hledat"]')!;
     const sel = (n: string) => form.querySelector<HTMLSelectElement>(`select[name="${n}"]`)!;
     const keys = ['police', 'medium', 'publikum', 'jazyk'] as const;
