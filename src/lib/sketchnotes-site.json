@@ -1,5 +1,5 @@
 {
-  "source": "MuzFriendly_Sketchnotes_v1/manifest.json (logo, ilustrace sekcí, dimenze, typy poznání)",
+  "source": "MuzFriendly_Sketchnotes_v1/manifest.json (logo, sekce, dimenze, typy poznání, workshopy, prototypy)",
   "assets": {
     "brand-logo-round": {
       "src": "/images/sketchnotes/brand/brand-logo-round.webp",
@@ -144,6 +144,84 @@
       "width": 413,
       "height": 339,
       "alt": "Ikona konceptuálního atlasu."
+    },
+    "workshop-01-porozumet": {
+      "src": "/images/sketchnotes/workshops/workshop-01-porozumet.webp",
+      "width": 1200,
+      "height": 954,
+      "alt": "Knihovnice naslouchá muži a zapisuje si poznámky; nad nimi jsou motivy lupy, ucha a životních situací."
+    },
+    "workshop-02-navrhovat": {
+      "src": "/images/sketchnotes/workshops/workshop-02-navrhovat.webp",
+      "width": 1200,
+      "height": 999,
+      "alt": "Tým knihovníků a mužů společně skicuje a skládá papírový prototyp služby u pracovního stolu."
+    },
+    "workshop-03-oslovovat": {
+      "src": "/images/sketchnotes/workshops/workshop-03-oslovovat.webp",
+      "width": 1200,
+      "height": 711,
+      "alt": "Knihovna s doširoka otevřenými dveřmi a lidé navazující osobní rozhovory a pozvání před budovou."
+    },
+    "workshop-04-overovat": {
+      "src": "/images/sketchnotes/workshops/workshop-04-overovat.webp",
+      "width": 1200,
+      "height": 925,
+      "alt": "Tým knihovníků a účastníků společně vyhodnocuje zpětnou vazbu na nástěnce se symboly terče a návratové šipky."
+    },
+    "workshop-process-cycle": {
+      "src": "/images/sketchnotes/workshops/workshop-process-cycle.webp",
+      "width": 1600,
+      "height": 504,
+      "alt": "Panoramatická ilustrace propojující čtyři fáze designu služeb klikatou cestou s iterativními smyčkami."
+    },
+    "prototype-mf01-p1-knihovna-nasloucha": {
+      "src": "/images/sketchnotes/prototypes/prototype-mf01-p1-knihovna-nasloucha.webp",
+      "width": 1280,
+      "height": 950,
+      "alt": "Knihovnice naslouchající dvěma mužům při neformálním rozhovoru u kávy venku na lavičce."
+    },
+    "prototype-mf01-p2-zivotni-zmeny": {
+      "src": "/images/sketchnotes/prototypes/prototype-mf01-p2-zivotni-zmeny.webp",
+      "width": 1280,
+      "height": 983,
+      "alt": "Knihovnice u stolu s knihami ukazuje muži informační zdroje k životním změnám."
+    },
+    "prototype-mf02-p1-dilna-dobrych-veci": {
+      "src": "/images/sketchnotes/prototypes/prototype-mf02-p1-dilna-dobrych-veci.webp",
+      "width": 1280,
+      "height": 888,
+      "alt": "Komunitní dílna v knihovně, kde muži různých generací a dítě společně opravují a vyrábějí ze dřeva."
+    },
+    "prototype-mf02-p2-soboty-s-tatou": {
+      "src": "/images/sketchnotes/prototypes/prototype-mf02-p2-soboty-s-tatou.webp",
+      "width": 1280,
+      "height": 874,
+      "alt": "Tři otcové se svými dětmi v knihovně při čtení knihy, stavění dráhy a tvoření."
+    },
+    "prototype-mf03-p1-knihovna-i-kdyz-nectes": {
+      "src": "/images/sketchnotes/prototypes/prototype-mf03-p1-knihovna-i-kdyz-nectes.webp",
+      "width": 1280,
+      "height": 860,
+      "alt": "Živý prostor knihovny, kde muži hrají šachy, pracují s 3D tiskárnou a nahrávají zvuk."
+    },
+    "prototype-mf03-p2-pozvi-souseda": {
+      "src": "/images/sketchnotes/prototypes/prototype-mf03-p2-pozvi-souseda.webp",
+      "width": 1280,
+      "height": 927,
+      "alt": "Muž přivádí svého staršího souseda do otevřených dveří knihovny, uvnitř je vítá knihovnice."
+    },
+    "prototype-mf04-p1-puls-knihovny": {
+      "src": "/images/sketchnotes/prototypes/prototype-mf04-p1-puls-knihovny.webp",
+      "width": 1280,
+      "height": 944,
+      "alt": "Knihovnice a muži u nástěnek s kartičkami a terčem společně vyhodnocují přínos služeb."
+    },
+    "prototype-mf04-p2-mapa-komunitniho-dopadu": {
+      "src": "/images/sketchnotes/prototypes/prototype-mf04-p2-mapa-komunitniho-dopadu.webp",
+      "width": 1280,
+      "height": 952,
+      "alt": "Skupina čtyř lidí u stolu s velkou mapou propojující knihovnu s místní komunitou a spolky."
     }
   }
 }

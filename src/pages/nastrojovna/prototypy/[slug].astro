@@ -13,6 +13,7 @@ import PulseExplorerDemo from '../../../components/imaginace/PulseExplorerDemo.a
 import ImpactMapDemo from '../../../components/imaginace/ImpactMapDemo.astro';
 import { visible, isVisible, toolPath } from '../../../lib/content';
 import { href, wsHref, wsLabel } from '../../../lib/site';
+import { prototypeArt } from '../../../lib/sketchnotes';
 
 export async function getStaticPaths() {
   return (await visible('prototypes')).map((entry) => ({ params: { slug: entry.data.urlSlug ?? entry.id }, props: { entry } }));
@@ -22,6 +23,7 @@ const p = entry.data;
 const ws = await getEntry(p.workshop);
 const tools = await getEntries(p.tools);
 const { Content } = await render(entry);
+const pArt = prototypeArt(entry.id);
 const hasBody = Boolean(entry.body?.trim());
 const src = 'obsahový balíček workshopu';
 const kit = (await getCollection('kits')).find((k) => k.data.workshop.id === ws.id && isVisible(k.data.status));
@@ -47,7 +49,8 @@ const blocks = [
 ---
 <BaseLayout title={`${p.title} – Možné budoucnosti`} description={p.thesis || p.summary} accent={ws.data.accent}>
   <article class="wrap proto" style={`--accent:${ws.data.accent}`}>
-    <header class="proto__head">
+    <header class={`proto__head${pArt ? ' proto__head--art' : ''}`}>
+      {pArt && <img class="proto__art" src={href(pArt.src)} width={pArt.width} height={pArt.height} alt={pArt.alt} decoding="async" />}
       <p class="label"><a href={href('/nastrojovna/#prototypy')}>Možné budoucnosti</a> / <a href={wsHref(ws.id, 'budoucnosti')}>Imaginace {wsLabel(ws.data)}</a></p>
       <div class="proto__notice" role="note">
         <span class="badge badge--example">Ukázkový koncept</span>
@@ -102,6 +105,9 @@ const blocks = [
   .proto { padding-block: 2.5rem var(--section); }
   .proto__head { display: grid; gap: 1rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
   .proto__head a { color: inherit; }
+  .proto__art { width: 100%; max-width: 26rem; height: auto; }
+  @media (max-width: 59.99rem) { .proto__head--art > .proto__art { order: 1; max-width: 18rem; } }
+  @media (min-width: 60rem) { .proto__head--art { grid-template-columns: minmax(0, 1fr) minmax(16rem, 26rem); column-gap: var(--gap); } .proto__head--art > * { grid-column: 1; } .proto__head--art > .proto__art { grid-column: 2; grid-row: 1 / span 5; align-self: center; } }
   .proto__notice { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; padding: 0.75rem 0 0; border-top: 1px solid var(--line); background: none; font-size: var(--fs-s); }
   .proto__demo h2 { margin-bottom: 1rem; }
   .proto__status { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }

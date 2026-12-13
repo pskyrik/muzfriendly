@@ -13,6 +13,7 @@ import Placeholder from '../../components/Placeholder.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { visible, isVisible, allWorkshops, protoPath } from '../../lib/content';
 import { href, wsHref, wsLabel } from '../../lib/site';
+import { prototypeArt } from '../../lib/sketchnotes';
 import { toolbox, families, familyOf } from '../../lib/toolbox';
 
 const workshops = await allWorkshops();
@@ -115,7 +116,8 @@ const starts = [
       <ul class="list-ruled">
         {prototypes.map((p) => (
           <li style={`--ws:${accent[p.data.workshop.id]}`}>
-            <a class="row-link" href={href(protoPath(p))}>
+            <a class="row-link row-link--art" href={href(protoPath(p))}>
+              {prototypeArt(p.id) && <img class="row-link__art" src={href(prototypeArt(p.id)!.src)} width={prototypeArt(p.id)!.width} height={prototypeArt(p.id)!.height} alt="" loading="lazy" decoding="async" />}
               <span class="label">{wsLabel(wsBy[p.data.workshop.id])}</span>
               <span class="row-link__title">{p.data.title}</span>
               <span class="tool-row__meta"><span class="badge badge--example">Ukázkový koncept</span><StatusBadge validation={p.data.validation} /></span>
@@ -165,4 +167,7 @@ const starts = [
   .steps a { font-size: var(--fs-l); font-weight: 700; color: var(--ink); text-decoration: none; }
   .steps a:hover { color: var(--muni-blue); text-decoration: underline; }
   @media (max-width: 60rem) { .col-a, .col-b, .kit { grid-column: 1 / -1; } .kit { grid-template-columns: 1fr; } }
+  .row-link--art { grid-template-columns: 6.5rem 6rem 1fr auto; align-items: center; }
+  .row-link__art { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+  @media (max-width: 40rem) { .row-link--art { grid-template-columns: 5rem 1fr; } .row-link--art > :not(.row-link__art) { grid-column: 2; } .row-link--art .row-link__art { grid-row: 1 / span 3; } }
 </style>

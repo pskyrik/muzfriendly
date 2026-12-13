@@ -24,6 +24,7 @@ import TheoryOfChangeBuilder from '../../components/imaginace/TheoryOfChangeBuil
 import Journal from '../../components/imaginace/Journal.astro';
 import { allWorkshops, isVisible, claimLabel, toolPath, protoPath, resolvePath, journalChapters } from '../../lib/content';
 import { href, wsHref, wsLabel, workshopSlug, voicesFocus } from '../../lib/site';
+import { prototypeArt, workshopArt } from '../../lib/sketchnotes';
 
 export async function getStaticPaths() {
   return (await allWorkshops()).map((entry) => ({ params: { slug: workshopSlug[entry.id] }, props: { entry } }));
@@ -83,6 +84,7 @@ const stepHref = (ref?: string) => (!ref ? undefined : ref.startsWith('#') ? ref
 const journal = await journalChapters(entry.id);
 const hmwField = kit?.data.journal.find((f) => /výzv/i.test(f.label) && !f.from)?.id;
 const presentation = dl('presentation');
+const wArt = workshopArt(w.number);
 const methodology = dl('methodology');
 ---
 <BaseLayout title={`${w.verb}: ${w.title} – Imaginace`} description={(open && w.summary) || w.mainQuestion} accent={w.accent}>
@@ -91,17 +93,19 @@ const methodology = dl('methodology');
       <div class="wrap ws-head__grid">
         <p class="label ws-head__crumb"><a href={href('/imaginace/')}>Imaginace</a> / {wsLabel(w)}</p>
         <div class="ws-head__main">
-          <WorkshopMotif number={w.number} size="5rem" class="ws-head__motif" />
           <p class="ws-head__verb"><span class="label">{w.number} /</span> {w.verb}</p>
           <h1 class="h1 ws-head__title">{w.title}</h1>
           <p class="ws-head__q">„{w.mainQuestion}“</p>
         </div>
+        <div class="ws-head__side">
+        {wArt && <img class="ws-head__art" src={href(wArt.src)} width={wArt.width} height={wArt.height} alt="" loading="lazy" decoding="async" />}
         <dl class="ws-head__meta">
           <div><dt class="label">Výstup</dt><dd>{w.outcome}</dd></div>
           <div><dt class="label">Časová náročnost</dt><dd>210 / 60 / 30 min</dd></div>
           {open && <div><dt class="label">Materiály</dt><dd>{tools.length} pracovních nástrojů · {prototypes.length} možné budoucnosti · {downloads.length} dokumentů</dd></div>}
           {w.status !== 'published' && <div><dt class="label">Stav</dt><dd><StatusBadge status={w.status} /></dd></div>}
         </dl>
+        </div>
       </div>
     </header>
 
@@ -351,15 +355,16 @@ const methodology = dl('methodology');
               <p class="area__sub">Ukázkové prototypy knihovnických služeb. Jsou to koncepty k ověření, ne existující pilotní služby.</p>
               {prototypes.length ? (
                 <div class="grid-2">
-                  {prototypes.map((p) => (
+                  {prototypes.map((p) => { const pa = prototypeArt(p.id); return (
                     <a class="proto" href={href(protoPath(p))}>
+                      {pa && <img class="proto__art" src={href(pa.src)} width={pa.width} height={pa.height} alt="" loading="lazy" decoding="async" />}
                       <span class="proto__badges"><span class="badge badge--example">Ukázkový koncept</span><StatusBadge validation={p.data.validation} /></span>
                       <span class="proto__title">{p.data.title}</span>
                       {p.data.need && <span><span class="label">Potřeba</span> {p.data.need}</span>}
                       {p.data.thesis && p.data.thesis.trim() !== (p.data.need ?? '').trim() && <span class="meta">{p.data.thesis}</span>}
                       <span class="proto__go">Vyzkoušet demonstrátor →</span>
                     </a>
-                  ))}
+                  ); })}
                 </div>
               ) : <Placeholder source={src}><p>Dvě možné budoucnosti s interaktivním demonstrátorem.</p></Placeholder>}
             </section>
@@ -501,11 +506,13 @@ const methodology = dl('methodology');
   .ws-head__verb .label { font-size: var(--fs-s); letter-spacing: 0.12em; vertical-align: top; }
   .ws-head__title { font-size: var(--fs-xl); }
   .ws-head__q { font-size: var(--fs-l); color: var(--ink-2); margin-top: 1rem; }
-  .ws-head__meta { grid-column: 10 / span 3; align-self: end; margin: 0; border-top: 1px solid var(--line); }
+  .ws-head__side { grid-column: 9 / span 4; display: grid; gap: 1.5rem; align-content: space-between; }
+  .ws-head__art { width: 100%; max-width: 20rem; height: auto; justify-self: end; }
+  .ws-head__meta { margin: 0; border-top: 1px solid var(--line); }
   .ws-head__meta div { padding: 0.75rem 0; border-bottom: 1px solid var(--line-soft); }
   .ws-head__meta dt { color: var(--ink-3); margin-bottom: 0.2rem; }
   .ws-head__meta dd { margin: 0; font-size: var(--fs-s); }
-  @media (max-width: 60rem) { .ws-head__main, .ws-head__meta { grid-column: 1 / -1; } }
+  @media (max-width: 60rem) { .ws-head__main, .ws-head__side { grid-column: 1 / -1; } .ws-head__art { justify-self: start; max-width: 16rem; } }
   .closed { padding-block: 3rem var(--section); }
 
   .paths { padding-block: 2rem; border-bottom: 1px solid var(--line); }
@@ -602,6 +609,7 @@ const methodology = dl('methodology');
 
   .proto { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.4rem; border: 1px solid var(--line); border-top: 4px solid var(--accent); color: var(--ink); text-decoration: none; }
   .proto:hover { background: var(--paper-2); }
+  .proto__art { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-bottom: 1px solid var(--line-soft); margin-bottom: 0.25rem; }
   .proto__title { font-size: var(--fs-l); font-weight: 700; }
   .proto__badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .proto__go { margin-top: auto; font-weight: 700; color: var(--muni-blue); }
