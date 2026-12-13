@@ -521,7 +521,8 @@ const culture = defineCollection({
       alt: z.string(),
       credit: z.string(),
       sourceUrl: z.url().optional(),
-      rightsStatus: z.enum(['own', 'licensed', 'permission', 'public-domain']),
+      /** supplied: obrázek dodal kurátor projektu s pokynem ke zveřejnění; oprávnění od držitele práv zatím nedoloženo. */
+      rightsStatus: z.enum(['own', 'licensed', 'permission', 'public-domain', 'supplied']),
       rightsEvidence: z.string().min(1),
       checkedAt: z.coerce.date(),
     }).optional(),
