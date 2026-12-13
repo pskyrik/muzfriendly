@@ -1,0 +1,34 @@
+{
+  "title": "Knihovna je přece pro všechny.",
+  "summary": "Na poradě navrhnete program zaměřený na muže.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "situation",
+  "order": 1,
+  "topic": "Dostupnost a inkluze",
+  "situation": "Na poradě navrhnete program zaměřený na muže. Kolegyně namítne, že knihovna je otevřená všem a není důvod některou skupinu obyvatel upřednostňovat. Další kolega upozorní, že některé skupiny lidí knihovnu využívají méně než jiné.",
+  "views": [
+    {
+      "title": "Stejná nabídka pro všechny.",
+      "text": "Univerzální veřejné služby mají svou hodnotu. Nechceme mezi lidmi vytvářet zbytečné hranice."
+    },
+    {
+      "title": "Různé cesty k dostupnosti.",
+      "text": "Některé skupiny mohou potřebovat odlišný způsob oslovení nebo jinou podobu služby."
+    },
+    {
+      "title": "Společný prostor.",
+      "text": "Možná lze vytvořit nabídku relevantní pro muže, která zároveň zůstane otevřená ostatním."
+    }
+  ],
+  "questions": [
+    "Kdy cílená služba pomáhá rozšiřovat dostupnost knihovny?",
+    "Jaké zkušenosti máme s nabídkou pro jiné skupiny obyvatel?",
+    "Jak bychom poznali, že někoho nechtěně vylučujeme?"
+  ],
+  "tools": [
+    "mf01-1"
+  ],
+  "illustration": "media-bookshelf",
+  "model": true
+}

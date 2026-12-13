@@ -1,0 +1,170 @@
+---
+/**
+ * Co byste udělali vy? Osm modelových situací z knihovnické praxe (kolekce dilemmas, kind: situation).
+ * Každá karta je nativní <details>: přehled v mřížce, po otevření situace, rovnocenné pohledy, otázky,
+ * navazující nástroje a akce (kopírovat, vytisknout, vybrat na poradu). Výběr se nikam neukládá.
+ * Bez JavaScriptu funguje rozbalování; kopírování a tisk výběru potřebují JS (tlačítka jsou jinak skrytá).
+ */
+interface Tool { title: string; href: string }
+interface Art { src: string; width: number; height: number }
+export interface Situation { id: string; order: number; title: string; topic: string; situation: string; views: { title: string; text: string }[]; questions: string[]; tools: Tool[]; art?: Art; model: boolean }
+interface Props { items: Situation[] }
+const { items } = Astro.props;
+const no = (n: number) => String(n).padStart(2, '0');
+const preview = (t: string) => t.split(/(?<=\.)\s/)[0];
+---
+<div class="sc" data-sc={JSON.stringify(items.map(({ art, ...rest }) => rest))}>
+  <ol class="sc__grid">
+    {items.map((s) => (
+      <li class="sc__item" id={`situace-${no(s.order)}`}>
+        <details class="sc__card">
+          <summary class="sc__sum">
+            {s.art && <img class="sc__icon" src={s.art.src} width={s.art.width} height={s.art.height} alt="" loading="lazy" decoding="async" />}
+            <span class="label sc__topic">Situace {no(s.order)} · {s.topic}</span>
+            <h3 class="sc__title">{s.title}</h3>
+            <span class="sc__preview">{preview(s.situation)}</span>
+            <span class="sc__cta" aria-hidden="true"><span class="sc__cta-open">Prozkoumat situaci</span><span class="sc__cta-close">Zavřít situaci</span></span>
+          </summary>
+          <div class="sc__body">
+            <section class="sc__part">
+              <h4 class="label">Modelová situace</h4>
+              <p class="sc__situation">{s.situation}</p>
+              {s.model && <p class="meta">Fiktivní modelový příklad, nikoliv zdokumentovaná událost z konkrétní knihovny.</p>}
+            </section>
+            <section class="sc__part">
+              <h4 class="label">Různé pohledy</h4>
+              <ul class="sc__views">{s.views.map((v) => <li><strong>{v.title}</strong> {v.text}</li>)}</ul>
+            </section>
+            <section class="sc__part">
+              <h4 class="label">Otázky k diskusi</h4>
+              <ul class="sc__qs">{s.questions.map((q) => <li>{q}</li>)}</ul>
+            </section>
+            {s.tools.length > 0 && (
+              <section class="sc__part sc__tools">
+                <h4 class="label">Chcete téma dále rozpracovat?</h4>
+                <ul>{s.tools.map((t) => <li><a href={t.href}>{t.title} <span aria-hidden="true">→</span></a></li>)}</ul>
+              </section>
+            )}
+            <div class="sc__actions no-print" data-actions hidden>
+              <label class="sc__pick"><input type="checkbox" data-sc-pick={s.id} /> Vybrat na poradu</label>
+              <button type="button" class="btn" data-copy={s.id}>Kopírovat text</button>
+              <button type="button" class="btn" data-print={s.id}>Vytisknout kartu</button>
+            </div>
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+
+  <div class="sc__sel no-print" data-sc-sel hidden>
+    <p aria-live="polite" data-sc-count></p>
+    <div class="sc__sel-actions">
+      <button type="button" class="btn btn--primary" data-print-sel>Vytisknout vybrané</button>
+      <button type="button" class="btn" data-copy-sel>Kopírovat vybrané</button>
+      <button type="button" class="btn" data-sc-clear>Zrušit výběr</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { copyText, printSheet } from '../../scripts/local';
+  type V = { title: string; text: string };
+  type S = { id: string; order: number; title: string; topic: string; situation: string; views: V[]; questions: string[]; tools: { title: string; href: string }[]; model: boolean };
+  document.querySelectorAll<HTMLElement>('[data-sc]').forEach((root) => {
+    const items: S[] = JSON.parse(root.dataset.sc!);
+    const byId = new Map(items.map((s) => [s.id, s]));
+    const no = (n: number) => String(n).padStart(2, '0');
+    const text = (s: S) => [
+      `# Situace ${no(s.order)}: ${s.title}`,
+      `Téma: ${s.topic}`,
+      '## Modelová situace',
+      s.situation,
+      ...(s.model ? ['Fiktivní modelový příklad, nikoliv zdokumentovaná událost z konkrétní knihovny.'] : []),
+      '## Různé pohledy',
+      ...s.views.map((v) => `- ${v.title} ${v.text}`),
+      '',
+      '## Otázky k diskusi',
+      ...s.questions.map((q) => `- ${q}`),
+      '',
+      ...(s.tools.length ? ['## Chcete téma dále rozpracovat?', ...s.tools.map((t) => `- ${t.title}: ${new URL(t.href, location.href).href}`), ''] : []),
+    ].join('\n');
+    const footer = `Zdroj: MužFriendly knihovny, Proč MužFriendly? ${new URL('#dilemata', location.href).href}`;
+    const picked = () => [...root.querySelectorAll<HTMLInputElement>('[data-sc-pick]:checked')].map((c) => byId.get(c.dataset.scPick!)!).sort((a, b) => a.order - b.order);
+    const sheet = (list: S[]) => list.map(text).join('\n\n') + '\n\n' + footer;
+
+    root.querySelectorAll<HTMLElement>('[data-actions]').forEach((a) => (a.hidden = false));
+    const sel = root.querySelector<HTMLElement>('[data-sc-sel]')!;
+    const count = root.querySelector<HTMLElement>('[data-sc-count]')!;
+    const update = () => {
+      const n = picked().length;
+      sel.hidden = n === 0;
+      count.textContent = n === 1 ? 'Vybrána 1 situace na poradu.' : n >= 2 && n <= 4 ? `Vybrány ${n} situace na poradu.` : `Vybráno ${n} situací na poradu.`;
+    };
+    root.addEventListener('change', (e) => { if ((e.target as HTMLElement).matches('[data-sc-pick]')) update(); });
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!b) return;
+      if (b.dataset.copy) copyText(b, text(byId.get(b.dataset.copy)!) + '\n' + footer);
+      else if (b.dataset.print) printSheet(sheet([byId.get(b.dataset.print)!]));
+      else if (b.hasAttribute('data-print-sel')) printSheet(sheet(picked()));
+      else if (b.hasAttribute('data-copy-sel')) copyText(b, sheet(picked()));
+      else if (b.hasAttribute('data-sc-clear')) { root.querySelectorAll<HTMLInputElement>('[data-sc-pick]').forEach((c) => (c.checked = false)); update(); }
+    });
+    // Odkaz na konkrétní situaci (#situace-03) ji rovnou otevře
+    const openHash = () => { if (!/^#situace-\d+$/.test(location.hash)) return; root.querySelector<HTMLElement>(location.hash)?.querySelector('details')?.setAttribute('open', ''); };
+    openHash(); window.addEventListener('hashchange', openHash);
+  });
+</script>
+
+<style>
+  .sc__grid { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  @media (min-width: 56rem) { .sc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Otevřená situace se roztáhne přes celou šířku, aby se text dobře četl */
+  .sc__item:has(> details[open]) { grid-column: 1 / -1; }
+  .sc__item { scroll-margin-top: 6rem; }
+  .sc__card { height: 100%; border: 1px solid var(--ink); background: var(--paper); }
+  .sc__sum { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'topic icon' 'title icon' 'preview preview' 'cta cta'; gap: 0.5rem 1.25rem; align-items: start; align-content: start; padding: clamp(1.1rem, 0.9rem + 1vw, 1.75rem); }
+  .sc__card:not([open]) > .sc__sum { height: 100%; }
+  .sc__card[open] { height: auto; }
+  .sc__sum::-webkit-details-marker { display: none; }
+  .sc__sum:hover { background: var(--paper-2); }
+  .sc__sum:hover .sc__title { color: var(--muni-blue); }
+  .sc__sum:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .sc__icon { grid-area: icon; width: clamp(3.5rem, 2.5rem + 3vw, 5rem); height: auto; }
+  .sc__topic { grid-area: topic; color: var(--ink-2); }
+  .sc__title { grid-area: title; font-size: var(--fs-xl); line-height: 1.12; letter-spacing: -0.015em; overflow-wrap: break-word; }
+  .sc__preview { grid-area: preview; color: var(--ink-2); font-size: var(--fs-m); max-width: 40rem; }
+  .sc__cta { grid-area: cta; margin-top: 0.25rem; font-weight: 700; color: var(--muni-blue); }
+  .sc__cta::after { content: ' ↓'; }
+  .sc__cta-close { display: none; }
+  details[open] .sc__cta-open, details[open] .sc__preview { display: none; }
+  details[open] .sc__cta-close { display: inline; }
+  details[open] .sc__cta::after { content: ' ↑'; }
+  details[open] > .sc__sum { border-bottom: 1px solid var(--line-soft); }
+  .sc__body { display: grid; gap: 1.75rem; padding: clamp(1.1rem, 0.9rem + 1vw, 1.75rem); }
+  @media (min-width: 64rem) { .sc__body { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gap) * 1.5); } .sc__actions { grid-column: 1 / -1; } }
+  .sc__part { display: grid; gap: 0.6rem; align-content: start; }
+  .sc__part h4 { color: var(--ink-2); }
+  .sc__situation { font-size: var(--fs-l); line-height: 1.4; }
+  /* Pohledy rovnocenně: stejný rámeček, žádné barevné hodnocení */
+  .sc__views { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+  .sc__views li { padding: 0.75rem 1rem; border-left: 3px solid var(--arts-blue); background: var(--paper-2); }
+  .sc__qs { padding-left: 1.2rem; display: grid; gap: 0.4rem; font-weight: 700; }
+  .sc__tools ul { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
+  .sc__tools a { font-weight: 700; }
+  .sc__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+  .sc__actions[hidden] { display: none; }
+  .sc__actions .btn { min-height: 44px; }
+  .sc__pick { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 700; cursor: pointer; }
+  .sc__pick input { width: 1.2rem; height: 1.2rem; accent-color: var(--muni-blue); }
+  .sc__sel { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: var(--gap); padding: 1rem 1.25rem; background: var(--paper); border: 2px solid var(--muni-blue); }
+  .sc__sel[hidden] { display: none; }
+  .sc__sel p { font-weight: 700; }
+  .sc__sel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  @media print {
+    .sc__grid { display: block; }
+    .sc__card { break-inside: avoid; margin-bottom: 1rem; }
+    .sc__body { display: grid; }
+    .sc__cta { display: none; }
+  }
+</style>

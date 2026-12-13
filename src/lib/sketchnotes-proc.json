@@ -1,0 +1,53 @@
+{
+  "source": "MuzFriendly_Sketchnotes_v1/manifest.json (ikony situačních karet sekce Proč)",
+  "assets": {
+    "media-bookshelf": {
+      "src": "/images/sketchnotes/media/media-bookshelf.webp",
+      "width": 365,
+      "height": 363,
+      "alt": "Ikona tematické knihovní police."
+    },
+    "knowledge-evidence": {
+      "src": "/images/sketchnotes/knowledge/knowledge-evidence.webp",
+      "width": 395,
+      "height": 329,
+      "alt": "Ikona empirického poznání a dat."
+    },
+    "knowledge-hypothesis": {
+      "src": "/images/sketchnotes/knowledge/knowledge-hypothesis.webp",
+      "width": 403,
+      "height": 307,
+      "alt": "Ikona pracovní hypotézy."
+    },
+    "tool-experiment": {
+      "src": "/images/sketchnotes/knowledge/tool-experiment.webp",
+      "width": 370,
+      "height": 357,
+      "alt": "Ikona experimentu a testování prototypu."
+    },
+    "ui-speech-bubble-double-01": {
+      "src": "/images/sketchnotes/ui/ui-speech-bubble-double-01.webp",
+      "width": 458,
+      "height": 362,
+      "alt": ""
+    },
+    "ui-arrow-iteration-01": {
+      "src": "/images/sketchnotes/ui/ui-arrow-iteration-01.webp",
+      "width": 366,
+      "height": 351,
+      "alt": ""
+    },
+    "tool-time": {
+      "src": "/images/sketchnotes/knowledge/tool-time.webp",
+      "width": 329,
+      "height": 333,
+      "alt": "Ikona časové náročnosti."
+    },
+    "knowledge-debate": {
+      "src": "/images/sketchnotes/knowledge/knowledge-debate.webp",
+      "width": 481,
+      "height": 330,
+      "alt": "Ikona odborného sporu a diskuse."
+    }
+  }
+}

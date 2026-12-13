@@ -1,0 +1,35 @@
+{
+  "title": "Chtěli bychom nabídnout prostor pro osobní rozhovory.",
+  "summary": "Knihovna uvažuje o pravidelném setkávání mužů, při kterém by si mohli povídat o životních zkušenostech, vztazích nebo náročných obdobích.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "situation",
+  "order": 5,
+  "topic": "Vztahy, wellbeing a profesní hranice",
+  "situation": "Knihovna uvažuje o pravidelném setkávání mužů, při kterém by si mohli povídat o životních zkušenostech, vztazích nebo náročných obdobích. Někteří členové týmu mají obavy, zda jsou na vedení takových rozhovorů odborně připraveni.",
+  "views": [
+    {
+      "title": "Přirozená komunitní role.",
+      "text": "Knihovna může nabídnout prostor pro setkávání, společné činnosti a mezilidský kontakt."
+    },
+    {
+      "title": "Profesní hranice.",
+      "text": "Knihovníci nemají nahrazovat terapeuty, psychology ani krizové pracovníky."
+    },
+    {
+      "title": "Spolupráce s odborníky.",
+      "text": "Některé formáty lze připravovat společně s organizacemi, které mají potřebné kompetence."
+    }
+  ],
+  "questions": [
+    "Jaké typy setkávání odpovídají možnostem a poslání naší knihovny?",
+    "Jak bychom nastavili pravidla respektujícího rozhovoru?",
+    "Kdy bychom potřebovali odborného partnera nebo doporučili jinou službu?"
+  ],
+  "tools": [
+    "mf02-2",
+    "strategie-03"
+  ],
+  "illustration": "ui-speech-bubble-double-01",
+  "model": true
+}

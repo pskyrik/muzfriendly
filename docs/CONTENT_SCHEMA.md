@@ -33,7 +33,7 @@ Sloupec „Veřejný název“ je označení v rozhraní webu. Technické názvy
 | Sprint (`sprints`) | měsíční program | `sprints/` | JSON | goal, weeks[{week, title, goal, tasks[{id, label, ref, who}], output, condition (podmínka pokračování)}], caveat → challenge, meetings. Stav úkolů a poznámek jen v prohlížeči (mf-sprint-<id>) |
 | Checklist (`checklists`) | Zrcadlo knihovny | `checklists/` | JSON | items[{id, question, hint, recommendation, tools[] (volitelné odkazy na nástroje)}] → workshop. Odpovědi mf-mirror-<checklist> sdílí Zrcadlo workshopu i sjednocené /nastrojovna/zrcadlo/; priority a plán mf-mirror-plan-v1 |
 | Challenge (`challenges`) | Experiment do praxe | `challenges/` | MD | weeks → workshop |
-| Dilemma (`dilemmas`) | Otázka bez snadné odpovědi | `dilemmas/` | JSON | perspectiveA, perspectiveB, question → workshops |
+| Dilemma (`dilemmas`) | Otázka bez snadné odpovědi (workshopy); situace z knihovnické praxe (Proč, `kind: situation`) | `dilemmas/` | JSON | perspectiveA, perspectiveB, question → workshops; u situací kind, topic, situation, views[], questions[], tools → tools, illustration, model |
 | Prototype (`prototypes`) | Možná budoucnost | `prototypes/` | MD | **urlSlug**, code, thesis, **validation**, need, users, principle, effort, assumptions, experiment, risks → workshop, tools, insights |
 | PilotService (`pilots`) | pilotní služba | `pilots/` | MD | library, place, **validation**, period, costs → prototype, tools |
 | CaseStudy (`caseStudies`) | projekt Laboratoře inspirace | `case-studies/` | MD | **popis projektu:** summary (anotace), country, organisation, url, sources[], collection (international, cz, professional), type (library, community, network, organisation, learning, project), kindLabel, historical, insight, evidence, limits; **náš návrh:** transfer, question; **zařazení:** themes[], principles[] (slovníky v `inspiration/inspirace.json` → `lab`); linkStatus, activity, checked → dimensions, workshops, related (stejná organizace či síť), concepts (glosář), references. `professional` = zobrazuje se v Knihovně pro knihovníky, ne ve výpisu Laboratoře |
@@ -53,7 +53,7 @@ Police, itinerář a program se zveřejní jen se zveřejněnými položkami; ji
 | Anotace (`annotations`) | Akademická knihovna | `annotations/<id zdroje>.json` | JSON | order, studyType, annotation, limitation, libraryUse → reference |
 | Úvod sekce (`overviews`) | čtenářské cesty, poznatky, definice, mosty do praxe | `overviews/<sekce>.json` | JSON | motto, lead, paths[{steps[{label, block}]}], insights[{text, claim, projectSource} → references], definition, bridges, methodology |
 | Argument 10 PROČ (`arguments`) | argument „Proč“ | `why/` | MD | order, claim, claims[], example, limit, question → references |
-| Datová karta (`evidence`) | Mužství v číslech | `evidence/` | JSON | order, population, period, table, bars, interpretation, limit, sourceCheck → references |
+| Datová karta (`evidence`) | Životy mužů v číslech | `evidence/` | JSON | order, population, period, table, bars, interpretation, limit, sourceCheck → references |
 | Námitka (`objections`) | Pojďme o tom mluvit | `objections/` | JSON | order, answer → references |
 | Perspektiva (`perspectives`) | společenský kontext sekce Proč | `perspectives/` | MD | order, claim, question → references |
 | Texty sekce (`sections`) | manifest, vymezení, charta, teorie změny, metodologie, porada | `sections/<sekce>.json` | JSON | viz PRO_CHATGPT.md |
@@ -153,7 +153,7 @@ Jedno průběžně rozvíjené portfolio služby. Uživatel může mít více sa
 
 `voices` (postřeh z rozhovorů s muži) · `finding` (zjištění z publikovaného výzkumu, jen s ověřeným zdrojem) · `concept` · `synthesis` · `hypothesis` · `recommendation` · `example` · `normative` (normativní argument) · `method` (metodologický princip).
 
-Dilemata mají navíc `followup` a `order` (dilemata sekce Proč, `workshops: []`). Dokumenty ke stažení mohou mít místo `workshop` pole `section: proc`.
+Situační karty sekce Proč (`dilemmas/proc-situace-NN.json`, od revize v2 místo dilemat `proc-dilema-NN`) mají `kind: "situation"`, `order`, `topic` (téma), `situation` (modelová situace), `views` (2–3 rovnocenné pohledy `{title, text}`), `questions` (otázky k diskusi), `tools` (ID nástrojů Nástrojovny; odkaz se zobrazí jen u zveřejněného nástroje), `illustration` (ID z manifestu Sketchnotes, mapa v `src/lib/sketchnotes-proc.json`) a `model: true` (fiktivní modelový příklad). Schéma vyžaduje situaci, aspoň dva pohledy a otázky. Dokumenty ke stažení mohou mít místo `workshop` pole `section: proc`.
 
 ## Publikační filtr
 

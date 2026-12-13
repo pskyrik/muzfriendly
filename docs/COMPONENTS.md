@@ -22,7 +22,7 @@ Mirror (Zrcadlo knihovny), SituationCards, DiscussionCards, Canvas (plátna nás
 
 ## Hotové (sekce Proč MužFriendly?, `src/components/proc/`)
 
-ArgumentPicker (10 PROČ s výběrem tří), EvidenceCards (Mužství v číslech), DilemmaDeck (Otázky bez snadných odpovědí). Opakovaně použité: Canvas (s volbou `consent`), Claim, SectionHead, PageHead, Placeholder, StatusBadge, WorkshopMotif. Citace: `citation()` a `shortCite()` v `src/lib/content.ts`.
+ArgumentPicker (10 PROČ s výběrem tří), EvidenceCards (Životy mužů v číslech), SituationCards (Co byste udělali vy?). Opakovaně použité: Canvas (s volbou `consent`), Claim, SectionHead, PageHead, Placeholder, StatusBadge, WorkshopMotif. Citace: `citation()` a `shortCite()` v `src/lib/content.ts`.
 
 ## Hotové (sekce Porozumět maskulinitám, `src/components/porozumet/`)
 

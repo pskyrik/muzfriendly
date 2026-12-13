@@ -1,0 +1,35 @@
+{
+  "title": "Služby pro otce už přece máme.",
+  "summary": "Knihovna dlouhodobě pořádá programy pro rodiny s dětmi.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "situation",
+  "order": 6,
+  "topic": "Rozvoj existujících služeb",
+  "situation": "Knihovna dlouhodobě pořádá programy pro rodiny s dětmi. Někteří otcové je pravidelně navštěvují. Když se otevře téma MužFriendly, tým se ptá, zda skutečně potřebuje vytvářet další samostatný program.",
+  "views": [
+    {
+      "title": "Navazování na dobrou praxi.",
+      "text": "Existující služby mohou již dnes velmi dobře naplňovat potřeby otců."
+    },
+    {
+      "title": "Úprava přístupu.",
+      "text": "Někdy může pomoci změna komunikace, termínu, vizuální reprezentace nebo způsobu pozvání."
+    },
+    {
+      "title": "Nová příležitost.",
+      "text": "Rozhovory s otci mohou ukázat potřeby, které současná nabídka nepokrývá."
+    }
+  ],
+  "questions": [
+    "Co už dnes pro otce a další pečující muže děláme?",
+    "Jak naše služby vnímají jejich současní i potenciální uživatelé?",
+    "Potřebujeme nový program, nebo můžeme rozvíjet to, co již funguje?"
+  ],
+  "tools": [
+    "mf03-1",
+    "mf02-4"
+  ],
+  "illustration": "ui-arrow-iteration-01",
+  "model": true
+}

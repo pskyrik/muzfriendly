@@ -107,7 +107,7 @@ Závěr posledního workshopu (`#novy-cyklus`): motiv 01, pět principů (Naslou
 |---|---|---|
 | `ArgumentPicker` | karty 10 PROČ (typ tvrzení, modelový příklad, hranice, otázka, zdroje); výběr nejvýše tří, vlastní zdůvodnění, kopie a tisk výběru vč. úplných zdrojů a hranic | žádné |
 | `EvidenceCards` | datové karty: pruhy jen u podílů se stejným jmenovatelem, tabulka vždy v DOM (přepínač graf/tabulka), omezení vždy viditelné, kopie karty vč. omezení a zdroje; v tisku jen tabulky | žádné |
-| `DilemmaDeck` | karty dilemat: předchozí/další/náhodná, odkrytí obou perspektiv, „zobrazit všechna“; bez JS a v tisku vše pod sebou; žádné hlasování ani skóre | žádné |
+| `SituationCards` | situace z knihovnické praxe: mřížka 2/1 sloupec, každá karta nativní `<details>` (Prozkoumat situaci); po otevření situace, rovnocenné pohledy (stejný rámeček, žádné barevné hodnocení), otázky, „Chcete téma dále rozpracovat?“ s odkazy na nástroje; kopírovat, vytisknout kartu, vybrat více na poradu (tisk každé na vlastní stránku); výběr se neukládá; žádné hlasování ani skóre; `#situace-NN` kartu otevře |
 | `Canvas` s `consent` | plátno porady; ukládá do prohlížeče až po zaškrtnutí souhlasu, odškrtnutí data smaže | `mf-proc-porada` (jen po souhlasu) |
 
 Námitky jsou nativní `<details>` s tlačítkem „Rozbalit všechny“; při tisku se rozbalí. Charta je černá plocha se světle modrými linkami (v tisku na bílé). Teorie změny je řetězec šesti kroků s čárkovanými šipkami (= předpoklad) a skrytým textovým vysvětlením. Tisk jednotlivého výstupu: `printSheet()` v `src/scripts/local.ts` vytiskne jen zadaný text (třída `print-sheet` na `<html>`).

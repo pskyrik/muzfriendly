@@ -127,7 +127,7 @@ Nejsou to záznamy kolekce `tools`, ale fungují jako nástroje a sjednocený ka
 | Studijní cesty 210 / 60 / 30 min | horní část stránky workshopu | `workshops/*.json` → `paths`, `pathOutputs` | odkazy na kroky |
 | Porada „Koho naše knihovna nevidí?“ (30 min) a plátno „Z porady do praxe“ | `/proc/#porada` | `sections/proc.json` → `team` | plátno se souhlasem s uložením (`mf-proc-porada`), .md, tisk |
 | 10 PROČ: výběr argumentů | `/proc/#argumenty` | `why/*.md` | výběr nejvýš tří, kopie, tisk |
-| Dilemata (balíček) | `/proc/#dilemata` | `dilemmas/proc-dilema-*.json` | přepínání karet |
+| Situace z knihovnické praxe | `/proc/#dilemata` | `dilemmas/proc-situace-*.json` | rozbalení, kopírování, tisk, výběr na poradu |
 | Kurátorské plátno a Kurátorské studio | `/inspirace/studio/` | `inspiration/inspirace.json` → `studio.fields` (8 polí) | `mf-studio-v1`; export/import JSON, kopie, tisk A3 |
 | Atlas péče (6 oblastí, bez skóre) | `/inspirace/studio/` | `studio.care` | `mf-pece-v1` |
 | Návrh nominace do čítárny | `/inspirace/studio/` | `studio.nomination` | jen stažení JSON označeného „NEODESLÁNO“; nic se neukládá ani neodesílá |

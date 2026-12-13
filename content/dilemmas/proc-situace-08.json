@@ -1,0 +1,35 @@
+{
+  "title": "A kdo vlastně rozhoduje, co muži potřebují?",
+  "summary": "Knihovnický tým se seznámil s odbornými poznatky o zdravých maskulinitách a přemýšlí, jak je využít při návrhu služeb.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "situation",
+  "order": 8,
+  "topic": "Participace a autonomie",
+  "situation": "Knihovnický tým se seznámil s odbornými poznatky o zdravých maskulinitách a přemýšlí, jak je využít při návrhu služeb. Jeden z kolegů se ptá, zda tím mužům nezačínáme příliš určovat, jak by měli žít.",
+  "views": [
+    {
+      "title": "Odborné poznání.",
+      "text": "Výzkum může pomoci odhalovat širší souvislosti, které v každodenní praxi nevidíme."
+    },
+    {
+      "title": "Vlastní zkušenost lidí.",
+      "text": "Muži mají různé potřeby, hodnoty a životní představy. Neměli bychom za ně automaticky rozhodovat."
+    },
+    {
+      "title": "Společné vytváření možností.",
+      "text": "Knihovna může nabízet podněty a příležitosti, aniž by lidem předepisovala správný způsob života."
+    }
+  ],
+  "questions": [
+    "Jak rozlišujeme odborné poznatky od vlastních hodnotových předpokladů?",
+    "Jak mohou muži sami ovlivňovat podobu knihovnických služeb?",
+    "Jak nabídnout nové perspektivy a současně respektovat svobodu individuální volby?"
+  ],
+  "tools": [
+    "mf01-1",
+    "mf02-3"
+  ],
+  "illustration": "knowledge-debate",
+  "model": true
+}

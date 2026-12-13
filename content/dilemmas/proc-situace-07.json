@@ -1,0 +1,36 @@
+{
+  "title": "Nemáme na další službu kapacitu.",
+  "summary": "Knihovnice považují téma za zajímavé, ale jejich tým je vytížený.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "situation",
+  "order": 7,
+  "topic": "Priority, zdroje a udržitelnost",
+  "situation": "Knihovnice považují téma za zajímavé, ale jejich tým je vytížený. Knihovna má mnoho existujících aktivit a omezený rozpočet. Vedoucí nechce zahajovat další program, který nebude možné dlouhodobě udržet.",
+  "views": [
+    {
+      "title": "Respekt k reálným možnostem.",
+      "text": "Ne každá zajímavá příležitost musí být využita právě teď."
+    },
+    {
+      "title": "Malé úpravy existujících služeb.",
+      "text": "Rozvoj nemusí znamenat nový program ani další pravidelnou akci."
+    },
+    {
+      "title": "Sdílené kapacity.",
+      "text": "Některé příležitosti mohou vzniknout prostřednictvím spolupráce s komunitou nebo místními organizacemi."
+    }
+  ],
+  "questions": [
+    "Co bychom mohli rozvíjet bez výrazného navýšení kapacit?",
+    "Které existující aktivity by mohly získat další hodnotu?",
+    "Kdo by mohl být naším partnerem?",
+    "Za jakých podmínek má smysl další rozvoj odložit?"
+  ],
+  "tools": [
+    "hodnota-03",
+    "strategie-02"
+  ],
+  "illustration": "tool-time",
+  "model": true
+}

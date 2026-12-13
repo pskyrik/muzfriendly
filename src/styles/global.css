@@ -205,6 +205,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   html.print-sheet body > *:not(.print-sheet-root) { display: none !important; }
   html.print-sheet .print-sheet-root { display: block; }
   .print-sheet-root h2 { font-size: 18pt; margin: 0 0 0.75rem; }
+  /* Více karet v jednom tisku (situace z praxe): každá na vlastní stránku */
+  .print-sheet-root h2 ~ h2 { break-before: page; }
   .print-sheet-root h3 { font-size: 13pt; margin: 1.25rem 0 0.35rem; break-after: avoid; }
   .print-sheet-root p, .print-sheet-root li { margin: 0.15rem 0; }
   .print-sheet-root ul { padding-left: 1.2rem; }

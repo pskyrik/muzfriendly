@@ -1,0 +1,34 @@
+{
+  "title": "Muži k nám chodí. Jen si nepůjčují knihy.",
+  "summary": "Když se tým podívá na čtenářské statistiky, zdá se, že muži knihovnu příliš nevyužívají.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "situation",
+  "order": 2,
+  "topic": "Hodnota knihovny",
+  "situation": "Když se tým podívá na čtenářské statistiky, zdá se, že muži knihovnu příliš nevyužívají. Knihovník ale připomene, že se s nimi pravidelně setkává u veřejného internetu, při tisku dokumentů, ve studovně nebo na kulturních akcích.",
+  "views": [
+    {
+      "title": "Čtenářství jako základ.",
+      "text": "Podpora čtenářství zůstává důležitým posláním knihovny."
+    },
+    {
+      "title": "Širší veřejná hodnota.",
+      "text": "Knihovna poskytuje také informační, vzdělávací, kulturní a komunitní služby."
+    },
+    {
+      "title": "Lepší porozumění využívání knihovny.",
+      "text": "Potřebujeme zjistit, jakou hodnotu lidé v knihovně skutečně nacházejí, nikoliv jen rozšiřovat nabídku."
+    }
+  ],
+  "questions": [
+    "Jaké hodnoty už dnes mužům nabízíme?",
+    "Co v našich statistikách možná nevidíme?",
+    "Jak bychom mohli lépe poznávat různé způsoby využívání knihovny?"
+  ],
+  "tools": [
+    "hodnota-01"
+  ],
+  "illustration": "knowledge-evidence",
+  "model": true
+}

@@ -24,7 +24,7 @@ Titulní stránka je rozdělená do tří celků: **I Porozumět světu mužů**
 | URL | Stránka | Zdroj obsahu |
 |---|---|---|
 | `/` | Titulní stránka: celky I–III a O projektu (`#part-1` … `#part-3`) | sections, evidence, overviews, dimensions, workshops, tools, caseStudies, culture, inspiration, Hlasy mužů |
-| `/proc/` | 01 Proč MužFriendly? (`#manifest`, `#kontext`, `#v-cislech`, `#argumenty`, `#co-je`, `#namitky`, `#dilemata`, `#porada`, `#charta`, `#teorie-zmeny`, `#zdroje`) | sections, perspectives, evidence, arguments, objections, dilemmas, downloads (`section: proc`) |
+| `/proc/` | 01 Proč MužFriendly? (pořadí od revize v2: `#manifest`, `#kontext`, `#co-je`, `#argumenty`, `#namitky` Časté otázky a námitky, `#dilemata` Co byste udělali vy? s `#situace-01`–`#situace-08`, `#v-cislech` Životy mužů v číslech, `#porada` Pojďme o tom mluvit, `#charta`, `#teorie-zmeny`, `#zdroje`; kotvy zachovány) | sections, perspectives, evidence, arguments, objections, dilemmas, downloads (`section: proc`) |
 | `/porozumet/` | 02 Porozumět maskulinitám (`#uvod`, `#poznatky`, `#definice`, `#studie`, `#dimenze` + `#dim-<slug>`, `#atlas` + `#atlas-n01`/`#atlas-e01`, `#spory` + `#spor-<slug>`, `#mosty`, `#metodologie`) | overviews, dimensions, atlas, debates, studies, glossary, annotations |
 | `/porozumet/studie/<id>/` | Odborná studie (`zdrave-maskulinity`, kotvy `#kapitola-1` … `#kapitola-9`) a průvodce oborem (`muzska-studia`) | studies |
 | `/porozumet/glosar/` + `/<slug>/` | Glosář (`?q=`, `?oblast=`); `/porozumet/glosar/g01/` … přesměrovává na slug | glossary |

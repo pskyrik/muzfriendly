@@ -95,3 +95,10 @@ Platí i pro zbývající workshopy.
 - **Publikační proces:** dokumenty zůstávají v ZIP balíčcích; obsah a dokumenty ve stavu `review` nejsou v produkčním buildu, jen ve vývojovém náhledu; po schválení se publikují společně. Tým ví, že veřejný repozitář důvěrnost nezajišťuje.
 - **Porozumět:** výstup cesty 60 min „Jedna otázka k ověření, rozpracovaný Designový deník a konkrétní další krok.“ Modelové nabídky demonstrátoru Knihovna v životních změnách zůstávají jako ilustrativní návrhy k obsahové kontrole.
 - **Bibliografie:** odděleně kontrola metadat (`verified`, `metadataSource`) a odborná kontrola relevance (`relevanceApproved`). Zveřejnění vyžaduje obojí. Publikace bez DOI se ověřují v katalozích nebo u vydavatelů.
+
+## 2026-12-13 · Proč MužFriendly? v2: situace z praxe místo dilemat
+- Situační karty jsou redakční obsah stránky Proč, ne metodická kolekce Nástrojovny. Ukládají se do existující kolekce `dilemmas` (`kind: situation`), nová kolekce nevznikla.
+- Pohledy jsou rovnocenné (stejný vizuál, žádné hodnocení), bez hlasování a bez ukládání postojů.
+- Kotvy zůstávají: `#dilemata` vede na Co byste udělali vy?, `#namitky` na Časté otázky a námitky, `#porada` na Pojďme o tom mluvit, `#v-cislech` na Životy mužů v číslech.
+- „Pojďme o tom mluvit“ je nově název týmové aktivity (dříve „Otevřete téma na poradě“); FAQ se jmenuje „Časté otázky a námitky“.
+- Ikony karet jsou existující ilustrace Sketchnotes podle manifestu; nové ilustrace pro situace zatím nevznikají.

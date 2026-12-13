@@ -1,0 +1,35 @@
+{
+  "title": "Na první setkání přišli jen dva.",
+  "summary": "Knihovna připravila nový komunitní program.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "situation",
+  "order": 4,
+  "topic": "Úspěch, experimentování a evaluace",
+  "situation": "Knihovna připravila nový komunitní program. Na první setkání přišli pouze dva účastníci. Setkání ale proběhlo dobře a oba projevili zájem přijít znovu. Tým se nyní rozhoduje, zda pokračovat.",
+  "views": [
+    {
+      "title": "Odpovědné využívání zdrojů.",
+      "text": "Při omezených kapacitách je legitimní přemýšlet o tom, zda má další realizace smysl."
+    },
+    {
+      "title": "Hodnota malé skupiny.",
+      "text": "Nízká účast sama o sobě nemusí znamenat nízkou hodnotu služby."
+    },
+    {
+      "title": "Příležitost k učení.",
+      "text": "První setkání může být experimentem, který nám pomůže upravit nabídku, termín nebo způsob oslovení."
+    }
+  ],
+  "questions": [
+    "Co jsme od prvního setkání očekávali?",
+    "Jakou hodnotu mohlo mít pro přítomné účastníky?",
+    "Co potřebujeme zjistit, abychom se mohli rozhodnout, zda pokračovat?"
+  ],
+  "tools": [
+    "mf04-5",
+    "mf02-5"
+  ],
+  "illustration": "tool-experiment",
+  "model": true
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Uděláme pro muže něco, co mají rádi.",
+  "summary": "Tým přemýšlí nad programem pro muže.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "situation",
+  "order": 3,
+  "topic": "Potřeby, zájmy a stereotypy",
+  "situation": "Tým přemýšlí nad programem pro muže. Mezi prvními návrhy jsou automobily, technika, sport a kutilství. Jedna knihovnice se ptá, zda tím příliš nezjednodušujeme představu o tom, co muže zajímá.",
+  "views": [
+    {
+      "title": "Známé zájmy jako vstupní brána.",
+      "text": "Oblíbené činnosti mohou usnadnit první návštěvu a navázání kontaktu."
+    },
+    {
+      "title": "Rozmanitost zájmů.",
+      "text": "Muži se zajímají také o literaturu, vztahy, péči, umění nebo osobní rozvoj."
+    },
+    {
+      "title": "Nabídka vytvářená společně.",
+      "text": "Namísto odhadování zájmů můžeme oslovit konkrétní lidi a přizvat je k návrhu programu."
+    }
+  ],
+  "questions": [
+    "Z čeho naše představa o zájmech mužů vychází?",
+    "Jak nabídnout známé i dosud neobjevené možnosti?",
+    "Jak bychom mohli zapojit potenciální účastníky do přípravy programu?"
+  ],
+  "tools": [
+    "mf01-4"
+  ],
+  "illustration": "knowledge-hypothesis",
+  "model": true
+}

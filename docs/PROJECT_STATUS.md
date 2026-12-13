@@ -105,6 +105,15 @@ _Aktualizováno 2026-12-13. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Všech 11 datových karet zveřejněno (karta bez zveřejněného zdroje by se nezobrazila)
 - [ ] Kandidátské zdroje z ACADEMIC_GATE (4 DOI z let 2024–2026) a capability approach – nezapracováno, čeká na rozhodnutí
 
+## 01 Proč MužFriendly? – revize v2 (větev `proc/v2`, čeká na společnou kontrolu)
+
+- [x] Nové pořadí: úvod a manifest, kontext, Co je a co není, 10 PROČ, Časté otázky a námitky, Co byste udělali vy?, Životy mužů v číslech, Pojďme o tom mluvit; charta, teorie změny a metodologie ponechány na konci
+- [x] „Mužství v číslech“ → „Životy mužů v číslech“ s novým úvodem; data beze změny
+- [x] Osm dilemat nahrazeno osmi situačními kartami (`dilemmas/proc-situace-01–08`, `kind: situation`); původní dilemata jen v historii gitu
+- [x] Napojení na 12 zveřejněných nástrojů Nástrojovny; ikony ze Sketchnotes (8)
+- [x] Kopírování, tisk karty, výběr více situací na poradu; nic se neukládá
+- [ ] Tiskoviny „Otázky bez snadných odpovědí – karty dilemat“ (DOCX, PDF) zatím ponechány; rozhodnout o náhradě
+
 ## Imaginace: první workshop (Porozumět) ✅ zveřejněno
 
 - [x] Balíček `imaginace-porozumet-v4` zveřejněn (35 objektů, 12 dokumentů); 4 zdroje s ověřenými metadaty zveřejněny

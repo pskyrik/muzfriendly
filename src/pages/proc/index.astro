@@ -16,7 +16,8 @@ import Canvas from '../../components/imaginace/Canvas.astro';
 import WorkshopMotif from '../../components/imaginace/WorkshopMotif.astro';
 import ArgumentPicker from '../../components/proc/ArgumentPicker.astro';
 import EvidenceCards from '../../components/proc/EvidenceCards.astro';
-import DilemmaDeck from '../../components/proc/DilemmaDeck.astro';
+import SituationCards, { type Situation } from '../../components/proc/SituationCards.astro';
+import procSketch from '../../lib/sketchnotes-proc.json';
 import { visible, isVisible, citation, shortCite, claimLabel } from '../../lib/content';
 import { href, wsHref, wsLabel } from '../../lib/site';
 
@@ -43,8 +44,16 @@ const args = await Promise.all((await visible('arguments')).sort((a, b) => a.dat
 })));
 
 const objections = await Promise.all((await visible('objections')).sort((a, b) => a.data.order - b.data.order).map(async (o) => ({ o, sources: await src(o.data.references) })));
-const dilemmas = (await visible('dilemmas')).filter((d) => d.data.workshops.length === 0 && d.data.perspectiveA).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
-  .map((d) => ({ id: d.id, title: d.data.title, question: d.data.question, perspectiveA: d.data.perspectiveA, perspectiveB: d.data.perspectiveB, followup: d.data.followup }));
+const procArt = procSketch.assets as Record<string, { src: string; width: number; height: number }>;
+/** Situace z knihovnické praxe (kolekce dilemmas, kind: situation). Odkaz na nástroj jen u zveřejněného (viditelného) nástroje. */
+const situations: Situation[] = await Promise.all((await visible('dilemmas')).filter((d) => d.data.kind === 'situation').sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0)).map(async (d) => {
+  const art = d.data.illustration ? procArt[d.data.illustration] : undefined;
+  return {
+    id: d.id, order: d.data.order ?? 0, title: d.data.title, topic: d.data.topic, situation: d.data.situation, views: d.data.views, questions: d.data.questions, model: d.data.model,
+    tools: (await getEntries(d.data.tools)).filter((t) => t && isVisible(t.data.status)).map((t) => ({ title: t.data.title, href: href(`/nastrojovna/${t.data.urlSlug ?? t.id}/`) })),
+    art: art ? { src: href(art.src), width: art.width, height: art.height } : undefined,
+  };
+}));
 const downloads = (await visible('downloads')).filter((d) => d.data.section === 'proc');
 const dlKind = (k: string) => downloads.filter((d) => d.data.kind === k);
 
@@ -61,13 +70,13 @@ for (const list of [sectionSources, ...perspectives.map((p) => p.sources), ...ev
 const bibliography = [...allRefIds.values()].sort((a, b) => a.full.localeCompare(b.full, 'cs'));
 
 const toc = [
-  ['manifest', 'Manifest'], ['kontext', 'Společenský kontext'], ['v-cislech', 'Mužství v číslech'], ['argumenty', '10 PROČ'],
-  ['co-je', 'Co je a co není'], ['namitky', 'Námitky'], ['dilemata', 'Dilemata'], ['porada', 'Na poradě'],
+  ['manifest', 'Manifest'], ['kontext', 'Společenský kontext'], ['co-je', 'Co je a co není'], ['argumenty', '10 PROČ'],
+  ['namitky', 'Otázky a námitky'], ['dilemata', 'Co byste udělali vy?'], ['v-cislech', 'Životy mužů v číslech'], ['porada', 'Pojďme o tom mluvit'],
   ['charta', 'Charta'], ['teorie-zmeny', 'Teorie změny'], ['zdroje', 'Metodologie a zdroje'],
 ];
 const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 'voices'] as const;
 ---
-<BaseLayout title="Proč MužFriendly?" description="Proč se v knihovnách zabývat muži 35+: manifest, odborný kontext, data, argumenty, námitky, dilemata a podklady pro poradu týmu.">
+<BaseLayout title="Proč MužFriendly?" description="Proč se v knihovnách zabývat muži 35+: manifest, odborný kontext, argumenty, odpovědi na námitky, situace z knihovnické praxe, data a podklady pro poradu týmu.">
   <PageHead no="01" eyebrow="Proč MužFriendly?" title="Proč se tím vůbec zabývat?"
     lead="Pro knihovnu, která chce být pro všechny. Kontext, data, argumenty a otázky, se kterými můžete otevřít téma ve svém týmu." />
 
@@ -110,18 +119,6 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
     ) : <Placeholder source="balíček Proč MužFriendly"><p>Šest odborných perspektiv společenského kontextu.</p></Placeholder>}
   </div></section>
 
-  <!-- Mužství v číslech -->
-  <section class="section surface-paper2" aria-labelledby="v-cislech"><div class="wrap">
-    <SectionHead no="Data" title="Mužství v číslech" id="v-cislech" lead="Každá karta má vlastní populaci, období a ukazatel. Karty mezi sebou nesčítejte ani neporovnávejte; čísla ukazují rozdíly, ne jejich příčiny." />
-    {evidence.length ? <EvidenceCards cards={evidence} /> : <Placeholder source="balíček Proč MužFriendly"><p>Datové karty s populací, obdobím, interpretací, omezením a zdrojem.</p></Placeholder>}
-  </div></section>
-
-  <!-- 10 PROČ -->
-  <section class="section" aria-labelledby="argumenty"><div class="wrap">
-    <SectionHead no="10 PROČ" title="Deset argumentů" id="argumenty" lead="Každý argument uvádí typ tvrzení, modelový příklad, své hranice a zdroje. Vyberte až tři, které jsou pro vaši knihovnu nejdůležitější, a připište proč." />
-    {args.length ? <ArgumentPicker args={args} /> : <Placeholder source="balíček 10 PROČ"><p>Deset samostatných argumentačních karet.</p></Placeholder>}
-  </div></section>
-
   <!-- Co je a co není -->
   <section class="section surface-paper2" aria-labelledby="co-je"><div class="wrap">
     <SectionHead no="Vymezení" title="Co je a co není MužFriendly" id="co-je" />
@@ -144,9 +141,15 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
     ) : <Placeholder source="balíček Proč MužFriendly"><p>Vymezení přístupu MužFriendly.</p></Placeholder>}
   </div></section>
 
-  <!-- Námitky -->
-  <section class="section" aria-labelledby="namitky"><div class="wrap">
-    <SectionHead no="Námitky" title="Pojďme o tom mluvit" id="namitky" lead="Patnáct otázek, které v týmu nebo od veřejnosti pravděpodobně zazní, a krátké odpovědi k další diskusi." />
+  <!-- 10 PROČ -->
+  <section class="section" aria-labelledby="argumenty"><div class="wrap">
+    <SectionHead no="10 PROČ" title="Deset argumentů" id="argumenty" lead="Každý argument uvádí typ tvrzení, modelový příklad, své hranice a zdroje. Vyberte až tři, které jsou pro vaši knihovnu nejdůležitější, a připište proč." />
+    {args.length ? <ArgumentPicker args={args} /> : <Placeholder source="balíček 10 PROČ"><p>Deset samostatných argumentačních karet.</p></Placeholder>}
+  </div></section>
+
+  <!-- Časté otázky a námitky -->
+  <section class="section surface-paper2" aria-labelledby="namitky"><div class="wrap">
+    <SectionHead no="Námitky" title="Časté otázky a námitky" id="namitky" lead="Patnáct otázek, které v týmu nebo od veřejnosti pravděpodobně zazní, a krátké odpovědi k další diskusi." />
     {objections.length ? (
       <div class="obj" data-obj>
         <div class="obj__tools no-print"><button type="button" class="btn" data-obj-all aria-pressed="false">Rozbalit všechny odpovědi</button></div>
@@ -167,15 +170,44 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
     ) : <Placeholder source="balíček Proč MužFriendly"><p>Odpovědi na otázky typu „Proč zrovna muži?“.</p></Placeholder>}
   </div></section>
 
-  <!-- Dilemata -->
-  <section class="section surface-paper2" aria-labelledby="dilemata"><div class="wrap">
-    <SectionHead no="Dilemata" title="Otázky bez snadných odpovědí" id="dilemata" lead="Osm diskusních karet se dvěma oprávněnými perspektivami. Slouží k rozhovoru, ne k hlasování." />
-    {dilemmas.length ? <DilemmaDeck items={dilemmas} /> : <Placeholder source="balíček Proč MužFriendly"><p>Dvě perspektivy a otevřená otázka k reflexi.</p></Placeholder>}
+  <!-- Co byste udělali vy? Situace z knihovnické praxe (nahrazuje dilemata; kotva #dilemata beze změny) -->
+  <section class="section" aria-labelledby="dilemata"><div class="wrap">
+    <SectionHead no="Situace z knihovnické praxe" title="Co byste udělali vy?" id="dilemata" lead="Má knihovna vytvářet služby pro konkrétní skupiny obyvatel? Jak poznat, co lidé skutečně potřebují? Kdy má smysl navrhovat něco nového a kdy stačí rozvíjet to, co už děláme?" />
+    <div class="sit-intro">
+      <p>Připravili jsme několik modelových situací, se kterými se mohou knihovnice a knihovníci setkat při přemýšlení o službách pro muže.</p>
+      <p>Každá situace nabízí různé pohledy a otázky k diskusi. Nehledáme jedinou správnou odpověď. Zajímá nás, jak o těchto otázkách přemýšlíte ve své knihovně, co ovlivňuje vaše rozhodování a jaké možnosti společně objevujete.</p>
+      <p>Vyberte si situaci, která je vám blízká, nebo ji otevřete na nejbližší poradě.</p>
+      <p class="meta">Všechny situace jsou fiktivní modelové příklady, nikoliv zdokumentované události z konkrétních knihoven.</p>
+    </div>
+    {situations.length ? <SituationCards items={situations} /> : <Placeholder source="balíček Proč MužFriendly"><p>Modelové situace z knihovnické praxe s různými pohledy a otázkami k diskusi.</p></Placeholder>}
+    <aside class="sit-meet" aria-labelledby="sit-meet-h">
+      <h3 class="h3" id="sit-meet-h">Vezměte si otázky na poradu.</h3>
+      <p>Vyberte si situaci, která je vaší knihovně blízká. Projděte společně různé pohledy, diskutujte o vlastních zkušenostech a zkuste pojmenovat, co byste potřebovali vědět, abyste se mohli rozhodnout.</p>
+      <h4 class="label">Doporučený krátký postup</h4>
+      <ol class="sit-meet__steps">
+        <li><span class="label">2 min</span><span>Přečtěte si modelovou situaci.</span></li>
+        <li><span class="label">3 min</span><span>Každý samostatně promyslí svůj pohled.</span></li>
+        <li><span class="label">10 min</span><span>Společně diskutujte.</span></li>
+        <li><span class="label">5 min</span><span>Pojmenujte, co si z diskuse odnášíte a zda chcete téma dále rozpracovat.</span></li>
+      </ol>
+      <p class="meta">U každé situace ji můžete zkopírovat nebo vytisknout. Zaškrtnutím „Vybrat na poradu“ připravíte jeden tisk pro více situací. Výběr se nikam neukládá.</p>
+    </aside>
   </div></section>
 
-  <!-- Porada -->
+  <!-- Životy mužů v číslech (dříve Mužství v číslech; kotva #v-cislech beze změny) -->
+  <section class="section surface-paper2" aria-labelledby="v-cislech"><div class="wrap">
+    <SectionHead no="Data" title="Životy mužů v číslech" id="v-cislech" lead="Co nám dostupná data říkají o životech mužů, jejich zdraví, vzdělávání, vztazích a kulturní participaci?" />
+    <div class="data-intro">
+      <p>Statistiky nám pomáhají vnímat širší společenské souvislosti a otevírat otázky, které mohou být relevantní také pro veřejné knihovny. Nevypovídají však o potřebách každého jednotlivého muže ani automaticky neurčují, jaké služby by knihovny měly nabízet.</p>
+      <p>Berme je jako východisko pro zvídavost, nikoliv jako hotové odpovědi.</p>
+      <p class="meta">Každá karta má vlastní populaci, období a ukazatel. Karty mezi sebou nesčítejte ani neporovnávejte; čísla ukazují rozdíly, ne jejich příčiny.</p>
+    </div>
+    {evidence.length ? <EvidenceCards cards={evidence} /> : <Placeholder source="balíček Proč MužFriendly"><p>Datové karty s populací, obdobím, interpretací, omezením a zdrojem.</p></Placeholder>}
+  </div></section>
+
+  <!-- Pojďme o tom mluvit: týmová aktivita (porada z content/meetings) -->
   <section class="section" aria-labelledby="porada"><div class="wrap">
-    <SectionHead no="30 minut" title="Otevřete téma na poradě" id="porada" lead={team ? team.title : 'Krátká týmová aktivita a tisknutelné plátno.'} />
+    <SectionHead no="30 minut" title="Pojďme o tom mluvit" id="porada" lead={team ? team.title : 'Krátká týmová aktivita a tisknutelné plátno.'} />
     {team ? (
       <>
         <div class="team">
@@ -206,6 +238,8 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
       </>
     ) : <Placeholder source="balíček Proč MužFriendly" id="team-activity"><p>Krátká týmová aktivita a tisknutelné plátno.</p></Placeholder>}
   </div></section>
+
+  <!-- Přístup projektu: charta, teorie změny, metodologie (bloky mimo sedm hlavních částí, zachované) -->
 
   <!-- Charta -->
   <section class="section surface-ink charter" aria-labelledby="charta"><div class="wrap">
@@ -275,6 +309,7 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
       </div>
     ) : <Placeholder source="centrální bibliografie"><p>Metodologická poznámka a výběr ověřených studií.</p></Placeholder>}
   </div></section>
+
 </BaseLayout>
 
 <script>
@@ -292,12 +327,27 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
     window.addEventListener('beforeprint', () => { before = items.map((d) => d.open); items.forEach((d) => (d.open = true)); });
     window.addEventListener('afterprint', () => items.forEach((d, i) => (d.open = before[i] ?? false)));
   });
+  // Při tisku celé stránky (ne tiskového listu) otevřít všechny situace, potom vrátit
+  {
+    const cards = Array.from(document.querySelectorAll<HTMLDetailsElement>('.sc__card'));
+    let was: boolean[] = [];
+    window.addEventListener('beforeprint', () => { if (document.documentElement.classList.contains('print-sheet')) return; was = cards.map((d) => d.open); cards.forEach((d) => (d.open = true)); });
+    window.addEventListener('afterprint', () => { if (was.length) cards.forEach((d, i) => (d.open = was[i])); was = []; });
+  }
   document.querySelectorAll<HTMLDetailsElement>('.method__checks').forEach((d) => {
     window.addEventListener('beforeprint', () => (d.open = true));
   });
 </script>
 
 <style>
+  /* Úvodní odstavce v druhém sloupci jako perex SectionHead */
+  .data-intro, .sit-intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gap); row-gap: 0.8rem; margin: calc(-1 * clamp(1rem, 0.5rem + 1.5vw, 2rem)) 0 clamp(2rem, 1.5rem + 2vw, 3rem); color: var(--ink-2); }
+  .data-intro > *, .sit-intro > * { grid-column: 2; max-width: var(--measure); }
+  @media (max-width: 48rem) { .data-intro, .sit-intro { grid-template-columns: 1fr; } .data-intro > *, .sit-intro > * { grid-column: 1; } }
+  .sit-meet { display: grid; gap: 0.8rem; max-width: 46rem; margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); padding: clamp(1.25rem, 1rem + 1vw, 2rem); border: 1px solid var(--ink); background: var(--paper-2); }
+  .sit-meet__steps { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+  .sit-meet__steps li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
+  .sit-meet__steps .label { color: var(--muni-blue); font-weight: 700; }
   .proc-toc { padding-bottom: 1.5rem; }
   .proc-toc ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
   .proc-toc a { display: inline-flex; gap: 0.4rem; align-items: baseline; min-height: 44px; align-items: center; color: var(--ink); text-decoration: none; font-size: var(--fs-s); }

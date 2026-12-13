@@ -325,7 +325,21 @@ const dilemmas = defineCollection({
     /** Pořadí v balíčku dilemat sekce; dilemata workshopů ho nemají. */
     order: z.number().int().optional(),
     workshops: z.array(reference('workshops')).default([]),
-  }),
+    /**
+     * Situační karta sekce Proč (kind: situation, od revize v2 místo dilemat sekce):
+     * téma, modelová situace, 2–3 rovnocenné pohledy, otázky k diskusi a navazující nástroje Nástrojovny.
+     */
+    kind: z.enum(['dilemma', 'situation']).default('dilemma'),
+    topic: z.string().default(''),
+    situation: z.string().default(''),
+    views: z.array(z.object({ title: z.string(), text: z.string() })).max(3).default([]),
+    questions: z.array(z.string()).default([]),
+    tools: z.array(reference('tools')).default([]),
+    /** ID ilustrace z manifestu MužFriendly Sketchnotes (volitelné). */
+    illustration: z.string().optional(),
+    /** Fiktivní modelový příklad, ne zdokumentovaná událost. */
+    model: z.boolean().default(false),
+  }).refine((d) => d.kind !== 'situation' || (d.situation && d.views.length >= 2 && d.questions.length > 0), { message: 'Situační karta potřebuje situaci, 2–3 pohledy a otázky.' }),
 });
 
 /** Ukázkový prototyp služby. Markdown. NENÍ skutečný pilot. */
