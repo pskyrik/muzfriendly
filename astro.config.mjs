@@ -146,6 +146,43 @@ const sitemap = {
   },
 };
 
+
+/**
+ * České dělení slov v prohlížeči láme superlativy chybně (ne-jbližším). Do textu stránek
+ * vložíme měkké rozdělení za předponu „nej“ (nej\u00ADbližším), takže se slovo rozdělí správně.
+ * Jen u superlativů: „nej“ + souhláska; zápory typu nejsou, nejde, nejmenovaný se nemění.
+ */
+/** @type {import('astro').AstroIntegration} */
+const czechHyphenFix = {
+  name: 'muzfriendly:czech-hyphen-fix',
+  hooks: {
+    'astro:build:done': ({ dir, logger }) => {
+      const dist = fileURLToPath(dir);
+      // Před slovem nesmí být znak adresy (-, /, ., _, =), aby se nezměnily vypsané URL
+      const word = /(^|[^\p{L}\-/._=])([Nn]ej)(?=[bcčdďfghklmnňpqrřsštťvwxzž]\p{L}{3,})(?!s(?:ou|em|i|me|te)(?!\p{L})|d(?:e|ou|u|i|eme|ete)(?!\p{L})|menov)/gu;
+      let pages = 0, words = 0;
+      /** @param {string} rel */
+      const walk = (rel) => {
+        for (const name of readdirSync(join(dist, rel))) {
+          const r = rel ? `${rel}/${name}` : name;
+          if (statSync(join(dist, r)).isDirectory()) { if (name !== 'downloads' && !name.startsWith('_')) walk(r); continue; }
+          if (!name.endsWith('.html')) continue;
+          const html = readFileSync(join(dist, r), 'utf8');
+          let n = 0;
+          // Jen text mezi značkami, mimo script, style, pre a code
+          const out = html.replace(/(<(script|style|pre|code|textarea)\b[\s\S]*?<\/\2>)|>([^<]+)</g, (m, skip, _t, text) => {
+            if (skip) return m;
+            return '>' + text.replace(word, (_, pre, nej) => { n++; return pre + nej + '\u00AD'; }) + '<';
+          });
+          if (n) { writeFileSync(join(dist, r), out); pages++; words += n; }
+        }
+      };
+      walk('');
+      logger.info(`Dělení superlativů „nej-“: ${words} slov na ${pages} stránkách`);
+    },
+  },
+};
+
 // Web běží na GitHub Pages pod https://pskyrik.github.io/muzfriendly/.
 // Při přechodu na vlastní doménu změň `site` a nastav `base` na '/'.
 export default defineConfig({
@@ -153,7 +190,7 @@ export default defineConfig({
   base: BASE || '/',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [pruneUnpublishedDownloads, redirectBase, sitemap],
+  integrations: [pruneUnpublishedDownloads, redirectBase, sitemap, czechHyphenFix],
   // Sekce 03 se původně jmenovala Výzkumný atlas (/vyzkum/).
   // Čítárna byla do 12/2026 součástí Inspirace (/inspirace/citarna/, /inspirace/studio/); od té doby je samostatná sekce 07 (/citarna/).
   // Akademie byla přejmenována na Imaginaci (/imaginace/), workshopy mají veřejné adresy podle slovesa.
