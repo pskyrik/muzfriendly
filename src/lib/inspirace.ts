@@ -2,6 +2,7 @@
  * Sekce 06 Inspirace a 07 Čítárna: popisky, adresy a publikační pojistky (sdílená data kulturních položek).
  * Data: kolekce culture, shelves, itineraries, programs, caseStudies, inspiration (src/content.config.ts).
  */
+import sketch from './sketchnotes-citarna.json';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { isVisible } from './content';
 
@@ -57,3 +58,22 @@ export async function gatedVisible<C extends 'shelves' | 'itineraries' | 'progra
   return out;
 }
 export const cultureKinds = Object.keys(kindLabel);
+
+/** Katalog Čítárny: všechna díla s filtry (dříve přímo na /citarna/). */
+export const catalogPath = '/citarna/katalog/';
+
+/** Ilustrace MužFriendly Sketchnotes pro Čítárnu (výběr z manifestu balíčku, viz sketchnotes-citarna.json). */
+export type Art = { src: string; width: number; height: number; alt: string };
+const art = sketch.assets as Record<string, Art>;
+/** Ilustrace police podle jejího kódu (s07 → shelf-07-…); manifest páruje police podle pořadí. */
+export const shelfArt = (code: string): Art | undefined => {
+  const key = Object.keys(art).find((k) => k.startsWith(`shelf-${code.replace('s', '')}-`));
+  return key ? art[key] : undefined;
+};
+export const citArt = (id: 'media-bookshelf' | 'media-itinerary'): Art | undefined => art[id];
+
+/** České tvary počtu: plural(5, ['dílo', 'díla', 'děl']). */
+export const plural = (n: number, [one, few, many]: [string, string, string]) => `${n} ${n === 1 ? one : n >= 2 && n <= 4 ? few : many}`;
+
+/** Česká typografie: jednopísmenné předložky a spojky se nezalomí na konec řádku. */
+export const cz = (t: string) => t.replace(/(^|\s)([AIKOSUVZaikosuvz])\s/g, '$1$2 ');

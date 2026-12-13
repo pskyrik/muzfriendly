@@ -1,39 +1,101 @@
 ---
-/** Tematická police čítárny: /citarna/police/<slug>/. Zveřejní se jen se zveřejněnými položkami. */
+/**
+ * Tematická police Čítárny: /citarna/police/<slug>/. Zveřejní se jen se zveřejněnými položkami.
+ * Malá tematická výstava: téma a ilustrace → otázka police → díla → cesty příběhy → příbuzné police (podle společných dimenzí).
+ */
 import { getEntries } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
 import CultureCard from '../../../components/inspirace/CultureCard.astro';
 import { isVisible } from '../../../lib/content';
-import { gatedVisible, itineraryPath, programAnchor } from '../../../lib/inspirace';
+import { gatedVisible, itineraryPath, programAnchor, shelfPath, shelfArt, plural, cz } from '../../../lib/inspirace';
 import { href } from '../../../lib/site';
 
 export async function getStaticPaths() {
-  return (await gatedVisible('shelves')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  const all = await gatedVisible('shelves');
+  return all.map((entry) => ({ params: { id: entry.id }, props: { entry, all } }));
 }
-const { entry } = Astro.props;
+const { entry, all } = Astro.props;
 const s = entry.data;
+const art = shelfArt(s.code);
 const items = (await getEntries(s.items)).filter((i) => isVisible(i.data.status));
 const dims = (await getEntries(s.dimensions)).filter((x) => isVisible(x.data.status)).sort((a, b) => a.data.order - b.data.order);
-const itineraries = (await gatedVisible('itineraries')).filter((t) => t.data.shelf.id === entry.id);
+const paths = (await gatedVisible('itineraries')).filter((t) => t.data.shelf.id === entry.id);
 const programs = (await gatedVisible('programs')).filter((p) => p.data.shelf.id === entry.id);
+// Příbuzné police: sdílejí s touto policí aspoň jednu dimenzi zdravých maskulinit (data, ne odhad)
+const mine = new Set(s.dimensions.map((d) => d.id));
+const related = all
+  .filter((o) => o.id !== entry.id)
+  .map((o) => ({ o, shared: o.data.dimensions.filter((d) => mine.has(d.id)).length }))
+  .filter((x) => x.shared > 0)
+  .sort((a, b) => b.shared - a.shared || a.o.data.order - b.o.data.order)
+  .slice(0, 3);
 ---
-<BaseLayout title={`${s.title} – police čítárny`} description={`${s.subtitle}. ${s.question}`}>
-  <article class="wrap shelf">
-    <p class="label"><a href={href('/citarna/#police')}>Čítárna / Tematické police</a> / {s.code.replace('s', '')}</p>
-    <h1 class="h1">{s.title}</h1>
-    <p class="lead">{s.subtitle}</p>
-    <StatusBadge status={s.status} />
-    <section class="shelf__q" aria-labelledby="sq"><h2 class="label" id="sq">Otázka police</h2><p class="h3">{s.question}</p></section>
-    <ul class="shelf__grid" aria-label={`Položky police ${s.title}`}>{items.map((i) => <CultureCard item={i} headingLevel="h2" />)}</ul>
-    {dims.length > 0 && <p><span class="label">Dimenze zdravých maskulinit</span><br />{dims.map((x, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/#dim-${x.id}`)}>{x.data.title}</a></>)}</p>}
-    {itineraries.length > 0 && <p><span class="label">Itinerář</span><br />{itineraries.map((t, i) => <>{i > 0 && ' · '}<a href={href(itineraryPath(t.id))}>{t.data.title}</a></>)}</p>}
-    {programs.length > 0 && <p><span class="label">Program pro knihovny</span><br />{programs.map((p, i) => <>{i > 0 && ' · '}<a href={href(programAnchor(p.id))}>{p.data.title} ({p.data.minutes} min, návrh)</a></>)}</p>}
+<BaseLayout title={`${s.title} – Tematická police Čítárny`} description={`${s.summary} ${s.question}`}>
+  <article class="shelf">
+    <header class="wrap shelf__head">
+      <div class="shelf__intro">
+        <p class="label"><a href={href('/citarna/')}>Čítárna</a> / <a href={href('/citarna/#police')}>Tematické police</a></p>
+        <h1 class="h1">{cz(s.title)}</h1>
+        <p class="lead">{s.summary}</p>
+        <p class="meta">{s.subtitle} · {plural(items.length, ['dílo', 'díla', 'děl'])}</p>
+        <StatusBadge status={s.status} />
+      </div>
+      {art && <img class="shelf__art" src={href(art.src)} width={art.width} height={art.height} alt={art.alt} decoding="async" />}
+    </header>
+
+    {s.question && (
+      <section class="wrap shelf__q" aria-labelledby="sq">
+        <h2 class="label" id="sq">Otázka k přemýšlení</h2>
+        <p class="shelf__qtext">{s.question}</p>
+      </section>
+    )}
+
+    <section class="wrap shelf__items" aria-labelledby="si">
+      <h2 class="h2" id="si">Příběhy v této polici</h2>
+      <ul class="shelf__grid">{items.map((i) => <CultureCard item={i} />)}</ul>
+    </section>
+
+    {(paths.length > 0 || related.length > 0) && (
+      <nav class="wrap shelf__next" aria-label="Pokračovat">
+        {paths.length > 0 && (
+          <section aria-labelledby="sp">
+            <h2 class="h3" id="sp">Cesty příběhy</h2>
+            <ul class="shelf__list">{paths.map((t) => <li><a href={href(itineraryPath(t.id))}>{t.data.title}</a><span class="meta">{t.data.summary}</span></li>)}</ul>
+          </section>
+        )}
+        {related.length > 0 && (
+          <section aria-labelledby="sr">
+            <h2 class="h3" id="sr">Příbuzné police</h2>
+            <ul class="shelf__list">{related.map(({ o }) => <li><a href={href(shelfPath(o.id))}>{o.data.title}</a><span class="meta">{o.data.summary}</span></li>)}</ul>
+          </section>
+        )}
+      </nav>
+    )}
+
+    {(dims.length > 0 || programs.length > 0) && (
+      <aside class="wrap shelf__pro" aria-label="Pro knihovníky">
+        {dims.length > 0 && <p><span class="label">Dimenze zdravých maskulinit</span><br />{dims.map((x, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/#dim-${x.id}`)}>{x.data.title}</a></>)}</p>}
+        {programs.length > 0 && <p><span class="label">Program pro knihovny</span><br />{programs.map((p, i) => <>{i > 0 && ' · '}<a href={href(programAnchor(p.id))}>{p.data.title} ({p.data.minutes} min, návrh)</a></>)}</p>}
+      </aside>
+    )}
   </article>
 </BaseLayout>
 <style>
-  .shelf { padding-block: 2.5rem var(--section); display: grid; gap: 1.5rem; }
-  .shelf > .label a { color: inherit; }
-  .shelf__q { padding-top: 1rem; border-top: 1px solid var(--line); max-width: 52rem; }
+  .shelf { padding-bottom: var(--section); }
+  .shelf__head { display: grid; gap: 1.5rem; align-items: center; padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) 2rem; border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .shelf__head { grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem); } }
+  .shelf__intro { display: grid; gap: 1rem; }
+  .shelf__intro .label a { color: inherit; }
+  .shelf__intro .h1 { max-width: 18ch; overflow-wrap: break-word; hyphens: auto; }
+  .shelf__art { width: 100%; max-width: 22rem; height: auto; mix-blend-mode: multiply; }
+  .shelf__q { padding-block: 2rem; }
+  .shelf__qtext { margin-top: 0.5rem; font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; max-width: 30ch; }
+  .shelf__items { display: grid; gap: 1.5rem; padding-block: 2rem; border-top: 1px solid var(--line); }
   .shelf__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--gap); padding: 0; }
+  .shelf__next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: var(--gap); padding-block: 2rem; border-top: 1px solid var(--line); }
+  .shelf__list { list-style: none; padding: 0; margin-top: 0.75rem; display: grid; gap: 0.75rem; }
+  .shelf__list li { display: grid; gap: 0.15rem; }
+  .shelf__list a { font-weight: 700; font-size: var(--fs-m); }
+  .shelf__pro { display: grid; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--line-soft); font-size: var(--fs-s); }
 </style>

@@ -191,8 +191,8 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
       </div>
       <div class="pair__b">
         <p class="label pair__no">07 / Čítárna</p>
-        <h3 class="h2 pair__title">{insp?.citarna?.motto || 'Příběhy, které rozšiřují možnosti mužství.'}</h3>
-        <p class="pair__lead">Biblioterapeutická čítárna MužFriendly pro knihovníky i veřejnost: knihy, filmy, seriály, hry a podcasty ve čtrnácti tematických policích.</p>
+        <h3 class="h2 pair__title">{insp?.citarna?.motto || 'Příběhy, které rozšiřují naše představy.'}</h3>
+        <p class="pair__lead">Knihy, filmy, seriály, hry a podcasty o mužích, vztazích, péči a životních změnách: ve čtrnácti tematických policích a cestách příběhy.</p>
         {books.length > 0 ? (
           <ul class="list-ruled pair__list--plain">{books.map((b) => <li><a class="row-link" href={href(`/citarna/${b.id}/`)}><span class="row-link__title">{b.data.title}</span>{b.data.creator && <span class="meta">{b.data.creator}</span>}</a></li>)}</ul>
         ) : (

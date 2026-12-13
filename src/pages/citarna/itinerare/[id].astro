@@ -1,46 +1,112 @@
 ---
-/** Kulturní itinerář: /citarna/itinerare/<id>/. Zveřejní se jen se zveřejněnými položkami. */
+/**
+ * Cesta příběhy (interně itinerář): /citarna/itinerare/<id>/. Zveřejní se jen se zveřejněnými položkami.
+ * Kulturní stezka: zastavení na svislé lince v pořadí z dat, každé lze otevřít samostatně (kotvy #zastaveni-N).
+ * Žádné sledování průchodu, skóre ani povinné úkoly. Pole week se veřejně neukazuje (cesta není kurz).
+ */
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
 import { isVisible } from '../../../lib/content';
-import { gatedVisible, kindLabel, languageLabel, itemPath, shelfPath } from '../../../lib/inspirace';
+import { gatedVisible, kindLabel, languageLabel, itemPath, shelfPath, itineraryPath, plural, cz } from '../../../lib/inspirace';
 import { href } from '../../../lib/site';
 
 export async function getStaticPaths() {
-  return (await gatedVisible('itineraries')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  const all = await gatedVisible('itineraries');
+  return all.map((entry) => ({ params: { id: entry.id }, props: { entry, all } }));
 }
-const { entry } = Astro.props;
+const { entry, all } = Astro.props;
 const t = entry.data;
 const shelf = await getEntry(t.shelf);
-const steps = await Promise.all(t.steps.map(async (s) => ({ ...s, entry: await getEntry(s.item) })));
 const shelfOk = shelf && isVisible(shelf.data.status);
+const steps = (await Promise.all(t.steps.map(async (s) => ({ ...s, entry: await getEntry(s.item) })))).filter((s) => s.entry);
+const others = all.filter((o) => o.id !== entry.id).sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
 ---
-<BaseLayout title={`${t.title} – kulturní itinerář`} description={t.closingQuestion}>
-  <article class="wrap itin">
-    <p class="label"><a href={href('/citarna/#itinerare')}>Čítárna / Itineráře</a></p>
-    <h1 class="h1">{t.title}</h1>
-    <StatusBadge status={t.status} />
-    {shelfOk && <p>Police: <a href={href(shelfPath(shelf.id))}>{shelf.data.title}</a></p>}
-    <ol class="itin__steps">
-      {steps.map((s) => s.entry && (
-        <li>
-          <span class="label">{s.week}. týden{s.optional && ' · volitelné'}</span>
-          <a class="itin__item" href={href(itemPath(s.entry.id))}>{s.entry.data.title}</a>
-          <span class="meta">{kindLabel[s.entry.data.kind]}{s.entry.data.creator && ` · ${s.entry.data.creator}`}{languageLabel[s.entry.data.languageStatus] && ` · ${languageLabel[s.entry.data.languageStatus]}`}</span>
-          <p>{s.prompt}</p>
-        </li>
-      ))}
+<BaseLayout title={`${t.title} – Cesta příběhy`} description={`${t.summary} ${t.closingQuestion}`}>
+  <article class="trail">
+    <header class="wrap trail__head">
+      <p class="label"><a href={href('/citarna/')}>Čítárna</a> / <a href={href('/citarna/#itinerare')}>Cesty příběhy</a></p>
+      <h1 class="h1">{cz(t.title)}</h1>
+      <p class="lead">{t.summary}</p>
+      <p class="meta">{plural(steps.length, ['zastavení', 'zastavení', 'zastavení'])}{shelfOk && <> · z police <a href={href(shelfPath(shelf.id))}>{shelf.data.title}</a></>}</p>
+      <StatusBadge status={t.status} />
+      {t.note && <p class="trail__note">{t.note}</p>}
+      <nav class="trail__jump" aria-label="Zastavení cesty">
+        {steps.map((s, i) => <a href={`#zastaveni-${i + 1}`}><span aria-hidden="true">{i + 1}</span><span class="visually-hidden">Zastavení {i + 1}: </span>{s.entry!.data.title}</a>)}
+      </nav>
+    </header>
+
+    <ol class="wrap trail__stops">
+      {steps.map((s, i) => {
+        const d = s.entry!.data;
+        return (
+          <li class="stop" id={`zastaveni-${i + 1}`}>
+            <span class="stop__dot" aria-hidden="true">{i + 1}</span>
+            <div class="stop__body">
+              <p class="label stop__meta">Zastavení {i + 1} · {kindLabel[d.kind]}{d.creator && ` · ${d.creator}`}{languageLabel[d.languageStatus] && ` · ${languageLabel[d.languageStatus]}`}</p>
+              <h2 class="stop__title"><a href={href(itemPath(s.entry!.id))}>{d.title}</a></h2>
+              {d.summary && <p class="stop__comment">{d.summary}</p>}
+              <div class="stop__q">
+                <h3 class="label">Otázka na cestě</h3>
+                <p>{s.prompt}</p>
+                {d.question && d.question !== s.prompt && <p class="meta">K dílu: {d.question}</p>}
+              </div>
+            </div>
+          </li>
+        );
+      })}
     </ol>
-    {t.closingQuestion && <section class="itin__q"><h2 class="label">Na závěr</h2><p class="h3">{t.closingQuestion}</p></section>}
-    {t.note && <p class="meta">{t.note}</p>}
+
+    {t.closingQuestion && (
+      <section class="wrap trail__end" aria-labelledby="te">
+        <h2 class="label" id="te">Na konci cesty</h2>
+        <p class="trail__endq">{t.closingQuestion}</p>
+      </section>
+    )}
+
+    <nav class="wrap trail__more" aria-label="Pokračovat v Čítárně">
+      {shelfOk && (
+        <section aria-labelledby="tp">
+          <h2 class="h3" id="tp">Tematická police</h2>
+          <p><a href={href(shelfPath(shelf.id))}>{shelf.data.title}</a><br /><span class="meta">{shelf.data.summary}</span></p>
+        </section>
+      )}
+      {others.length > 0 && (
+        <section aria-labelledby="to">
+          <h2 class="h3" id="to">Další cesty příběhy</h2>
+          <ul class="trail__list">{others.map((o) => <li><a href={href(itineraryPath(o.id))}>{o.data.title}</a></li>)}</ul>
+        </section>
+      )}
+    </nav>
   </article>
 </BaseLayout>
 <style>
-  .itin { padding-block: 2.5rem var(--section); display: grid; gap: 1.25rem; max-width: 52rem; }
-  .itin > .label a { color: inherit; }
-  .itin__steps { list-style: none; padding: 0; border-top: 1px solid var(--line); counter-reset: none; }
-  .itin__steps li { display: grid; gap: 0.3rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line-soft); }
-  .itin__item { font-size: var(--fs-l); font-weight: 700; }
-  .itin__q { padding-top: 1rem; border-top: 1px solid var(--line); }
+  .trail { padding-bottom: var(--section); }
+  .trail__head { display: grid; gap: 1rem; padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) 2rem; border-bottom: 1px solid var(--line); }
+  .trail__head > * { max-width: 52rem; }
+  .trail__head .label a { color: inherit; }
+  .trail__note { font-size: var(--fs-s); color: var(--ink-2); }
+  .trail__jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .trail__jump a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.35rem 0.8rem 0.35rem 0.4rem; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-size: var(--fs-s); }
+  .trail__jump a:hover { background: var(--paper-2); }
+  .trail__jump a > span[aria-hidden] { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid var(--muni-blue); font-weight: 700; color: var(--muni-blue); }
+
+  /* Svislá stezka */
+  .trail__stops { list-style: none; padding-block: 2.5rem 1rem; display: grid; gap: 0; }
+  .stop { position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding-bottom: 2.5rem; scroll-margin-top: 6rem; }
+  .stop::before { content: ''; position: absolute; left: 1.5rem; top: 3rem; bottom: 0; border-left: 2px dashed var(--ink); transform: translateX(-1px); }
+  .stop:last-child::before { display: none; }
+  .stop__dot { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--muni-blue); background: var(--paper); font-weight: 700; font-size: var(--fs-l); color: var(--muni-blue); position: relative; }
+  .stop__body { display: grid; gap: 0.6rem; max-width: 46rem; padding-top: 0.4rem; }
+  .stop__meta { color: var(--ink-2); }
+  .stop__title { font-size: var(--fs-xl); line-height: 1.15; overflow-wrap: break-word; }
+  .stop__comment { color: var(--ink-2); font-size: var(--fs-m); }
+  .stop__q { display: grid; gap: 0.3rem; padding: 1rem 1.25rem; background: var(--paper-2); border-left: 4px solid var(--muni-blue); }
+  .stop__q p:not(.meta) { font-size: var(--fs-l); font-weight: 700; line-height: 1.25; }
+
+  .trail__end { padding-block: 2rem; border-top: 1px solid var(--line); }
+  .trail__endq { margin-top: 0.5rem; font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; max-width: 30ch; }
+  .trail__more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: var(--gap); padding-top: 2rem; border-top: 1px solid var(--line); }
+  .trail__more a { font-weight: 700; }
+  .trail__list { list-style: none; padding: 0; margin-top: 0.75rem; display: grid; gap: 0.5rem; }
 </style>

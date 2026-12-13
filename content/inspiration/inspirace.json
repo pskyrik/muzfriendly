@@ -8,10 +8,18 @@
     "Profesní prostředí pro knihovníky: české a zahraniční příklady praxe, inspirativní projekty a organizace, odborná literatura, podcasty a metodiky."
   ],
   "citarna": {
-    "motto": "Příběhy, které rozšiřují možnosti mužství.",
+    "motto": "Příběhy, které rozšiřují naše představy.",
+    "tagline": "Knihy, filmy, seriály, hry a podcasty o mužích, vztazích, péči a životních změnách.",
     "lead": [
-      "Neexistuje jediný příběh o tom, jak být mužem. Knihy, filmy, hry a podcasty umožňují poznávat odlišné zkušenosti a promýšlet vlastní vztahy.",
-      "Biblioterapeutická čítárna MužFriendly volně navazuje na tradici projektu BiblioHelp.cz, nikoli na jeho oficiální obnovení. Nabízí kulturní inspiraci, nikoli léčbu ani hodnocení mužství. Některá díla jsou pozitivní inspirací, jiná kritickým zrcadlem. Výběr je otevřený všem, s důrazem na zkušenosti mužů 35+."
+      "Jaké to je být tátou? Co pro nás znamená přátelství? Jak se vyrovnáváme se změnami, stárnutím, očekáváními druhých nebo vlastní zranitelností? A jaké další způsoby života si dokážeme představit?",
+      "Čítárna nabízí kulturní díla, která otevírají různé perspektivy mužství a lidských vztahů. Vyberte si téma, které vás právě zajímá, nebo objevujte souvislosti mezi několika příběhy.",
+      "Čítárna je otevřená všem. Nemusíte hledat odpovědi. Někdy stačí objevit novou otázku."
+    ],
+    "about": [
+      "Biblioterapeutická čítárna MužFriendly pracuje s biblioterapií v jejím rozvojovém, kulturním a reflektivním pojetí: kniha, film nebo hra jsou podnětem k přemýšlení o vlastní zkušenosti a k rozhovoru s druhými. Některá díla jsou pozitivní inspirací, jiná kritickým zrcadlem. Výběr je otevřený všem, s důrazem na zkušenosti mužů 35+.",
+      "Knihovny mohou police a cesty využít ve čtenářských skupinách, při kulturních akcích, promítáních s diskusí nebo komunitních setkáních.",
+      "Čítárna nabízí kulturní inspiraci, ne léčbu ani hodnocení mužství. Jednotlivým dílům nepřisuzuje terapeutické účinky a nenahrazuje psychologickou, terapeutickou ani zdravotní péči. Anotace jsou kurátorské interpretace, ne empirické důkazy. Před použitím ověřte dostupnost, licence pro veřejné promítání či čtení ukázek a upozornění na citlivý obsah.",
+      "Čítárna volně navazuje na tradici projektu BiblioHelp.cz, nikoli na jeho oficiální obnovení."
     ]
   },
   "parts": [

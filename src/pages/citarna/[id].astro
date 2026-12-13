@@ -24,7 +24,7 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
 ---
 <BaseLayout title={d.title} description={d.summary || `${kindLabel[d.kind]} v Biblioterapeutické čítárně MužFriendly.`}>
   <article class="wrap item">
-    <p class="label"><a href={href('/citarna/')}>Čítárna</a> / {kindLabel[d.kind]}</p>
+    <p class="label"><a href={href('/citarna/')}>Čítárna</a> / <a href={href('/citarna/katalog/')}>Katalog Čítárny</a> / {kindLabel[d.kind]}</p>
     <header class="item__head">
       <svg class={`item__motif item__motif--${motif}`} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         {motif === 'square' && <rect x="8" y="8" width="32" height="32" />}
@@ -88,7 +88,7 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
     {(shelves.length > 0 || itineraries.length > 0 || dims.length > 0 || programs.length > 0) && (
       <nav class="item__links" aria-label="Souvislosti">
         {shelves.length > 0 && <p><span class="label">Police</span><br />{shelves.map((s, i) => <>{i > 0 && ' · '}<a href={href(shelfPath(s.id))}>{s.data.title}</a></>)}</p>}
-        {itineraries.length > 0 && <p><span class="label">Itineráře</span><br />{itineraries.map((t, i) => <>{i > 0 && ' · '}<a href={href(itineraryPath(t.id))}>{t.data.title}</a></>)}</p>}
+        {itineraries.length > 0 && <p><span class="label">Cesty příběhy</span><br />{itineraries.map((t, i) => <>{i > 0 && ' · '}<a href={href(itineraryPath(t.id))}>{t.data.title}</a></>)}</p>}
         {dims.length > 0 && <p><span class="label">Dimenze zdravých maskulinit</span><br />{dims.map((x, i) => <>{i > 0 && ' · '}<a href={href(`/porozumet/#dim-${x.id}`)}>{x.data.title}</a></>)}<br /><span class="meta">Osm dimenzí je návrhový rámec projektu, ne validovaná škála.</span></p>}
         {programs.length > 0 && <p><span class="label">Programy pro knihovny</span><br />{programs.map((p, i) => <>{i > 0 && ' · '}<a href={href(programAnchor(p.id))}>{p.data.title}</a></>)}</p>}
       </nav>

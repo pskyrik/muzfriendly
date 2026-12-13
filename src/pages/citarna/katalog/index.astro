@@ -1,0 +1,124 @@
+---
+/**
+ * Katalog Čítárny: všechna díla s vyhledáváním a filtry (téma = police, médium, publikum, jazyk).
+ * Parametry ?hledat=&police=&medium=&publikum=&jazyk= se drží v adrese; staré odkazy /citarna/?police=… sem přesměruje /citarna/.
+ * Bez JS se zobrazí všechna díla. Počet ukazuje jen skutečně zveřejněné položky.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import CultureCard from '../../../components/inspirace/CultureCard.astro';
+import { visible } from '../../../lib/content';
+import { kindLabel, audienceLabel, languageGroupLabel, gatedVisible, plural } from '../../../lib/inspirace';
+import { href } from '../../../lib/site';
+
+const items = (await visible('culture')).filter((i) => i.data.status !== 'placeholder' && i.data.audiences.includes('public')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
+const published = items.filter((i) => i.data.status === 'published').length;
+const shelves = (await gatedVisible('shelves')).sort((a, b) => a.data.order - b.data.order);
+const kinds = Object.keys(kindLabel).filter((k) => items.some((i) => i.data.kind === k));
+const langs = Object.keys(languageGroupLabel);
+const isDev = import.meta.env.DEV;
+---
+<BaseLayout title="Katalog Čítárny" description="Všechna díla Čítárny MužFriendly: knihy, filmy, seriály, hry a podcasty s vyhledáváním a filtry podle tématu, média, publika a jazyka.">
+  <PageHead no="07" eyebrow="Čítárna" title="Katalog Čítárny" lead="Hledáte konkrétní knihu, film, hru nebo podcast? Procházejte všechna díla a využijte vyhledávání nebo tematické filtry." />
+  <p class="wrap cat__back"><a href={href('/citarna/')}>← Zpět do Čítárny</a> · <a href={href('/citarna/#police')}>Tematické police</a> · <a href={href('/citarna/#itinerare')}>Cesty příběhy</a></p>
+
+  <section class="wrap cit" aria-labelledby="cit-count">
+    <p class="cit__count" id="cit-count">
+      <strong>{published}</strong> {published === 1 ? 'zveřejněné dílo' : published >= 2 && published <= 4 ? 'zveřejněná díla' : 'zveřejněných děl'}
+      {isDev && items.length > published && <span class="meta"> · ve vývojovém náhledu navíc {items.length - published} v revizi (na webu se nezobrazí)</span>}
+    </p>
+
+    {items.length === 0 ? (
+      <Placeholder source="balíček Inspirace"><p>Položky čítárny procházejí redakční kontrolou metadat, dostupnosti v češtině a citlivého obsahu. Zveřejníme je postupně.</p></Placeholder>
+    ) : (
+      <>
+        <form class="cit__filter no-print" data-cit-filter hidden aria-label="Vyhledávání a filtr katalogu" onsubmit="return false">
+          <div class="cit__f cit__f--q">
+            <label for="f-q">Hledat</label>
+            <input id="f-q" name="hledat" type="search" autocomplete="off" placeholder="Název nebo autor" />
+          </div>
+          <div class="cit__f">
+            <label for="f-shelf">Téma</label>
+            <select id="f-shelf" name="police"><option value="">Všechna témata</option>{shelves.map((s) => <option value={s.id}>{s.data.title}</option>)}</select>
+          </div>
+          <div class="cit__f">
+            <label for="f-kind">Médium</label>
+            <select id="f-kind" name="medium"><option value="">Všechna média</option>{kinds.map((k) => <option value={k}>{kindLabel[k]}</option>)}</select>
+          </div>
+          <div class="cit__f">
+            <label for="f-aud">Publikum</label>
+            <select id="f-aud" name="publikum"><option value="">Všichni</option>{Object.entries(audienceLabel).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+          </div>
+          <div class="cit__f">
+            <label for="f-lang">Jazyk</label>
+            <select id="f-lang" name="jazyk"><option value="">Všechny</option>{langs.map((k) => <option value={k}>{languageGroupLabel[k]}</option>)}</select>
+          </div>
+          <button type="button" class="btn" data-reset>Zrušit filtr</button>
+          <p class="meta cit__live" role="status" aria-live="polite" data-live></p>
+        </form>
+        <h2 class="visually-hidden">Díla v katalogu</h2>
+        <ul class="cit__grid" data-cit-grid>
+          {items.map((i) => <CultureCard item={i} />)}
+        </ul>
+        <p class="meta" data-empty hidden>Této kombinaci neodpovídá žádné dílo. Zkuste hledání nebo filtr rozšířit.</p>
+      </>
+    )}
+    <p class="meta">{plural(shelves.length, ['tematická police', 'tematické police', 'tematických polic'])} a cesty příběhy najdete na <a href={href('/citarna/')}>úvodní stránce Čítárny</a>.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-cit-filter]');
+  const grid = document.querySelector<HTMLElement>('[data-cit-grid]');
+  if (form && grid) {
+    form.hidden = false;
+    const cards = [...grid.querySelectorAll<HTMLElement>('.cc')];
+    const live = form.querySelector<HTMLElement>('[data-live]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const fold = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+    const text = new Map(cards.map((c) => [c, fold(c.textContent ?? '')]));
+    const q = form.querySelector<HTMLInputElement>('[name="hledat"]')!;
+    const sel = (n: string) => form.querySelector<HTMLSelectElement>(`select[name="${n}"]`)!;
+    const keys = ['police', 'medium', 'publikum', 'jazyk'] as const;
+    const params = new URLSearchParams(location.search);
+    q.value = params.get('hledat') ?? '';
+    keys.forEach((k) => { const v = params.get(k); if (v && [...sel(k).options].some((o) => o.value === v)) sel(k).value = v; });
+    const apply = () => {
+      const [shelf, kind, aud, lang] = keys.map((k) => sel(k).value);
+      const words = fold(q.value).split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const c of cards) {
+        const ok = (!shelf || c.dataset.shelves!.split(' ').includes(shelf)) && (!kind || c.dataset.kind === kind) && (!aud || c.dataset.aud!.split(' ').includes(aud)) && (!lang || c.dataset.lang === lang) && words.every((w) => text.get(c)!.includes(w));
+        c.hidden = !ok; if (ok) n++;
+      }
+      empty.hidden = n > 0;
+      live.textContent = n === cards.length ? `Zobrazena všechna díla (${n}).` : `Zobrazeno ${n} z ${cards.length} děl.`;
+      const u = new URLSearchParams(); if (q.value.trim()) u.set('hledat', q.value.trim()); keys.forEach((k) => sel(k).value && u.set(k, sel(k).value));
+      history.replaceState(null, '', u.toString() ? `?${u}` : location.pathname);
+    };
+    form.addEventListener('change', apply);
+    q.addEventListener('input', apply);
+    form.querySelector('[data-reset]')!.addEventListener('click', () => { q.value = ''; keys.forEach((k) => (sel(k).value = '')); apply(); });
+    window.addEventListener('beforeprint', () => cards.forEach((c) => (c.hidden = false)));
+    window.addEventListener('afterprint', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .cat__back { padding-top: 1.25rem; font-size: var(--fs-s); }
+  .cit { padding-block: 2rem var(--section); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .cit__count { font-size: var(--fs-l); }
+  .cit__filter { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; padding: 1.25rem; border: 1px solid var(--ink); }
+  .cit__filter[hidden] { display: none; }
+  .cit__f { display: grid; gap: 0.3rem; min-width: 0; flex: 1 1 12rem; }
+  .cit__f--q { flex-basis: 100%; }
+  .cit__f label { font-weight: 700; font-size: var(--fs-s); }
+  .cit__f select, .cit__f input { width: 100%; min-width: 0; min-height: 44px; padding: 0 0.6rem; border: 1px solid var(--ink); background: var(--paper); font: inherit; max-width: 100%; border-radius: 0; }
+  .cit__filter .btn { min-height: 44px; }
+  .cit__live { flex-basis: 100%; }
+  .cit__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--gap); padding: 0; }
+  .cit__grid :global(.cc[hidden]) { display: none; }
+  @media print { .cit__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

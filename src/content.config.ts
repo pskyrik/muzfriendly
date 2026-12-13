@@ -489,7 +489,7 @@ const inspiration = defineCollection({
     motto: z.string().default(''),
     lead: z.array(z.string()).default([]),
     /** Úvod sekce 07 Biblioterapeutická čítárna. */
-    citarna: z.object({ motto: z.string().default(''), lead: z.array(z.string()).default([]) }).optional(),
+    citarna: z.object({ motto: z.string().default(''), tagline: z.string().default(''), lead: z.array(z.string()).default([]), about: z.array(z.string()).default([]) }).optional(),
     parts: z.array(z.object({ id: z.enum(['citarna', 'zdroje', 'praxe', 'studio']), title: z.string(), lead: z.string() })).default([]),
     /** Úvod a slovníky Laboratoře inspirace. */
     lab: z.object({

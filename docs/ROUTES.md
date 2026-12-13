@@ -14,7 +14,7 @@ Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve ve�
 | 04 | Imaginace | Imaginace | `/imaginace/` |
 | 05 | Nástrojovna | Nástrojovna | `/nastrojovna/` |
 | 06 | Inspirace | Inspirace (Knihovny mohou být i jiné.) | `/inspirace/` |
-| 07 | Čítárna | Biblioterapeutická čítárna MužFriendly | `/citarna/` |
+| 07 | Čítárna | Čítárna (plně Biblioterapeutická čítárna MužFriendly, v bloku O Čítárně) | `/citarna/` |
 | 08 | O projektu | O projektu | `/projekt/` |
 
 Pořadí a čísla jsou v `src/lib/site.ts` (`nav`); hlavička, mobilní menu i patička je berou odtud. Čísla v záhlaví stránek (`PageHead no`) a na titulní stránce musí odpovídat této tabulce. Inspirace a Čítárna jsou dvě samostatné sekce s jiným publikem; sdílejí data kulturních položek (`culture`) a úvodní texty v `content/inspiration/inspirace.json` (`motto`/`lead` pro Inspiraci, `citarna.motto`/`citarna.lead` pro Čítárnu).
@@ -51,10 +51,11 @@ Titulní stránka je rozdělená do tří celků: **I Porozumět světu mužů**
 | `/inspirace/` | 06 Inspirace: rozcestník (Laboratoř inspirace, Knihovna pro knihovníky) | inspiration, culture, caseStudies |
 | `/inspirace/praxe/` + `/<id>/` | Laboratoř inspirace: úvod, doporučený výběr, zahraniční kolekce s filtrem (`?tema=&princip=&zeme=&typ=&q=`, více hodnot opakováním parametru, `#zahranici`), `#cesko`, `#experimenty`. Detail: O projektu, Náš návrh pro knihovny, Hranice a doloženost, zařazení, Souvisí | caseStudies, culture, inspiration (`lab`), dimensions, workshops |
 | `/inspirace/zdroje/` | Knihovna pro knihovníky: literatura, podcasty, profesní organizace (`#organizace`, caseStudies s `collection: professional`), programy, metodika (`#programy`, `#program-N`, `#metodika`) | culture, caseStudies, programs, inspiration |
-| `/citarna/` | 07 Biblioterapeutická čítárna MužFriendly (`?police=&medium=&publikum=&jazyk=`, `#police`, `#itinerare`) | culture, shelves, itineraries, inspiration |
+| `/citarna/` | 07 Čítárna: úvod, dvě vstupní brány, `#police` Tematické police, `#itinerare` Cesty příběhy, Katalog, Kurátorské studio, `#o-citarne`. Starší odkazy s parametry filtru přesměruje na katalog | culture, shelves, itineraries, inspiration |
+| `/citarna/katalog/` | Katalog Čítárny, v adrese `?hledat=&police=&medium=&publikum=&jazyk=` | culture, shelves |
 | `/citarna/<id>/` | Detail kulturní položky (ID z content/culture) | culture |
-| `/citarna/police/<slug>/` | Tematická police | shelves |
-| `/citarna/itinerare/<id>/` | Kulturní itinerář | itineraries |
+| `/citarna/police/<slug>/` | Tematická police (ilustrace Sketchnotes, otázka, díla, cesty, příbuzné police podle společných dimenzí) | shelves |
+| `/citarna/itinerare/<id>/` | Cesta příběhy (interně itinerář), zastavení `#zastaveni-1` … | itineraries |
 | `/citarna/studio/` | Kurátorské studio, Atlas péče, návrh díla (jen localStorage) | culture, inspiration |
 | `/projekt/` | 08 O projektu: vizitka projektu (`#proc-muzi`, `#proc-knihovny`, `#kontakt`, `#financovani`) | statický text |
 | `/sitemap.xml` | Mapa webu: všechny stránky kromě přesměrování a `noindex`, generuje se při buildu | dist |

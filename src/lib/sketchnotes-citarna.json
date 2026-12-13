@@ -1,0 +1,101 @@
+{
+  "source": "MuzFriendly_Sketchnotes_v1/manifest.json (výběr pro Čítárnu)",
+  "assets": {
+    "shelf-01-identita": {
+      "src": "/images/sketchnotes/reading-room/shelf-01-identita.webp",
+      "width": 535,
+      "height": 528,
+      "alt": "Muž stojící před zrcadlem, ve kterém vidí různé životní role."
+    },
+    "shelf-02-emoce": {
+      "src": "/images/sketchnotes/reading-room/shelf-02-emoce.webp",
+      "width": 498,
+      "height": 506,
+      "alt": "Muž uvažující nad vlastními emocemi obklopený bublinami."
+    },
+    "shelf-03-pratelstvi": {
+      "src": "/images/sketchnotes/reading-room/shelf-03-pratelstvi.webp",
+      "width": 570,
+      "height": 458,
+      "alt": "Dva muži sedící u stolu s kávou a telefonem v přátelském rozhovoru."
+    },
+    "shelf-04-otcovstvi": {
+      "src": "/images/sketchnotes/reading-room/shelf-04-otcovstvi.webp",
+      "width": 569,
+      "height": 512,
+      "alt": "Otec s malým dítětem sedící na koberci a stavějící věž z kostek."
+    },
+    "shelf-05-domacnost": {
+      "src": "/images/sketchnotes/reading-room/shelf-05-domacnost.webp",
+      "width": 581,
+      "height": 487,
+      "alt": "Muž v zástěře myje nádobí v kuchyni, v pozadí partnerka věší prádlo."
+    },
+    "shelf-06-partnerstvi": {
+      "src": "/images/sketchnotes/reading-room/shelf-06-partnerstvi.webp",
+      "width": 639,
+      "height": 521,
+      "alt": "Dvojice sedící v blízkosti a držící se za ruce na pohovce."
+    },
+    "shelf-07-respekt": {
+      "src": "/images/sketchnotes/reading-room/shelf-07-respekt.webp",
+      "width": 547,
+      "height": 481,
+      "alt": "Dva muži v klidném a respektujícím rozhovoru se symbolem otevřené dlaně."
+    },
+    "shelf-08-zdravi": {
+      "src": "/images/sketchnotes/reading-room/shelf-08-zdravi.webp",
+      "width": 494,
+      "height": 497,
+      "alt": "Muž přijímající podporu a čaj od přítele na lavičce."
+    },
+    "shelf-09-zivotni-zmeny": {
+      "src": "/images/sketchnotes/reading-room/shelf-09-zivotni-zmeny.webp",
+      "width": 506,
+      "height": 515,
+      "alt": "Muž s batohem procházející otevřenými dveřmi na novou cestu."
+    },
+    "shelf-10-prace-a-smysl": {
+      "src": "/images/sketchnotes/reading-room/shelf-10-prace-a-smysl.webp",
+      "width": 526,
+      "height": 506,
+      "alt": "Muž hrající v křesle na kytaru s odloženým pracovním kufříkem vedle sebe."
+    },
+    "shelf-11-predavani-zkusenosti": {
+      "src": "/images/sketchnotes/reading-room/shelf-11-predavani-zkusenosti.webp",
+      "width": 523,
+      "height": 480,
+      "alt": "Starší muž a chlapec společně vyrábějící dřevěnou krabičku v dílně."
+    },
+    "shelf-12-starnuti": {
+      "src": "/images/sketchnotes/reading-room/shelf-12-starnuti.webp",
+      "width": 543,
+      "height": 548,
+      "alt": "Starší muž s brýlemi čtoucí knihu v houpacím křesle na verandě."
+    },
+    "shelf-13-vychova-synu": {
+      "src": "/images/sketchnotes/reading-room/shelf-13-vychova-synu.webp",
+      "width": 544,
+      "height": 477,
+      "alt": "Dospělý muž a dospívající chlapec v soustředěném rozhovoru na lavičce."
+    },
+    "shelf-14-muzstvi-jinak": {
+      "src": "/images/sketchnotes/reading-room/shelf-14-muzstvi-jinak.webp",
+      "width": 504,
+      "height": 518,
+      "alt": "Tři různorodí muži různého věku a profesí jdoucí společně vedle sebe."
+    },
+    "media-itinerary": {
+      "src": "/images/sketchnotes/media/media-itinerary.webp",
+      "width": 384,
+      "height": 344,
+      "alt": "Ikona kulturního itineráře."
+    },
+    "media-bookshelf": {
+      "src": "/images/sketchnotes/media/media-bookshelf.webp",
+      "width": 365,
+      "height": 363,
+      "alt": "Ikona tematické knihovní police."
+    }
+  }
+}

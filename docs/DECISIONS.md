@@ -2,6 +2,9 @@
 
 Záznam důležitých technických a produktových rozhodnutí. Nové přidávej nahoru.
 
+## 2026-12-13 · Čítárna UX/UI v2
+Čítárna se otevírá životními tématy, ne katalogem. Katalog s filtry se přesunul na /citarna/katalog/; skript na /citarna/ přesměruje starší odkazy s parametry filtru, takže nic nepřestane fungovat. Veřejný název itinerářů je Cesty příběhy, interní kolekce, ID a adresy zůstávají. Na kartách polic se používají ilustrace Sketchnotes s prázdným alt (název je v odkazu), na detailu police s popisem z manifestu. Grafická cesta na kartě ukazuje skutečný počet zastavení. Příbuzné police se odvozují ze společných dimenzí v datech.
+
 ## 2026-12-13 · Nástrojovna v1b: technická adaptace balíčku
 Transportní obálky balíčku `nastrojovna-v1b` jsou převedené do kolekcí: průvodce a Zrcadlo do `toolbox` (s vlastním stavem, objekt zůstává published), porady do nové kolekce `meetings`, program do `sprints`, osnova do `studies` (kind handbook). Porada ze sekce Proč se přesunula do `meetings` beze změny obsahu i klíče plátna a zůstává published, aby nezmizela z /proc/. Nové stránky v1b vznikají jen tehdy, když je jejich obsah veřejný (dynamická cesta bez parametrů), takže se neúplný průvodce nedostane do produkce. Katalog se přesunul na /nastrojovna/katalog/; /nastrojovna/ je rozcestník se zachovanými kotvami.
 

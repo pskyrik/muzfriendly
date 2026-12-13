@@ -2,6 +2,15 @@
 
 _Aktualizováno 2026-12-13. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md)_
 
+## Čítárna UX/UI v2 (větev `citarna/ux-v2`, 2026-12-13, ke společné kontrole)
+
+- [x] Nová hierarchie /citarna/: úvod, dvě brány, police, cesty, katalog, studio, O Čítárně
+- [x] Katalog Čítárny na /citarna/katalog/ s vyhledáváním; staré parametry filtru přesměrované
+- [x] 14 ilustrací polic a 2 ikony bran ze Sketchnotes v1 (podle manifestu)
+- [x] Přejmenování: Cesty příběhy, Síla a respekt, Jaké vzory předáváme?, Mnoho způsobů, jak být mužem (ID a adresy beze změny)
+- [ ] Společná kontrola a schválení; poté sloučení do main
+- [ ] Hlavní ilustrace Čítárny (v balíčku Sketchnotes v1 není)
+
 ## Nástrojovna v1b ✅ zveřejněno 2026-12-13
 
 - [x] Rozcestník /nastrojovna/ (kotvy zachované, návrh služby na #navrh-sluzby), katalog /nastrojovna/katalog/ s filtry v adrese
