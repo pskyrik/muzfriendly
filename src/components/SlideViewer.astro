@@ -1,0 +1,86 @@
+---
+/**
+ * Jednoduchý prohlížeč prezentace: jeden snímek, předchozí / další, počitadlo.
+ * Snímky jsou obrázky převedené z PDF (npm run slides → public/slides, src/lib/slides.json).
+ * Bez JavaScriptu se snímky zobrazí pod sebou.
+ */
+import slides from '../lib/slides.json';
+import { href } from '../lib/site';
+
+interface Props { deck: string; title: string }
+const { deck, title } = Astro.props;
+const d = (slides as Record<string, { width: number; height: number; slides: { src: string; text: string }[] }>)[deck];
+const total = d?.slides.length ?? 0;
+const alt = (n: number, text: string) => {
+  const t = text.length > 300 ? text.slice(0, 297).replace(/\s\S*$/, '') + ' …' : text;
+  return `Snímek ${n} z ${total}${t ? ': ' + t : ''}`;
+};
+---
+{d && (
+  <figure class="sv" data-sv aria-roledescription="prezentace" aria-label={title}>
+    <ol class="sv__slides" tabindex="0" aria-label="Snímky – listujte šipkami vlevo a vpravo">
+      {d.slides.map((s, i) => (
+        <li class="sv__slide" data-i={i} aria-hidden={i === 0 ? undefined : 'true'}>
+          <img src={href(s.src)} width={d.width} height={d.height} alt={alt(i + 1, s.text)} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+        </li>
+      ))}
+    </ol>
+    <div class="sv__bar" hidden>
+      <button type="button" class="sv__btn" data-sv-prev disabled><span aria-hidden="true">←</span> Předchozí</button>
+      <p class="sv__count label" aria-live="polite"><span data-sv-now>1</span> / {total}</p>
+      <button type="button" class="sv__btn" data-sv-next>Další <span aria-hidden="true">→</span></button>
+    </div>
+  </figure>
+)}
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-sv]')) {
+    const list = root.querySelector<HTMLElement>('.sv__slides')!;
+    const items = [...root.querySelectorAll<HTMLElement>('.sv__slide')];
+    const prev = root.querySelector<HTMLButtonElement>('[data-sv-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-sv-next]')!;
+    const now = root.querySelector<HTMLElement>('[data-sv-now]')!;
+    const bar = root.querySelector<HTMLElement>('.sv__bar')!;
+    let i = 0;
+    const preload = (k: number) => { const img = items[k]?.querySelector('img'); if (img) img.loading = 'eager'; };
+    const show = (k: number) => {
+      i = Math.max(0, Math.min(items.length - 1, k));
+      items.forEach((el, n) => { el.classList.toggle('is-current', n === i); n === i ? el.removeAttribute('aria-hidden') : el.setAttribute('aria-hidden', 'true'); });
+      preload(i); preload(i + 1);
+      now.textContent = String(i + 1);
+      prev.disabled = i === 0;
+      next.disabled = i === items.length - 1;
+    };
+    root.classList.add('sv--js');
+    bar.hidden = false;
+    show(0);
+    prev.addEventListener('click', () => show(i - 1));
+    next.addEventListener('click', () => show(i + 1));
+    list.addEventListener('click', (e) => { if (swiped) { swiped = false; return; } const r = list.getBoundingClientRect(); show(e.clientX - r.left < r.width / 3 ? i - 1 : i + 1); });
+    list.addEventListener('keydown', (e) => {
+      const k = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: items.length - 1 }[e.key];
+      if (k !== undefined) { e.preventDefault(); show(k); }
+    });
+    let x0: number | null = null; let swiped = false;
+    list.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    list.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { swiped = true; e.preventDefault(); show(dx < 0 ? i + 1 : i - 1); } });
+  }
+</script>
+
+<style>
+  .sv { margin: 1rem 0 0; }
+  .sv__slides { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .sv__slide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  .sv--js .sv__slides { gap: 0; cursor: pointer; touch-action: pan-y; user-select: none; }
+  .sv--js .sv__slide { display: none; }
+  .sv--js .sv__slide.is-current { display: block; }
+  .sv__slides:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 3px; }
+  .sv__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 0.75rem; }
+  .sv__bar[hidden] { display: none; }
+  .sv__btn { font: inherit; font-size: var(--fs-s); padding: 0.55rem 0.9rem; border: 1px solid var(--ink); background: var(--paper, #fff); color: var(--ink); cursor: pointer; justify-self: start; }
+  .sv__btn[data-sv-next] { justify-self: end; }
+  .sv__btn:hover:not(:disabled) { background: var(--ink); color: var(--paper, #fff); }
+  .sv__btn:disabled { opacity: 0.35; cursor: default; }
+  .sv__btn:focus-visible { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  .sv__count { margin: 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+</style>

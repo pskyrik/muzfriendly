@@ -12,6 +12,8 @@ import { getCollection, getEntries, getEntry, render } from 'astro:content';
 import { statSync } from 'node:fs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Placeholder from '../../components/Placeholder.astro';
+import SlideViewer from '../../components/SlideViewer.astro';
+import slideDecks from '../../lib/slides.json';
 import StatusBadge from '../../components/StatusBadge.astro';
 import Mirror from '../../components/imaginace/Mirror.astro';
 import SituationCards from '../../components/imaginace/SituationCards.astro';
@@ -84,6 +86,8 @@ const stepHref = (ref?: string) => (!ref ? undefined : ref.startsWith('#') ? ref
 const journal = await journalChapters(entry.id);
 const hmwField = kit?.data.journal.find((f) => /výzv/i.test(f.label) && !f.from)?.id;
 const presentation = dl('presentation');
+const deck = presentation.find((d) => d.data.format === 'pdf' && d.id in slideDecks);
+const deckCount = deck ? (slideDecks as Record<string, { slides: unknown[] }>)[deck.id].slides.length : 0;
 const wArt = workshopArt(w.number);
 const methodology = dl('methodology');
 ---
@@ -252,11 +256,12 @@ const methodology = dl('methodology');
             <!-- 04 Vzdělávání -->
             <section id="vzdelavani" class="area">
               <h2 class="area__title"><span class="label">04</span> Vzdělávání</h2>
-              <div class="block" id="prezentace">
+              <div class="block block--wide" id="prezentace">
                 <h3 class="block__title">Prezentace</h3>
                 {presentation.length ? (
                   <>
-                    <p>Prezentace k workshopu (38 snímků). Verzi PPTX můžete upravit pro svou knihovnu.</p>
+                    <p>Prezentace k workshopu{deckCount > 0 && ` (${deckCount} snímků)`}. Verzi PPTX můžete upravit pro svou knihovnu.</p>
+                    {deck && <SlideViewer deck={deck.id} title={`Prezentace – ${w.verb}`} />}
                     <ul class="files">{presentation.map((d) => <li><a href={href(`/downloads/${d.data.file}`)} download>{d.data.title}</a> <span class="label">{fmt(d.data.format)} · {size(d.data.file)}</span></li>)}</ul>
                   </>
                 ) : <Placeholder source={src}><p>Prezentace k workshopu (PDF a editovatelná verze).</p></Placeholder>}

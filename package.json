@@ -11,7 +11,8 @@
     "test:guide": "node scripts/test-guide.mjs",
     "content:check": "node scripts/content-inbox.mjs check",
     "content:import": "node scripts/content-inbox.mjs import",
-    "content:publish": "node scripts/content-inbox.mjs publish"
+    "content:publish": "node scripts/content-inbox.mjs publish",
+    "slides": "node scripts/slides-from-pdf.mjs"
   },
   "dependencies": {
     "astro": "^7.5.1",
@@ -22,7 +23,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@napi-rs/canvas": "^1.2.1",
     "@types/node": "^22.20.8",
+    "pdfjs-dist": "^6.5.438",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   }
 }
