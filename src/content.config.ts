@@ -271,7 +271,7 @@ const caseStudies = defineCollection({
 });
 
 /* ------------------------------------------------------------------ */
-/* Inspirace a čítárna (sekce 06)                                       */
+/* Inspirace (sekce 06) a Čítárna (sekce 07)                           */
 /* ------------------------------------------------------------------ */
 
 /** Médium kulturní položky. */
@@ -330,13 +330,16 @@ const culture = defineCollection({
   }),
 });
 
-/** Texty sekce Inspirace: úvod, tři části, metodika kurátorství a podklady pro Studio. JSON (content/inspiration/inspirace.json). */
+/** Texty sekcí Inspirace (06) a Čítárna (07): úvody, části, metodika kurátorství a podklady pro Studio. JSON (content/inspiration/inspirace.json). */
 const inspiration = defineCollection({
   loader: json('inspiration'),
   schema: z.object({
     ...base,
+    /** Úvod sekce 06 Inspirace. */
     motto: z.string().default(''),
     lead: z.array(z.string()).default([]),
+    /** Úvod sekce 07 Biblioterapeutická čítárna. */
+    citarna: z.object({ motto: z.string().default(''), lead: z.array(z.string()).default([]) }).optional(),
     parts: z.array(z.object({ id: z.enum(['citarna', 'zdroje', 'praxe', 'studio']), title: z.string(), lead: z.string() })).default([]),
     methodology: z.object({
       title: z.string(),

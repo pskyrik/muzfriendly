@@ -1,13 +1,19 @@
 {
-  "title": "Inspirace a čítárna",
+  "title": "Inspirace a Čítárna",
   "summary": "Příběhy, které rozšiřují možnosti mužství.",
   "status": "published",
   "updated": "2026-12-12",
-  "motto": "Příběhy, které rozšiřují možnosti mužství.",
+  "motto": "Knihovny mohou být i jiné.",
   "lead": [
-    "Neexistuje jediný příběh o tom, jak být mužem. Knihy, filmy, hry a podcasty umožňují poznávat odlišné zkušenosti a promýšlet vlastní vztahy.",
-    "Biblioterapeutická čítárna MužFriendly volně navazuje na tradici projektu BiblioHelp.cz, nikoli na jeho oficiální obnovení. Nabízí kulturní inspiraci, nikoli léčbu ani hodnocení mužství. Některá díla jsou pozitivní inspirací, jiná kritickým zrcadlem. Výběr je otevřený všem, s důrazem na zkušenosti mužů 35+."
+    "Profesní prostředí pro knihovníky: české a zahraniční příklady praxe, inspirativní projekty a organizace, odborná literatura, podcasty a metodiky."
   ],
+  "citarna": {
+    "motto": "Příběhy, které rozšiřují možnosti mužství.",
+    "lead": [
+      "Neexistuje jediný příběh o tom, jak být mužem. Knihy, filmy, hry a podcasty umožňují poznávat odlišné zkušenosti a promýšlet vlastní vztahy.",
+      "Biblioterapeutická čítárna MužFriendly volně navazuje na tradici projektu BiblioHelp.cz, nikoli na jeho oficiální obnovení. Nabízí kulturní inspiraci, nikoli léčbu ani hodnocení mužství. Některá díla jsou pozitivní inspirací, jiná kritickým zrcadlem. Výběr je otevřený všem, s důrazem na zkušenosti mužů 35+."
+    ]
+  },
   "parts": [
     {
       "id": "citarna",
@@ -22,7 +28,7 @@
     {
       "id": "praxe",
       "title": "Laboratoř inspirace",
-      "lead": "Projekty a přenositelné principy, nikoli katalog prokázaných účinků. Vytvořte vlastní kolekci nebo navrhněte další dílo."
+      "lead": "Projekty a přenositelné principy, nikoli katalog prokázaných účinků."
     },
     {
       "id": "studio",

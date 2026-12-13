@@ -1,11 +1,11 @@
 ---
-/** Kulturní itinerář: /inspirace/citarna/itinerare/<id>/. Zveřejní se jen se zveřejněnými položkami. */
+/** Kulturní itinerář: /citarna/itinerare/<id>/. Zveřejní se jen se zveřejněnými položkami. */
 import { getEntry } from 'astro:content';
-import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import StatusBadge from '../../../../components/StatusBadge.astro';
-import { isVisible } from '../../../../lib/content';
-import { gatedVisible, kindLabel, languageLabel, itemPath, shelfPath } from '../../../../lib/inspirace';
-import { href } from '../../../../lib/site';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { isVisible } from '../../../lib/content';
+import { gatedVisible, kindLabel, languageLabel, itemPath, shelfPath } from '../../../lib/inspirace';
+import { href } from '../../../lib/site';
 
 export async function getStaticPaths() {
   return (await gatedVisible('itineraries')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
@@ -18,7 +18,7 @@ const shelfOk = shelf && isVisible(shelf.data.status);
 ---
 <BaseLayout title={`${t.title} – kulturní itinerář`} description={t.closingQuestion}>
   <article class="wrap itin">
-    <p class="label"><a href={href('/inspirace/citarna/#itinerare')}>Čítárna / Itineráře</a></p>
+    <p class="label"><a href={href('/citarna/#itinerare')}>Čítárna / Itineráře</a></p>
     <h1 class="h1">{t.title}</h1>
     <StatusBadge status={t.status} />
     {shelfOk && <p>Police: <a href={href(shelfPath(shelf.id))}>{shelf.data.title}</a></p>}

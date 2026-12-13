@@ -1,4 +1,8 @@
 ---
+/**
+ * Titulní stránka: tři tematické celky (I Porozumět světu mužů, II Měnit knihovny,
+ * III Objevovat nové možnosti) a O projektu. Čísla sekcí odpovídají hlavní navigaci (lib/site.ts).
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkshopMotif from '../components/imaginace/WorkshopMotif.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -12,24 +16,35 @@ const voices = voicesData as { q: { id: string; text: string; short: string }[];
 
 const workshops = await allWorkshops();
 const books = (await visible('culture')).filter((b) => b.data.status === 'published' && b.data.audiences.includes('public')).slice(0, 4);
-const cases = (await visible('caseStudies')).filter((c) => c.data.status === 'published').slice(0, 3);
+const cases = (await visible('caseStudies')).filter((c) => c.data.status === 'published').slice(0, 4);
+const toolCount = (await visible('tools')).filter((t) => t.data.status === 'published').length;
 
-// Proč: úvod manifestu a jedno číslo se zdrojem (jen když je obojí zveřejněné)
+// 01 Proč: úvod manifestu a jedno číslo se zdrojem (jen když je obojí zveřejněné)
 const procEntry = await getEntry('sections', 'proc');
 const manifest = procEntry && isVisible(procEntry.data.status) ? procEntry.data.manifest : undefined;
 const figEntry = (await visible('evidence')).find((e) => e.id === 'e01');
 const figRefs = figEntry ? (await getEntries(figEntry.data.references)).filter((r) => r && isVisible(r.data.status)) : [];
 const fig = figEntry && figRefs.length === figEntry.data.references.length ? { ...figEntry.data, cite: figRefs.map((r) => shortCite(r)).join('; ') } : undefined;
 
-const actions = [
-  { title: 'Nahlédnout do Zrcadla knihovny', text: 'Týmová sebereflexe: kde dnes vaše knihovna stojí a čemu se věnovat dál.', to: '/imaginace/porozumet/#zrcadlo' },
-  { title: 'Otevřít téma na poradě', text: 'Třicetiminutová verze pro tým: diskusní karty a krátká aktivita.', to: '/proc/#porada' },
-  { title: 'Navrhnout vlastní službu', text: 'Pracovní plátna a Designový deník od porozumění po ověření.', to: '/nastrojovna/#pruvodce' },
-  { title: 'Začít s rozhovory', text: 'Šest otázek, které můžete položit mužům, které dnes v knihovně nevidíte.', to: '/hlasy-muzu/#zkuste-to' },
+// 02 Porozumět maskulinitám
+const ovEntry = await getEntry('overviews', 'porozumet');
+const ov = ovEntry && isVisible(ovEntry.data.status) ? ovEntry.data : undefined;
+const dims = (await visible('dimensions')).sort((a, b) => a.data.order - b.data.order).map((d) => d.data.title);
+
+// 06 a 07: úvody obou sekcí (content/inspiration/inspirace.json)
+const inspEntry = await getEntry('inspiration', 'inspirace');
+const insp = inspEntry && isVisible(inspEntry.data.status) ? inspEntry.data : undefined;
+
+// 05 Nástrojovna: přímé vstupy. Průvodce změnou zatím neexistuje, proto bez odkazu.
+const toolEntries: { title: string; text: string; to?: string }[] = [
+  { title: 'Katalog metod', text: `${toolCount || 'Dvacet'} metodických nástrojů ze čtyř workshopů, každý použitelný samostatně.`, to: '/nastrojovna/#toolkit' },
+  { title: 'Zrcadlo knihovny', text: 'Týmová sebereflexe: kde dnes vaše knihovna stojí a čemu se věnovat dál. Bez skóre a certifikací.', to: '/nastrojovna/#checklisty' },
+  { title: 'Designový deník', text: 'Návrh jedné konkrétní služby od porozumění po ověření. Ukládá se jen ve vašem prohlížeči.', to: '/imaginace/denik/' },
+  { title: 'Průvodce změnou', text: 'Doporučí, kde začít podle situace vaší knihovny. Připravujeme.' },
 ];
 ---
 <BaseLayout>
-  <!-- 1 / Hero -->
+  <!-- Úvod -->
   <section class="hero">
     <div class="wrap hero__grid">
       <p class="label hero__eyebrow">Vzdělávací a metodická platforma pro veřejné knihovny</p>
@@ -38,7 +53,7 @@ const actions = [
       </h1>
       <div class="hero__side">
         <p class="lead">
-          Výzkum, inspirace a praktické nástroje pro knihovny, které chtějí lépe rozumět mužům
+          Poznatky, inspirace a praktické nástroje pro knihovny, které chtějí lépe rozumět mužům
           a rozvíjet relevantní veřejné služby.
         </p>
         <div class="hero__cta">
@@ -49,115 +64,141 @@ const actions = [
     </div>
   </section>
 
-  <!-- 2 / Proč toto téma -->
-  <section class="section">
-    <div class="wrap">
-      <SectionHead no="01 / Proč toto téma?" title="Koho naše knihovna nevidí?" />
-      <div class="grid">
-        <div class="why__text">
-          {manifest ? (
-            <div class="why__lead"><p>{manifest.paragraphs[0]}</p><p>{manifest.paragraphs[manifest.paragraphs.length - 1]}</p></div>
-          ) : (
-            <Placeholder source="balíček Proč MužFriendly" id="home-why">
-              <p>Stručný společenský kontext projektu a výběr z argumentace „10 PROČ“.</p>
-            </Placeholder>
-          )}
-          <p style="margin-top:1.5rem"><a href={href('/proc/')}>Celá argumentace a časté námitky →</a></p>
+  <!-- I / Porozumět světu mužů -->
+  <section class="part" aria-labelledby="part-1">
+    <div class="wrap part__head"><span class="part__no" aria-hidden="true">I</span><h2 class="part__title" id="part-1">Porozumět světu mužů</h2></div>
+
+    <div class="section part__first">
+      <div class="wrap">
+        <SectionHead level={3} no="01 / Proč MužFriendly?" title="Koho naše knihovna nevidí?" />
+        <div class="grid">
+          <div class="why__text">
+            {manifest ? (
+              <div class="why__lead"><p>{manifest.paragraphs[0]}</p><p>{manifest.paragraphs[manifest.paragraphs.length - 1]}</p></div>
+            ) : (
+              <Placeholder source="balíček Proč MužFriendly" id="home-why">
+                <p>Stručný společenský kontext projektu a výběr z argumentace „10 PROČ“.</p>
+              </Placeholder>
+            )}
+            <p class="why__more"><a href={href('/proc/')}>Celá argumentace a časté námitky →</a><br /><a href={href('/proc/#porada')}>Otevřít téma na třicetiminutové poradě →</a></p>
+          </div>
+          <div class="why__data">
+            {fig && (
+              <figure class="why__fig">
+                <figcaption class="why__cap">{fig.table.caption} ({fig.population}, {fig.period})</figcaption>
+                <dl class="why__nums">{fig.table.rows.filter((r) => r.label !== 'Celkem').map((r) => <div><dt>{r.label}</dt><dd>{r.cells[0]}</dd></div>)}</dl>
+                <p class="why__src">Zdroj: {fig.cite}. {fig.limit}</p>
+                <p><a href={href('/proc/#v-cislech')}>Další čísla →</a></p>
+              </figure>
+            )}
+          </div>
         </div>
-        <div class="why__data">
-          {fig && (
-            <figure class="why__fig">
-              <figcaption class="why__cap">{fig.table.caption} ({fig.population}, {fig.period})</figcaption>
-              <dl class="why__nums">{fig.table.rows.filter((r) => r.label !== 'Celkem').map((r) => <div><dt>{r.label}</dt><dd>{r.cells[0]}</dd></div>)}</dl>
-              <p class="why__src">Zdroj: {fig.cite}. {fig.limit}</p>
-              <p><a href={href('/proc/#v-cislech')}>Další čísla →</a></p>
-            </figure>
-          )}
-        </div>
+      </div>
+    </div>
+
+    <div class="wrap pair">
+      <div class="pair__a">
+        <p class="label pair__no">02 / Porozumět maskulinitám</p>
+        <h3 class="h2 pair__title">{ov?.motto || 'Odborné zázemí projektu'}</h3>
+        <p class="pair__lead">{ov?.lead || 'Přehled mužských studií, koncept zdravých maskulinit, glosář pojmů a akademická bibliografie.'}</p>
+        {dims.length > 0 && <p class="pair__dims"><strong>Osm dimenzí zdravých maskulinit:</strong> {dims.join(', ').toLocaleLowerCase('cs')}.</p>}
+        <p><a href={href('/porozumet/')}>Odborné zázemí, glosář a bibliografie →</a></p>
+      </div>
+      <div class="pair__b">
+        <p class="label pair__no">03 / Hlasy mužů</p>
+        <h3 class="h2 pair__title">Co říkají muži o knihovnách</h3>
+        <p class="pair__lead">{voices.r.length} rozhovorů, které vedli realizátoři projektu, knihovníci a studenti KISK s muži ve svém okolí. Nejde o výzkum, ale o pohledy, ze kterých se dá vyjít.</p>
+        <ol class="voices">
+          {voices.q.map((q, i) => (
+            <li><a href={href(`/hlasy-muzu/#otazka-${i + 1}`)}>{q.text}</a></li>
+          ))}
+        </ol>
+        <p><a href={href('/hlasy-muzu/')}>Prozkoumat odpovědi →</a> · <a href={href('/hlasy-muzu/#zkuste-to')}>Zkuste rozhovor sami →</a></p>
       </div>
     </div>
   </section>
 
-  <!-- 3 / Čtyři workshopy – dominantní prvek -->
-  <section class="section workshops-home">
-    <div class="wrap">
-      <SectionHead no="04 / Imaginace · Od představivosti ke změně" title="Představujme si knihovny, které ještě neexistují." lead="Čtyři navazující workshopy: poznávat, zpochybňovat vlastní předpoklady, navrhovat služby a ověřovat jejich hodnotu. Každý lze projít celý (210 min), samostudiem (60 min) nebo jako krátkou verzi na poradě (30 min)." />
-    </div>
-    <ol class="wrap ws-path">
-      {workshops.map((w) => (
-        <li class="ws-step" style={`--ws:${w.data.accent}`}>
-          <a href={wsHref(w.id)} class="ws-step__link">
-            <WorkshopMotif number={w.data.number} size="3rem" />
-            <span class="label ws-step__code">{w.data.number}</span>
-            <span class="ws-step__verb">{w.data.verb}</span>
-            <span class="ws-step__title">{w.data.title}</span>
-            <span class="ws-step__q">„{w.data.mainQuestion}“</span>
-            <span class="ws-step__out"><strong>Výstup:</strong> {w.data.outcome}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
+  <!-- II / Měnit knihovny -->
+  <section class="part" aria-labelledby="part-2">
+    <div class="wrap part__head"><span class="part__no" aria-hidden="true">II</span><h2 class="part__title" id="part-2">Měnit knihovny</h2></div>
 
-  <!-- 4 / Hlasy mužů -->
-  <section class="section surface-paper2">
-    <div class="wrap">
-      <SectionHead no="03 / Hlasy mužů" title="Co říkají muži o knihovnách" lead={`${voices.r.length} rozhovorů, které vedli realizátoři projektu, knihovníci a studenti KISK s muži ve svém okolí. Nejde o výzkum, ale o pohledy, ze kterých se dá vyjít.`} />
-      <ol class="voices">
-        {voices.q.map((q, i) => (
-          <li><a href={href(`/hlasy-muzu/#otazka-${i + 1}`)}><span class="label">{String(i + 1).padStart(2, '0')}</span><span class="voices__q">{q.text}</span></a></li>
-        ))}
-      </ol>
-      <p style="margin-top:2rem"><a class="btn" href={href('/hlasy-muzu/')}>Prozkoumat hlasy mužů <span class="arrow" aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
-
-  <!-- 5 / Co můžete udělat -->
-  <section class="section">
-    <div class="wrap">
-      <SectionHead title="Co můžete udělat hned teď" />
-      <ul class="actions">
-        {actions.map((a) => (
-          <li>
-            <a href={href(a.to)} class="action">
-              <span class="action__title">{a.title}</span>
-              <span class="action__text">{a.text}</span>
-              <span class="action__arrow" aria-hidden="true">→</span>
+    <div class="section part__first workshops-home">
+      <div class="wrap">
+        <SectionHead level={3} no="04 / Imaginace" title="Představujme si knihovny, které ještě neexistují." lead="Čtyři navazující workshopy: poznávat, zpochybňovat vlastní předpoklady, navrhovat služby a ověřovat jejich hodnotu. Každý lze projít celý (210 min), samostudiem (60 min) nebo jako krátkou verzi na poradě (30 min)." />
+      </div>
+      <ol class="wrap ws-path">
+        {workshops.map((w) => (
+          <li class="ws-step" style={`--ws:${w.data.accent}`}>
+            <a href={wsHref(w.id)} class="ws-step__link">
+              <WorkshopMotif number={w.data.number} size="3rem" />
+              <span class="label ws-step__code">{w.data.number}</span>
+              <span class="ws-step__verb">{w.data.verb}</span>
+              <span class="ws-step__title">{w.data.title}</span>
+              <span class="ws-step__q">„{w.data.mainQuestion}“</span>
+              <span class="ws-step__out"><strong>Výstup:</strong> {w.data.outcome}</span>
             </a>
           </li>
         ))}
-      </ul>
+      </ol>
+    </div>
+
+    <div class="section surface-paper2 tools-home">
+      <div class="wrap grid">
+        <div class="tools-home__intro">
+          <p class="label pair__no">05 / Nástrojovna</p>
+          <h3 class="h2">Nástroje, se kterými můžete začít hned</h3>
+          <p class="pair__lead">Pracovní plátna, sebereflexe týmu a deník návrhu služby. Nemusíte absolvovat workshop.</p>
+          <p><a class="btn" href={href('/nastrojovna/')}>Do Nástrojovny <span class="arrow" aria-hidden="true">→</span></a></p>
+        </div>
+        <ul class="tools-home__list">
+          {toolEntries.map((t) => (
+            <li>
+              {t.to ? (
+                <a class="entry" href={href(t.to)}><span class="entry__title">{t.title}</span><span class="entry__text">{t.text}</span><span class="entry__arrow" aria-hidden="true">→</span></a>
+              ) : (
+                <div class="entry entry--soon"><span class="entry__title">{t.title}</span><span class="entry__text">{t.text}</span></div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- 6 / Inspirace -->
-  <section class="section">
-    <div class="wrap grid split">
-      <div class="split__a">
-        <SectionHead no="06 / Inspirace" title="Příklady praxe a ukázkové služby" />
-        {cases.length > 0 && <ul class="list-ruled">{cases.map((c) => <li><a class="row-link" href={href(`/inspirace/praxe/${c.id}/`)}><span class="label">{c.data.country}</span><span class="row-link__title">{c.data.title}</span></a></li>)}</ul>}
-        {cases.length === 0 ? (
-          <Placeholder source="databáze případových studií"><p>České a zahraniční příklady praxe (např. komunitní dílny, programy pro otce, čtenářské skupiny). Možné budoucnosti (ukázkové koncepty) budou vždy odlišené od skutečných pilotních služeb.</p></Placeholder>
-        ) : null}
-        <p style="margin-top:1.5rem"><a href={href('/inspirace/praxe/')}>Všechny příklady praxe →</a></p>
-      </div>
-      <!-- 7 / Čítárna -->
-      <div class="split__b">
-        <SectionHead no="06 / Čítárna" title="Biblioterapeutická čítárna" />
-        {books.length === 0 ? (
-          <Placeholder source="kurátorovaný výběr"><p>Knihy, filmy, seriály, hry a podcasty ve čtrnácti tematických policích, s kurátorskou otázkou ke každému dílu.</p></Placeholder>
+  <!-- III / Objevovat nové možnosti -->
+  <section class="part" aria-labelledby="part-3">
+    <div class="wrap part__head"><span class="part__no" aria-hidden="true">III</span><h2 class="part__title" id="part-3">Objevovat nové možnosti</h2></div>
+
+    <div class="wrap pair pair--even">
+      <div class="pair__a">
+        <p class="label pair__no">06 / Inspirace</p>
+        <h3 class="h2 pair__title">{insp?.motto || 'Knihovny mohou být i jiné.'}</h3>
+        <p class="pair__lead">Pro knihovníky: české a zahraniční příklady praxe, inspirativní projekty, odborná literatura, podcasty a metodiky.</p>
+        {cases.length > 0 ? (
+          <ul class="list-ruled">{cases.map((c) => <li><a class="row-link" href={href(`/inspirace/praxe/${c.id}/`)}><span class="label">{c.data.country}</span><span class="row-link__title">{c.data.title}</span></a></li>)}</ul>
         ) : (
-          <ul class="list-ruled">{books.map((b) => <li><a class="row-link" href={href(`/inspirace/citarna/${b.id}/`)}><span class="row-link__title">{b.data.title}</span>{b.data.creator && <span class="meta">{b.data.creator}</span>}</a></li>)}</ul>
+          <Placeholder source="databáze případových studií"><p>České a zahraniční příklady praxe.</p></Placeholder>
         )}
-        <p style="margin-top:1.5rem"><a href={href('/inspirace/citarna/')}>Do čítárny →</a></p>
+        <p class="pair__go"><a class="btn" href={href('/inspirace/')}>Do Inspirace <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="pair__b">
+        <p class="label pair__no">07 / Čítárna</p>
+        <h3 class="h2 pair__title">{insp?.citarna?.motto || 'Příběhy, které rozšiřují možnosti mužství.'}</h3>
+        <p class="pair__lead">Biblioterapeutická čítárna MužFriendly pro knihovníky i veřejnost: knihy, filmy, seriály, hry a podcasty ve čtrnácti tematických policích.</p>
+        {books.length > 0 ? (
+          <ul class="list-ruled pair__list--plain">{books.map((b) => <li><a class="row-link" href={href(`/citarna/${b.id}/`)}><span class="row-link__title">{b.data.title}</span>{b.data.creator && <span class="meta">{b.data.creator}</span>}</a></li>)}</ul>
+        ) : (
+          <Placeholder source="kurátorovaný výběr"><p>Knihy, filmy, seriály, hry a podcasty ve čtrnácti tematických policích.</p></Placeholder>
+        )}
+        <p class="pair__go"><a class="btn" href={href('/citarna/')}>Do Čítárny <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>
 
-  <!-- 8 / O projektu -->
+  <!-- 08 / O projektu -->
   <section class="section surface-arts about-home">
     <div class="wrap grid">
-      <p class="label about-home__no">07 / O projektu</p>
+      <p class="label about-home__no">08 / O projektu</p>
       <div class="about-home__text">
         <p class="h3">Nevytváříme web o tom, že se konal projekt. Vytváříme web, díky němuž může knihovna začít dělat něco jinak.</p>
         <p style="margin-top:1.5rem">Projekt Muži 35+ v knihovnách realizuje Katedra informačních studií a knihovnictví FF MU s podporou Ministerstva kultury ČR (VISK 2).</p>
@@ -177,17 +218,48 @@ const actions = [
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   @media (max-width: 48rem) { .hero__title, .hero__side { grid-column: 1 / -1; } }
 
+  /* Tematický celek: velká římská číslice a název, pod ním sekce různé váhy */
+  .part { padding-bottom: var(--section); }
+  .part + .part { border-top: 1px solid var(--ink); }
+  .part__head { display: flex; align-items: baseline; gap: 1.25rem; padding-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .part__no { font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem); font-weight: 700; line-height: 1; color: var(--muni-blue); letter-spacing: -0.03em; }
+  .part__title { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+  .part__first { padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+
   .why__text { grid-column: 4 / span 5; }
   .why__data { grid-column: 10 / span 3; }
   @media (max-width: 60rem) { .why__text, .why__data { grid-column: 1 / -1; } }
   .why__lead p { font-size: 1.125rem; line-height: 1.6; max-width: var(--measure); }
   .why__lead p + p { margin-top: 1rem; }
+  .why__more { margin-top: 1.5rem; line-height: 1.9; }
   .why__fig { margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
   .why__cap { font-size: var(--fs-s); color: var(--ink-2); }
   .why__nums { display: flex; gap: 2rem; margin: 1rem 0; }
   .why__nums dt { font-size: var(--fs-s); color: var(--ink-2); }
   .why__nums dd { margin: 0; font-size: var(--fs-xl); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
   .why__src { font-size: var(--fs-xs); color: var(--ink-3); margin-bottom: 0.75rem; }
+
+  /* Dvojice sekcí vedle sebe: 02 + 03 (nerovnoměrně), 06 + 07 (rovnocenně) */
+  .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 5rem); border-top: 1px solid var(--line); padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .pair--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 0; margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .pair--even .pair__b { border-left: 1px solid var(--line); padding-left: clamp(2rem, 1rem + 4vw, 5rem); margin-left: calc(-1 * clamp(1rem, 0.5rem + 2vw, 2.5rem)); }
+  .pair > div { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .pair__no { color: var(--ink-3); }
+  .pair__title { max-width: 20ch; }
+  .pair__lead { color: var(--ink-2); font-size: 1.0625rem; max-width: var(--measure); }
+  .pair__dims { font-size: var(--fs-s); color: var(--ink-2); max-width: var(--measure); }
+  .pair__go { margin-top: auto; padding-top: 0.5rem; }
+  .pair__list--plain :global(.row-link) { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+  @media (max-width: 60rem) {
+    .pair, .pair--even { grid-template-columns: minmax(0, 1fr); }
+    .pair--even .pair__b { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--line); padding-top: 2rem; }
+  }
+
+  .voices { list-style: none; border-top: 1px solid var(--line); counter-reset: q; }
+  .voices li { border-bottom: 1px solid var(--line); counter-increment: q; }
+  .voices a { display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding: 0.75rem 0; color: var(--ink); text-decoration: none; font-size: 1.0625rem; line-height: 1.35; }
+  .voices a::before { content: counter(q, decimal-leading-zero); font-size: var(--fs-xs); color: var(--ink-3); padding-top: 0.2rem; }
+  .voices a:hover { color: var(--muni-blue); text-decoration: underline; }
 
   .ws-path { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .ws-step + .ws-step { border-left: 1px solid var(--line); }
@@ -202,30 +274,17 @@ const actions = [
   @media (max-width: 60rem) { .ws-path { grid-template-columns: 1fr 1fr; } .ws-step:nth-child(3) { border-left: 0; } .ws-step:nth-child(n+3) { border-top: 1px solid var(--line); } }
   @media (max-width: 36rem) { .ws-path { grid-template-columns: 1fr; } .ws-step + .ws-step { border-left: 0; border-top: 1px solid var(--line); } }
 
-  .voices { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-  .voices li { border-bottom: 1px solid var(--line); }
-  .voices a { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.25rem 1.25rem 1.5rem 0; color: var(--ink); text-decoration: none; }
-  .voices__q { font-size: var(--fs-l); line-height: 1.3; }
-  .voices a:hover .voices__q { color: var(--muni-blue); text-decoration: underline; }
-  @media (max-width: 60rem) { .voices { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 36rem) { .voices { grid-template-columns: 1fr; } }
-
-  .actions { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-  .actions li { border-bottom: 1px solid var(--line); }
-  .actions li:nth-child(odd) { border-right: 1px solid var(--line); }
-  .action { display: grid; grid-template-columns: minmax(0, 1fr) 2rem; gap: 0.25rem 1rem; padding: 1.75rem 1.25rem 1.75rem 0; color: var(--ink); text-decoration: none; }
-  .actions li:nth-child(even) .action { padding-left: 1.25rem; }
-  .action__title { font-size: var(--fs-l); font-weight: 700; }
-  .action__text { grid-column: 1; color: var(--ink-2); }
-  .action__arrow { grid-column: 2; grid-row: 1; font-size: var(--fs-l); }
-  .action:hover .action__title { color: var(--muni-blue); text-decoration: underline; }
-  @media (max-width: 48rem) { .actions { grid-template-columns: 1fr; } .actions li:nth-child(odd) { border-right: 0; } .actions li:nth-child(even) .action { padding-left: 0; } }
-
-  .split__a { grid-column: 1 / span 6; }
-  .split__b { grid-column: 8 / span 5; }
-  .split :global(.section-head) { grid-template-columns: 1fr; }
-  .split :global(.section-head h2), .split :global(.section-head .section-head__lead) { grid-column: 1; }
-  @media (max-width: 60rem) { .split__a, .split__b { grid-column: 1 / -1; } }
+  .tools-home { margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .tools-home__intro { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .tools-home__list { grid-column: 7 / span 6; list-style: none; border-top: 1px solid var(--line); }
+  .tools-home__list li { border-bottom: 1px solid var(--line); }
+  .entry { display: grid; grid-template-columns: minmax(0, 1fr) 2rem; gap: 0.25rem 1rem; padding: 1.25rem 0; color: var(--ink); text-decoration: none; }
+  .entry__title { font-size: var(--fs-l); font-weight: 700; }
+  .entry__text { grid-column: 1; color: var(--ink-2); }
+  .entry__arrow { grid-column: 2; grid-row: 1; font-size: var(--fs-l); }
+  a.entry:hover .entry__title { color: var(--muni-blue); text-decoration: underline; }
+  .entry--soon .entry__title { color: var(--ink-2); }
+  @media (max-width: 60rem) { .tools-home__intro, .tools-home__list { grid-column: 1 / -1; } }
 
   .about-home__no { grid-column: 1 / span 3; }
   .about-home__text { grid-column: 4 / span 7; }

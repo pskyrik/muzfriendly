@@ -119,7 +119,19 @@ Námitky jsou nativní `<details>` s tlačítkem „Rozbalit všechny“; při t
 | `DimensionWheel` | kruh osmi rovnocenných výsečí (SVG odkazy) a seznam; vybraná výseč modrá, hover světle modrá plocha; šipky mění výběr; bez JS a v tisku všechny karty | žádné |
 | `ConceptAtlas` | atlas v pásech vrstev; pořadí uzlů minimalizuje délku vztahů; typ vztahu: teoretický = plná černá, mechanismus = čárkovaná modrá, asociace = tečkovaná černá, hypotéza = čerchovaná modrá, vždy i textem v legendě, detailu a tabulce; mapa se na úzkém displeji posouvá do stran (min. 760 px), textová alternativa pod ní | žádné |
 
-## Sekce Inspirace a čítárna (`src/components/inspirace/`, `src/pages/inspirace/`)
+## Titulní stránka a čísla sekcí
+
+- Hlavní sekce mají čísla 01–08 podle navigace (`src/lib/site.ts`). Číslo se píše jen v navigaci, v záhlaví stránky (`PageHead no`) a na titulní stránce jako `.label` „NN / Název“. Číslo podstránky (Glosář, Studio) je číslo její hlavní sekce.
+- Titulní stránka má tři celky s velkou římskou číslicí v MUNI modré a nadpisem h2: I Porozumět světu mužů (01–03), II Měnit knihovny (04–05), III Objevovat nové možnosti (06–07); pak 08 O projektu na ploše FF MU. Nadpisy sekcí uvnitř celku jsou h3 (`SectionHead level={3}`).
+- Bloky nemají stejnou váhu: 01 Proč a 04 Imaginace jsou široké, 02 a 03 stojí vedle sebe v poměru 5 : 7, Nástrojovna je na světlé ploše s vlastními vstupy, 06 Inspirace a 07 Čítárna jsou dva rovnocenné sloupce oddělené linkou (stejná struktura: číslo, motto, popis, ukázkový seznam, tlačítko).
+- Funkci, která ještě neexistuje (Průvodce změnou), zobraz jako text bez odkazu a šipky s poznámkou „Připravujeme“, nikdy jako aktivní odkaz.
+- Hlavní navigace se přepíná do tlačítka Menu pod 80rem; osm položek se nad touto šířkou vejde na jeden řádek.
+
+### Ilustrace (MužFriendly Sketchnotes)
+
+Vizuální identita MužFriendly Sketchnotes se připravuje; na webu zatím nejsou žádné ilustrace a nic se negeneruje ani nepřebírá z pracovních archů. Až budou hotové: jedna významová ilustrace na hlavní sekci (Inspirace a Čítárna rozdílné), soubory `public/images/sketchnotes/sk-<sekce>-<nn>.svg`, vždy s alternativním textem nebo `alt=""` u čistě dekorativních. Ilustrace doplňují typografii a bílé plochy, nenahrazují nadpisy ani nenesou informace, které nejsou v textu.
+
+## Sekce Inspirace a Čítárna (`src/components/inspirace/`, `src/pages/inspirace/`, `src/pages/citarna/`)
 
 | Prvek | Co dělá | Úložiště |
 |---|---|---|

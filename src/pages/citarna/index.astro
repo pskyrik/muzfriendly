@@ -5,16 +5,18 @@
  * Počet ukazuje jen skutečně zveřejněné položky.
  */
 import { getEntry } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PageHead from '../../../components/PageHead.astro';
-import Placeholder from '../../../components/Placeholder.astro';
-import CultureCard from '../../../components/inspirace/CultureCard.astro';
-import { visible, isVisible } from '../../../lib/content';
-import { kindLabel, audienceLabel, languageGroupLabel, shelfPath, itineraryPath, gatedVisible } from '../../../lib/inspirace';
-import { href } from '../../../lib/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import CultureCard from '../../components/inspirace/CultureCard.astro';
+import { visible, isVisible } from '../../lib/content';
+import { kindLabel, audienceLabel, languageGroupLabel, shelfPath, itineraryPath, gatedVisible } from '../../lib/inspirace';
+import { href } from '../../lib/site';
 
 const texts = await getEntry('inspiration', 'inspirace');
-const part = texts && isVisible(texts.data.status) ? texts.data.parts.find((p) => p.id === 'citarna') : undefined;
+const t = texts && isVisible(texts.data.status) ? texts.data : undefined;
+const part = t?.parts.find((p) => p.id === 'citarna');
+const studio = t?.parts.find((p) => p.id === 'studio');
 const items = (await visible('culture')).filter((i) => i.data.status !== 'placeholder' && i.data.audiences.includes('public')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'cs'));
 const published = items.filter((i) => i.data.status === 'published').length;
 const shelves = (await gatedVisible('shelves')).sort((a, b) => a.data.order - b.data.order);
@@ -23,8 +25,15 @@ const kinds = Object.keys(kindLabel).filter((k) => items.some((i) => i.data.kind
 const langs = Object.keys(languageGroupLabel);
 const isDev = import.meta.env.DEV;
 ---
-<BaseLayout title="Biblioterapeutická čítárna" description="Knihy, filmy, seriály, hry, podcasty a dobrovolné experimenty podle životních témat.">
-  <PageHead no="06" eyebrow="Inspirace / Čítárna" title="Biblioterapeutická čítárna" lead={part?.lead ?? 'Kurátorovaný výběr knih, filmů, her a podcastů podle životních témat.'} />
+<BaseLayout title="Biblioterapeutická čítárna MužFriendly" description="Příběhy, které rozšiřují možnosti mužství: knihy, filmy, seriály, hry a podcasty ve čtrnácti tematických policích, kulturní itineráře a Kurátorské studio.">
+  <PageHead no="07" eyebrow="Čítárna" title="Biblioterapeutická čítárna MužFriendly" lead={t?.citarna?.motto || 'Příběhy, které rozšiřují možnosti mužství.'} />
+  {t?.citarna && (
+    <div class="wrap cit__intro">
+      {t.citarna.lead.map((p) => <p>{p}</p>)}
+      {part?.lead && <p class="cit__how">{part.lead}</p>}
+      <p class="cit__jump"><a href="#police">Čtrnáct tematických polic</a> · <a href="#itinerare">Kulturní itineráře</a> · <a href={href('/citarna/studio/')}>Kurátorské studio a Atlas péče</a></p>
+    </div>
+  )}
 
   <section class="wrap cit" aria-labelledby="cit-count">
     <p class="cit__count" id="cit-count">
@@ -86,11 +95,17 @@ const isDev = import.meta.env.DEV;
     </section>
   )}
 
+  <section class="wrap section cit__studio" aria-labelledby="cit-studio-h">
+    <h2 class="h2" id="cit-studio-h">{studio?.title ?? 'Kurátorské studio'}</h2>
+    <p>{studio?.lead ?? 'Sestavte kolekci z publikovaných položek, vyplňte kurátorské plátno a vytiskněte je na A3.'} Ve studiu je i Atlas péče a návrh díla do čítárny.</p>
+    <p><a class="btn btn--primary" href={href('/citarna/studio/')}>Otevřít Kurátorské studio <span class="arrow" aria-hidden="true">→</span></a></p>
+  </section>
+
   <section class="wrap section cit__more">
     <details>
       <summary class="h3">Pro knihovníky: jak s čítárnou pracovat</summary>
       <p>Čítárna nabízí kulturní inspiraci, ne léčbu ani hodnocení. Anotace jsou kurátorské interpretace, ne empirické důkazy. Před použitím ověřte dostupnost, licence pro veřejné promítání či čtení ukázek a upozornění na citlivý obsah.</p>
-      <p><a href={href('/inspirace/zdroje/#metodika')}>Metodika kulturního kurátorství</a> · <a href={href('/inspirace/zdroje/#programy')}>Programy pro knihovny</a> · <a href={href('/inspirace/studio/')}>Kurátorské studio</a></p>
+      <p><a href={href('/inspirace/zdroje/#metodika')}>Metodika kulturního kurátorství</a> · <a href={href('/inspirace/zdroje/#programy')}>Programy pro knihovny</a> v Inspiraci</p>
     </details>
   </section>
 </BaseLayout>
@@ -128,6 +143,11 @@ const isDev = import.meta.env.DEV;
 </script>
 
 <style>
+  .cit__intro { display: grid; gap: 1rem; padding-block: 0 1rem; font-size: var(--fs-m); color: var(--ink-2); }
+  .cit__how { font-size: var(--fs-s); }
+  .cit__jump { font-size: var(--fs-s); color: var(--ink); }
+  .cit__studio { display: grid; gap: 1rem; border-top: 1px solid var(--line); }
+  .cit__intro > *, .cit__studio > * { max-width: 52rem; }
   .cit { padding-block: 2rem 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .cit__count { font-size: var(--fs-l); }
   .cit__filter { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; padding: 1.25rem; border: 1px solid var(--ink); }
@@ -147,4 +167,4 @@ const isDev = import.meta.env.DEV;
   @media print { .cit__grid { grid-template-columns: repeat(3, 1fr); } details > :not(summary) { display: block; } }
 </style>
 
-<script>import '../../../scripts/print-details';</script>
+<script>import '../../scripts/print-details';</script>

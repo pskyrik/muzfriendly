@@ -34,7 +34,7 @@ const shelvesAll = (await visible('shelves')).sort((a, b) => a.data.order - b.da
 const dims = await Promise.all((await visible('dimensions')).sort((a, b) => a.data.order - b.data.order).map(async (d) => ({
   id: d.id, code: d.data.code, title: d.data.title, definition: d.data.definition, example: d.data.example, question: d.data.question,
   frame: d.data.frame, limitation: d.data.limitation, sources: await src(d.data.references),
-  reading: shelvesAll.filter((sh) => sh.data.dimensions.some((x) => x.id === d.id)).map((sh) => ({ href: href(`/inspirace/citarna/police/${sh.id}/`), label: sh.data.title })),
+  reading: shelvesAll.filter((sh) => sh.data.dimensions.some((x) => x.id === d.id)).map((sh) => ({ href: href(`/citarna/police/${sh.id}/`), label: sh.data.title })),
 })));
 
 const atlasEntry = await getEntry('atlas', 'porozumet');

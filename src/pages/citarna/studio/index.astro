@@ -24,7 +24,7 @@ const notice = t?.studio.nomination.notice ?? 'Nevkládejte osobní příběhy, 
 const part = t?.parts.find((p) => p.id === 'studio');
 ---
 <BaseLayout title="Kurátorské studio" description="Sestavte kolekci, vyplňte kurátorské plátno a vytiskněte je na A3. Vše zůstává jen ve vašem prohlížeči.">
-  <PageHead no="06" eyebrow="Inspirace / Studio" title={part?.title ?? 'Kurátorské studio'} lead={part?.lead ?? 'Kolekce, plátno, atlas péče a návrh nominace. Jen ve vašem prohlížeči.'} />
+  <PageHead no="07" eyebrow="Čítárna / Studio" title={part?.title ?? 'Kurátorské studio'} lead={part?.lead ?? 'Kolekce, plátno, atlas péče a návrh nominace. Jen ve vašem prohlížeči.'} />
 
   {!t ? (
     <div class="wrap st"><Placeholder source="balíček Inspirace"><p>Kurátorské studio zpřístupníme spolu s čítárnou. Umožní sestavit vlastní kolekci, vyplnit kurátorské plátno a vytisknout je na A3; vše zůstane jen ve vašem prohlížeči.</p></Placeholder></div>

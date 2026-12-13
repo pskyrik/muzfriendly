@@ -28,7 +28,7 @@ ArgumentPicker (10 PROČ s výběrem tří), EvidenceCards (Mužství v číslec
 
 DimensionWheel (osm dimenzí: kruh osmi stejných výsečí + seznam, šipky, „zobrazit všechny“, bez skóre), ConceptAtlas (atlas: vrstvy, čtyři typy vztahů odlišené barvou, čarou i textem, filtr vrstev, detail uzlu a vztahu, textová alternativa v tabulce). Glosář: hledání bez diakritiky, filtr oblastí v adrese (`?q=`, `?oblast=`). Akademická knihovna: filtr typu a kopírování citace (`copyText`). Opakovaně použité: Claim, SectionHead, PageHead, Placeholder, StatusBadge, `citation()`/`shortCite()`.
 
-## Hotové (sekce Inspirace a čítárna)
+## Hotové (sekce Inspirace a Čítárna)
 
 CultureCard (`src/components/inspirace/`), stránky čítárny, police, itineráře, knihovny pro knihovníky, laboratoře a Kurátorského studia (`src/pages/inspirace/`). Pomocné funkce a publikační pojistka `gatedVisible` v `src/lib/inspirace.ts`; `downloadJson` v `src/scripts/local.ts`; rozbalení `<details>` při tisku v `src/scripts/print-details.ts`.
 

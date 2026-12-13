@@ -1,5 +1,5 @@
 /**
- * Sekce 06 Inspirace a čítárna: popisky, adresy a publikační pojistky.
+ * Sekce 06 Inspirace a 07 Čítárna: popisky, adresy a publikační pojistky (sdílená data kulturních položek).
  * Data: kolekce culture, shelves, itineraries, programs, caseStudies, inspiration (src/content.config.ts).
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -33,9 +33,9 @@ export const metadataLabel: Record<string, string> = {
 };
 export const audienceLabel: Record<string, string> = { public: 'Pro veřejnost', librarians: 'Pro knihovníky' };
 
-export const itemPath = (id: string) => `/inspirace/citarna/${id}/`;
-export const shelfPath = (id: string) => `/inspirace/citarna/police/${id}/`;
-export const itineraryPath = (id: string) => `/inspirace/citarna/itinerare/${id}/`;
+export const itemPath = (id: string) => `/citarna/${id}/`;
+export const shelfPath = (id: string) => `/citarna/police/${id}/`;
+export const itineraryPath = (id: string) => `/citarna/itinerare/${id}/`;
 export const programAnchor = (id: string) => `/inspirace/zdroje/#${id}`;
 
 /**

@@ -20,7 +20,7 @@ const experiments = (await visible('culture')).filter((i) => i.data.kind === 'ex
 const published = cases.filter((c) => c.data.status === 'published').length;
 ---
 <BaseLayout title="Laboratoř inspirace" description="Projekty a přenositelné principy pro knihovny, dobrovolné experimenty a Kurátorské studio.">
-  <PageHead no="06" eyebrow="Inspirace / Laboratoř" title={part?.title ?? 'Laboratoř inspirace'} lead={part?.lead ?? 'České a zahraniční projekty a přenositelné principy.'} />
+  <PageHead no="06" eyebrow="Inspirace / Laboratoř inspirace" title={part?.title ?? 'Laboratoř inspirace'} lead={part?.lead ?? 'České a zahraniční projekty a přenositelné principy.'} />
   <section class="wrap lab">
     <p class="lab__count"><strong>{published}</strong> zveřejněných projektů. Uvádíme, co lze přenést, a zvlášť, co je a není doloženo. Žádný z projektů není pilotem MužFriendly.</p>
     {cases.length ? groups.map((g) => (
@@ -49,8 +49,8 @@ const published = cases.filter((c) => c.data.status === 'published').length;
 
     <section class="lab__studio surface-paper2" aria-labelledby="studio-h">
       <h2 class="h2" id="studio-h">Kurátorské studio</h2>
-      <p>Sestavte vlastní kolekci, vyplňte plátno a vytiskněte je na A3. Atlas péče a návrh nominace díla jsou tamtéž. Vše zůstává jen ve vašem prohlížeči.</p>
-      <p><a class="btn btn--primary" href={href('/inspirace/studio/')}>Otevřít studio <span class="arrow" aria-hidden="true">→</span></a></p>
+      <p>Vlastní kulturní kolekci, kurátorské plátno na A3 a Atlas péče najdete v Čítárně. Vše zůstává jen ve vašem prohlížeči.</p>
+      <p><a class="btn btn--primary" href={href('/citarna/studio/')}>Otevřít Kurátorské studio <span class="arrow" aria-hidden="true">→</span></a></p>
     </section>
   </section>
 </BaseLayout>

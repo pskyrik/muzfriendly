@@ -2,6 +2,9 @@
 
 Záznam důležitých technických a produktových rozhodnutí. Nové přidávej nahoru.
 
+## 2026-12-13 · Osm hlavních sekcí: Inspirace a Čítárna samostatně
+Tým rozhodl oddělit Biblioterapeutickou čítárnu od Inspirace, protože mají jiné publikum a účel (Inspirace pro knihovníky, Čítárna pro knihovníky i veřejnost) a Čítárna se má dát propagovat a sdílet samostatně. Čítárna má adresu `/citarna/` (sekce 07), Kurátorské studio patří k ní (`/citarna/studio/`); Inspirace zůstává na `/inspirace/` (sekce 06), O projektu je 08. Staré adresy přesměrovávají statické stránky (GitHub Pages nemá serverová přesměrování). Kolekce se neduplikují: obě sekce dál čerpají z `culture` a `inspiration`. Titulní stránka je rozdělená do tří celků. Ilustrace Sketchnotes zatím nejsou; doplní se, až bude hotová vizuální identita.
+
 ## 2026-12-12 · Zveřejnění sekcí 02 a 06 a zbývajících souborů
 Tým a garant schválili veškerý obsah v revizi. Zveřejněny sekce Porozumět maskulinitám a Inspirace a čítárna, tiskoviny sekce Proč, PDF a DOCX studie, průvodce oborem a zbývající bibliografie. Z webu odstraněny ověřovací poznámky a příznaky (stav ověření metadat, „neověřeno na celém díle“, „česká dostupnost neověřena“, pracovní poznámky „ověřit“). Interní pole (`verified`, `contentNoteChecked`, `fullContentReviewed`, `languageStatus`) v datech zůstávají a web je nezobrazuje. U položek bez ověřené české dostupnosti se jazyk neuvádí.
 

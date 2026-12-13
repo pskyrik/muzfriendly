@@ -1,6 +1,15 @@
 # Stav implementace
 
-_Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md)_
+_Aktualizováno 2026-12-13. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md)_
+
+## Osm hlavních sekcí (větev `ia/osm-sekci`, 2026-12-13)
+
+- [x] Čítárna oddělena od Inspirace: 07 Čítárna na `/citarna/` (rozcestník, položky, police, itineráře, Kurátorské studio), 06 Inspirace na `/inspirace/` (Laboratoř inspirace, Knihovna pro knihovníky); staré adresy přesměrovány
+- [x] Navigace, mobilní menu (od 80rem), patička, drobečková navigace a čísla sekcí 01–08
+- [x] Titulní stránka ve třech celcích (Porozumět světu mužů, Měnit knihovny, Objevovat nové možnosti) + O projektu; Nástrojovna s přímými vstupy, Průvodce změnou bez odkazu („připravujeme“)
+- [x] sitemap.xml generovaná při buildu
+- [ ] Ilustrace MužFriendly Sketchnotes: vizuální identita se teprve připravuje; až bude hotová, doplnit ke každé hlavní sekci vlastní ilustraci (Inspirace a Čítárna rozdílné), viz DESIGN_SYSTEM.md
+- [ ] Průvodce změnou: po implementaci změnit vstup na titulní stránce na odkaz (`src/pages/index.astro`, `toolEntries`)
 
 ## Fáze 1 – produktová kostra ✅ (první verze)
 
@@ -8,7 +17,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] Designový systém (tokeny, typografie, stavy, typy tvrzení, tisk, reduced motion)
 - [x] Hlavička s navigací (desktop i mobil), patička s povinnou publicitou
 - [x] Homepage (8 sekcí)
-- [x] 7 obsahových oblastí + Ke stažení + 404
+- [x] 7 obsahových oblastí + Ke stažení + 404 (od 2026-12-13 osm hlavních sekcí)
 - [x] Imaginace (dříve Akademie): přehled + jednotná šablona workshopu, adresy podle slovesa, přesměrování z /akademie/
 - [x] Šablony: odborná studie, heslo glosáře, nástroj, prototyp (12 bloků), pilot, případová studie
 - [x] Glosář s vyhledáváním a filtrem, Nástrojovna s filtry, zdroje s filtrem
@@ -18,7 +27,7 @@ _Aktualizováno 2026-12-12. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md
 - [x] content-inbox: kontrola, import s rollbackem, publikace; vzorový balíček
 - [x] Dokumentace + prompt pro ChatGPT
 
-## 06 Inspirace a čítárna ✅ zveřejněno 2026-12-12 (schváleno týmem)
+## 06 Inspirace a 07 Čítárna ✅ zveřejněno 2026-12-12 (schváleno týmem; jako dvě sekce od 2026-12-13)
 
 - [x] Migrace schématu: `culture` místo `books` a `resources`, nové `shelves`, `itineraries`, `programs`, `inspiration`; rozšířené `caseStudies` ([MIGRACE_INSPIRACE.md](MIGRACE_INSPIRACE.md))
 - [x] Balíček `inspirace-v1` importován (151 objektů): 101 položek, 14 polic, 8 itinerářů, 14 programů, 13 projektů; vše review

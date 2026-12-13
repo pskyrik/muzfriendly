@@ -1,5 +1,5 @@
 ---
-/** Rozcestník sekce 06: čítárna, knihovna pro knihovníky, laboratoř a studio. Počty jen zveřejněných položek. */
+/** Rozcestník sekce 06 Inspirace: Knihovna pro knihovníky a Laboratoř inspirace. Čítárna je samostatná sekce 07 (/citarna/). Počty jen zveřejněných položek. */
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
@@ -11,22 +11,19 @@ const t = texts && isVisible(texts.data.status) ? texts.data : undefined;
 const culture = (await visible('culture')).filter((i) => i.data.status === 'published');
 const cases = (await visible('caseStudies')).filter((c) => c.data.status === 'published');
 const count = {
-  citarna: culture.filter((i) => i.data.audiences.includes('public')).length,
   zdroje: culture.filter((i) => i.data.audiences.includes('librarians') || i.data.kind.startsWith('podcast')).length,
   praxe: cases.length,
 };
 const fallback: Record<string, { title: string; lead: string }> = {
-  citarna: { title: 'Biblioterapeutická čítárna', lead: 'Knihy, filmy, seriály, hry a podcasty podle životních témat.' },
   zdroje: { title: 'Knihovna pro knihovníky', lead: 'Četba, pořady, programy a metodika kulturního kurátorství.' },
   praxe: { title: 'Laboratoř inspirace', lead: 'Projekty a přenositelné principy, nikoli katalog prokázaných účinků.' },
-  studio: { title: 'Kurátorské studio', lead: 'Vlastní kolekce, plátno na A3, atlas péče a návrh nominace. Jen ve vašem prohlížeči.' },
 };
-const routes: Record<string, string> = { citarna: '/inspirace/citarna/', zdroje: '/inspirace/zdroje/', praxe: '/inspirace/praxe/', studio: '/inspirace/studio/' };
-const parts = ['citarna', 'zdroje', 'praxe', 'studio'].map((id, i) => ({ id, no: String.fromCharCode(65 + i), ...(t?.parts.find((p) => p.id === id) ?? fallback[id]), to: routes[id], n: count[id as keyof typeof count] }));
+const routes: Record<string, string> = { zdroje: '/inspirace/zdroje/', praxe: '/inspirace/praxe/' };
+const parts = ['praxe', 'zdroje'].map((id, i) => ({ id, no: String.fromCharCode(65 + i), ...(t?.parts.find((p) => p.id === id) ?? fallback[id]), to: routes[id], n: count[id as keyof typeof count] }));
 const unit = (n: number, id: string) => id === 'praxe' ? (n === 1 ? 'projekt' : n >= 2 && n <= 4 ? 'projekty' : 'projektů') : n === 1 ? 'položka' : n >= 2 && n <= 4 ? 'položky' : 'položek';
 ---
-<BaseLayout title="Inspirace a čítárna" description="Příběhy, které rozšiřují možnosti mužství: čítárna, knihovna pro knihovníky, laboratoř a kurátorské studio.">
-  <PageHead no="06" eyebrow="Inspirace a čítárna" title={t?.motto ?? 'Co už jinde funguje a co číst'} />
+<BaseLayout title="Inspirace" description="Knihovny mohou být i jiné: české a zahraniční příklady praxe, inspirativní projekty, odborná literatura, podcasty a metodiky pro knihovníky.">
+  <PageHead no="06" eyebrow="Inspirace" title={t?.motto || 'Knihovny mohou být i jiné.'} />
   {t && <div class="wrap insp__lead">{t.lead.map((p) => <p>{p}</p>)}</div>}
   <ul class="wrap parts">
     {parts.map((p) => (
@@ -41,10 +38,15 @@ const unit = (n: number, id: string) => id === 'praxe' ? (n === 1 ? 'projekt' : 
       </li>
     ))}
   </ul>
+  <aside class="wrap insp__cit" aria-label="Čítárna">
+    <p>Knihy, filmy, seriály, hry a podcasty pro čtenáře i knihovníky, kulturní itineráře a Kurátorské studio najdete v samostatné sekci <a href={href('/citarna/')}>Biblioterapeutická čítárna MužFriendly</a>.</p>
+  </aside>
 </BaseLayout>
 <style>
-  .insp__lead { display: grid; gap: 1rem; max-width: 52rem; padding-block: 0 2rem; font-size: var(--fs-m); color: var(--ink-2); }
-  .parts { list-style: none; padding-block: 0 var(--section); }
+  .insp__lead > *, .insp__cit > * { max-width: 52rem; }
+  .insp__lead { display: grid; gap: 1rem; padding-block: 0 2rem; font-size: var(--fs-m); color: var(--ink-2); }
+  .parts { list-style: none; padding-block: 0 3rem; }
+  .insp__cit { padding-block: 0 var(--section); color: var(--ink-2); }
   .parts li { border-bottom: 1px solid var(--line); }
   .parts li:first-child { border-top: 1px solid var(--line); }
   .parts a { display: grid; grid-template-columns: 3rem 3rem minmax(0, 5fr) minmax(0, 5fr) 2rem; gap: var(--gap); align-items: baseline; padding-block: 2.5rem; color: var(--ink); text-decoration: none; }
@@ -53,7 +55,6 @@ const unit = (n: number, id: string) => id === 'praxe' ? (n === 1 ? 'projekt' : 
   .parts__shape { display: block; width: 2rem; height: 2rem; background: var(--muni-blue); }
   .parts__shape--zdroje { border-radius: 50%; }
   .parts__shape--praxe { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-  .parts__shape--studio { background: var(--arts-blue); outline: 3px solid var(--ink); outline-offset: -3px; }
   .parts__d { color: var(--ink-2); display: grid; gap: 0.5rem; }
   .parts__n { font-size: var(--fs-s); color: var(--ink-3); }
   .parts__arrow { font-size: var(--fs-xl); }

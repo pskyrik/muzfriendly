@@ -27,7 +27,7 @@ const support = t ? (await Promise.all(t.methodology.support.map(async (s) => ({
 const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()}`;
 ---
 <BaseLayout title="Knihovna pro knihovníky" description="Četba, pořady, programy a metodika kulturního kurátorství pro knihovny.">
-  <PageHead no="06" eyebrow="Inspirace / Zdroje" title={part?.title ?? 'Knihovna pro knihovníky'} lead={part?.lead ?? 'Odborná a popularizační četba, podcasty a texty pro profesní reflexi.'} />
+  <PageHead no="06" eyebrow="Inspirace / Knihovna pro knihovníky" title={part?.title ?? 'Knihovna pro knihovníky'} lead={part?.lead ?? 'Odborná a popularizační četba, podcasty a texty pro profesní reflexi.'} />
 
   <section class="wrap zd">
     <p class="zd__count"><strong>{published}</strong> zveřejněných titulů a pořadů · odborné studie najdete v <a href={href('/porozumet/knihovna/')}>Akademické knihovně</a> sekce Porozumět maskulinitám.</p>

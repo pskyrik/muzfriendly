@@ -1,12 +1,12 @@
 ---
-/** Tematická police čítárny: /inspirace/citarna/police/<slug>/. Zveřejní se jen se zveřejněnými položkami. */
+/** Tematická police čítárny: /citarna/police/<slug>/. Zveřejní se jen se zveřejněnými položkami. */
 import { getEntries } from 'astro:content';
-import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import StatusBadge from '../../../../components/StatusBadge.astro';
-import CultureCard from '../../../../components/inspirace/CultureCard.astro';
-import { isVisible } from '../../../../lib/content';
-import { gatedVisible, itineraryPath, programAnchor } from '../../../../lib/inspirace';
-import { href } from '../../../../lib/site';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import CultureCard from '../../../components/inspirace/CultureCard.astro';
+import { isVisible } from '../../../lib/content';
+import { gatedVisible, itineraryPath, programAnchor } from '../../../lib/inspirace';
+import { href } from '../../../lib/site';
 
 export async function getStaticPaths() {
   return (await gatedVisible('shelves')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
@@ -20,7 +20,7 @@ const programs = (await gatedVisible('programs')).filter((p) => p.data.shelf.id 
 ---
 <BaseLayout title={`${s.title} – police čítárny`} description={`${s.subtitle}. ${s.question}`}>
   <article class="wrap shelf">
-    <p class="label"><a href={href('/inspirace/citarna/#police')}>Čítárna / Tematické police</a> / {s.code.replace('s', '')}</p>
+    <p class="label"><a href={href('/citarna/#police')}>Čítárna / Tematické police</a> / {s.code.replace('s', '')}</p>
     <h1 class="h1">{s.title}</h1>
     <p class="lead">{s.subtitle}</p>
     <StatusBadge status={s.status} />

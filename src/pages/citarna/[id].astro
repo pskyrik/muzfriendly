@@ -1,12 +1,12 @@
 ---
-/** Detail kulturní položky: stabilní adresa /inspirace/citarna/<id>/ (ID souboru v content/culture). */
+/** Detail kulturní položky: stabilní adresa /citarna/<id>/ (dříve /inspirace/citarna/<id>/, přesměrováno) (ID souboru v content/culture). */
 import { getEntries, getEntry } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import StatusBadge from '../../../components/StatusBadge.astro';
-import Claim from '../../../components/Claim.astro';
-import { visible, isVisible, citation } from '../../../lib/content';
-import { kindLabel, kindMotif, languageLabel, audienceLabel, shelfPath, itineraryPath, programAnchor, gatedVisible } from '../../../lib/inspirace';
-import { href } from '../../../lib/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import Claim from '../../components/Claim.astro';
+import { visible, isVisible, citation } from '../../lib/content';
+import { kindLabel, kindMotif, languageLabel, audienceLabel, shelfPath, itineraryPath, programAnchor, gatedVisible } from '../../lib/inspirace';
+import { href } from '../../lib/site';
 
 export async function getStaticPaths() {
   return (await visible('culture')).filter((e) => e.data.status !== 'placeholder').map((entry) => ({ params: { id: entry.id }, props: { entry } }));
@@ -24,7 +24,7 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
 ---
 <BaseLayout title={d.title} description={d.summary || `${kindLabel[d.kind]} v Biblioterapeutické čítárně MužFriendly.`}>
   <article class="wrap item">
-    <p class="label"><a href={href('/inspirace/citarna/')}>Čítárna</a> / {kindLabel[d.kind]}</p>
+    <p class="label"><a href={href('/citarna/')}>Čítárna</a> / {kindLabel[d.kind]}</p>
     <header class="item__head">
       <svg class={`item__motif item__motif--${motif}`} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         {motif === 'square' && <rect x="8" y="8" width="32" height="32" />}
@@ -129,4 +129,4 @@ const fmtDate = (x: Date) => `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYe
   @media print { .item__lib > :not(summary) { display: block; } }
 </style>
 
-<script>import '../../../scripts/print-details';</script>
+<script>import '../../scripts/print-details';</script>

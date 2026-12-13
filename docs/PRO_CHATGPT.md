@@ -1,6 +1,6 @@
 # MužFriendly knihovny: podklad pro ChatGPT
 
-_Stav k 2026-12-12 (commit `19914ef`): všech sedm částí webu je zveřejněných, žádný obsah nečeká v revizi. Připravuje se rozšíření Nástrojovny; technické podklady, inventář a návrhy datových modelů jsou v `NASTROJOVNA_HANDOFF.md`._
+_Stav k 2026-12-13: web má osm hlavních sekcí (Inspirace a Čítárna jsou od 2026-12-13 samostatné; změna je ve větvi `ia/osm-sekci`, dokud ji tým neschválí). Žádný obsah nečeká v revizi. Připravuje se rozšíření Nástrojovny; technické podklady, inventář a návrhy datových modelů jsou v `NASTROJOVNA_HANDOFF.md`._
 
 Připravuješ odborný obsah pro web „MužFriendly knihovny“. Web staví a spravuje Claude (Claude Code), obsah dodáváš ty, o obsahu a postupu rozhoduje tým projektu. Tento dokument popisuje, co na webu je, jakou terminologii používat, jaké zásady platí a v jakém formátu obsah předávat. Co máš připravit, ti zadám zvlášť.
 
@@ -30,7 +30,9 @@ Imaginace není klasická akademie, e-learning (LMS) ani certifikační program.
 
 Technické názvy složek a polí (`theory-cards`, `checklists`, `dilemmas`, `challenges`, `prototypes` …) zůstávají beze změny. Mění se jen veřejný text.
 
-Zavedené názvy částí sekce Inspirace a čítárna: **Biblioterapeutická čítárna**, **Knihovna pro knihovníky**, **Laboratoř inspirace**, **Kurátorské studio** s **Kurátorským plátnem** a **Atlasem péče**. Nástroje v Nástrojovně jsou **metodické nástroje**.
+Hlavní sekce: 01 Proč MužFriendly?, 02 Porozumět maskulinitám, 03 Hlasy mužů, 04 Imaginace, 05 Nástrojovna, 06 Inspirace, 07 Čítárna, 08 O projektu. V navigaci a odkazech **Čítárna**, plný název **Biblioterapeutická čítárna MužFriendly**. Titulní stránka je rozdělená do celků I Porozumět světu mužů (01–03), II Měnit knihovny (04–05), III Objevovat nové možnosti (06–07).
+
+Inspirace (hlavní myšlenka „Knihovny mohou být i jiné.“) je profesní prostředí pro knihovníky: **Laboratoř inspirace** (příklady praxe, projekty a organizace) a **Knihovna pro knihovníky** (literatura, podcasty, programy, metodika). Čítárna (hlavní myšlenka „Příběhy, které rozšiřují možnosti mužství.“) je kulturní a kurátorské prostředí pro knihovníky i veřejnost: čtrnáct tematických polic, kulturní itineráře a **Kurátorské studio** s **Kurátorským plátnem**, **Atlasem péče** a návrhem díla. Neodkazujte na Čítárnu jako na část Inspirace. Nástroje v Nástrojovně jsou **metodické nástroje**.
 
 Pracovní názvy plánovaných částí Nástrojovny (zatím neexistují, viz `NASTROJOVNA_HANDOFF.md`): **Průvodce změnou**, **Knihovna za 30 minut** (scénáře porad), **Knihovna za 30 dní** (čtyřtýdenní program), **sjednocené Zrcadlo knihovny**, **Metodická příručka MužFriendly**.
 
@@ -65,8 +67,9 @@ Obsahové oblasti zbývajících workshopů, jak je web zatím uvádí:
 | 03 | Hlasy mužů | /hlasy-muzu/ | hotovo: průzkumník 159 rozhovorů |
 | 04 | Imaginace | /imaginace/ | všechny čtyři workshopy zveřejněné |
 | 05 | Nástrojovna | /nastrojovna/ | zveřejněno: 20 metodických nástrojů s interaktivním plátnem, 4 Zrcadla knihovny (40 otázek), 8 možných budoucností s demonstrátorem, Designový deník. Skutečné piloty zatím žádné. Rozšíření se připravuje (`NASTROJOVNA_HANDOFF.md`) |
-| 06 | Inspirace a čítárna | /inspirace/ | zveřejněno: čítárna (101 položek, 14 polic, 8 itinerářů), Knihovna pro knihovníky (14 programů), Laboratoř inspirace (13 projektů), Kurátorské studio. Mapování v MIGRACE_INSPIRACE.md |
-| 07 | O projektu | /projekt/ | základní text a kontakty |
+| 06 | Inspirace | /inspirace/ | zveřejněno: Laboratoř inspirace (13 projektů), Knihovna pro knihovníky (14 programů). Mapování v MIGRACE_INSPIRACE.md |
+| 07 | Čítárna (Biblioterapeutická čítárna MužFriendly) | /citarna/ | zveřejněno: 101 položek, 14 polic, 8 itinerářů, Kurátorské studio s Atlasem péče. Staré adresy /inspirace/citarna/… přesměrovány |
+| 08 | O projektu | /projekt/ | základní text a kontakty |
 
 ### Stránka workshopu (vzor: Porozumět)
 
@@ -227,7 +230,7 @@ Nástroje prvního workshopu: mf01-1 Mapa předpokladů a evidence, mf01-2 Mapa 
   - `dilemmas/proc-dilema-NN.json`: jako dilemata workshopů, navíc `followup` a `order`, `workshops: []`.
   - `sections/proc.json`: `manifest`, `definition` (s `pairs[{is, isNot}]`), `intersectionality`, `charter`, `theoryOfChange` (`stages`, `groups`, `caveat`), `methodology`, `team` (`steps`, `canvas`, `next[{when, workshop}]`).
   - Dokumenty sekce: `downloads/*.json` s `section: "proc"` (bez `workshop`).
-- **Inspirace a čítárna** (formát podle balíčku `inspirace-v1`):
+- **Inspirace a Čítárna** (formát podle balíčku `inspirace-v1`; obě sekce sdílejí kolekce, balíček může být společný nebo zvlášť `inspirace-vN` / `citarna-vN`). Úvodní texty: `inspiration/inspirace.json` → `motto` a `lead` pro Inspiraci, `citarna.motto` a `citarna.lead` pro Čítárnu, `parts[]` pro části obou sekcí:
   - `culture/<id>.json`: kulturní položka. `kind` (book, film, series, game, podcast-episode, podcast-series, article, experiment), `creator`, `summary` (kurátorská interpretace), `question`, `contentNote`, `shelves[]`, `dimensions[]` (ID dimenzí), `audiences[]` (public, librarians), `sourceUrl`, `metadataStatus` (original, pending, source-linked, catalogue), `languageStatus` (cs, cs-edition, unverified, not-cs), volitelně `edition`, `episode`, `reference`. **Nevymýšlejte vydání, ISBN, lokalizaci ani délku epizody**: neověřené nechte `pending` / `unverified`. `source-linked` znamená jen připojený zdroj.
   - `shelves/<slug>.json` (`code` s01…, `order`, `question`, `dimensions[]`, `items[]`), `itineraries/<id>.json` (`shelf`, `steps[{week, item, prompt, optional}]`), `programs/<id>.json` (`shelf`, `items[]`, `minutes`, `steps[{minutes, instruction}]`, `experiment`, `evaluation`; vždy koncept).
   - `case-studies/<id>.md`: projekt Laboratoře (`country`, `url`, `transfer`, `evidence`).

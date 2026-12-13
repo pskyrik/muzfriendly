@@ -12,8 +12,9 @@ export const nav = [
   { no: '03', label: 'Hlasy mužů', href: '/hlasy-muzu/' },
   { no: '04', label: 'Imaginace', href: '/imaginace/' },
   { no: '05', label: 'Nástrojovna', href: '/nastrojovna/' },
-  { no: '06', label: 'Inspirace a čítárna', href: '/inspirace/' },
-  { no: '07', label: 'O projektu', href: '/projekt/' },
+  { no: '06', label: 'Inspirace', href: '/inspirace/' },
+  { no: '07', label: 'Čítárna', href: '/citarna/' },
+  { no: '08', label: 'O projektu', href: '/projekt/' },
 ] as const;
 
 /** Odkaz s ohledem na base path (GitHub Pages podsložka). */

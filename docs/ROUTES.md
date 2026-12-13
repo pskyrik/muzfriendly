@@ -4,9 +4,26 @@ Web běží pod `https://pskyrik.github.io/muzfriendly/`. Všechny cesty níže 
 
 Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve veřejném rozhraní (texty, nadpisy, štítky) nezobrazují. Workshopy mají veřejné adresy podle slovesa; mapování ID → adresa je v `src/lib/site.ts` (`workshopSlug`, `wsHref`, `wsLabel`). Nástroje a možné budoucnosti mají české adresy z pole `urlSlug` (`toolPath`, `protoPath` v `src/lib/content.ts`); staré adresy s ID přesměrují.
 
+## Hlavní sekce (od 2026-12-13)
+
+| Č. | V navigaci | Plný název | Adresa |
+|---|---|---|---|
+| 01 | Proč MužFriendly? | Proč MužFriendly? | `/proc/` |
+| 02 | Porozumět maskulinitám | Porozumět maskulinitám | `/porozumet/` |
+| 03 | Hlasy mužů | Hlasy mužů | `/hlasy-muzu/` |
+| 04 | Imaginace | Imaginace | `/imaginace/` |
+| 05 | Nástrojovna | Nástrojovna | `/nastrojovna/` |
+| 06 | Inspirace | Inspirace (Knihovny mohou být i jiné.) | `/inspirace/` |
+| 07 | Čítárna | Biblioterapeutická čítárna MužFriendly | `/citarna/` |
+| 08 | O projektu | O projektu | `/projekt/` |
+
+Pořadí a čísla jsou v `src/lib/site.ts` (`nav`); hlavička, mobilní menu i patička je berou odtud. Čísla v záhlaví stránek (`PageHead no`) a na titulní stránce musí odpovídat této tabulce. Inspirace a Čítárna jsou dvě samostatné sekce s jiným publikem; sdílejí data kulturních položek (`culture`) a úvodní texty v `content/inspiration/inspirace.json` (`motto`/`lead` pro Inspiraci, `citarna.motto`/`citarna.lead` pro Čítárnu).
+
+Titulní stránka je rozdělená do tří celků: **I Porozumět světu mužů** (01–03), **II Měnit knihovny** (04–05), **III Objevovat nové možnosti** (06–07), na konci 08 O projektu.
+
 | URL | Stránka | Zdroj obsahu |
 |---|---|---|
-| `/` | Homepage | workshops, caseStudies, culture, Hlasy mužů |
+| `/` | Titulní stránka: celky I–III a O projektu (`#part-1` … `#part-3`) | sections, evidence, overviews, dimensions, workshops, tools, caseStudies, culture, inspiration, Hlasy mužů |
 | `/proc/` | 01 Proč MužFriendly? (`#manifest`, `#kontext`, `#v-cislech`, `#argumenty`, `#co-je`, `#namitky`, `#dilemata`, `#porada`, `#charta`, `#teorie-zmeny`, `#zdroje`) | sections, perspectives, evidence, arguments, objections, dilemmas, downloads (`section: proc`) |
 | `/porozumet/` | 02 Porozumět maskulinitám (`#uvod`, `#poznatky`, `#definice`, `#studie`, `#dimenze` + `#dim-<slug>`, `#atlas` + `#atlas-n01`/`#atlas-e01`, `#spory` + `#spor-<slug>`, `#mosty`, `#metodologie`) | overviews, dimensions, atlas, debates, studies, glossary, annotations |
 | `/porozumet/studie/<id>/` | Odborná studie (`zdrave-maskulinity`, kotvy `#kapitola-1` … `#kapitola-9`) a průvodce oborem (`muzska-studia`) | studies |
@@ -24,15 +41,16 @@ Interní ID (`mf01`–`mf04`, `mf01-1` …) a kódy (`MF01`, `MF01.1`) se ve ve�
 | `/nastrojovna/<urlSlug>/` | Detail nástroje s interaktivním plátnem `#platno`, např. `/nastrojovna/platno-navrhu-sluzby/` | tools, kits (`canvases`) |
 | `/nastrojovna/prototypy/<urlSlug>/` | Možná budoucnost s demonstrátorem, např. `/nastrojovna/prototypy/dilna-dobrych-veci/` | prototypes, kits (`demos`) |
 | `/nastrojovna/piloty/<id>/` | Skutečná pilotní služba | pilots |
-| `/inspirace/` | 06 Inspirace a čítárna: rozcestník | inspiration, culture, caseStudies |
-| `/inspirace/citarna/` | Čítárna (`?police=&medium=&publikum=&jazyk=`, `#police`, `#itinerare`) | culture, shelves, itineraries |
-| `/inspirace/citarna/<id>/` | Detail kulturní položky (ID z content/culture) | culture |
-| `/inspirace/citarna/police/<slug>/` | Tematická police | shelves |
-| `/inspirace/citarna/itinerare/<id>/` | Kulturní itinerář | itineraries |
-| `/inspirace/zdroje/` | Knihovna pro knihovníky (`#programy`, `#program-N`, `#metodika`) | culture, programs, inspiration |
-| `/inspirace/praxe/` + `/<id>/` | Laboratoř inspirace (`#experimenty`) | caseStudies, culture |
-| `/inspirace/studio/` | Kurátorské studio, Atlas péče, návrh nominace (jen localStorage) | culture, inspiration |
-| `/projekt/` | 07 O projektu | statický text |
+| `/inspirace/` | 06 Inspirace: rozcestník (Laboratoř inspirace, Knihovna pro knihovníky) | inspiration, culture, caseStudies |
+| `/inspirace/praxe/` + `/<id>/` | Laboratoř inspirace: příklady praxe a projekty (`#experimenty`) | caseStudies, culture |
+| `/inspirace/zdroje/` | Knihovna pro knihovníky: literatura, podcasty, programy, metodika (`#programy`, `#program-N`, `#metodika`) | culture, programs, inspiration |
+| `/citarna/` | 07 Biblioterapeutická čítárna MužFriendly (`?police=&medium=&publikum=&jazyk=`, `#police`, `#itinerare`) | culture, shelves, itineraries, inspiration |
+| `/citarna/<id>/` | Detail kulturní položky (ID z content/culture) | culture |
+| `/citarna/police/<slug>/` | Tematická police | shelves |
+| `/citarna/itinerare/<id>/` | Kulturní itinerář | itineraries |
+| `/citarna/studio/` | Kurátorské studio, Atlas péče, návrh díla (jen localStorage) | culture, inspiration |
+| `/projekt/` | 08 O projektu | statický text |
+| `/sitemap.xml` | Mapa webu: všechny stránky kromě přesměrování a `noindex`, generuje se při buildu | dist |
 | `/ke-stazeni/` | Všechny dokumenty | downloads |
 | `/downloads/…` | Soubory ke stažení, např. `/downloads/imaginace/porozumet/MF01_Metodika.pdf` | `public/downloads/` |
 
@@ -56,7 +74,10 @@ Krok studijní cesty (`paths.*[].ref`) může odkazovat na kotvu (`#zrcadlo`) ne
 | `/porozumet/glosar/g01/` … `/porozumet/glosar/g50/` | `/porozumet/glosar/<slug>/` (po zveřejnění hesla) |
 | `/nastrojovna/mf01-1/` … (ID nástroje) | `/nastrojovna/<urlSlug>/` |
 | `/nastrojovna/prototypy/mf01-p1/` … | `/nastrojovna/prototypy/<urlSlug>/` |
+| `/inspirace/citarna/` | `/citarna/` |
+| `/inspirace/citarna/<id>/`, `/police/<slug>/`, `/itinerare/<id>/` | `/citarna/<id>/`, `/citarna/police/<slug>/`, `/citarna/itinerare/<id>/` |
+| `/inspirace/studio/` | `/citarna/studio/` |
 
-Přesměrování nástrojů a možných budoucností se generují z `content/` při každém buildu; v produkci jen pro obsah, který se zveřejňuje.
+Přesměrování nástrojů a možných budoucností se generují z `content/` při každém buildu; v produkci jen pro obsah, který se zveřejňuje. Dynamická přesměrování Čítárny míří v konfiguraci na trasu bez base path (jinak je Astro odmítne); integrace `muzfriendly:redirect-base` doplní `/muzfriendly` do vygenerovaných stránek. Kotvy (`#police`) se při přesměrování meta refresh nepřenášejí.
 
 Plánováno: `/hledat/` (globální vyhledávání).
