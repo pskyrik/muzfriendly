@@ -1,0 +1,52 @@
+{
+  "title": "Překladač knihovničtiny",
+  "status": "review",
+  "updated": "2026-12-13",
+  "order": 7,
+  "question": "Jak mluvit jazykem lidí, kterým má služba pomoci?",
+  "minutes": 30,
+  "people": "Tým · facilitátor",
+  "materials": [
+    "Papír nebo sdílené pracovní plátno",
+    "Podklad k tématu porady"
+  ],
+  "steps": [
+    {
+      "time": "00–05",
+      "text": "Vyberte skutečné sdělení a pojmenujte jeho adresáta."
+    },
+    {
+      "time": "05–15",
+      "text": "Podtrhněte interní výrazy a přepište je do dvou až tří variant s konkrétní hodnotou."
+    },
+    {
+      "time": "15–25",
+      "text": "Vyberte varianty k ověření; dohodněte otázku na srozumitelnost."
+    },
+    {
+      "time": "25–30",
+      "text": "Dohodněte odpovědnou osobu, termín a návrat k výsledku."
+    }
+  ],
+  "output": "Dvě až tři formulace a plán ověření.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Původní sdělení",
+    "Nové varianty",
+    "S kým a jak ověříme?",
+    "Kdo a do kdy?"
+  ],
+  "situations": [
+    "komunikovat"
+  ],
+  "tools": [
+    "mf03-2",
+    "mf03-3"
+  ],
+  "next": [
+    {
+      "when": "Chceme výsledek dále rozpracovat",
+      "ref": "/nastrojovna/platno-komunikacniho-ramovani/"
+    }
+  ]
+}

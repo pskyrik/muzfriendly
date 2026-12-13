@@ -37,7 +37,14 @@ Titulní stránka je rozdělená do tří celků: **I Porozumět světu mužů**
 | `/imaginace/oslovovat/` | 03 / Oslovovat (mf03) | totéž |
 | `/imaginace/overovat/` | 04 / Ověřovat (mf04) | totéž |
 | `/imaginace/denik/` | Designový deník: kapitoly všech workshopů (`#kapitola-porozumet` …) | kits (`journal`) |
-| `/nastrojovna/` | 05 Nástrojovna (`#toolkit` nástroje, `#checklisty` Zrcadlo knihovny, `#pruvodce` + Designový deník, `#prototypy` Možné budoucnosti, `#piloty`) | tools, checklists, prototypes, pilots |
+| `/nastrojovna/` | 05 Nástrojovna: rozcestník (`#pruvodce` Kde začít: Průvodce změnou, porady, 30 dní, odkaz na `#navrh-sluzby`; `#toolkit` přehled rodin a workshopů s odkazem do katalogu; `#checklisty` Zrcadlo knihovny; `#navrh-sluzby` čtyři workshopy + Designový deník; `#prototypy` Možné budoucnosti; `#piloty`) | tools, toolbox, meetings, sprints, studies, checklists, prototypes, pilots |
+| `/nastrojovna/katalog/` | Katalog nástrojů, filtry v adrese: `?rodina=&workshop=&cas=&rezim=&faze=&format=&situace=` (cas: 15, 30, 60, vice; rezim: individual, team) | tools, toolbox |
+| `/nastrojovna/pruvodce/` | Průvodce změnou; v adrese jen volby `?situace=&podklady=&rezim=&cas=`. Vzniká, jen když je průvodce veřejný | toolbox (guide) |
+| `/nastrojovna/zrcadlo/` | Sjednocené Zrcadlo: 4 oblasti (`#mf01-checklist` …), `#plan`. Vzniká, jen když je veřejné | toolbox (mirror), checklists |
+| `/nastrojovna/porady/` + `/<id>/` | Porady na 30 minut | meetings |
+| `/nastrojovna/30-dni/` | Knihovna za 30 dní (`#tyden-1` … `#tyden-4`) | sprints |
+| `/nastrojovna/strategie/`, `/nastrojovna/verejna-hodnota/` | Rodiny nástrojů mimo workshopy | tools (family) |
+| `/nastrojovna/prirucka/` | Digitální osnova příručky (`#kapitola-1` … `#kapitola-11`) | studies (kind handbook) |
 | `/nastrojovna/<urlSlug>/` | Detail nástroje s interaktivním plátnem `#platno`, např. `/nastrojovna/platno-navrhu-sluzby/` | tools, kits (`canvases`) |
 | `/nastrojovna/prototypy/<urlSlug>/` | Možná budoucnost s demonstrátorem, např. `/nastrojovna/prototypy/dilna-dobrych-veci/` | prototypes, kits (`demos`) |
 | `/nastrojovna/piloty/<id>/` | Skutečná pilotní služba | pilots |

@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test:guide": "node scripts/test-guide.mjs",
     "content:check": "node scripts/content-inbox.mjs check",
     "content:import": "node scripts/content-inbox.mjs import",
     "content:publish": "node scripts/content-inbox.mjs publish"

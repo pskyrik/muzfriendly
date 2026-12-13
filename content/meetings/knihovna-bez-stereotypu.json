@@ -1,0 +1,52 @@
+{
+  "title": "Knihovna bez stereotypů",
+  "status": "review",
+  "updated": "2026-12-13",
+  "order": 4,
+  "question": "Koho naše komunikace zve?",
+  "minutes": 30,
+  "people": "Tým · facilitátor",
+  "materials": [
+    "Papír nebo sdílené pracovní plátno",
+    "Podklad k tématu porady"
+  ],
+  "steps": [
+    {
+      "time": "00–05",
+      "text": "Položte na stůl jeden skutečný leták nebo stránku."
+    },
+    {
+      "time": "05–15",
+      "text": "Zkoumejte role lidí, jazyk, obraz a podmínky účasti. Rozlišujte dojem od důkazu."
+    },
+    {
+      "time": "15–25",
+      "text": "Navrhněte jednu úpravu a způsob, jak zjistit reakci různých lidí."
+    },
+    {
+      "time": "25–30",
+      "text": "Dohodněte odpovědnou osobu, termín a návrat k výsledku."
+    }
+  ],
+  "output": "Jeden materiál k úpravě a důvod.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Materiál",
+    "Možná bariéra",
+    "Úprava a ověření",
+    "Kdo a do kdy?"
+  ],
+  "situations": [
+    "oslovit-nove",
+    "otevrit-tema"
+  ],
+  "tools": [
+    "mf03-1"
+  ],
+  "next": [
+    {
+      "when": "Chceme výsledek dále rozpracovat",
+      "ref": "/nastrojovna/audit-viditelnosti-a-reprezentace/"
+    }
+  ]
+}

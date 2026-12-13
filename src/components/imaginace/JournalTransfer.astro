@@ -1,0 +1,142 @@
+---
+/**
+ * Vědomý přenos textu z plátna do Designového deníku (mf-journals).
+ * Uživatel vybere deník, cílové pole a konkrétní text, vidí náhled a vložení potvrdí.
+ * Neprázdné pole se bez výslovného souhlasu nepřepíše (výchozí je připojení na konec).
+ * Nic se nepřenáší automaticky a hromadně.
+ */
+import { href } from '../../lib/site';
+
+interface Source { id: string; label: string }
+interface Target { workshop: string; field: string; label: string; chapter: string }
+interface Props {
+  /** Klíč úložiště zdroje bez prefixu mf- (např. canvas-mf01-1). */
+  sourceKey: string;
+  /** Vnořený objekt ve zdroji (např. notes u sprintu); jinak kořen. */
+  sourcePath?: string;
+  sources: Source[];
+  targets: Target[];
+  title?: string;
+}
+const { sourceKey, sourcePath, sources, targets, title = 'Vložit do Designového deníku' } = Astro.props;
+const uid = `jt-${sourceKey.replace(/[^a-z0-9-]/gi, '')}`;
+---
+{targets.length > 0 && sources.length > 0 && (
+  <details class="jt no-print" data-jt={sourceKey} data-path={sourcePath ?? ''}>
+    <summary>{title}</summary>
+    <div class="jt__body">
+      <p class="meta">Vyberte, co a kam chcete vložit. Nic se nepřenáší samo; deník i plátno zůstávají jen ve vašem prohlížeči.</p>
+      <div class="jt__row">
+        <label class="ia-label" for={`${uid}-journal`}>Deník (portfolio služby)</label>
+        <select id={`${uid}-journal`} data-journal></select>
+      </div>
+      <div class="jt__row">
+        <label class="ia-label" for={`${uid}-target`}>Cílové pole</label>
+        <select id={`${uid}-target`} data-target>
+          {targets.map((t) => <option value={`${t.workshop}/${t.field}`}>{t.chapter}: {t.label}</option>)}
+        </select>
+      </div>
+      <div class="jt__row">
+        <label class="ia-label" for={`${uid}-source`}>Text z plátna</label>
+        <select id={`${uid}-source`} data-source>
+          {sources.map((s) => <option value={s.id}>{s.label}</option>)}
+        </select>
+      </div>
+      <div class="jt__row">
+        <label class="ia-label" for={`${uid}-text`}>Vkládaný text (můžete upravit)</label>
+        <textarea id={`${uid}-text`} rows="4" data-text></textarea>
+      </div>
+      <fieldset class="jt__mode" data-mode hidden>
+        <legend class="ia-label">Pole v deníku už obsahuje text</legend>
+        <label class="ia-choice"><input type="radio" name={`${uid}-mode`} value="append" checked /><span>Připojit na konec</span></label>
+        <label class="ia-choice"><input type="radio" name={`${uid}-mode`} value="replace" /><span>Nahradit dosavadní text</span></label>
+      </fieldset>
+      <div class="jt__preview">
+        <p class="label">Náhled pole v deníku po vložení</p>
+        <p class="jt__preview-text" data-preview aria-live="polite"></p>
+      </div>
+      <div class="ia-actions">
+        <button type="button" class="btn" data-confirm>Potvrdit vložení</button>
+        <a href={href('/imaginace/denik/')}>Otevřít Designový deník</a>
+        <span class="meta" aria-live="polite" data-status></span>
+      </div>
+    </div>
+  </details>
+)}
+
+<script>
+  import { load } from '../../scripts/local';
+  import { loadStore, saveStore, chapter } from '../../scripts/journal';
+
+  document.querySelectorAll<HTMLDetailsElement>('[data-jt]').forEach((root) => {
+    const key = root.dataset.jt!;
+    const path = root.dataset.path || '';
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const journalSel = $<HTMLSelectElement>('[data-journal]');
+    const targetSel = $<HTMLSelectElement>('[data-target]');
+    const sourceSel = $<HTMLSelectElement>('[data-source]');
+    const text = $<HTMLTextAreaElement>('[data-text]');
+    const modeBox = $<HTMLFieldSetElement>('[data-mode]');
+    const preview = $<HTMLElement>('[data-preview]');
+    const status = $<HTMLElement>('[data-status]');
+
+    const sourceText = (id: string) => {
+      const raw = load<Record<string, unknown>>(key, {});
+      const obj = (path ? raw[path] : raw) as Record<string, string> | undefined;
+      return (obj?.[id] ?? '').toString().trim();
+    };
+    const current = () => {
+      const s = loadStore();
+      const j = s.journals.find((x) => x.id === journalSel.value) ?? s.journals[0];
+      const [ws, field] = targetSel.value.split('/');
+      return { s, j, ws, field, value: (j.chapters[ws]?.fields?.[field] ?? '').trim() };
+    };
+    const mode = () => root.querySelector<HTMLInputElement>('[data-mode] input:checked')?.value ?? 'append';
+    const result = () => {
+      const { value } = current();
+      const add = text.value.trim();
+      if (!value) return add;
+      return mode() === 'replace' ? add : `${value}\n${add}`;
+    };
+    const render = () => {
+      const { value } = current();
+      modeBox.hidden = !value;
+      preview.textContent = result() || '—';
+    };
+    const fillJournals = () => {
+      const s = loadStore();
+      const keep = journalSel.value || s.active;
+      journalSel.replaceChildren(...s.journals.map((j) => new Option(j.name, j.id, false, j.id === keep)));
+    };
+    const fillText = () => { text.value = sourceText(sourceSel.value); render(); };
+
+    root.addEventListener('toggle', () => { if (root.open) { fillJournals(); fillText(); status.textContent = ''; } });
+    sourceSel.addEventListener('change', fillText);
+    [journalSel, targetSel].forEach((el) => el.addEventListener('change', render));
+    text.addEventListener('input', render);
+    modeBox.addEventListener('change', render);
+
+    $<HTMLButtonElement>('[data-confirm]').addEventListener('click', () => {
+      const add = text.value.trim();
+      if (!add) { status.textContent = 'Není co vložit: vybrané pole plátna je prázdné.'; return; }
+      const { s, j, ws, field, value } = current();
+      if (value && mode() === 'replace' && !confirm('Opravdu nahradit dosavadní text v deníku? Původní text se ztratí.')) return;
+      chapter(j, ws).fields[field] = result();
+      j.updated = new Date().toISOString();
+      saveStore(s, 'transfer');
+      status.textContent = `Vloženo do deníku „${j.name}“.`;
+      render();
+    });
+  });
+</script>
+
+<style>
+  .jt { margin: 1.5rem 0 2.5rem; border: 1px solid var(--ink); }
+  .jt summary { padding: 0.9rem 1rem; font-weight: 700; cursor: pointer; }
+  .jt__body { padding: 0 1rem 1rem; display: grid; gap: 0.9rem; }
+  .jt__row { display: grid; gap: 0.3rem; }
+  .jt select, .jt textarea { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); width: 100%; }
+  .jt__mode { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .jt__preview { padding: 0.75rem 1rem; background: var(--paper-2); }
+  .jt__preview-text { white-space: pre-wrap; margin-top: 0.3rem; }
+</style>

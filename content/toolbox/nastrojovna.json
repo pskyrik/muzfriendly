@@ -51,5 +51,547 @@
       "id": "rozvoj-knihovny",
       "label": "Chceme téma začlenit do dlouhodobého rozvoje knihovny."
     }
-  ]
+  ],
+  "lead": {
+    "status": "review",
+    "text": [
+      "Nástroje, se kterými můžete začít hned.",
+      "Vyberte situaci, prozkoumejte metody nebo si naplánujte společnou práci."
+    ]
+  },
+  "guide": {
+    "status": "review",
+    "title": "Průvodce změnou",
+    "intro": "Co právě řešíte ve své knihovně? Vyberte situaci a najděte první proveditelný krok.",
+    "questions": [
+      {
+        "id": "situace",
+        "label": "Co právě řešíte?",
+        "optionsSource": "toolbox.situations"
+      },
+      {
+        "id": "podklady",
+        "label": "Jak daleko jste?",
+        "options": [
+          {
+            "id": "predstava",
+            "label": "Zatím máme jen představu"
+          },
+          {
+            "id": "podnety",
+            "label": "Máme konkrétní podněty"
+          },
+          {
+            "id": "vyzva",
+            "label": "Máme formulovanou výzvu"
+          },
+          {
+            "id": "napad",
+            "label": "Máme nápad"
+          },
+          {
+            "id": "koncept",
+            "label": "Máme popsanou službu"
+          },
+          {
+            "id": "zkusenost",
+            "label": "Máme zkušenost z realizace"
+          },
+          {
+            "id": "nevime",
+            "label": "Nevíme"
+          }
+        ]
+      },
+      {
+        "id": "rezim",
+        "label": "Jak chcete pracovat?",
+        "options": [
+          {
+            "id": "sam",
+            "label": "Samostatně"
+          },
+          {
+            "id": "tym",
+            "label": "V týmu"
+          },
+          {
+            "id": "s-lidmi",
+            "label": "Společně s lidmi, kterých se služba týká"
+          }
+        ]
+      },
+      {
+        "id": "cas",
+        "label": "Kolik času máte teď?",
+        "options": [
+          {
+            "id": "15-min",
+            "label": "Do 15 minut"
+          },
+          {
+            "id": "30-min",
+            "label": "30 minut"
+          },
+          {
+            "id": "60-min",
+            "label": "Přibližně hodinu"
+          },
+          {
+            "id": "30-dni",
+            "label": "Mohu práci rozložit do více dnů"
+          },
+          {
+            "id": "bez-limitu",
+            "label": "Zatím nevím"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "r01-nevidime",
+        "when": {
+          "situace": [
+            "nevidime-lidi"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf01-1",
+            "why": "Rozlište pozorování a domněnky."
+          },
+          {
+            "type": "tool",
+            "id": "mf01-4",
+            "why": "Ověřte otevřené otázky v rozhovoru."
+          }
+        ]
+      },
+      {
+        "id": "r02-porada",
+        "when": {
+          "situace": [
+            "otevrit-tema"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "meeting",
+            "id": "porada-koho-nevidime",
+            "why": "Najděte společnou otázku a první krok."
+          },
+          {
+            "type": "mirror",
+            "id": "mf01-checklist",
+            "why": "Prozkoumejte, co ještě potřebujete poznat."
+          }
+        ]
+      },
+      {
+        "id": "r03-naslouchat",
+        "when": {
+          "situace": [
+            "naslouchat"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf01-4",
+            "why": "Připravte otevřený rozhovor."
+          },
+          {
+            "type": "tool",
+            "id": "mf01-3",
+            "why": "Utřiďte získané podněty."
+          }
+        ]
+      },
+      {
+        "id": "r04-vyzva",
+        "when": {
+          "situace": [
+            "hledat-napady"
+          ],
+          "podklady": [
+            "podnety"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf01-5",
+            "why": "Přetvořte podněty v otevřenou výzvu."
+          },
+          {
+            "type": "tool",
+            "id": "mf02-1",
+            "why": "Hledejte různé odpovědi."
+          }
+        ]
+      },
+      {
+        "id": "r05a-podklady",
+        "when": {
+          "situace": [
+            "hledat-napady"
+          ],
+          "podklady": [
+            "predstava",
+            "nevime"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf01-1",
+            "why": "Nejdřív si ujasněte, co víte a co předpokládáte."
+          },
+          {
+            "type": "tool",
+            "id": "mf01-4",
+            "why": "Doplňte chybějící podněty."
+          }
+        ]
+      },
+      {
+        "id": "r05-napady",
+        "when": {
+          "situace": [
+            "hledat-napady"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf02-1",
+            "why": "Vytvořte více alternativ k otázce, kterou řešíte."
+          },
+          {
+            "type": "tool",
+            "id": "mf02-2",
+            "why": "Rozpracujte vybranou možnost."
+          }
+        ]
+      },
+      {
+        "id": "r07-test",
+        "when": {
+          "situace": [
+            "rozpracovat-napad"
+          ],
+          "podklady": [
+            "koncept"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf02-5",
+            "why": "Vyberte kritický předpoklad a malý experiment."
+          },
+          {
+            "type": "tool",
+            "id": "mf04-4",
+            "why": "Naplánujte získání podkladů."
+          }
+        ]
+      },
+      {
+        "id": "r06-navrh",
+        "when": {
+          "situace": [
+            "rozpracovat-napad"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf02-2",
+            "why": "Přeměňte nápad na popis služby."
+          },
+          {
+            "type": "tool",
+            "id": "mf02-4",
+            "why": "Projděte zkušenost uživatele."
+          }
+        ]
+      },
+      {
+        "id": "r08-spolutvorba",
+        "when": {
+          "situace": [
+            "spoluvytvaret"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf02-3",
+            "why": "Promyslete podmínky účasti a sdílení rozhodování."
+          },
+          {
+            "type": "tool",
+            "id": "mf02-2",
+            "why": "Společně rozpracujte službu."
+          }
+        ]
+      },
+      {
+        "id": "r10-outreach",
+        "when": {
+          "situace": [
+            "oslovit-nove"
+          ],
+          "podklady": [
+            "koncept",
+            "zkusenost"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf03-4",
+            "why": "Najděte konkrétní cesty pozvání."
+          },
+          {
+            "type": "tool",
+            "id": "mf03-5",
+            "why": "Ověřte srozumitelnost pozvání."
+          }
+        ]
+      },
+      {
+        "id": "r09-viditelnost",
+        "when": {
+          "situace": [
+            "oslovit-nove"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf03-1",
+            "why": "Prozkoumejte, koho vaše komunikace oslovuje."
+          },
+          {
+            "type": "tool",
+            "id": "mf01-4",
+            "why": "Zjistěte, jak ji vnímají lidé mimo knihovnu."
+          }
+        ]
+      },
+      {
+        "id": "r11-komunikace",
+        "when": {
+          "situace": [
+            "komunikovat"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf03-3",
+            "why": "Pojmenujte hodnotu očima uživatele."
+          },
+          {
+            "type": "tool",
+            "id": "mf03-2",
+            "why": "Vytvořte alternativní sdělení."
+          },
+          {
+            "type": "tool",
+            "id": "mf03-5",
+            "why": "Vyzkoušejte je s lidmi."
+          }
+        ]
+      },
+      {
+        "id": "r13-reflexe",
+        "when": {
+          "situace": [
+            "overit-prinos"
+          ],
+          "podklady": [
+            "zkusenost"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf04-5",
+            "why": "Zachyťte zkušenosti, limity a rozhodnutí."
+          },
+          {
+            "type": "tool",
+            "id": "mf04-3",
+            "why": "Doplňte chybějící zpětnou vazbu, pokud ji potřebujete."
+          }
+        ]
+      },
+      {
+        "id": "r12-prinos",
+        "when": {
+          "situace": [
+            "overit-prinos"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf04-1",
+            "why": "Popište očekávanou změnu."
+          },
+          {
+            "type": "tool",
+            "id": "mf04-2",
+            "why": "Vyberte ukazatele."
+          },
+          {
+            "type": "tool",
+            "id": "mf04-4",
+            "why": "Domluvte způsob ověření."
+          }
+        ]
+      },
+      {
+        "id": "r14-kuratorstvi",
+        "when": {
+          "situace": [
+            "kuratorovat"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "kuratorske-platno",
+            "why": "Ujasněte smysl kolekce a životní téma před výběrem děl."
+          }
+        ]
+      },
+      {
+        "id": "r15-hodnota",
+        "when": {
+          "situace": [
+            "obhajit-hodnotu"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf04-1",
+            "why": "Pojmenujte očekávanou změnu."
+          },
+          {
+            "type": "tool",
+            "id": "mf04-2",
+            "why": "Určete dostupné podklady."
+          },
+          {
+            "type": "tool",
+            "id": "hodnota-01",
+            "why": "Zvažte veřejný význam a rizika."
+          }
+        ]
+      },
+      {
+        "id": "r16-rozvoj",
+        "when": {
+          "situace": [
+            "rozvoj-knihovny"
+          ]
+        },
+        "recommend": [
+          {
+            "type": "tool",
+            "id": "mf04-1",
+            "why": "Ujasněte očekávanou změnu."
+          },
+          {
+            "type": "tool",
+            "id": "mf04-2",
+            "why": "Pojmenujte ukazatele posunu."
+          },
+          {
+            "type": "tool",
+            "id": "strategie-02",
+            "why": "Propojte prioritu s koncepcí a kapacitou."
+          }
+        ]
+      }
+    ],
+    "fallback": [
+      {
+        "type": "tool",
+        "id": "mf01-1",
+        "why": "Pokud je to relevantní, začněte rozlišením poznatků a předpokladů."
+      }
+    ],
+    "note": "Doporučení není hodnocení knihovny. Průvodce nic neodesílá.",
+    "iterationChoices": [
+      {
+        "id": "continue",
+        "label": "Pokračovat a rozvíjet",
+        "text": "Poznatky podporují další rozvoj; domluvte další krok."
+      },
+      {
+        "id": "revise",
+        "label": "Upravit a znovu vyzkoušet",
+        "text": "Vyberte konkrétní nejistotu a upravte experiment."
+      },
+      {
+        "id": "close",
+        "label": "Uzavřít a zachytit poznatky",
+        "text": "Máte dostatek podkladů nebo nyní nemáte kapacitu. Zapište rozhodnutí a důvody; další metoda není nutná."
+      }
+    ]
+  },
+  "mirror": {
+    "status": "review",
+    "title": "Zrcadlo knihovny",
+    "intro": "Čtyři oblasti, čtyřicet existujících otázek. Výsledkem jsou vlastní priority a kroky, nikoli skóre.",
+    "areas": [
+      {
+        "checklist": "mf01-checklist",
+        "label": "Porozumět",
+        "question": "Jak dobře rozumíme mužům v naší komunitě?"
+      },
+      {
+        "checklist": "mf02-checklist",
+        "label": "Navrhovat",
+        "question": "Jak navrhujeme služby?"
+      },
+      {
+        "checklist": "mf03-checklist",
+        "label": "Oslovovat",
+        "question": "Jak oslovujeme lidi?"
+      },
+      {
+        "checklist": "mf04-checklist",
+        "label": "Ověřovat",
+        "question": "Jak se učíme?"
+      }
+    ],
+    "maxPriorities": 3,
+    "planFields": [
+      {
+        "id": "f1",
+        "label": "Co zjistíme nebo změníme?",
+        "prompt": "Popište jednu konkrétní otázku nebo změnu."
+      },
+      {
+        "id": "f2",
+        "label": "První krok, kdo a do kdy",
+        "prompt": "Domluvte odpovědnost a termín."
+      },
+      {
+        "id": "f3",
+        "label": "Jak poznáme posun?",
+        "prompt": "Jaký podklad nebo pozorování nám pomůže?"
+      }
+    ],
+    "note": "Tři priority jsou doporučení, nikoli limit. Nezodpovězená otázka není totéž jako odpověď Nevíme."
+  }
 }

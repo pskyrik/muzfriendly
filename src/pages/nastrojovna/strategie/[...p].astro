@@ -1,0 +1,15 @@
+---
+/** Rodina nástrojů „strategie“ (v1b). Stránka vzniká, jen když je v rodině veřejný nástroj (v náhledu vždy). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FamilyTools from '../../../components/FamilyTools.astro';
+import { visible } from '../../../lib/content';
+
+const load = async () => (await visible('tools')).filter((t) => t.data.family === 'strategie').sort((a, b) => a.data.code.localeCompare(b.data.code, 'cs', { numeric: true }));
+export async function getStaticPaths() {
+  return (await (async () => (await visible('tools')).filter((t) => t.data.family === 'strategie'))()).length ? [{ params: { p: undefined } }] : [];
+}
+const tools = await load();
+---
+<BaseLayout title="Strategie a rozvoj knihovny" description="Metody pro zařazení tématu do dlouhodobého rozvoje: místní příležitosti, strategický kompas, partnerství a plán na 90 dní.">
+  <FamilyTools title="Strategie a rozvoj knihovny" lead="Metody pro zařazení tématu do dlouhodobého rozvoje: místní příležitosti, strategický kompas, partnerství a plán na 90 dní." tools={tools} family="strategie" />
+</BaseLayout>

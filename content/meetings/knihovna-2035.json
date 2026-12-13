@@ -1,0 +1,53 @@
+{
+  "title": "Naše knihovna v roce 2035",
+  "status": "review",
+  "updated": "2026-12-13",
+  "order": 10,
+  "question": "Jakou změnu chceme vidět v komunitě a co můžeme udělat letos?",
+  "minutes": 30,
+  "people": "Tým · facilitátor",
+  "materials": [
+    "Papír nebo sdílené pracovní plátno",
+    "Podklad k tématu porady"
+  ],
+  "steps": [
+    {
+      "time": "00–05",
+      "text": "Každý popište jednu žádoucí budoucí zkušenost člověka s knihovnou."
+    },
+    {
+      "time": "05–15",
+      "text": "Porovnejte představy, rozdíly a podmínky; neslibujte budoucí výsledek."
+    },
+    {
+      "time": "15–25",
+      "text": "Vyberte jednu prioritu slučitelnou s kapacitou a jeden letošní krok."
+    },
+    {
+      "time": "25–30",
+      "text": "Dohodněte odpovědnou osobu, termín a návrat k výsledku."
+    }
+  ],
+  "output": "Sdílená představa a dosažitelný krok.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Představa",
+    "Priorita a podmínky",
+    "Letošní krok",
+    "Kdo a do kdy?"
+  ],
+  "situations": [
+    "rozvoj-knihovny",
+    "otevrit-tema"
+  ],
+  "tools": [
+    "mf04-1",
+    "strategie-02"
+  ],
+  "next": [
+    {
+      "when": "Chceme výsledek dále rozpracovat",
+      "ref": "/nastrojovna/platno-teorie-zmeny/"
+    }
+  ]
+}

@@ -9,61 +9,91 @@
       "id": "c01",
       "question": "Vycházíme z poznání potřeb.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Ověřte konkrétní podnět."
+      "recommendation": "Ověřte konkrétní podnět.",
+      "tools": [
+        "mf01-3"
+      ]
     },
     {
       "id": "c02",
       "question": "Rozlišujeme potřebu a řešení.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Formulujte otevřenou výzvu."
+      "recommendation": "Formulujte otevřenou výzvu.",
+      "tools": [
+        "mf01-5"
+      ]
     },
     {
       "id": "c03",
       "question": "Hledáme více alternativ.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Vytvořte dvanáct nápadů."
+      "recommendation": "Vytvořte dvanáct nápadů.",
+      "tools": [
+        "mf02-1"
+      ]
     },
     {
       "id": "c04",
       "question": "Zapojujeme potenciální uživatele.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Pozvěte je ke konzultaci či spolutvorbě."
+      "recommendation": "Pozvěte je ke konzultaci či spolutvorbě.",
+      "tools": [
+        "mf02-3"
+      ]
     },
     {
       "id": "c05",
       "question": "Reflektujeme stereotypy.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Použijte pět perspektiv."
+      "recommendation": "Použijte pět perspektiv.",
+      "tools": [
+        "mf02-3"
+      ]
     },
     {
       "id": "c06",
       "question": "Umožňujeme lidem přispívat.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Najděte dobrovolnou roli."
+      "recommendation": "Najděte dobrovolnou roli.",
+      "tools": [
+        "mf02-2"
+      ]
     },
     {
       "id": "c07",
       "question": "Zohledňujeme bariéry a náklady.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Popište čas, dopravu i kapacity."
+      "recommendation": "Popište čas, dopravu i kapacity.",
+      "tools": [
+        "mf02-4"
+      ]
     },
     {
       "id": "c08",
       "question": "Umíme vytvořit prototyp.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Zkuste papír nebo hraný scénář."
+      "recommendation": "Zkuste papír nebo hraný scénář.",
+      "tools": [
+        "mf02-5"
+      ]
     },
     {
       "id": "c09",
       "question": "Testujeme před realizací.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Naplánujte nejmenší experiment."
+      "recommendation": "Naplánujte nejmenší experiment.",
+      "tools": [
+        "mf02-5"
+      ]
     },
     {
       "id": "c10",
       "question": "Umíme opustit nefunkční nápad.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Určete rozhodovací kritérium předem."
+      "recommendation": "Určete rozhodovací kritérium předem.",
+      "tools": [
+        "mf04-5"
+      ]
     }
   ]
 }

@@ -1,0 +1,120 @@
+---
+/**
+ * Katalog nástrojů Nástrojovny. Filtry rodina, workshop, cas, rezim, faze, format, situace
+ * se ukládají do adresy (sdílení odkazu). Bez JavaScriptu se zobrazí všechny nástroje.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { visible, allWorkshops, toolPath } from '../../../lib/content';
+import { href, wsLabel } from '../../../lib/site';
+import { situations, families, familyOf } from '../../../lib/toolbox';
+
+const workshops = await allWorkshops();
+const wsBy = Object.fromEntries(workshops.map((w) => [w.id, w.data]));
+const tools = (await visible('tools')).sort((a, b) => {
+  const fa = familyOf(a), fb = familyOf(b);
+  const order = Object.keys(families);
+  return fa !== fb ? order.indexOf(fa) - order.indexOf(fb) : a.data.code.localeCompare(b.data.code, 'cs', { numeric: true });
+});
+const { list: sit } = await situations();
+const usedFamilies = Object.entries(families).filter(([id]) => tools.some((t) => familyOf(t) === id));
+const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice výzvy', ideate: 'Nápady', prototype: 'Prototyp', test: 'Testování', communicate: 'Komunikace', evaluate: 'Evaluace' };
+const timeBucket = (m?: number) => (!m ? '' : m <= 15 ? '15' : m <= 30 ? '30' : m <= 60 ? '60' : 'vice');
+const label = (t: (typeof tools)[number]) => (t.data.workshop ? wsLabel(wsBy[t.data.workshop.id]) : families[familyOf(t)].label);
+const accent = (t: (typeof tools)[number]) => (t.data.workshop ? wsBy[t.data.workshop.id].accent : 'var(--line-soft)');
+---
+<BaseLayout title="Katalog nástrojů" description="Všechny pracovní nástroje Nástrojovny s filtrem podle rodiny, workshopu, času, režimu, fáze, formátu a situace.">
+  <PageHead no="05" eyebrow="Nástrojovna / Katalog" title="Katalog nástrojů"
+    lead="Každý nástroj lze použít samostatně, bez absolvování workshopu. Filtry si můžete uložit nebo poslat kolegům jako odkaz." />
+
+  <section class="section"><div class="wrap">
+    <form class="filters no-print" aria-label="Filtrovat nástroje" data-filters>
+      {usedFamilies.length > 1 && (
+        <label>Rodina
+          <select name="rodina"><option value="">Všechny</option>{usedFamilies.map(([id, f]) => <option value={id}>{f.label}</option>)}</select>
+        </label>
+      )}
+      <label>Workshop
+        <select name="workshop"><option value="">Všechny</option>{workshops.map((w) => <option value={w.id}>{wsLabel(w.data)}</option>)}</select>
+      </label>
+      <label>Situace
+        <select name="situace"><option value="">Všechny situace</option>{sit.map((s) => <option value={s.id}>{s.label}</option>)}</select>
+      </label>
+      <label>Čas
+        <select name="cas"><option value="">Jakýkoli</option><option value="15">Do 15 minut</option><option value="30">Do 30 minut</option><option value="60">Do hodiny</option><option value="vice">Déle než hodinu</option></select>
+      </label>
+      <label>Režim
+        <select name="rezim"><option value="">Jednotlivec i tým</option><option value="individual">Jednotlivec</option><option value="team">Tým</option></select>
+      </label>
+      <label>Fáze procesu
+        <select name="faze"><option value="">Všechny fáze</option>{Object.entries(phases).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+      </label>
+      <label>Formát
+        <select name="format"><option value="">Všechny formáty</option><option value="interactive">Interaktivní</option><option value="pdf">PDF</option><option value="editable">Editovatelný soubor</option></select>
+      </label>
+      <p class="meta filters__count" aria-live="polite"><span data-count>{tools.length}</span> nástrojů · <button type="reset" class="linklike">Zrušit filtry</button></p>
+    </form>
+    <ul class="list-ruled" data-tools>
+      {tools.map((t) => (
+        <li data-rodina={familyOf(t)} data-workshop={t.data.workshop?.id ?? ''} data-cas={timeBucket(t.data.minutes)} data-rezim={t.data.mode.join(' ')} data-faze={t.data.phase.join(' ')} data-format={t.data.formats.join(' ')} data-situace={t.data.situations.join(' ')} style={`--ws:${accent(t)}`}>
+          <a class="row-link tool-row" href={href(toolPath(t))}>
+            <span class="label tool-row__code">{label(t)}</span>
+            <span>
+              <span class="row-link__title">{t.data.title}</span>
+              {t.data.purpose && <span class="meta tool-row__purpose">{t.data.purpose}</span>}
+            </span>
+            <span class="tool-row__meta">{t.data.minutes && <span class="label">{t.data.minutes} min</span>}<StatusBadge status={t.data.status} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="meta" data-empty hidden>Filtru neodpovídá žádný nástroj. Zkuste některý filtr zrušit.</p>
+  </div></section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-tools] > li'));
+  const count = document.querySelector('[data-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const names = Array.from(form.querySelectorAll('select')).map((s) => s.name);
+  const has = (li: HTMLLIElement, k: string, v: string) => (li.dataset[k] ?? '').split(' ').includes(v);
+  const apply = (push: boolean) => {
+    const f = Object.fromEntries(names.map((n) => [n, (form.elements.namedItem(n) as HTMLSelectElement).value]));
+    let n = 0;
+    items.forEach((li) => {
+      const ok = names.every((k) => !f[k] || has(li, k, f[k]));
+      li.hidden = !ok; if (ok) n++;
+    });
+    count.textContent = String(n);
+    empty.hidden = n > 0;
+    if (push) {
+      const p = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
+      history.replaceState(null, '', `${location.pathname}${p.size ? '?' + p : ''}`);
+    }
+  };
+  // Stav z adresy; neplatné hodnoty se ignorují
+  const p = new URLSearchParams(location.search);
+  for (const n of names) {
+    const sel = form.elements.namedItem(n) as HTMLSelectElement;
+    const v = p.get(n);
+    if (v && Array.from(sel.options).some((o) => o.value === v)) sel.value = v;
+  }
+  form.addEventListener('change', () => apply(true));
+  form.addEventListener('reset', () => setTimeout(() => apply(true)));
+  apply(false);
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+  .filters label { display: flex; flex-direction: column; gap: 0.3rem; font-size: var(--fs-xs); font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.12em; }
+  .filters select { font-family: var(--font-text); text-transform: none; letter-spacing: 0; font-size: var(--fs-s); padding: 0.55rem 0.6rem; border: 1px solid var(--ink); background: var(--paper); min-width: 12rem; max-width: 100%; border-radius: 0; }
+  .filters__count { margin: 0 0 0 auto; }
+  .linklike { font: inherit; background: none; border: 0; padding: 0; color: var(--muni-blue); text-decoration: underline; cursor: pointer; }
+  .list-ruled > li { border-left: 4px solid var(--ws, transparent); padding-left: 1rem; }
+  .tool-row { grid-template-columns: 11rem 1fr auto; }
+  @media (max-width: 48rem) { .tool-row { grid-template-columns: 1fr; } .filters label, .filters select { width: 100%; } }
+  .tool-row__purpose { display: block; margin-top: 0.2rem; }
+  .tool-row__meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+</style>

@@ -7,7 +7,7 @@ import { visible, isVisible, citation } from '../../../lib/content';
 import { href } from '../../../lib/site';
 
 export async function getStaticPaths() {
-  return (await visible('studies')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  return (await visible('studies')).filter((s) => s.data.kind !== 'handbook').map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const s = entry.data;

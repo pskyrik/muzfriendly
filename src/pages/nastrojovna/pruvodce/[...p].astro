@@ -1,0 +1,174 @@
+---
+/**
+ * Průvodce změnou (v1b). Stránka vzniká jen tehdy, když je průvodce veřejný (v náhledu vždy),
+ * aby se neúplný průvodce nedostal do produkce. Logika: src/lib/guide.js, test: npm run test:guide.
+ * Do adresy se ukládají jen volby (situace, podklady, režim, čas), nikdy osobní text.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { isVisible, visible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+import { toolbox, targetInfo, situations } from '../../../lib/toolbox';
+
+export async function getStaticPaths() {
+  const tb = await toolbox();
+  return tb.guide && isVisible(tb.guide.status) ? [{ params: { p: undefined } }] : [];
+}
+const tb = await toolbox();
+const guide = tb.guide!;
+await situations();
+const targets = await targetInfo();
+const tools = Object.fromEntries((await visible('tools')).map((t) => [t.id, { minutes: t.data.minutes, mode: t.data.mode }]));
+const sprint = (await visible('sprints')).length > 0;
+const options = (q: (typeof guide.questions)[number]) => (q.optionsSource === 'toolbox.situations' ? tb.situations : q.options);
+const data = { guide: { questions: guide.questions, rules: guide.rules, fallback: guide.fallback, iterationChoices: guide.iterationChoices }, situations: tb.situations, targets, tools, sprint, base: href('/') };
+---
+<BaseLayout title={guide.title} description={guide.intro}>
+  <PageHead no="05" eyebrow="Nástrojovna" title={guide.title} lead={guide.intro}>
+    <p class="gd__status"><StatusBadge status={guide.status} /></p>
+  </PageHead>
+
+  <section class="section"><div class="wrap gd">
+    <form class="gd__form" data-guide={JSON.stringify(data)} aria-describedby="gd-note">
+      {guide.questions.map((q, i) => (
+        <fieldset class="gd__q">
+          <legend class="h3"><span class="label">{String(i + 1).padStart(2, '0')}</span> {q.label}</legend>
+          <div class="gd__opts">
+            {options(q).map((o) => (
+              <label class="ia-choice gd__opt"><input type="radio" name={q.id} value={o.id} required /><span>{o.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <div class="ia-actions">
+        <button type="submit" class="btn btn--primary">Najít první krok</button>
+        <button type="reset" class="btn">Začít znovu</button>
+      </div>
+      <p class="meta" id="gd-note">{guide.note} Do adresy stránky se ukládají jen vaše volby, aby šly sdílet s kolegy.</p>
+      <noscript><p>Průvodce potřebuje JavaScript. Nástroje najdete i v <a href={href('/nastrojovna/katalog/')}>katalogu</a>.</p></noscript>
+    </form>
+
+    <div class="gd__out" data-out hidden tabindex="-1" aria-live="polite">
+      <h2 class="h2">První krok</h2>
+      <p class="meta" data-invalid hidden>Některou volbu se nepodařilo přečíst. Vyberte prosím odpovědi znovu, nebo začněte obecným krokem níže či v <a href={href('/nastrojovna/katalog/')}>katalogu nástrojů</a>.</p>
+      <ol class="gd__recs" data-recs></ol>
+      <ul class="gd__notes" data-notes></ul>
+      <p class="gd__catalog"><a href={href('/nastrojovna/katalog/')}>Prohlédnout všechny nástroje v katalogu →</a></p>
+
+      <fieldset class="gd__iter">
+        <legend class="h3">Až krok vyzkoušíte a zhodnotíte</legend>
+        <p class="meta">Samostatná volba po reflexi. Průvodce nic dalšího nedoporučí sám; pokračování je nové vědomé rozhodnutí.</p>
+        <div class="gd__opts">
+          {guide.iterationChoices.map((c) => (
+            <label class="ia-choice gd__opt"><input type="radio" name="iterace" value={c.id} /><span>{c.label}</span></label>
+          ))}
+        </div>
+        <p class="gd__iter-text" data-iter-text></p>
+        <p data-iter-again hidden><button type="button" class="btn" data-again>Nové rozhodnutí: projít průvodce znovu</button></p>
+        <p data-iter-close hidden>Doporučování tím končí. Rozhodnutí a jeho důvody si můžete zapsat do <a href={href('/imaginace/denik/')}>Designového deníku</a>.</p>
+      </fieldset>
+    </div>
+  </div></section>
+</BaseLayout>
+
+<script>
+  import { evaluate } from '../../../lib/guide.js';
+  const form = document.querySelector<HTMLFormElement>('[data-guide]')!;
+  const data = JSON.parse(form.dataset.guide!);
+  const out = document.querySelector<HTMLElement>('[data-out]')!;
+  const recsEl = out.querySelector<HTMLOListElement>('[data-recs]')!;
+  const notesEl = out.querySelector<HTMLUListElement>('[data-notes]')!;
+  const invalidEl = out.querySelector<HTMLElement>('[data-invalid]')!;
+  const iterText = out.querySelector<HTMLElement>('[data-iter-text]')!;
+  const again = out.querySelector<HTMLElement>('[data-iter-again]')!;
+  const closeEl = out.querySelector<HTMLElement>('[data-iter-close]')!;
+  const QS = ['situace', 'podklady', 'rezim', 'cas'];
+  const available = new Set(Object.keys(data.targets));
+  const url = (p: string) => data.base.replace(/\/$/, '') + p;
+
+  const render = (answers: Record<string, string>, focus: boolean) => {
+    const res = evaluate(data.guide, data.situations, answers, { available, tools: data.tools, sprint: data.sprint });
+    invalidEl.hidden = !res.fallback;
+    recsEl.replaceChildren(...res.recommend.map((r: { type: string; id: string; why: string }) => {
+      const t = data.targets[`${r.type}:${r.id}`];
+      const li = document.createElement('li');
+      li.innerHTML = `<a class="gd__rec-title"></a><span class="gd__why"></span><span class="label gd__meta"></span>`;
+      const a = li.querySelector('a')!; a.href = url(t.href); a.textContent = t.title;
+      li.querySelector('.gd__why')!.textContent = r.why;
+      li.querySelector('.gd__meta')!.textContent = t.meta;
+      return li;
+    }));
+    notesEl.replaceChildren(...res.notes.map((n: { id: string; text: string }) => {
+      const li = document.createElement('li');
+      li.textContent = n.text;
+      if (n.id === 'program') { const a = document.createElement('a'); a.href = url('/nastrojovna/30-dni/'); a.textContent = ' Otevřít program →'; li.append(a); }
+      return li;
+    }));
+    out.querySelectorAll<HTMLInputElement>('[name=iterace]').forEach((i) => (i.checked = false));
+    iterText.textContent = ''; again.hidden = true; closeEl.hidden = true; recsEl.hidden = false; notesEl.hidden = false;
+    out.hidden = false;
+    if (focus) out.focus();
+  };
+
+  const fromUrl = () => {
+    const p = new URLSearchParams(location.search);
+    const answers: Record<string, string> = {};
+    QS.forEach((q) => {
+      const v = p.get(q);
+      if (v) { answers[q] = v; const input = form.querySelector<HTMLInputElement>(`input[name="${q}"][value="${CSS.escape(v)}"]`); if (input) input.checked = true; }
+    });
+    if (QS.some((q) => p.has(q))) render(answers, false);
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const answers = Object.fromEntries(QS.map((q) => [q, String(fd.get(q) ?? '')]));
+    const p = new URLSearchParams(Object.entries(answers).filter(([, v]) => v));
+    history.replaceState(null, '', `${location.pathname}?${p}`);
+    render(answers, true);
+  });
+  form.addEventListener('reset', () => { out.hidden = true; history.replaceState(null, '', location.pathname); });
+
+  out.addEventListener('change', (e) => {
+    const i = e.target as HTMLInputElement;
+    if (i.name !== 'iterace') return;
+    const c = data.guide.iterationChoices.find((x: { id: string }) => x.id === i.value);
+    iterText.textContent = c?.text ?? '';
+    closeEl.hidden = i.value !== 'close';
+    again.hidden = i.value === 'close';
+    recsEl.hidden = i.value === 'close';
+    notesEl.hidden = i.value === 'close';
+  });
+  out.querySelector('[data-again]')!.addEventListener('click', () => {
+    form.reset();
+    form.querySelector<HTMLInputElement>('input')?.focus();
+  });
+  fromUrl();
+</script>
+
+<style>
+  .gd { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: start; }
+  .gd__status { margin-top: 1rem; }
+  .gd__q { border: 0; border-top: 1px solid var(--line); padding: 1.25rem 0 1.5rem; margin: 0; }
+  .gd__q legend { padding: 0; margin-bottom: 0.9rem; }
+  .gd__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .gd__form .ia-actions { margin: 0.5rem 0 1rem; }
+  .gd__out { position: sticky; top: 5.5rem; padding: 1.5rem; border: 1px solid var(--ink); border-top: 8px solid var(--muni-blue); background: var(--paper); }
+  .gd__out:focus { outline: 3px solid var(--muni-blue); outline-offset: 3px; }
+  .gd__recs { margin: 1rem 0; padding-left: 1.25rem; display: grid; gap: 1rem; }
+  .gd__recs li::marker { font-weight: 700; }
+  .gd__rec-title { display: block; font-weight: 700; font-size: var(--fs-l); }
+  .gd__why { display: block; margin-top: 0.2rem; }
+  .gd__meta { display: block; margin-top: 0.3rem; color: var(--ink-3); }
+  .gd__notes { margin: 0 0 1rem; padding: 0.75rem 1rem 0.75rem 2rem; background: var(--arts-blue-soft); }
+  .gd__notes:empty { display: none; }
+  .gd__notes li + li { margin-top: 0.4rem; }
+  .gd__catalog { margin-bottom: 1.5rem; }
+  .gd__iter { border: 0; border-top: 1px solid var(--line); padding: 1.25rem 0 0; margin: 0; }
+  .gd__iter legend { padding: 0; margin-bottom: 0.4rem; }
+  .gd__iter .gd__opts { margin-top: 0.75rem; }
+  .gd__iter-text { margin-top: 0.9rem; }
+  @media (max-width: 60rem) { .gd { grid-template-columns: 1fr; } .gd__out { position: static; } }
+</style>

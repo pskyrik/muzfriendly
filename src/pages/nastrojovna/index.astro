@@ -1,66 +1,90 @@
 ---
+/**
+ * 05 / Nástrojovna: rozcestník. Katalog nástrojů je na /nastrojovna/katalog/.
+ * Kotvy #pruvodce, #toolkit, #checklisty, #prototypy, #piloty zůstávají; původní průvodce
+ * návrhem služby je na #navrh-sluzby. Bloky v1b (Průvodce změnou, Zrcadlo, porady, program,
+ * rodiny, příručka) se zobrazí, jen když je jejich obsah veřejný (v náhledu vždy).
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WorkshopMotif from '../../components/imaginace/WorkshopMotif.astro';
 import PageHead from '../../components/PageHead.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
-import { visible, allWorkshops, toolPath, protoPath } from '../../lib/content';
+import { visible, isVisible, allWorkshops, protoPath } from '../../lib/content';
 import { href, wsHref, wsLabel } from '../../lib/site';
+import { toolbox, families, familyOf } from '../../lib/toolbox';
 
 const workshops = await allWorkshops();
 const wsBy = Object.fromEntries(workshops.map((w) => [w.id, w.data]));
 const accent = Object.fromEntries(workshops.map((w) => [w.id, w.data.accent]));
-const tools = (await visible('tools')).sort((a, b) => a.data.code.localeCompare(b.data.code, 'cs', { numeric: true }));
+const tools = await visible('tools');
 const prototypes = (await visible('prototypes')).sort((a, b) => a.data.code.localeCompare(b.data.code));
 const pilots = await visible('pilots');
 const checklists = await visible('checklists');
-
-const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice výzvy', ideate: 'Nápady', prototype: 'Prototyp', test: 'Testování', communicate: 'Komunikace', evaluate: 'Evaluace' };
+const tb = await toolbox();
+const lead = tb.lead && isVisible(tb.lead.status) ? tb.lead : undefined;
+const guide = tb.guide && isVisible(tb.guide.status) ? tb.guide : undefined;
+const mirror = tb.mirror && isVisible(tb.mirror.status) ? tb.mirror : undefined;
+const meetings = await visible('meetings');
+const sprint = (await visible('sprints')).find((s) => s.id === 'knihovna-za-30-dni');
+const handbook = (await visible('studies')).find((s) => s.data.kind === 'handbook' && s.data.section === 'nastrojovna');
+const famCount = Object.entries(families).map(([id, f]) => ({ id, ...f, n: tools.filter((t) => familyOf(t) === id).length })).filter((f) => f.n > 0);
+const wsCount = (id: string) => tools.filter((t) => t.data.workshop?.id === id).length;
+const starts = [
+  guide && { href: '/nastrojovna/pruvodce/', title: guide.title, text: guide.intro, status: guide.status },
+  meetings.length > 0 && { href: '/nastrojovna/porady/', title: 'Porady na třicet minut', text: `${meetings.length} krátkých týmových formátů s jednou otázkou a jedním dalším krokem.`, status: undefined },
+  sprint && { href: '/nastrojovna/30-dni/', title: sprint.data.title, text: sprint.data.goal, status: sprint.data.status },
+].filter((x) => !!x) as { href: string; title: string; text: string; status?: string }[];
 ---
-<BaseLayout title="Nástrojovna a pilotní služby" description="Pracovní nástroje, Zrcadlo knihovny, Designový deník, Možné budoucnosti a skutečné pilotní služby knihoven.">
+<BaseLayout title="Nástrojovna a pilotní služby" description="Pracovní nástroje, Průvodce změnou, Zrcadlo knihovny, porady, Designový deník, Možné budoucnosti a skutečné pilotní služby knihoven.">
   <PageHead no="05" eyebrow="Nástrojovna a pilotní služby" title="Nástroje, se kterými můžete začít hned"
-    lead="Dvacet metodických nástrojů ze čtyř workshopů. Každý lze použít samostatně, bez absolvování workshopu." />
+    lead={lead ? lead.text.slice(1).join(' ') : 'Dvacet metodických nástrojů ze čtyř workshopů. Každý lze použít samostatně, bez absolvování workshopu.'} />
+
+  <section class="section" id="pruvodce" aria-labelledby="pruvodce-h">
+    <div class="wrap">
+      <SectionHead no="Kde začít" title="Najděte první krok" id="pruvodce-h" />
+      <ul class="starts">
+        {starts.map((s) => (
+          <li><a class="start" href={href(s.href)}>
+            <span class="start__title">{s.title} <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="start__text">{s.text}</span>
+            {s.status && <StatusBadge status={s.status} />}
+          </a></li>
+        ))}
+        <li><a class="start" href="#navrh-sluzby">
+          <span class="start__title">Navrhněte vlastní službu <span class="arrow" aria-hidden="true">↓</span></span>
+          <span class="start__text">Čtyři workshopy Imaginace jako souvislý postup od poznání lidí po ověření přínosu, s Designovým deníkem.</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="toolkit">
     <div class="wrap">
-      <SectionHead no="Nástroje" title="Pracovní nástroje" id="toolkit" />
-      <form class="filters no-print" aria-label="Filtrovat nástroje">
-        <label>Workshop
-          <select name="workshop"><option value="">Všechny</option>{workshops.map((w) => <option value={w.id}>{wsLabel(w.data)}</option>)}</select>
-        </label>
-        <label>Využití
-          <select name="mode"><option value="">Jednotlivec i tým</option><option value="individual">Jednotlivec</option><option value="team">Tým</option></select>
-        </label>
-        <label>Fáze procesu
-          <select name="phase"><option value="">Všechny fáze</option>{Object.entries(phases).map(([k, v]) => <option value={k}>{v}</option>)}</select>
-        </label>
-        <label>Formát
-          <select name="format"><option value="">Všechny formáty</option><option value="interactive">Interaktivní</option><option value="pdf">PDF</option><option value="editable">Editovatelný soubor</option></select>
-        </label>
-        <p class="meta filters__count" aria-live="polite"><span data-count>{tools.length}</span> nástrojů</p>
-      </form>
-      <ul class="list-ruled" data-tools>
-        {tools.map((t) => (
-          <li data-workshop={t.data.workshop.id} data-mode={t.data.mode.join(' ')} data-phase={t.data.phase.join(' ')} data-format={t.data.formats.join(' ')} style={`--ws:${accent[t.data.workshop.id]}`}>
-            <a class="row-link tool-row" href={href(toolPath(t))}>
-              <span class="label tool-row__code">{wsLabel(wsBy[t.data.workshop.id])}</span>
-              <span>
-                <span class="row-link__title">{t.data.title}</span>
-                {t.data.purpose && <span class="meta tool-row__purpose">{t.data.purpose}</span>}
-              </span>
-              <span class="tool-row__meta">{t.data.minutes && <span class="label">{t.data.minutes} min</span>}<StatusBadge status={t.data.status} /></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="meta" data-empty hidden>Filtru neodpovídá žádný nástroj. Zkuste některý filtr zrušit.</p>
+      <SectionHead no="Nástroje" title="Pracovní nástroje" id="toolkit" lead={`${tools.length} nástrojů s interaktivním plátnem. Každý lze použít samostatně, bez absolvování workshopu.`} />
+      <div class="kit">
+        <ul class="kit__list">
+          {workshops.map((w) => (
+            <li style={`--ws:${w.data.accent}`}><a class="kit__row" href={href(`/nastrojovna/katalog/?workshop=${w.id}`)}><WorkshopMotif number={w.data.number} size="1.5rem" /><span>Imaginace {wsLabel(w.data)}</span><span class="label">{wsCount(w.id)}</span></a></li>
+          ))}
+          {famCount.filter((f) => f.id !== 'imaginace').map((f) => (
+            <li><a class="kit__row" href={href(f.href ?? `/nastrojovna/katalog/?rodina=${f.id}`)}><span class="kit__dot" aria-hidden="true"></span><span>{f.label}</span><span class="label">{f.n}</span></a></li>
+          ))}
+        </ul>
+        <div class="kit__side">
+          <p><a class="btn btn--primary" href={href('/nastrojovna/katalog/')}>Otevřít katalog nástrojů <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p class="meta">Filtr podle situace, času, režimu práce, fáze procesu a formátu.</p>
+          {handbook && <p class="kit__hb"><a href={href('/nastrojovna/prirucka/')}>{handbook.data.title}</a><br /><span class="meta">Digitální osnova metodické příručky</span> <StatusBadge status={handbook.data.status} /></p>}
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section" id="checklisty">
     <div class="wrap">
       <SectionHead no="Sebereflexe" title="Zrcadlo knihovny" lead="Nástroj pro týmovou sebereflexi. Odpovědi ano / částečně / zatím ne / nevíme; výstupem jsou doporučení, ne skóre ani certifikace." />
+      {mirror && <p class="mirror-all"><a class="btn" href={href('/nastrojovna/zrcadlo/')}>Celé Zrcadlo: {mirror.areas.length} oblasti, priority a plán <span class="arrow" aria-hidden="true">→</span></a> <StatusBadge status={mirror.status} /></p>}
       {checklists.length ? (
         <ul class="list-ruled">{checklists.map((c) => <li><a class="row-link" href={c.data.workshop ? wsHref(c.data.workshop.id, 'zrcadlo') : href('/imaginace/')}><span class="label">{c.data.workshop ? wsLabel(wsBy[c.data.workshop.id]) : ''}</span><span class="row-link__title">{c.data.title}</span><span class="label">{c.data.items.length} otázek</span></a></li>)}</ul>
       ) : (
@@ -69,7 +93,7 @@ const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice 
     </div>
   </section>
 
-  <section class="section" id="pruvodce">
+  <section class="section" id="navrh-sluzby">
     <div class="wrap grid">
       <div class="col-a">
         <SectionHead no="Průvodce" title="Navrhněte vlastní službu" />
@@ -112,37 +136,23 @@ const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice 
   </section>
 </BaseLayout>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>('.filters');
-  const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-tools] > li'));
-  const count = document.querySelector('[data-count]');
-  const empty = document.querySelector<HTMLElement>('[data-empty]');
-  const apply = () => {
-    if (!form) return;
-    const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    let n = 0;
-    items.forEach((li) => {
-      const ok = (!f.workshop || li.dataset.workshop === f.workshop)
-        && (!f.mode || (li.dataset.mode ?? '').split(' ').includes(f.mode))
-        && (!f.phase || (li.dataset.phase ?? '').split(' ').includes(f.phase))
-        && (!f.format || (li.dataset.format ?? '').split(' ').includes(f.format));
-      li.hidden = !ok; if (ok) n++;
-    });
-    if (count) count.textContent = String(n);
-    if (empty) empty.hidden = n > 0;
-  };
-  form?.addEventListener('change', apply);
-</script>
-
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; padding: 1.25rem 0; border-top: 1px solid var(--line); }
-  .filters label { display: flex; flex-direction: column; gap: 0.3rem; font-size: var(--fs-xs); font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.12em; }
-  .filters select { font-family: var(--font-text); text-transform: none; letter-spacing: 0; font-size: var(--fs-s); padding: 0.55rem 0.6rem; border: 1px solid var(--ink); background: var(--paper); min-width: 12rem; border-radius: 0; }
-  .filters__count { margin: 0 0 0 auto; }
+  .starts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--gap); }
+  .start { display: grid; gap: 0.6rem; align-content: start; height: 100%; padding: 1.25rem; border: 1px solid var(--ink); border-top: 8px solid var(--muni-blue); color: var(--ink); text-decoration: none; }
+  .start:hover .start__title, .start:focus-visible .start__title { color: var(--muni-blue); text-decoration: underline; }
+  .start__title { font-size: var(--fs-l); font-weight: 700; }
+  .start__text { color: var(--ink-2); }
+  .kit { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 1rem + 3vw, 4rem); }
+  .kit__list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .kit__list li { border-bottom: 1px solid var(--line-soft); border-left: 4px solid var(--ws, var(--line-soft)); }
+  .kit__row { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: 0.75rem; align-items: center; padding: 0.8rem 1rem; color: var(--ink); text-decoration: none; font-weight: 700; }
+  .kit__row:hover { color: var(--muni-blue); text-decoration: underline; }
+  .kit__dot { width: 0.9rem; height: 0.9rem; border: 2px solid var(--ink); }
+  .kit__side { display: grid; gap: 0.75rem; align-content: start; }
+  .kit__hb { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+  .mirror-all { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
   .list-ruled > li { border-left: 4px solid var(--ws, transparent); padding-left: 1rem; }
-  .tool-row { grid-template-columns: 9rem 1fr auto; }
-  @media (max-width: 48rem) { .tool-row { grid-template-columns: 1fr; } .list-ruled .row-link { grid-template-columns: 1fr; } }
-  .tool-row__purpose { display: block; margin-top: 0.2rem; }
+  @media (max-width: 48rem) { .list-ruled .row-link { grid-template-columns: 1fr; } }
   .tool-row__meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
   .col-a { grid-column: 1 / span 7; }
   .col-b { grid-column: 9 / span 4; }
@@ -154,5 +164,5 @@ const phases: Record<string, string> = { research: 'Výzkum', define: 'Definice 
   .steps li { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line-soft); border-left: 4px solid var(--ws); padding-left: 1rem; }
   .steps a { font-size: var(--fs-l); font-weight: 700; color: var(--ink); text-decoration: none; }
   .steps a:hover { color: var(--muni-blue); text-decoration: underline; }
-  @media (max-width: 60rem) { .col-a, .col-b { grid-column: 1 / -1; } }
+  @media (max-width: 60rem) { .col-a, .col-b, .kit { grid-column: 1 / -1; } .kit { grid-template-columns: 1fr; } }
 </style>

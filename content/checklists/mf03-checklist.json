@@ -9,61 +9,91 @@
       "id": "c01",
       "question": "Známe představy neuživatelů.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Zeptejte se mimo knihovnu."
+      "recommendation": "Zeptejte se mimo knihovnu.",
+      "tools": [
+        "mf01-4"
+      ]
     },
     {
       "id": "c02",
       "question": "Ukazujeme širší nabídku.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Zviditelněte existující službu."
+      "recommendation": "Zviditelněte existující službu.",
+      "tools": [
+        "mf03-1"
+      ]
     },
     {
       "id": "c03",
       "question": "Muži jsou vidět v různých rolích.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Proveďte audit reprezentace."
+      "recommendation": "Proveďte audit reprezentace.",
+      "tools": [
+        "mf03-1"
+      ]
     },
     {
       "id": "c04",
       "question": "Vyhýbáme se stereotypům.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Posuďte jazyk s různými lidmi."
+      "recommendation": "Posuďte jazyk s různými lidmi.",
+      "tools": [
+        "mf03-2"
+      ]
     },
     {
       "id": "c05",
       "question": "Popisujeme uživatelskou hodnotu.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Použijte plátno hodnoty."
+      "recommendation": "Použijte plátno hodnoty.",
+      "tools": [
+        "mf03-3"
+      ]
     },
     {
       "id": "c06",
       "question": "Vytváříme alternativní rámce.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Navrhněte tři varianty."
+      "recommendation": "Navrhněte tři varianty.",
+      "tools": [
+        "mf03-2"
+      ]
     },
     {
       "id": "c07",
       "question": "Oslovujeme mimo vlastní kanály.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Najděte místní partnery."
+      "recommendation": "Najděte místní partnery.",
+      "tools": [
+        "mf03-4"
+      ]
     },
     {
       "id": "c08",
       "question": "První krok je jasný.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Doplňte čas, místo, podmínky."
+      "recommendation": "Doplňte čas, místo, podmínky.",
+      "tools": [
+        "mf03-2"
+      ]
     },
     {
       "id": "c09",
       "question": "Testujeme s potenciálními uživateli.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Použijte kartu testování."
+      "recommendation": "Použijte kartu testování.",
+      "tools": [
+        "mf03-5"
+      ]
     },
     {
       "id": "c10",
       "question": "Rozlišujeme dosah a účast.",
       "hint": "Posuzujte skutečnou praxi.",
-      "recommendation": "Sledujte první návštěvy a zkušenosti."
+      "recommendation": "Sledujte první návštěvy a zkušenosti.",
+      "tools": [
+        "mf04-2"
+      ]
     }
   ]
 }

@@ -147,7 +147,12 @@ imaginace-navrhovat-v1/
   workshops/mf02.json           celý soubor workshopu (viz níže)
   theory-cards/<id>.md          Perspektivy
   insights/<id>.json            postřehy z rozhovorů (jen pokud je tým dodá)
-  tools/mf02-1.md … mf02-5.md   pracovní nástroje (pole situations = ID z content/toolbox/nastrojovna.json)
+  tools/mf02-1.md … mf02-5.md   pracovní nástroje (pole situations = ID z content/toolbox/nastrojovna.json;
+                                journal = [{workshop, field}] podle polí deníku v kitech)
+  Nástrojovna v1b: content/toolbox/nastrojovna.json (lead, guide, mirror), meetings/*.json,
+  sprints/*.json, tools/<id>.md s family a vlastním canvas, studies/prirucka-nastrojovna.md
+  (kind handbook). Pravidla průvodce podmiňují jen situaci a podklady; režim a čas první krok
+  nemění. Nové položky posílejte jako review; publikované nástroje do review nevracejte.
   prototypes/mf02-p1.md, mf02-p2.md   Možné budoucnosti
   checklists/mf02-checklist.json      Zrcadlo knihovny
   dilemmas/mf02-dilema.json           Otázka bez snadné odpovědi

@@ -1,0 +1,52 @@
+{
+  "title": "Co kdybychom to zkusili jinak?",
+  "status": "review",
+  "updated": "2026-12-13",
+  "order": 6,
+  "question": "Jaký malý experiment ověří důležitý předpoklad?",
+  "minutes": 30,
+  "people": "Tým · facilitátor",
+  "materials": [
+    "Papír nebo sdílené pracovní plátno",
+    "Podklad k tématu porady"
+  ],
+  "steps": [
+    {
+      "time": "00–05",
+      "text": "Popište nápad a předpoklad, bez něhož nedává smysl."
+    },
+    {
+      "time": "05–15",
+      "text": "Vymyslete nejmenší bezpečný test; vyjasněte souhlas, kapacitu a hranice."
+    },
+    {
+      "time": "15–25",
+      "text": "Domluvte pozorování a předem podmínky pokračování či ukončení."
+    },
+    {
+      "time": "25–30",
+      "text": "Dohodněte odpovědnou osobu, termín a návrat k výsledku."
+    }
+  ],
+  "output": "Návrh experimentu s otázkou a odpovědností.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Předpoklad",
+    "Test a podmínky",
+    "Co rozhodne o dalším kroku?",
+    "Kdo a do kdy?"
+  ],
+  "situations": [
+    "rozpracovat-napad",
+    "spoluvytvaret"
+  ],
+  "tools": [
+    "mf02-5"
+  ],
+  "next": [
+    {
+      "when": "Chceme výsledek dále rozpracovat",
+      "ref": "/nastrojovna/karta-prototypu-a-experimentu/"
+    }
+  ]
+}

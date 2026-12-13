@@ -48,7 +48,10 @@ const dilemmas = (await visible('dilemmas')).filter((d) => d.data.workshops.leng
 const downloads = (await visible('downloads')).filter((d) => d.data.section === 'proc');
 const dlKind = (k: string) => downloads.filter((d) => d.data.kind === k);
 
-const teamNext = s ? await Promise.all(s.team.next.map(async (n) => ({ when: n.when, ws: (await getEntry(n.workshop))! }))) : [];
+/** Porada „Koho naše knihovna nevidí?“: jediný zdroj je content/meetings (stejný objekt čte Nástrojovna). */
+const teamEntry = await getEntry('meetings', 'porada-koho-nevidime');
+const team = teamEntry && isVisible(teamEntry.data.status) ? teamEntry.data : undefined;
+const teamNext = team ? await Promise.all(team.next.filter((n) => n.workshop).map(async (n) => ({ when: n.when, ws: (await getEntry(n.workshop!))! }))) : [];
 const sectionSources = s ? await src([...s.manifest.references, ...s.intersectionality.references, ...s.methodology.references]) : [];
 
 /** Úplný seznam zdrojů sekce (deduplikovaný), seřazený podle autora. */
@@ -172,14 +175,14 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
 
   <!-- Porada -->
   <section class="section" aria-labelledby="porada"><div class="wrap">
-    <SectionHead no="30 minut" title="Otevřete téma na poradě" id="porada" lead={s ? s.team.title : 'Krátká týmová aktivita a tisknutelné plátno.'} />
-    {s ? (
+    <SectionHead no="30 minut" title="Otevřete téma na poradě" id="porada" lead={team ? team.title : 'Krátká týmová aktivita a tisknutelné plátno.'} />
+    {team ? (
       <>
         <div class="team">
           <div>
-            <p class="label team__meta">{s.team.meta}</p>
-            <ol class="team__steps">{s.team.steps.map((st) => <li><span class="label">{st.time}</span><span>{st.text}</span></li>)}</ol>
-            <p class="team__out"><strong>Výstup:</strong> {s.team.output}</p>
+            <p class="label team__meta">{team.meta}</p>
+            <ol class="team__steps">{team.steps.map((st) => <li><span class="label">{st.time}</span><span>{st.text}</span></li>)}</ol>
+            <p class="team__out"><strong>Výstup:</strong> {team.output}</p>
           </div>
           <div class="team__next">
             <h3 class="h3">Kam pokračovat</h3>
@@ -193,8 +196,8 @@ const claimLegend = ['finding', 'concept', 'normative', 'hypothesis', 'method', 
             </ul>
           </div>
         </div>
-        <h3 class="h3 team__canvas-title">{s.team.canvasTitle}</h3>
-        <Canvas storageKey="proc-porada" title={s.team.canvasTitle} fields={s.team.canvas.map((c) => ({ label: c }))} fileName="z-porady-do-praxe.md" consent />
+        <h3 class="h3 team__canvas-title">{team.canvasTitle}</h3>
+        <Canvas storageKey={team.storageKey ?? 'proc-porada'} title={team.canvasTitle} fields={team.canvas.map((c) => ({ label: c }))} fileName="z-porady-do-praxe.md" consent />
         {(dlKind('worksheet').length + dlKind('team-guide').length) > 0 && (
           <ul class="dl no-print">
             {[...dlKind('team-guide'), ...dlKind('worksheet')].map((d) => <li><a class="row-link" href={href(`/downloads/${d.data.file}`)} download><span class="label">{d.data.format}</span><span class="row-link__title">{d.data.title}</span></a></li>)}

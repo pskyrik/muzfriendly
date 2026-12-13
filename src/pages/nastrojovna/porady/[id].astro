@@ -1,0 +1,90 @@
+---
+/**
+ * Detail porady. Plátno se ukládá pod klíčem porady; porada převzatá ze sekce Proč používá
+ * původní klíč mf-proc-porada, takže /proc/#porada a tato stránka sdílejí stejná data.
+ */
+import { getEntry, getEntries } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import Canvas from '../../../components/imaginace/Canvas.astro';
+import { visible, isVisible, toolPath } from '../../../lib/content';
+import { href, wsHref, wsLabel } from '../../../lib/site';
+import { toolbox } from '../../../lib/toolbox';
+
+export async function getStaticPaths() {
+  return (await visible('meetings')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const m = entry.data;
+const sit = Object.fromEntries((await toolbox()).situations.map((s) => [s.id, s.label]));
+const bad = m.situations.filter((s) => !(s in sit));
+if (bad.length) throw new Error(`Porada ${entry.id}: neznámá situace ${bad.join(', ')}`);
+const tools = (await getEntries(m.tools)).filter((t) => isVisible(t.data.status));
+const checklist = m.checklist ? await getEntry(m.checklist) : undefined;
+const tb = await toolbox();
+const mirrorOn = tb.mirror && isVisible(tb.mirror.status);
+const next = await Promise.all(m.next.map(async (n) => {
+  if (n.workshop) { const w = await getEntry(n.workshop); return { when: n.when, href: wsHref(w!.id), label: `Imaginace ${wsLabel(w!.data)}` }; }
+  return { when: n.when, href: href(n.ref!), label: '' };
+}));
+const storageKey = m.storageKey ?? `meeting-${entry.id}`;
+---
+<BaseLayout title={`${m.title} – Porady`} description={m.question || m.output}>
+  <article class="wrap mt">
+    <header class="mt__head">
+      <p class="label"><a href={href('/nastrojovna/')}>Nástrojovna</a> / <a href={href('/nastrojovna/porady/')}>Porady</a></p>
+      <h1 class="h1">{m.title}</h1>
+      <p><StatusBadge status={m.status} /></p>
+      {m.question && <p class="lead">{m.question}</p>}
+      <p class="label mt__meta">{m.meta || [`${m.minutes ?? 30} minut`, m.people].filter(Boolean).join(' · ')}</p>
+    </header>
+
+    <div class="mt__body">
+      <div>
+        <h2 class="h3">Postup</h2>
+        <ol class="mt__steps">{m.steps.map((st) => <li><span class="label">{st.time}</span><span>{st.text}</span></li>)}</ol>
+        {m.output && <p class="mt__out"><strong>Výstup:</strong> {m.output}</p>}
+        {m.uses.length > 0 && (
+          <p class="mt__uses">Pro krok s argumenty a dilematy použijte {m.uses.includes('arguments') && <a href={href('/proc/#argumenty')}>argumentační karty</a>}{m.uses.length > 1 && ' a '}{m.uses.includes('dilemmas') && <a href={href('/proc/#dilemata')}>dilemata</a>} v sekci Proč MužFriendly.</p>
+        )}
+      </div>
+      <aside class="mt__side">
+        {m.materials.length > 0 && <><h2 class="h3">Co připravit</h2><ul>{m.materials.map((x) => <li>{x}</li>)}</ul></>}
+        {m.situations.length > 0 && <><h2 class="h3">Kdy se hodí</h2><ul>{m.situations.map((s) => <li>{sit[s]}</li>)}</ul></>}
+      </aside>
+    </div>
+
+    <section class="mt__canvas" aria-labelledby="mt-canvas">
+      <h2 class="h3" id="mt-canvas">{m.canvasTitle}</h2>
+      <Canvas storageKey={storageKey} title={m.canvasTitle} fields={m.canvas.map((c) => ({ label: c }))} fileName={`${entry.id}.md`} consent />
+    </section>
+
+    {(next.length > 0 || tools.length > 0 || checklist) && (
+      <section class="mt__next" aria-labelledby="mt-next">
+        <h2 class="h3" id="mt-next">Kam pokračovat</h2>
+        <ul>
+          {next.map((n) => <li><span class="meta">{n.when}:</span> <a href={n.href}>{n.label || 'pokračovat →'}</a></li>)}
+          {tools.map((t) => <li><span class="meta">Nástroj:</span> <a href={href(toolPath(t))}>{t.data.title}</a></li>)}
+          {checklist && mirrorOn && <li><span class="meta">Zrcadlo:</span> <a href={href(`/nastrojovna/zrcadlo/#${checklist.id}`)}>{checklist.data.title}</a></li>}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+<style>
+  .mt { padding-block: 2.5rem var(--section); }
+  .mt__head { border-top: 8px solid var(--ink); padding-top: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); display: grid; gap: 1rem; }
+  .mt__head a { color: inherit; }
+  .mt__meta { color: var(--ink-3); }
+  .mt__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 1rem + 3vw, 4rem); padding-top: 2rem; }
+  .mt__body h2 { margin-bottom: 0.75rem; }
+  .mt__steps { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .mt__steps li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line-soft); }
+  .mt__out, .mt__uses { margin-top: 1rem; max-width: var(--measure); }
+  .mt__side ul { padding-left: 1.2rem; margin-bottom: 1.5rem; }
+  .mt__canvas, .mt__next { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .mt__canvas h2, .mt__next h2 { margin-bottom: 1rem; }
+  .mt__next ul { padding-left: 1.2rem; }
+  .mt__next li + li { margin-top: 0.4rem; }
+  @media (max-width: 56rem) { .mt__body { grid-template-columns: 1fr; } .mt__steps li { grid-template-columns: 1fr; gap: 0.2rem; } }
+</style>

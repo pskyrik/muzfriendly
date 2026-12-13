@@ -26,6 +26,8 @@ export const validationStatus = z.enum(['concept', 'prototype', 'tested', 'pilot
 export const claimType = z.enum(['finding', 'voices', 'concept', 'synthesis', 'hypothesis', 'recommendation', 'example', 'normative', 'method', 'interpretation']);
 
 const workshopId = z.enum(['mf01', 'mf02', 'mf03', 'mf04']);
+/** Rodiny nástrojů mimo workshopy Imaginace. */
+export const toolFamily = z.enum(['strategie', 'verejna-hodnota', 'kuratorstvi']);
 
 
 /** Pole, která má každá entita. */
@@ -160,7 +162,10 @@ const tools = defineCollection({
     /** Veřejná adresa (malá písmena bez diakritiky, pomlčky). Interní ID zůstává název souboru. */
     urlSlug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
     code: z.string(),
-    workshop: reference('workshops'),
+    /** Workshop Imaginace; nástroje rodin strategie, veřejná hodnota a kurátorství workshop nemají. */
+    workshop: reference('workshops').optional(),
+    /** Rodina mimo workshopy (filtr katalogu); bez rodiny = nástroj workshopu Imaginace. */
+    family: toolFamily.optional(),
     purpose: z.string().default(''),
     whenToUse: z.string().default(''),
     minutes: z.number().int().positive().optional(),
@@ -169,12 +174,26 @@ const tools = defineCollection({
     formats: z.array(z.enum(['interactive', 'pdf', 'editable'])).default([]),
     inputs: z.array(z.string()).default([]),
     output: z.string().default(''),
-    canvas: z.string().optional(),
+    /**
+     * Vlastní interaktivní plátno nástroje mimo kity workshopů (v1b). Nástroje workshopů
+     * berou plátno z kitu (content/kits). Ukládá se do mf-canvas-<id nástroje>.
+     */
+    canvas: z.object({
+      meta: z.string().default(''),
+      intro: z.string().default(''),
+      instructions: z.string().default(''),
+      fields: z.array(z.object({ id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), label: z.string(), prompt: z.string().default('') })).min(1),
+      example: z.string().default(''),
+    }).optional(),
+    /** Nástroj pracuje v jiné části webu (např. Kurátorské studio); plátno se nekopíruje. */
+    externalHref: z.string().startsWith('/').optional(),
     downloads: z.array(reference('downloads')).default([]),
     related: z.array(reference('tools')).default([]),
     nextStep: reference('tools').optional(),
     /** Situace knihovny (ID ze slovníku toolbox → situations; kontroluje lib/toolbox.ts při buildu). */
     situations: z.array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)).default([]),
+    /** Kam lze výstup plátna vložit v Designovém deníku (kapitola = workshop, pole z kitu). Přenos vždy potvrzuje uživatel. */
+    journal: z.array(z.object({ workshop: workshopId, field: z.string() })).default([]),
   }),
 });
 
@@ -187,6 +206,91 @@ const toolbox = defineCollection({
   schema: z.object({
     ...base,
     situations: z.array(z.object({ id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), label: z.string().min(1) })).min(1),
+    /** Úvod rozcestníku Nástrojovny. */
+    lead: z.object({ status: publicationStatus, text: z.array(z.string()).min(1) }).optional(),
+    /**
+     * Průvodce změnou: otázky a pravidla. Otázka „situace“ bere možnosti ze slovníku situations
+     * (optionsSource), ostatní mají vlastní options. Pravidla se vyhodnocují shora, první shoda vyhrává;
+     * when obsahuje jen ID odpovědí. Doporučení nejsou skóre. Viz src/lib/guide.js.
+     */
+    guide: z.object({
+      status: publicationStatus,
+      title: z.string(),
+      intro: z.string().default(''),
+      questions: z.array(z.object({
+        id: z.enum(['situace', 'podklady', 'rezim', 'cas']),
+        label: z.string(),
+        optionsSource: z.literal('toolbox.situations').optional(),
+        options: z.array(z.object({ id: z.string(), label: z.string() })).default([]),
+      })).length(4),
+      rules: z.array(z.object({
+        id: z.string(),
+        when: z.record(z.string(), z.array(z.string()).min(1)),
+        recommend: z.array(z.object({ type: z.enum(['tool', 'meeting', 'mirror']), id: z.string(), why: z.string() })).min(1),
+      })).min(1),
+      fallback: z.array(z.object({ type: z.enum(['tool', 'meeting', 'mirror']), id: z.string(), why: z.string() })).min(1),
+      note: z.string().default(''),
+      /** Volba po reflexi; nejde o pravidla. close = konec doporučování. */
+      iterationChoices: z.array(z.object({ id: z.enum(['continue', 'revise', 'close']), label: z.string(), text: z.string() })).length(3),
+    }).optional(),
+    /** Sjednocené Zrcadlo knihovny nad čtyřmi existujícími checklisty (odpovědi mf-mirror-<checklist>). */
+    mirror: z.object({
+      status: publicationStatus,
+      title: z.string(),
+      intro: z.string().default(''),
+      areas: z.array(z.object({ checklist: reference('checklists'), label: z.string(), question: z.string() })).min(1),
+      /** Doporučený počet priorit; nejde o tvrdý limit. */
+      maxPriorities: z.number().int().positive().default(3),
+      planFields: z.array(z.object({ id: z.string(), label: z.string(), prompt: z.string().default('') })).min(1),
+      note: z.string().default(''),
+    }).optional(),
+  }),
+});
+
+/** Krátké týmové porady Nástrojovny (30 minut). První je převzatá ze sekce Proč a čte ji i /proc/#porada. */
+const meetings = defineCollection({
+  loader: json('meetings'),
+  schema: z.object({
+    ...base,
+    order: z.number().int(),
+    question: z.string().default(''),
+    meta: z.string().default(''),
+    minutes: z.number().int().positive().optional(),
+    people: z.string().default(''),
+    materials: z.array(z.string()).default([]),
+    steps: z.array(z.object({ time: z.string(), text: z.string() })).min(1),
+    output: z.string().default(''),
+    canvasTitle: z.string().default('Plátno'),
+    canvas: z.array(z.string()).min(1),
+    /** Klíč úložiště plátna bez prefixu mf- (výchozí meeting-<id>); porada z Proč používá proc-porada. */
+    storageKey: z.string().optional(),
+    /** Porada pracuje s argumenty a dilematy sekce Proč. */
+    uses: z.array(z.enum(['arguments', 'dilemmas'])).default([]),
+    situations: z.array(z.string()).default([]),
+    tools: z.array(reference('tools')).default([]),
+    checklist: reference('checklists').optional(),
+    next: z.array(z.object({ when: z.string(), workshop: reference('workshops').optional(), ref: z.string().startsWith('/').optional() })).default([]),
+  }),
+});
+
+/** Měsíční program (Knihovna za 30 dní). Stav úkolů jen v prohlížeči (mf-sprint-<id>). */
+const sprints = defineCollection({
+  loader: json('sprints'),
+  schema: z.object({
+    ...base,
+    goal: z.string(),
+    weeks: z.array(z.object({
+      week: z.number().int().min(1),
+      title: z.string(),
+      goal: z.string(),
+      tasks: z.array(z.object({ id: z.string(), label: z.string(), ref: z.string().startsWith('/').optional(), who: z.string().default('') })).min(1),
+      output: z.string().default(''),
+      /** Výslovná podmínka pokračování do dalšího týdne. */
+      condition: z.string().default(''),
+    })).min(1),
+    challenge: reference('challenges').optional(),
+    meetings: z.array(reference('meetings')).default([]),
+    caveat: z.string().default(''),
   }),
 });
 
@@ -197,7 +301,7 @@ const checklists = defineCollection({
     ...base,
     workshop: reference('workshops').optional(),
     items: z
-      .array(z.object({ id: z.string(), question: z.string(), hint: z.string().default(''), recommendation: z.string().default('') }))
+      .array(z.object({ id: z.string(), question: z.string(), hint: z.string().default(''), recommendation: z.string().default(''), tools: z.array(reference('tools')).default([]) }))
       .default([]),
   }),
 });
@@ -503,11 +607,13 @@ const studies = defineCollection({
     pdf: reference('downloads').optional(),
     docx: reference('downloads').optional(),
     /** study = odborná studie, guide = průvodce oborem. */
-    kind: z.enum(['study', 'guide']).default('study'),
+    kind: z.enum(['study', 'guide', 'handbook']).default('study'),
+    /** Sekce, ve které se text zobrazuje (handbook = Nástrojovna, mimo výpis studií). */
+    section: z.string().optional(),
     /** Redakční upozornění nad textem (např. stav ověření). */
     note: z.string().default(''),
     /** Kapitoly s pevnými kotvami (id nadpisu v textu); bez nich se obsah tvoří z nadpisů h2. */
-    chapters: z.array(z.object({ id: z.string(), title: z.string() })).default([]),
+    chapters: z.array(z.object({ id: z.string(), title: z.string(), summary: z.string().default(''), links: z.array(z.string().startsWith('/')).default([]) })).default([]),
     references: z.array(reference('references')).default([]),
   }),
 });
@@ -844,21 +950,14 @@ const sections = defineCollection({
       caveat: z.string().default(''),
     }),
     methodology: textBlock,
-    team: z.object({
-      title: z.string(),
-      meta: z.string().default(''),
-      steps: z.array(z.object({ time: z.string(), text: z.string() })).default([]),
-      output: z.string().default(''),
-      canvasTitle: z.string().default('Plátno'),
-      canvas: z.array(z.string()).min(1),
-      next: z.array(z.object({ when: z.string(), workshop: reference('workshops') })).default([]),
-    }),
   }),
 });
 
 export const collections = {
   workshops,
   toolbox,
+  meetings,
+  sprints,
   theoryCards,
   glossary,
   dimensions,

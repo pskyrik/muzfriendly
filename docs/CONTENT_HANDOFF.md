@@ -37,7 +37,9 @@ content-inbox/mf01-v1/
   insights/*.json
   visualizations/*.json
   tools/*.md
-  toolbox/nastrojovna.json  slovník situací Nástrojovny (situations)
+  toolbox/nastrojovna.json  slovník situací, úvod, Průvodce změnou, Zrcadlo (Nástrojovna)
+  meetings/*.json         porady Nástrojovny (první převzatá ze sekce Proč)
+  sprints/*.json          měsíční program Knihovna za 30 dní
   checklists/*.json
   challenges/*.md
   dilemmas/*.json

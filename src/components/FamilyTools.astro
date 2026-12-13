@@ -1,0 +1,31 @@
+---
+/** Přehled jedné rodiny nástrojů mimo workshopy (strategie, veřejná hodnota). */
+import PageHead from './PageHead.astro';
+import StatusBadge from './StatusBadge.astro';
+import { toolPath } from '../lib/content';
+import { href } from '../lib/site';
+interface Props { title: string; lead: string; tools: { id: string; data: { title: string; urlSlug?: string; purpose: string; output: string; minutes?: number; status: string } }[]; family: string }
+const { title, lead, tools, family } = Astro.props;
+---
+<PageHead no="05" eyebrow="Nástrojovna" title={title} lead={lead} />
+<section class="section"><div class="wrap">
+  <p class="meta fam__note">Autorské návrhy metod MužFriendly. Zatím nebyly ověřeny v praxi; čas a způsob práce jsou orientační. Každá metoda má interaktivní pracovní plátno.</p>
+  <ol class="list-ruled fam">
+    {tools.map((t) => (
+      <li><a class="row-link fam__row" href={href(toolPath(t))}>
+        <span class="row-link__title">{t.data.title}</span>
+        <span class="meta">{t.data.purpose}{t.data.output && <><br />Výstup: {t.data.output}</>}</span>
+        <span class="fam__meta">{t.data.minutes && <span class="label">{t.data.minutes} min</span>}<StatusBadge status={t.data.status} /></span>
+      </a></li>
+    ))}
+  </ol>
+  <p class="fam__more"><a href={href(`/nastrojovna/katalog/?rodina=${family}`)}>Zobrazit v katalogu nástrojů →</a></p>
+</div></section>
+<style>
+  .fam__note { max-width: var(--measure); margin-bottom: 1.5rem; }
+  .fam { list-style: none; padding: 0; }
+  .fam__row { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; }
+  .fam__meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .fam__more { margin-top: 1.5rem; }
+  @media (max-width: 48rem) { .fam__row { grid-template-columns: 1fr; } }
+</style>

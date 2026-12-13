@@ -6,28 +6,47 @@ import Placeholder from '../../components/Placeholder.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import Canvas from '../../components/imaginace/Canvas.astro';
 import HmwGenerator from '../../components/imaginace/HmwGenerator.astro';
+import JournalTransfer from '../../components/imaginace/JournalTransfer.astro';
 import { visible, isVisible, toolPath } from '../../lib/content';
 import { href, wsHref, wsLabel } from '../../lib/site';
-import { situations } from '../../lib/toolbox';
+import { situations, families, familyOf } from '../../lib/toolbox';
 
 export async function getStaticPaths() {
   return (await visible('tools')).map((entry) => ({ params: { slug: entry.data.urlSlug ?? entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const t = entry.data;
-const ws = await getEntry(t.workshop);
-const related = await getEntries(t.related);
-const next = t.nextStep ? await getEntry(t.nextStep) : undefined;
+// Nástroje rodin strategie, veřejná hodnota a kurátorství workshop nemají
+const ws = t.workshop ? await getEntry(t.workshop) : undefined;
+const family = families[familyOf(entry)];
+const related = (await getEntries(t.related)).filter((r) => isVisible(r.data.status));
+const nextEntry = t.nextStep ? await getEntry(t.nextStep) : undefined;
+const next = nextEntry && isVisible(nextEntry.data.status) ? nextEntry : undefined;
 // U nástroje z jiného workshopu ukážeme, odkud je (návaznosti napříč Imaginací)
-const otherWs = async (r: { data: { workshop: { id: string } } }) => r.data.workshop.id !== ws.id ? (await getEntry('workshops', r.data.workshop.id))?.data : undefined;
+const otherWs = async (r: { data: { workshop?: { id: string } } }) => r.data.workshop && r.data.workshop.id !== ws?.id ? (await getEntry('workshops', r.data.workshop.id))?.data : undefined;
 const relatedWs = await Promise.all(related.map(otherWs));
 const nextWs = next ? await otherWs(next) : undefined;
 // Kontrola slovníku situací (build skončí chybou při neznámém ID)
 await situations();
 const downloads = (await getEntries(t.downloads)).filter((d) => isVisible(d.data.status));
-const kit = (await getCollection('kits')).find((k) => k.data.workshop.id === ws.id && isVisible(k.data.status));
-const canvas = kit?.data.canvases.find((c) => c.tool.id === entry.id);
-const canvasFields = canvas ? (canvas.fields.length ? canvas.fields : canvas.questions.map((q) => ({ label: q, prompt: 'Poznámky z rozhovoru (bez identifikujících údajů)' }))) : [];
+const kits = await getCollection('kits');
+const kit = ws ? kits.find((k) => k.data.workshop.id === ws.id && isVisible(k.data.status)) : undefined;
+// Plátno: z kitu workshopu, nebo vlastní plátno nástroje (v1b)
+const kitCanvas = kit?.data.canvases.find((c) => c.tool.id === entry.id);
+const canvas = kitCanvas
+  ? { meta: kitCanvas.meta, intro: kitCanvas.intro, instructions: kitCanvas.instructions, example: kitCanvas.example, questions: kitCanvas.questions }
+  : t.canvas ? { ...t.canvas, questions: [] as string[] } : undefined;
+const canvasFields = kitCanvas
+  ? (kitCanvas.fields.length ? kitCanvas.fields : kitCanvas.questions.map((q) => ({ label: q, prompt: 'Poznámky z rozhovoru (bez identifikujících údajů)' })))
+  : t.canvas?.fields ?? [];
+// Kam lze text plátna vložit v deníku: pole z kitů (ověřuje se při buildu)
+const journalTargets = t.journal.map((j) => {
+  const k = kits.find((x) => x.data.workshop.id === j.workshop);
+  const f = k?.data.journal.find((x) => x.id === j.field);
+  if (!f) throw new Error(`Nástroj ${entry.id}: pole deníku ${j.workshop}/${j.field} v kitu neexistuje`);
+  return { workshop: j.workshop, field: j.field, label: f.label, chapter: `Kapitola ${j.workshop.slice(-1)}` };
+});
+const canvasSources = canvasFields.map((f, i) => ({ id: ('id' in f && f.id) ? f.id as string : `f${i + 1}`, label: f.label }));
 const isHmw = /HMW|výzv/i.test(t.title);
 const { Content } = await render(entry);
 const hasBody = Boolean(entry.body?.trim());
@@ -36,18 +55,21 @@ const modeLabel: Record<string, string> = { individual: 'jednotlivec', team: 't�
 const facts = [
   ['K čemu slouží', t.purpose],
   ['Kdy jej použít', t.whenToUse],
-  ['Časová náročnost', t.minutes ? `${t.minutes} min` : ''],
+  ['Časová náročnost', t.minutes ? `${t.minutes} min${ws ? '' : ' (orientačně)'}` : ''],
   ['Využití', t.mode.map((m) => modeLabel[m]).join(', ')],
   ['Očekávaný výstup', t.output],
 ] as const;
+const accent = ws?.data.accent ?? '#000000';
+const studioHref = t.externalHref;
 ---
-<BaseLayout title={`${t.title} – Nástrojovna`} description={t.summary || t.purpose} accent={ws.data.accent}>
-  <article class="wrap tool" style={`--accent:${ws.data.accent}`}>
+<BaseLayout title={`${t.title} – Nástrojovna`} description={t.summary || t.purpose} accent={accent}>
+  <article class="wrap tool" style={`--accent:${accent}`}>
     <header class="tool__head">
-      <p class="label"><a href={href('/nastrojovna/')}>Nástrojovna</a> / <a href={wsHref(ws.id, 'nastroje')}>Imaginace {wsLabel(ws.data)}</a></p>
+      <p class="label"><a href={href('/nastrojovna/')}>Nástrojovna</a> / {ws ? <a href={wsHref(ws.id, 'nastroje')}>Imaginace {wsLabel(ws.data)}</a> : family.href ? <a href={href(family.href)}>{family.label}</a> : <a href={href(`/nastrojovna/katalog/?rodina=${familyOf(entry)}`)}>{family.label}</a>}</p>
       <h1 class="h1">{t.title}</h1>
       <p><StatusBadge status={t.status} /></p>
       {t.summary && <p class="lead">{t.summary}</p>}
+      {!ws && <p class="meta tool__draft">Autorský návrh metody MužFriendly. Zatím nebyl ověřen v praxi; čas a způsob práce jsou orientační.</p>}
     </header>
     <div class="tool__body">
       <dl class="facts">
@@ -65,9 +87,17 @@ const facts = [
             {canvas.instructions && <p>{canvas.instructions}</p>}
             <Canvas storageKey={`canvas-${entry.id}`} title={t.title} fields={canvasFields} fileName={`${t.urlSlug ?? entry.id}.md`} compact={canvas.questions.length > 0} />
             {canvas.example && <p class="tool__example"><span class="label">Příklad</span> {canvas.example}</p>}
+            <JournalTransfer sourceKey={`canvas-${entry.id}`} sources={canvasSources} targets={journalTargets} />
           </section>
         )}
-        {isHmw && canvas && (
+        {studioHref && (
+          <section class="tool__canvas" id="platno" aria-labelledby="platno-title">
+            <h2 class="h3" id="platno-title">Pracovní plátno</h2>
+            <p>S tímto nástrojem pracujete přímo v Kurátorském studiu Čítárny. Kolekce i plátno se ukládají tam, jen ve vašem prohlížeči.</p>
+            <p><a class="btn" href={href(studioHref)}>Otevřít Kurátorské studio <span class="arrow" aria-hidden="true">→</span></a></p>
+          </section>
+        )}
+        {isHmw && canvas && ws && (
           <section class="tool__canvas" aria-labelledby="hmw-title">
             <h2 class="h3" id="hmw-title">Generátor „Jak bychom mohli…?“</h2>
             <HmwGenerator workshop={ws.id} journalField={kit?.data.journal.find((f) => /výzv/i.test(f.label) && !f.from)?.id} journalHref={wsHref(ws.id, 'denik')} />
@@ -75,7 +105,8 @@ const facts = [
         )}
         <h2 class="h3">Ke stažení</h2>
         {downloads.length ? <ul>{downloads.map((d) => <li><a href={href(`/downloads/${d.data.file}`)} download>{d.data.title}</a> <span class="label">{d.data.format}</span></li>)}</ul>
-          : <Placeholder source={src}><p>PDF k tisku a editovatelný soubor.</p></Placeholder>}
+          : ws ? <Placeholder source={src}><p>PDF k tisku a editovatelný soubor.</p></Placeholder>
+          : <p class="meta">Tisková a editovatelná verze zatím nejsou k dispozici. Plátno si můžete vytisknout nebo stáhnout jako text přímo na této stránce.</p>}
         {(related.length > 0 || next) && <h2 class="h3">Související</h2>}
         {next && <p class="tool__next">Doporučený další krok: <a href={href(toolPath(next))}>{next.data.title} →</a>{nextWs && <span class="meta"> Imaginace {wsLabel(nextWs)}</span>}</p>}
         {related.length > 0 && <ul>{related.map((r, i) => <li><a href={href(toolPath(r))}>{r.data.title}</a>{relatedWs[i] && <span class="meta"> · Imaginace {wsLabel(relatedWs[i]!)}</span>}</li>)}</ul>}
@@ -88,6 +119,7 @@ const facts = [
   .tool__head { border-top: 8px solid var(--accent); padding-top: 1.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); display: grid; gap: 1rem; }
   .tool__head a { color: inherit; }
   .tool__canvas { margin: 0 0 3rem; padding-top: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+  .tool__draft { max-width: var(--measure); }
   .tool__next { font-weight: 700; margin-bottom: 0.75rem; }
   .tool__meta { color: var(--ink-3); margin-bottom: 0.75rem; }
   .tool__intro { padding: 0.9rem 1rem; background: var(--arts-blue-soft); margin-bottom: 0.75rem; }

@@ -1,0 +1,135 @@
+---
+/**
+ * Knihovna za 30 dní (v1b): čtyři týdny s úkoly, výstupem a výslovnou podmínkou pokračování.
+ * Stav jen v prohlížeči (mf-sprint-<id>: done, notes). Měsíc není příslib pilotu.
+ * Stránka vzniká jen tehdy, když je program veřejný (v náhledu vždy).
+ */
+import { getCollection, getEntry, getEntries } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import JournalTransfer from '../../../components/imaginace/JournalTransfer.astro';
+import { visible, isVisible } from '../../../lib/content';
+import { href, wsHref } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const sp = (await visible('sprints')).find((s) => s.id === 'knihovna-za-30-dni');
+  return sp ? [{ params: { p: undefined }, props: { entry: sp } }] : [];
+}
+const { entry } = Astro.props;
+const s = entry.data;
+const challenge = s.challenge ? await getEntry(s.challenge) : undefined;
+const challengeHref = challenge?.data.workshop && isVisible(challenge.data.status) ? wsHref(challenge.data.workshop.id, 'experiment') : undefined;
+const meetings = (await getEntries(s.meetings)).filter((m) => isVisible(m.data.status));
+// Reflexi lze volitelně vložit do kapitoly Ověřovat (poznatky a limity, rozhodnutí)
+const kit = (await getCollection('kits')).find((k) => k.data.workshop.id === 'mf04');
+const targets = (kit?.data.journal ?? []).filter((f) => f.id === 'p5' || f.id === 'p6').map((f) => ({ workshop: 'mf04', field: f.id, label: f.label, chapter: 'Kapitola 4' }));
+const weekSources = s.weeks.map((w) => ({ id: `w${w.week}`, label: `Týden ${w.week}: poznámky` }));
+---
+<BaseLayout title={s.title} description={s.goal}>
+  <PageHead no="05" eyebrow="Nástrojovna" title={s.title} lead={s.goal}>
+    <p class="sp__status"><StatusBadge status={s.status} /></p>
+  </PageHead>
+
+  <div class="wrap sp" data-sprint={entry.id}>
+    <p class="sp__caveat">{s.caveat}</p>
+    <nav class="sp__nav no-print" aria-label="Týdny programu">
+      <ol>{s.weeks.map((w) => <li><a href={`#tyden-${w.week}`}>Týden {w.week}: {w.title}</a> <span class="meta" data-progress={w.week}></span></li>)}</ol>
+    </nav>
+
+    {s.weeks.map((w) => (
+      <section class="sp__week" id={`tyden-${w.week}`} aria-labelledby={`tyden-${w.week}-h`}>
+        <header>
+          <p class="label">Týden {w.week}</p>
+          <h2 class="h2" id={`tyden-${w.week}-h`}>{w.title}</h2>
+          <p class="sp__goal">{w.goal}</p>
+        </header>
+        <ul class="sp__tasks">
+          {w.tasks.map((t) => (
+            <li>
+              <label class="sp__task"><input type="checkbox" data-task={t.id} data-week={w.week} /> <span>{t.label}</span></label>
+              <span class="meta sp__who">{t.who}{t.ref && <> · <a href={href(t.ref)}>otevřít</a></>}</span>
+            </li>
+          ))}
+        </ul>
+        <dl class="sp__facts">
+          {w.output && <div><dt class="label">Výstup týdne</dt><dd>{w.output}</dd></div>}
+          {w.condition && <div class="sp__condition"><dt class="label">Podmínka pokračování</dt><dd>{w.condition}</dd></div>}
+        </dl>
+        <label class="ia-label" for={`notes-${w.week}`}>Poznámky týdne</label>
+        <textarea id={`notes-${w.week}`} rows="3" data-notes={`w${w.week}`} placeholder="Co jsme zjistili, co nás překvapilo, co rozhodujeme. Bez jmen a citlivých údajů."></textarea>
+      </section>
+    ))}
+
+    <section class="sp__more" aria-labelledby="sp-more">
+      <h2 class="h3" id="sp-more">Navazuje</h2>
+      <ul>
+        {challengeHref && <li>Experiment workshopu: <a href={challengeHref}>{challenge!.data.title}</a></li>}
+        {meetings.map((m) => <li>Úvodní porada: <a href={href(`/nastrojovna/porady/${m.id}/`)}>{m.data.title}</a></li>)}
+      </ul>
+      <JournalTransfer sourceKey={`sprint-${entry.id}`} sourcePath="notes" sources={weekSources} targets={targets} title="Volitelně: vložit reflexi do Designového deníku" />
+      <div class="ia-actions no-print">
+        <button type="button" class="btn" data-reset>Vymazat stav programu</button>
+        <span class="meta" aria-live="polite" data-saved></span>
+      </div>
+      <p class="meta ia-privacy">Stav úkolů a poznámky se ukládají jen v tomto prohlížeči.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { load, save, remove } from '../../../scripts/local';
+  const root = document.querySelector<HTMLElement>('[data-sprint]')!;
+  const key = 'sprint-' + root.dataset.sprint;
+  type State = { done: Record<string, boolean>; notes: Record<string, string> };
+  let st = load<State>(key, { done: {}, notes: {} });
+  st.done ??= {}; st.notes ??= {};
+  const saved = root.querySelector<HTMLElement>('[data-saved]')!;
+  const render = () => {
+    root.querySelectorAll<HTMLInputElement>('[data-task]').forEach((c) => (c.checked = !!st.done[c.dataset.task!]));
+    root.querySelectorAll<HTMLTextAreaElement>('[data-notes]').forEach((t) => { if (document.activeElement !== t) t.value = st.notes[t.dataset.notes!] ?? ''; });
+    root.querySelectorAll<HTMLElement>('[data-progress]').forEach((p) => {
+      const all = root.querySelectorAll<HTMLInputElement>(`[data-week="${p.dataset.progress}"]`);
+      const done = [...all].filter((c) => c.checked).length;
+      p.textContent = `${done}/${all.length}`;
+    });
+  };
+  root.addEventListener('change', (e) => {
+    const c = e.target as HTMLInputElement;
+    if (!c.dataset.task) return;
+    st.done[c.dataset.task] = c.checked; save(key, st); render();
+  });
+  root.addEventListener('input', (e) => {
+    const t = e.target as HTMLTextAreaElement;
+    if (!t.dataset.notes) return;
+    st.notes[t.dataset.notes] = t.value; save(key, st); saved.textContent = 'Uloženo v prohlížeči';
+  });
+  root.querySelector('[data-reset]')!.addEventListener('click', () => {
+    if (!confirm('Vymazat zaškrtnuté úkoly i poznámky programu v tomto prohlížeči?')) return;
+    remove(key); st = { done: {}, notes: {} }; render(); saved.textContent = 'Vymazáno';
+  });
+  render();
+</script>
+
+<style>
+  .sp { padding-bottom: var(--section); }
+  .sp__status { margin-top: 1rem; }
+  .sp__caveat { max-width: var(--measure); margin: 2rem 0 1.5rem; padding: 0.9rem 1rem; background: var(--arts-blue-soft); }
+  .sp__nav ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+  .sp__nav a { font-weight: 700; }
+  .sp__week { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; max-width: 52rem; }
+  .sp__week header { display: grid; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .sp__tasks { list-style: none; padding: 0; border-top: 1px solid var(--line-soft); }
+  .sp__tasks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line-soft); }
+  .sp__task { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .sp__task input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; flex: none; }
+  .sp__who { white-space: nowrap; }
+  .sp__facts { margin: 1.25rem 0; display: grid; gap: 0.75rem; }
+  .sp__facts dt { color: var(--ink-3); }
+  .sp__facts dd { margin: 0.2rem 0 0; }
+  .sp__condition { padding: 0.75rem 1rem; border-left: 4px solid var(--muni-blue); background: var(--paper-2); }
+  .sp__week textarea { display: block; width: 100%; margin-top: 0.4rem; font: inherit; padding: 0.6rem; border: 1px solid var(--ink); border-radius: 0; }
+  .sp__more { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); max-width: 52rem; }
+  .sp__more ul { padding-left: 1.2rem; margin: 0.75rem 0 0; }
+  @media (max-width: 40rem) { .sp__tasks li { grid-template-columns: 1fr; } .sp__who { white-space: normal; padding-left: 1.85rem; } }
+</style>

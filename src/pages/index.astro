@@ -10,6 +10,7 @@ import Placeholder from '../components/Placeholder.astro';
 import { href, wsHref } from '../lib/site';
 import { getEntry, getEntries } from 'astro:content';
 import { visible, allWorkshops, isVisible, shortCite } from '../lib/content';
+import { toolbox } from '../lib/toolbox';
 import voicesData from '../../public/data/hlasy-muzu.json';
 
 const voices = voicesData as { q: { id: string; text: string; short: string }[]; r: unknown[] };
@@ -38,12 +39,16 @@ const dims = (await visible('dimensions')).sort((a, b) => a.data.order - b.data.
 const inspEntry = await getEntry('inspiration', 'inspirace');
 const insp = inspEntry && isVisible(inspEntry.data.status) ? inspEntry.data : undefined;
 
-// 05 Nástrojovna: přímé vstupy. Průvodce změnou zatím neexistuje, proto bez odkazu.
+// 05 Nástrojovna: přímé vstupy. Průvodce změnou a celé Zrcadlo jen, když jsou veřejné.
+const tbx = await toolbox();
+const guideOn = !!tbx.guide && isVisible(tbx.guide.status);
+const mirrorOn = !!tbx.mirror && isVisible(tbx.mirror.status);
 const toolEntries: { title: string; text: string; to?: string }[] = [
-  { title: 'Katalog metod', text: `${toolCount || 'Dvacet'} metodických nástrojů ze čtyř workshopů, každý použitelný samostatně.`, to: '/nastrojovna/#toolkit' },
-  { title: 'Zrcadlo knihovny', text: 'Týmová sebereflexe: kde dnes vaše knihovna stojí a čemu se věnovat dál. Bez skóre a certifikací.', to: '/nastrojovna/#checklisty' },
+  { title: 'Katalog metod', text: `${toolCount || 'Dvacet'} metodických nástrojů, každý použitelný samostatně.`, to: '/nastrojovna/katalog/' },
+  { title: 'Zrcadlo knihovny', text: 'Týmová sebereflexe: kde dnes vaše knihovna stojí a čemu se věnovat dál. Bez skóre a certifikací.', to: mirrorOn ? '/nastrojovna/zrcadlo/' : '/nastrojovna/#checklisty' },
   { title: 'Designový deník', text: 'Návrh jedné konkrétní služby od porozumění po ověření. Ukládá se jen ve vašem prohlížeči.', to: '/imaginace/denik/' },
-  { title: 'Průvodce změnou', text: 'Doporučí, kde začít podle situace vaší knihovny. Připravujeme.' },
+  guideOn ? { title: 'Průvodce změnou', text: 'Doporučí první krok podle situace vaší knihovny.', to: '/nastrojovna/pruvodce/' }
+    : { title: 'Průvodce změnou', text: 'Doporučí, kde začít podle situace vaší knihovny. Připravujeme.' },
 ];
 ---
 <BaseLayout>

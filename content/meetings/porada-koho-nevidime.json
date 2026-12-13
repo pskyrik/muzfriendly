@@ -1,0 +1,71 @@
+{
+  "title": "Koho naše knihovna nevidí?",
+  "status": "published",
+  "updated": "2026-12-13",
+  "order": 1,
+  "meta": "30 minut · 3–20 osob · facilitátor · argumentační karty, dilemata a A3 plátno",
+  "steps": [
+    {
+      "time": "00–05 min",
+      "text": "Kdo u nás chybí? Rozlišujte pozorování a domněnky."
+    },
+    {
+      "time": "05–10 min",
+      "text": "Každý vybere jedno PROČ a vysvětlí místní relevanci."
+    },
+    {
+      "time": "10–20 min",
+      "text": "Vyberte dilema, hledejte důvody pro obě perspektivy a podmínky jejich platnosti."
+    },
+    {
+      "time": "20–25 min",
+      "text": "Co potřebujeme zjistit před návrhem nebo úpravou jedné služby?"
+    },
+    {
+      "time": "25–30 min",
+      "text": "Vyberte otázku, způsob ověření, odpovědnou osobu a termín reflexe."
+    }
+  ],
+  "output": "jedna otázka a jeden konkrétní krok. Ne certifikace.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Koho naše knihovna možná nevidí?",
+    "Co o těchto lidech skutečně víme?",
+    "Jaké jsou naše domněnky?",
+    "Co potřebujeme zjistit?",
+    "Jaký první malý krok uděláme?",
+    "Kdo a do kdy jej udělá?"
+  ],
+  "storageKey": "proc-porada",
+  "uses": [
+    "arguments",
+    "dilemmas"
+  ],
+  "situations": [
+    "nevidime-lidi",
+    "otevrit-tema"
+  ],
+  "tools": [
+    "mf01-1",
+    "mf01-4"
+  ],
+  "checklist": "mf01-checklist",
+  "next": [
+    {
+      "when": "Neznáme potřeby",
+      "workshop": "mf01"
+    },
+    {
+      "when": "Neznáme řešení",
+      "workshop": "mf02"
+    },
+    {
+      "when": "Nedaří se oslovovat",
+      "workshop": "mf03"
+    },
+    {
+      "when": "Neznáme hodnotu",
+      "workshop": "mf04"
+    }
+  ]
+}

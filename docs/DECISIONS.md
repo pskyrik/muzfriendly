@@ -2,6 +2,9 @@
 
 Záznam důležitých technických a produktových rozhodnutí. Nové přidávej nahoru.
 
+## 2026-12-13 · Nástrojovna v1b: technická adaptace balíčku
+Transportní obálky balíčku `nastrojovna-v1b` jsou převedené do kolekcí: průvodce a Zrcadlo do `toolbox` (s vlastním stavem, objekt zůstává published), porady do nové kolekce `meetings`, program do `sprints`, osnova do `studies` (kind handbook). Porada ze sekce Proč se přesunula do `meetings` beze změny obsahu i klíče plátna a zůstává published, aby nezmizela z /proc/. Nové stránky v1b vznikají jen tehdy, když je jejich obsah veřejný (dynamická cesta bez parametrů), takže se neúplný průvodce nedostane do produkce. Katalog se přesunul na /nastrojovna/katalog/; /nastrojovna/ je rozcestník se zachovanými kotvami.
+
 ## 2026-12-13 · Laboratoř inspirace jako mezinárodní kurátorská kolekce
 Laboratoř (06 / Inspirace) je mezinárodní kurátorská kolekce projektů podporujících zdravé a pečující maskulinity (balíček `laborator-inspirace-v2`, autoři Petr Škyřík a Ada). Zůstává v kolekci `caseStudies`, rozšířené o kolekci, typ, témata, principy, dimenze, workshopy a související položky; slovníky jsou v `inspiration/inspirace.json` → `lab`. Popis projektu se na kartě i v detailu odděluje od kurátorského návrhu pro knihovny. Filtr: sjednocení uvnitř skupiny, průnik mezi skupinami. Typ iniciativy je šest skupin (`type`), podrobný popis zůstává v `kindLabel`. IFLA a Design Thinking for Libraries se zobrazují v Knihovně pro knihovníky (`collection: professional`) se zachovanými adresami. Sloučené záznamy přešly do `review`, proto se větev sloučí až po schválení, aby z webu nezmizely.
 

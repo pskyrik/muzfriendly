@@ -1,0 +1,52 @@
+{
+  "title": "Jeden člověk, jedna životní situace",
+  "status": "review",
+  "updated": "2026-12-13",
+  "order": 3,
+  "question": "Jak může knihovnu vnímat člověk v jiné životní situaci?",
+  "minutes": 30,
+  "people": "Tým · facilitátor",
+  "materials": [
+    "Papír nebo sdílené pracovní plátno",
+    "Podklad k tématu porady"
+  ],
+  "steps": [
+    {
+      "time": "00–05",
+      "text": "Vyberte anonymizovaný podnět nebo výslovně modelovou situaci."
+    },
+    {
+      "time": "05–15",
+      "text": "Popište běžný den, vztahy, čas a možné překážky bez domýšlení identity."
+    },
+    {
+      "time": "15–25",
+      "text": "Formulujte hypotézu o potřebě a otázku pro skutečného člověka."
+    },
+    {
+      "time": "25–30",
+      "text": "Dohodněte odpovědnou osobu, termín a návrat k výsledku."
+    }
+  ],
+  "output": "Popsaná situace, hypotéza a otázka.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Situace",
+    "Možná potřeba či bariéra",
+    "Otázka k ověření",
+    "Kdo a do kdy?"
+  ],
+  "situations": [
+    "naslouchat"
+  ],
+  "tools": [
+    "mf01-2",
+    "mf01-3"
+  ],
+  "next": [
+    {
+      "when": "Chceme výsledek dále rozpracovat",
+      "ref": "/nastrojovna/mapa-zivotnich-situaci/"
+    }
+  ]
+}

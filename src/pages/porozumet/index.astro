@@ -22,7 +22,7 @@ const src = async (list: RefLike[] = []) =>
 
 const ovEntry = await getEntry('overviews', 'porozumet');
 const ov = ovEntry && isVisible(ovEntry.data.status) ? ovEntry.data : undefined;
-const studies = await visible('studies');
+const studies = (await visible('studies')).filter((s) => s.data.kind !== 'handbook');
 const study = studies.find((s) => s.id === 'zdrave-maskulinity');
 const guide = studies.find((s) => s.id === 'muzska-studia');
 const otherStudies = studies.filter((s) => s !== study && s !== guide);

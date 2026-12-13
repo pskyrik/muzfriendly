@@ -1,0 +1,51 @@
+{
+  "title": "Pozvěme někoho nového",
+  "status": "review",
+  "updated": "2026-12-13",
+  "order": 8,
+  "question": "Kde a přes koho oslovit lidi mimo dosavadní okruh?",
+  "minutes": 30,
+  "people": "Tým · facilitátor",
+  "materials": [
+    "Papír nebo sdílené pracovní plátno",
+    "Podklad k tématu porady"
+  ],
+  "steps": [
+    {
+      "time": "00–05",
+      "text": "Vyberte službu a lidi, které chcete oslovit."
+    },
+    {
+      "time": "05–15",
+      "text": "Zmapujte místa, kontakty a prostředníky; nikoho neoslovujte bez respektu k soukromí."
+    },
+    {
+      "time": "15–25",
+      "text": "Vyberte cestu pozvání a domluvte partnerství a jednoduché ověření."
+    },
+    {
+      "time": "25–30",
+      "text": "Dohodněte odpovědnou osobu, termín a návrat k výsledku."
+    }
+  ],
+  "output": "Jedna cesta pozvání, partner a další krok.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Koho zveme?",
+    "Cesta a partner",
+    "První krok",
+    "Kdo a do kdy?"
+  ],
+  "situations": [
+    "oslovit-nove"
+  ],
+  "tools": [
+    "mf03-4"
+  ],
+  "next": [
+    {
+      "when": "Chceme výsledek dále rozpracovat",
+      "ref": "/nastrojovna/mapa-kontaktu-a-oslovovani/"
+    }
+  ]
+}

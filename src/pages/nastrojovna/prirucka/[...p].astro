@@ -1,0 +1,61 @@
+---
+/**
+ * Digitální osnova metodické příručky (studies, kind handbook, section nastrojovna).
+ * Není to hotová publikace: žádné PDF ani DOCX, kapitola o pilotech zůstává prázdná, dokud nejsou
+ * doložené. Stránka vzniká jen tehdy, když je osnova veřejná (v náhledu vždy).
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { visible, isVisible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const hb = (await visible('studies')).find((s) => s.data.kind === 'handbook' && s.data.section === 'nastrojovna');
+  return hb ? [{ params: { p: undefined }, props: { entry: hb } }] : [];
+}
+const { entry } = Astro.props;
+const h = entry.data;
+// Názvy cílů odkazů: nástroje podle adresy, ostatní podle známých stránek
+const tools = await getCollection('tools');
+const named: Record<string, string> = {
+  '/nastrojovna/zrcadlo/': 'Zrcadlo knihovny', '/nastrojovna/pruvodce/': 'Průvodce změnou', '/nastrojovna/porady/': 'Porady',
+  '/nastrojovna/30-dni/': 'Knihovna za 30 dní', '/nastrojovna/strategie/': 'Strategie a rozvoj', '/nastrojovna/verejna-hodnota/': 'Veřejná hodnota',
+  '/nastrojovna/prototypy/': 'Možné budoucnosti (prototypy)', '/imaginace/denik/': 'Designový deník', '/hlasy-muzu/': 'Hlasy mužů',
+  '/citarna/': 'Biblioterapeutická čítárna', '/citarna/studio/': 'Kurátorské studio',
+};
+const link = (u: string) => {
+  const t = tools.find((x) => `/nastrojovna/${x.data.urlSlug ?? x.id}/` === u);
+  if (t) return isVisible(t.data.status) ? { href: href(u), label: t.data.title } : undefined;
+  return { href: href(u), label: named[u] ?? u };
+};
+---
+<BaseLayout title={h.title} description={h.summary}>
+  <PageHead no="05" eyebrow="Nástrojovna / Příručka" title={h.title} lead={h.summary}>
+    <p class="hb__status"><StatusBadge status={h.status} /></p>
+  </PageHead>
+  <section class="section"><div class="wrap hb">
+    {h.note && <p class="hb__note">{h.note}</p>}
+    <ol class="hb__list">
+      {h.chapters.map((c, i) => {
+        const links = c.links.map(link).filter((l) => !!l);
+        return (
+          <li class="hb__ch" id={c.id}>
+            <p class="label">Kapitola {i + 1}</p>
+            <h2 class="h3">{c.title}</h2>
+            {c.summary && <p>{c.summary}</p>}
+            {links.length > 0 ? <ul class="hb__links">{links.map((l) => <li><a href={l!.href}>{l!.label}</a></li>)}</ul> : <p class="meta">Zatím bez odkazů.</p>}
+          </li>
+        );
+      })}
+    </ol>
+  </div></section>
+</BaseLayout>
+<style>
+  .hb__status { margin-top: 1rem; }
+  .hb__note { max-width: var(--measure); padding: 0.9rem 1rem; background: var(--arts-blue-soft); margin-bottom: 2rem; }
+  .hb__list { list-style: none; padding: 0; border-top: 1px solid var(--line); max-width: 52rem; }
+  .hb__ch { padding: 1.5rem 0; border-bottom: 1px solid var(--line-soft); display: grid; gap: 0.4rem; scroll-margin-top: 5rem; }
+  .hb__links { padding-left: 1.2rem; margin-top: 0.4rem; }
+</style>

@@ -1,0 +1,52 @@
+{
+  "title": "Co víme a co si myslíme?",
+  "status": "review",
+  "updated": "2026-12-13",
+  "order": 2,
+  "question": "Který předpoklad zatím nemáme podložený?",
+  "minutes": 30,
+  "people": "Tým · facilitátor",
+  "materials": [
+    "Papír nebo sdílené pracovní plátno",
+    "Podklad k tématu porady"
+  ],
+  "steps": [
+    {
+      "time": "00–05",
+      "text": "Každý napište jedno tvrzení o lidech, které ovlivňuje nabídku."
+    },
+    {
+      "time": "05–15",
+      "text": "Rozlište pozorování, cizí sdělení a vlastní interpretace."
+    },
+    {
+      "time": "15–25",
+      "text": "Vyberte jednu nejistotu a domluvte, jak ji ověříte."
+    },
+    {
+      "time": "25–30",
+      "text": "Dohodněte odpovědnou osobu, termín a návrat k výsledku."
+    }
+  ],
+  "output": "Jeden předpoklad, dostupná opora a způsob ověření.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Tvrzení",
+    "Co jej podporuje?",
+    "Co potřebujeme zjistit?",
+    "Kdo a do kdy?"
+  ],
+  "situations": [
+    "naslouchat",
+    "nevidime-lidi"
+  ],
+  "tools": [
+    "mf01-1"
+  ],
+  "next": [
+    {
+      "when": "Chceme výsledek dále rozpracovat",
+      "ref": "/nastrojovna/mapa-predpokladu-a-evidence/"
+    }
+  ]
+}

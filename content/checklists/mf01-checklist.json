@@ -9,61 +9,91 @@
       "id": "c01",
       "question": "Víme, jaké skupiny mužů naše knihovna oslovuje.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Zmapujte dostupná data."
+      "recommendation": "Zmapujte dostupná data.",
+      "tools": [
+        "mf01-1"
+      ]
     },
     {
       "id": "c02",
       "question": "Zkoumáme i potřeby neuživatelů.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Oslovte lidi mimo knihovnu."
+      "recommendation": "Oslovte lidi mimo knihovnu.",
+      "tools": [
+        "mf01-4"
+      ]
     },
     {
       "id": "c03",
       "question": "Rozlišujeme životní situace mužů 35+.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Použijte mapu životních situací."
+      "recommendation": "Použijte mapu životních situací.",
+      "tools": [
+        "mf01-2"
+      ]
     },
     {
       "id": "c04",
       "question": "Odlišujeme výzkum od předpokladů.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Použijte mapu předpokladů a evidence."
+      "recommendation": "Použijte mapu předpokladů a evidence.",
+      "tools": [
+        "mf01-1"
+      ]
     },
     {
       "id": "c05",
       "question": "Reflektujeme stereotypní představy.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Proberte zdroje svých představ."
+      "recommendation": "Proberte zdroje svých představ.",
+      "tools": [
+        "mf01-1"
+      ]
     },
     {
       "id": "c06",
       "question": "Zajímá nás informační chování mužů.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Doplňte otázky do rozhovorů."
+      "recommendation": "Doplňte otázky do rozhovorů.",
+      "tools": [
+        "mf01-4"
+      ]
     },
     {
       "id": "c07",
       "question": "Zkoumáme praktické, sociální i symbolické bariéry.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Použijte mapu potřeb, motivací a bariér."
+      "recommendation": "Použijte mapu potřeb, motivací a bariér.",
+      "tools": [
+        "mf01-3"
+      ]
     },
     {
       "id": "c08",
       "question": "Muže vnímáme i jako spolutvůrce.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Zjišťujte zájmy a možnosti přispívat."
+      "recommendation": "Zjišťujte zájmy a možnosti přispívat.",
+      "tools": [
+        "mf02-3"
+      ]
     },
     {
       "id": "c09",
       "question": "Máme pravidelný kontakt s neuživateli.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Vyzkoušejte Knihovna naslouchá."
+      "recommendation": "Vyzkoušejte Knihovna naslouchá.",
+      "tools": [
+        "mf01-4"
+      ]
     },
     {
       "id": "c10",
       "question": "Umíme formulovat výzvu podloženou poznatky.",
       "hint": "Posuzujte skutečnou praxi knihovny.",
-      "recommendation": "Použijte pracovní list Persona a designová výzva."
+      "recommendation": "Použijte pracovní list Persona a designová výzva.",
+      "tools": [
+        "mf01-5"
+      ]
     }
   ]
 }

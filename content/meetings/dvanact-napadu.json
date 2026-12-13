@@ -1,0 +1,51 @@
+{
+  "title": "Dvanáct nápadů za deset minut",
+  "status": "review",
+  "updated": "2026-12-13",
+  "order": 5,
+  "question": "Kolika způsoby můžeme reagovat na stejnou potřebu?",
+  "minutes": 30,
+  "people": "Tým · facilitátor",
+  "materials": [
+    "Papír nebo sdílené pracovní plátno",
+    "Podklad k tématu porady"
+  ],
+  "steps": [
+    {
+      "time": "00–05",
+      "text": "Přečtěte společnou výzvu; nevybírejte zatím řešení."
+    },
+    {
+      "time": "05–15",
+      "text": "Deset minut tvořte různé možnosti bez hodnocení. Dvanáct je inspirace, ne povinnost."
+    },
+    {
+      "time": "15–25",
+      "text": "Seskupte alternativy a vyberte jednu podle potřeb a proveditelnosti."
+    },
+    {
+      "time": "25–30",
+      "text": "Dohodněte odpovědnou osobu, termín a návrat k výsledku."
+    }
+  ],
+  "output": "Několik alternativ a jedna k rozpracování.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Výzva",
+    "Alternativy",
+    "Vybraná možnost a důvod",
+    "Kdo a do kdy?"
+  ],
+  "situations": [
+    "hledat-napady"
+  ],
+  "tools": [
+    "mf02-1"
+  ],
+  "next": [
+    {
+      "when": "Chceme výsledek dále rozpracovat",
+      "ref": "/nastrojovna/karty-designovych-prilezitosti/"
+    }
+  ]
+}

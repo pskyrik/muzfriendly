@@ -1,0 +1,227 @@
+---
+/**
+ * Sjednocené Zrcadlo knihovny (v1b): čtyřicet existujících otázek ze čtyř checklistů.
+ * Odpovědi sdílí se Zrcadly na stránkách workshopů (mf-mirror-<checklist>, yes/partly/notyet/unknown).
+ * Priority a plán jsou zvlášť (mf-mirror-plan-v1). Žádné skóre; tři priority jsou doporučení.
+ * Stránka vzniká jen tehdy, když je Zrcadlo veřejné (v náhledu vždy).
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { isVisible, toolPath } from '../../../lib/content';
+import { href, wsHref } from '../../../lib/site';
+import { toolbox } from '../../../lib/toolbox';
+
+export async function getStaticPaths() {
+  const tb = await toolbox();
+  return tb.mirror && isVisible(tb.mirror.status) ? [{ params: { p: undefined } }] : [];
+}
+const tb = await toolbox();
+const mirror = tb.mirror!;
+const areas = await Promise.all(mirror.areas.map(async (a) => {
+  const cl = await getEntry(a.checklist);
+  if (!cl) throw new Error(`Zrcadlo: checklist ${a.checklist.id} neexistuje`);
+  const items = await Promise.all(cl.data.items.map(async (it) => ({
+    ...it,
+    tools: (await Promise.all(it.tools.map((r) => getEntry(r)))).filter((t) => t && isVisible(t.data.status)).map((t) => ({ title: t!.data.title, href: href(toolPath(t!)) })),
+  })));
+  return { ...a, id: cl.id, title: cl.data.title, workshop: cl.data.workshop?.id, items };
+}));
+const answers = [['yes', 'Ano'], ['partly', 'Částečně'], ['notyet', 'Zatím ne'], ['unknown', 'Nevíme']] as const;
+const schema = { areas: areas.map((a) => ({ id: a.id, label: a.label, items: a.items.map((i) => ({ id: i.id, question: i.question, recommendation: i.recommendation })) })), planFields: mirror.planFields, max: mirror.maxPriorities, title: mirror.title };
+---
+<BaseLayout title={mirror.title} description={mirror.intro}>
+  <PageHead no="05" eyebrow="Nástrojovna" title={mirror.title} lead={mirror.intro}>
+    <p class="mr__status"><StatusBadge status={mirror.status} /></p>
+  </PageHead>
+
+  <div class="mr" data-mr={JSON.stringify(schema)}>
+    <nav class="wrap mr__nav no-print" aria-label="Oblasti Zrcadla">
+      <ol>{areas.map((a) => <li><a href={`#${a.id}`}>{a.label}</a> <span class="meta" data-left={a.id}></span></li>)}<li><a href="#plan">Priority a plán</a></li></ol>
+    </nav>
+
+    {areas.map((a) => (
+      <section class="section mr__area" id={a.id} aria-labelledby={`${a.id}-h`}><div class="wrap">
+        <header class="mr__head">
+          <p class="label">{a.label}</p>
+          <h2 class="h2" id={`${a.id}-h`}>{a.question}</h2>
+          {a.workshop && <p class="meta">Stejné otázky a odpovědi najdete i u <a href={wsHref(a.workshop, 'zrcadlo')}>workshopu</a>; odpovídáte jen jednou.</p>}
+        </header>
+        <ol class="mr__list">
+          {a.items.map((it, i) => (
+            <li class="mr__item" data-item={`${a.id}/${it.id}`}>
+              <fieldset>
+                <legend><span class="label">{String(i + 1).padStart(2, '0')}</span> {it.question}</legend>
+                {it.hint && <p class="meta">{it.hint}</p>}
+                <div class="mr__opts">
+                  {answers.map(([v, l]) => <label class="ia-choice"><input type="radio" name={`${a.id}-${it.id}`} value={v} data-area={a.id} data-q={it.id} /><span>{l}</span></label>)}
+                  <label class="mr__prio"><input type="checkbox" data-prio={`${a.id}/${it.id}`} /> Prioritní</label>
+                </div>
+                <p class="mr__rec" data-rec hidden><strong>Doporučení:</strong> {it.recommendation}</p>
+                {it.tools.length > 0 && <p class="mr__tools meta">Může pomoci: {it.tools.map((t, k) => <>{k > 0 && ', '}<a href={t.href}>{t.title}</a></>)}</p>}
+              </fieldset>
+            </li>
+          ))}
+        </ol>
+      </div></section>
+    ))}
+
+    <section class="section surface-paper2" id="plan" aria-labelledby="plan-h"><div class="wrap mr__plan">
+      <div>
+        <h2 class="h2" id="plan-h">Priority a plán</h2>
+        <p class="meta">{mirror.note}</p>
+        <p data-count class="mr__count"></p>
+        <ol class="mr__chosen" data-chosen></ol>
+      </div>
+      <div class="mr__fields">
+        {mirror.planFields.map((f) => (
+          <div class="mr__field">
+            <label class="ia-label" for={`plan-${f.id}`}>{f.label}</label>
+            {f.prompt && <p class="meta" id={`plan-${f.id}-hint`}>{f.prompt}</p>}
+            <textarea id={`plan-${f.id}`} rows="3" data-plan={f.id} aria-describedby={f.prompt ? `plan-${f.id}-hint` : undefined}></textarea>
+          </div>
+        ))}
+        <div class="ia-actions no-print">
+          <button type="button" class="btn" data-print>Vytisknout</button>
+          <button type="button" class="btn" data-export>Uložit do souboru (.json)</button>
+          <label class="btn mr__import">Načíst ze souboru<input type="file" accept="application/json,.json" data-import /></label>
+          <span class="meta" aria-live="polite" data-msg></span>
+        </div>
+        <p class="meta ia-privacy">Odpovědi, priority i plán se ukládají jen v tomto prohlížeči. Nejde o hodnocení ani certifikaci knihovny.</p>
+      </div>
+    </div></section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { load, save, downloadJson, printSheet } from '../../../scripts/local';
+  type Item = { id: string; question: string; recommendation: string };
+  type Schema = { areas: { id: string; label: string; items: Item[] }[]; planFields: { id: string; label: string }[]; max: number; title: string };
+  const ANSWERS = ['yes', 'partly', 'notyet', 'unknown'];
+  const LABEL: Record<string, string> = { yes: 'Ano', partly: 'Částečně', notyet: 'Zatím ne', unknown: 'Nevíme' };
+  const PLAN = 'mirror-plan-v1';
+  const root = document.querySelector<HTMLElement>('[data-mr]')!;
+  const schema = JSON.parse(root.dataset.mr!) as Schema;
+  type Plan = { version: 1; priorities: string[]; plan: Record<string, string> };
+  const answersOf = (id: string) => load<Record<string, string>>('mirror-' + id, {});
+  let plan = load<Plan>(PLAN, { version: 1, priorities: [], plan: {} });
+  const msg = root.querySelector<HTMLElement>('[data-msg]')!;
+  const itemText = (key: string) => { const [a, q] = key.split('/'); return schema.areas.find((x) => x.id === a)?.items.find((i) => i.id === q)?.question ?? key; };
+
+  const render = () => {
+    for (const area of schema.areas) {
+      const st = answersOf(area.id);
+      let left = 0;
+      for (const it of area.items) {
+        const li = root.querySelector<HTMLElement>(`[data-item="${area.id}/${it.id}"]`)!;
+        li.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((r) => (r.checked = st[it.id] === r.value));
+        if (!st[it.id]) left++;
+        li.querySelector<HTMLElement>('[data-rec]')!.hidden = !st[it.id] || st[it.id] === 'yes' || !it.recommendation;
+        li.dataset.state = st[it.id] ?? 'none';
+      }
+      root.querySelector(`[data-left="${area.id}"]`)!.textContent = left ? `nezodpovězeno ${left}` : 'vše zodpovězeno';
+    }
+    root.querySelectorAll<HTMLInputElement>('[data-prio]').forEach((c) => (c.checked = plan.priorities.includes(c.dataset.prio!)));
+    const n = plan.priorities.length;
+    root.querySelector('[data-count]')!.textContent = n === 0 ? 'Zatím nemáte vybrané priority. Označte u otázek „Prioritní“.'
+      : n > schema.max ? `Vybráno ${n} ${n < 5 ? 'priority' : 'priorit'}. Doporučujeme nejvýše ${schema.max}, abyste je zvládli; nejde ale o limit.` : `Vybráno ${n} z doporučených ${schema.max}.`;
+    root.querySelector('[data-chosen]')!.replaceChildren(...plan.priorities.map((k) => Object.assign(document.createElement('li'), { textContent: itemText(k) })));
+    root.querySelectorAll<HTMLTextAreaElement>('[data-plan]').forEach((t) => { if (document.activeElement !== t) t.value = plan.plan[t.dataset.plan!] ?? ''; });
+  };
+
+  root.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.type === 'radio' && el.dataset.area) {
+      const st = answersOf(el.dataset.area); st[el.dataset.q!] = el.value; save('mirror-' + el.dataset.area, st);
+    } else if (el.dataset.prio) {
+      plan.priorities = el.checked ? [...new Set([...plan.priorities, el.dataset.prio])] : plan.priorities.filter((k) => k !== el.dataset.prio);
+      save(PLAN, plan);
+    } else return;
+    render();
+  });
+  root.addEventListener('input', (e) => {
+    const t = e.target as HTMLTextAreaElement;
+    if (!t.dataset.plan) return;
+    plan.plan[t.dataset.plan] = t.value; save(PLAN, plan);
+  });
+
+  const snapshot = () => ({ format: 'mf-mirror', version: 1, exported: new Date().toISOString(), answers: Object.fromEntries(schema.areas.map((a) => [a.id, answersOf(a.id)])), plan });
+  root.querySelector('[data-export]')!.addEventListener('click', () => downloadJson('zrcadlo-knihovny.json', snapshot()));
+  root.querySelector('[data-print]')!.addEventListener('click', () => {
+    const lines = [`# ${schema.title}`, ''];
+    for (const a of schema.areas) {
+      const st = answersOf(a.id);
+      lines.push(`## ${a.label}`);
+      for (const it of a.items) lines.push(`- ${it.question} — ${st[it.id] ? LABEL[st[it.id]] : 'nezodpovězeno'}${plan.priorities.includes(`${a.id}/${it.id}`) ? ' (priorita)' : ''}`);
+      lines.push('');
+    }
+    lines.push('## Plán');
+    for (const f of schema.planFields) lines.push(`${f.label}: ${(plan.plan[f.id] ?? '').trim() || '—'}`);
+    printSheet(lines.join('\n'));
+  });
+
+  /** Ověří soubor; vrací chybu, nebo očištěná data. */
+  const validate = (d: unknown): string | { answers: Record<string, Record<string, string>>; plan: Plan } => {
+    const x = d as { format?: string; version?: number; answers?: Record<string, Record<string, unknown>>; plan?: { priorities?: unknown; plan?: Record<string, unknown> } };
+    if (!x || x.format !== 'mf-mirror' || x.version !== 1) return 'Soubor není uložené Zrcadlo knihovny (verze 1).';
+    const answers: Record<string, Record<string, string>> = {};
+    for (const a of schema.areas) {
+      answers[a.id] = {};
+      for (const [q, v] of Object.entries(x.answers?.[a.id] ?? {})) {
+        if (!a.items.some((i) => i.id === q) || !ANSWERS.includes(String(v))) return `Neznámá otázka nebo odpověď v oblasti ${a.label}.`;
+        answers[a.id][q] = String(v);
+      }
+    }
+    const keys = new Set(schema.areas.flatMap((a) => a.items.map((i) => `${a.id}/${i.id}`)));
+    const pr = Array.isArray(x.plan?.priorities) ? (x.plan!.priorities as unknown[]).map(String) : [];
+    if (pr.some((k) => !keys.has(k))) return 'Soubor obsahuje neznámou prioritu.';
+    const pl: Record<string, string> = {};
+    for (const f of schema.planFields) { const v = x.plan?.plan?.[f.id]; if (v !== undefined && typeof v !== 'string') return 'Neplatný text plánu.'; pl[f.id] = (v as string) ?? ''; }
+    return { answers, plan: { version: 1, priorities: pr, plan: pl } };
+  };
+  root.querySelector<HTMLInputElement>('[data-import]')!.addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    let parsed: unknown;
+    try { parsed = JSON.parse(await file.text()); } catch { msg.textContent = 'Soubor nelze přečíst jako JSON.'; return; }
+    const v = validate(parsed);
+    if (typeof v === 'string') { msg.textContent = v; return; }
+    const n = Object.values(v.answers).reduce((s, a) => s + Object.keys(a).length, 0);
+    if (!confirm(`Načíst ze souboru ${n} odpovědí, ${v.plan.priorities.length} priorit a plán? Dosavadní odpovědi a plán v tomto prohlížeči budou nahrazeny.`)) { msg.textContent = 'Načtení zrušeno, nic se nezměnilo.'; return; }
+    for (const [id, a] of Object.entries(v.answers)) save('mirror-' + id, a);
+    plan = v.plan; save(PLAN, plan);
+    msg.textContent = 'Načteno.';
+    render();
+  });
+  render();
+</script>
+
+<style>
+  .mr__status { margin-top: 1rem; }
+  .mr__nav { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+  .mr__nav ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; padding: 0; }
+  .mr__nav a { font-weight: 700; }
+  .mr__area + .mr__area { border-top: 1px solid var(--line); }
+  .mr__head { max-width: var(--measure); margin-bottom: 1.5rem; display: grid; gap: 0.5rem; }
+  .mr__list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .mr__item { border-bottom: 1px solid var(--line-soft); padding: 1rem 0; border-left: 4px solid transparent; padding-left: 1rem; }
+  .mr__item[data-state='none'] { border-left-color: var(--line-soft); }
+  .mr__item fieldset { border: 0; padding: 0; margin: 0; }
+  .mr__item legend { font-weight: 700; padding: 0; margin-bottom: 0.6rem; max-width: var(--measure); }
+  .mr__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.4rem; }
+  .mr__prio { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 44px; margin-left: 0.5rem; font-size: var(--fs-s); }
+  .mr__rec, .mr__tools { margin-top: 0.6rem; max-width: var(--measure); }
+  .mr__plan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 3vw, 4rem); }
+  .mr__count { margin-top: 1rem; font-weight: 700; }
+  .mr__chosen { margin-top: 0.75rem; padding-left: 1.25rem; }
+  .mr__chosen li + li { margin-top: 0.4rem; }
+  .mr__field { display: grid; gap: 0.3rem; margin-bottom: 1rem; }
+  .mr__field textarea { font: inherit; padding: 0.6rem; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); }
+  .mr__import { position: relative; overflow: hidden; }
+  .mr__import input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .mr__import:focus-within { outline: 3px solid var(--muni-blue); outline-offset: 2px; }
+  @media (max-width: 60rem) { .mr__plan { grid-template-columns: 1fr; } }
+</style>

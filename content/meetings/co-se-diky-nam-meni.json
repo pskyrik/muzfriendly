@@ -1,0 +1,53 @@
+{
+  "title": "Co se díky nám mění?",
+  "status": "review",
+  "updated": "2026-12-13",
+  "order": 9,
+  "question": "Jak odlišíme aktivitu od jejího možného přínosu?",
+  "minutes": 30,
+  "people": "Tým · facilitátor",
+  "materials": [
+    "Papír nebo sdílené pracovní plátno",
+    "Podklad k tématu porady"
+  ],
+  "steps": [
+    {
+      "time": "00–05",
+      "text": "Popište uskutečněnou či plánovanou aktivitu."
+    },
+    {
+      "time": "05–15",
+      "text": "Rozlište její výstup a očekávaný výsledek pro lidi; hledejte alternativní vysvětlení."
+    },
+    {
+      "time": "15–25",
+      "text": "Vyberte jeden přiměřený ukazatel a dobrovolný způsob získání podkladu."
+    },
+    {
+      "time": "25–30",
+      "text": "Dohodněte odpovědnou osobu, termín a návrat k výsledku."
+    }
+  ],
+  "output": "Očekávaný výsledek, ukazatel a způsob ověření.",
+  "canvasTitle": "Z porady do praxe",
+  "canvas": [
+    "Aktivita a výstup",
+    "Očekávaný výsledek",
+    "Podklad a jeho hranice",
+    "Kdo a do kdy?"
+  ],
+  "situations": [
+    "overit-prinos",
+    "obhajit-hodnotu"
+  ],
+  "tools": [
+    "mf04-1",
+    "mf04-2"
+  ],
+  "next": [
+    {
+      "when": "Chceme výsledek dále rozpracovat",
+      "ref": "/nastrojovna/platno-teorie-zmeny/"
+    }
+  ]
+}

@@ -9,61 +9,91 @@
       "id": "c01",
       "question": "Známe hodnotu služby očima účastníků.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Zeptejte se i lidí mimo službu."
+      "recommendation": "Zeptejte se i lidí mimo službu.",
+      "tools": [
+        "mf04-3"
+      ]
     },
     {
       "id": "c02",
       "question": "Kritéria úspěchu tvoříme společně.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Vyjasněte vliv a neshody."
+      "recommendation": "Vyjasněte vliv a neshody.",
+      "tools": [
+        "mf04-1"
+      ]
     },
     {
       "id": "c03",
       "question": "Máme explicitní teorii změny.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Popište mechanismy a předpoklady."
+      "recommendation": "Popište mechanismy a předpoklady.",
+      "tools": [
+        "mf04-1"
+      ]
     },
     {
       "id": "c04",
       "question": "Rozlišujeme výstupy a výsledky.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Vyberte jeden ukazatel změny."
+      "recommendation": "Vyberte jeden ukazatel změny.",
+      "tools": [
+        "mf04-2"
+      ]
     },
     {
       "id": "c05",
       "question": "Sledujeme i bariéry a nezamýšlené důsledky.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Zahrňte zkušenosti nováčků."
+      "recommendation": "Zahrňte zkušenosti nováčků.",
+      "tools": [
+        "mf04-3"
+      ]
     },
     {
       "id": "c06",
       "question": "Metody odpovídají otázkám.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Zvolte nejméně zatěžující metodu."
+      "recommendation": "Zvolte nejméně zatěžující metodu.",
+      "tools": [
+        "mf04-4"
+      ]
     },
     {
       "id": "c07",
       "question": "Chráníme soukromí a dobrovolnost.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Omezte data a stanovte výmaz."
+      "recommendation": "Omezte data a stanovte výmaz.",
+      "tools": [
+        "mf04-4"
+      ]
     },
     {
       "id": "c08",
       "question": "Zvažujeme alternativní vysvětlení.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Hledejte protidůkazy."
+      "recommendation": "Hledejte protidůkazy.",
+      "tools": [
+        "mf04-5"
+      ]
     },
     {
       "id": "c09",
       "question": "Interpretujeme poznatky s účastníky.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Uspořádejte společnou reflexi."
+      "recommendation": "Uspořádejte společnou reflexi.",
+      "tools": [
+        "mf04-5"
+      ]
     },
     {
       "id": "c10",
       "question": "Výsledky vedou k rozhodnutí.",
       "hint": "Doložte příkladem.",
-      "recommendation": "Určete odpovědnost a termín."
+      "recommendation": "Určete odpovědnost a termín.",
+      "tools": [
+        "mf04-5"
+      ]
     }
   ]
 }

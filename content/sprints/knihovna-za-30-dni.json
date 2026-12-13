@@ -1,0 +1,181 @@
+{
+  "title": "Knihovna za 30 dní",
+  "status": "review",
+  "updated": "2026-12-13",
+  "goal": "Během měsíce rozpracovat malý experiment a podle možností jej vyzkoušet.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Nasloucháme",
+      "goal": "Opřít návrh o konkrétní situaci.",
+      "tasks": [
+        {
+          "id": "w1-start",
+          "label": "Vyberte prioritu, odpovědnost a kapacitu.",
+          "ref": "/nastrojovna/zrcadlo/",
+          "who": "Tým"
+        },
+        {
+          "id": "w1-t1",
+          "label": "Využijte metodu: Mapa předpokladů a evidence",
+          "ref": "/nastrojovna/mapa-predpokladu-a-evidence/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w1-t2",
+          "label": "Využijte metodu: Mapa životních situací",
+          "ref": "/nastrojovna/mapa-zivotnich-situaci/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w1-t3",
+          "label": "Připravte dobrovolné rozhovory; pracovním cílem může být pět, nikoli reprezentativní vzorek.",
+          "ref": "/nastrojovna/scenar-uzivatelskeho-rozhovoru/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w1-t4",
+          "label": "Využijte metodu: Mapa potřeb, motivací a bariér",
+          "ref": "/nastrojovna/mapa-potreb-motivaci-a-barier/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w1-t5",
+          "label": "Využijte metodu: Persona a designová výzva (HMW)",
+          "ref": "/nastrojovna/persona-a-designova-vyzva/",
+          "who": "Tým podle dohody"
+        }
+      ],
+      "output": "Anonymizované podněty, hypotéza a otevřená výzva.",
+      "condition": "Pokud chybí kontakt s lidmi, zaznamenejte mezeru; domněnku nevydávejte za poznatek."
+    },
+    {
+      "week": 2,
+      "title": "Spoluvytváříme",
+      "goal": "Připravit malý testovatelný koncept.",
+      "tasks": [
+        {
+          "id": "w2-t1",
+          "label": "Využijte metodu: Karty designových příležitostí",
+          "ref": "/nastrojovna/karty-designovych-prilezitosti/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w2-t2",
+          "label": "Využijte metodu: Plátno návrhu služby",
+          "ref": "/nastrojovna/platno-navrhu-sluzby/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w2-t3",
+          "label": "Využijte metodu: Pět perspektiv návrhu",
+          "ref": "/nastrojovna/pet-perspektiv-navrhu/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w2-t4",
+          "label": "Využijte metodu: Mapa uživatelské cesty a storyboard",
+          "ref": "/nastrojovna/mapa-uzivatelske-cesty/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w2-t5",
+          "label": "Využijte metodu: Karta prototypu a experimentu",
+          "ref": "/nastrojovna/karta-prototypu-a-experimentu/",
+          "who": "Tým podle dohody"
+        }
+      ],
+      "output": "Prototyp, otázka experimentu, kapacity a souhlas.",
+      "condition": "Bez bezpečných podmínek a potřebného souhlasu zůstaňte u přípravy."
+    },
+    {
+      "week": 3,
+      "title": "Oslovujeme",
+      "goal": "Připravit srozumitelné pozvání.",
+      "tasks": [
+        {
+          "id": "w3-t1",
+          "label": "Využijte metodu: Audit viditelnosti a reprezentace",
+          "ref": "/nastrojovna/audit-viditelnosti-a-reprezentace/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w3-t2",
+          "label": "Využijte metodu: Plátno hodnotové nabídky",
+          "ref": "/nastrojovna/platno-hodnotove-nabidky/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w3-t3",
+          "label": "Využijte metodu: Plátno komunikačního rámování",
+          "ref": "/nastrojovna/platno-komunikacniho-ramovani/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w3-t4",
+          "label": "Využijte metodu: Mapa kontaktů a oslovování",
+          "ref": "/nastrojovna/mapa-kontaktu-a-oslovovani/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w3-t5",
+          "label": "Využijte metodu: Karta testování sdělení",
+          "ref": "/nastrojovna/karta-testovani-sdeleni/",
+          "who": "Tým podle dohody"
+        }
+      ],
+      "output": "Varianty sdělení, cesta pozvání a poznatky z ověření.",
+      "condition": "Pokud sdělení není srozumitelné či dostupné, upravte ho před realizací."
+    },
+    {
+      "week": 4,
+      "title": "Ověřujeme",
+      "goal": "Získat přiměřené podklady a rozhodnout.",
+      "tasks": [
+        {
+          "id": "w4-t1",
+          "label": "Využijte metodu: Plátno teorie změny",
+          "ref": "/nastrojovna/platno-teorie-zmeny/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w4-t2",
+          "label": "Využijte metodu: Mapa výsledků a ukazatelů",
+          "ref": "/nastrojovna/mapa-vysledku-a-ukazatelu/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w4-t3",
+          "label": "Využijte metodu: Plán evaluace",
+          "ref": "/nastrojovna/plan-evaluace/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w4-pilot",
+          "label": "Je-li to bezpečné a proveditelné, realizujte malý experiment; jinak zdokumentujte plán.",
+          "ref": "/nastrojovna/karta-prototypu-a-experimentu/",
+          "who": "Odpovědná osoba"
+        },
+        {
+          "id": "w4-t4",
+          "label": "Využijte metodu: Nástroje uživatelské zpětné vazby",
+          "ref": "/nastrojovna/nastroje-uzivatelske-zpetne-vazby/",
+          "who": "Tým podle dohody"
+        },
+        {
+          "id": "w4-t5",
+          "label": "Využijte metodu: Reflexe pilotní služby",
+          "ref": "/nastrojovna/reflexe-pilotni-sluzby/",
+          "who": "Tým podle dohody"
+        }
+      ],
+      "output": "Záznam experimentu nebo bezpečný plán a zdůvodnění odkladu.",
+      "condition": "Pokračujte, upravte nebo uzavřete podle podkladů a kapacity."
+    }
+  ],
+  "challenge": "mf02-challenge",
+  "meetings": [
+    "porada-koho-nevidime"
+  ],
+  "caveat": "Měsíc je organizační rámec, nikoli záruka realizace nebo účinku. Dny 29–30 věnujte reflexi. Nezapisujte citlivé údaje."
+}

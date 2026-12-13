@@ -1,0 +1,15 @@
+---
+/** Rodina nástrojů „verejna-hodnota“ (v1b). Stránka vzniká, jen když je v rodině veřejný nástroj (v náhledu vždy). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FamilyTools from '../../../components/FamilyTools.astro';
+import { visible } from '../../../lib/content';
+
+const load = async () => (await visible('tools')).filter((t) => t.data.family === 'verejna-hodnota').sort((a, b) => a.data.code.localeCompare(b.data.code, 'cs', { numeric: true }));
+export async function getStaticPaths() {
+  return (await (async () => (await visible('tools')).filter((t) => t.data.family === 'verejna-hodnota'))()).length ? [{ params: { p: undefined } }] : [];
+}
+const tools = await load();
+---
+<BaseLayout title="Veřejná hodnota" description="Metody, jak srozumitelně a poctivě popsat, co služba přináší, co stojí a kde jsou hranice jejího přínosu.">
+  <FamilyTools title="Veřejná hodnota" lead="Metody, jak srozumitelně a poctivě popsat, co služba přináší, co stojí a kde jsou hranice jejího přínosu." tools={tools} family="verejna-hodnota" />
+</BaseLayout>

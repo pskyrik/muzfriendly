@@ -2,6 +2,15 @@
 
 _Aktualizováno 2026-12-13. Podklad pro ChatGPT: [PRO_CHATGPT.md](PRO_CHATGPT.md)_
 
+## Nástrojovna v1b (větev `nastrojovna/v1b`, 2026-12-13, review)
+
+- [x] Rozcestník /nastrojovna/ (kotvy zachované, návrh služby na #navrh-sluzby), katalog /nastrojovna/katalog/ s filtry v adrese
+- [x] Průvodce změnou (17 pravidel, test 1260 kombinací), sjednocené Zrcadlo (40 otázek, priority, plán, export, tisk, import s potvrzením)
+- [x] 9 nových nástrojů (strategie 4, veřejná hodnota 4, Kurátorské plátno → studio), 10 porad (první převzatá z Proč), Knihovna za 30 dní, osnova příručky
+- [x] Přenos z plátna do Designového deníku s výběrem, náhledem a potvrzením u 20 nástrojů
+- [ ] Redakční kontrola a schválení; poté `status: published` u nových položek a sloučení větve
+- [ ] Tiskové verze nových nástrojů (PDF, DOCX) až po skutečném vytvoření
+
 ## 08 / O projektu ✅ 2026-12-13
 
 - [x] Finální text (redakční a institucionální vizitka), zvýrazněná myšlenka, kontakt na odpovědného řešitele, povinné údaje o podpoře

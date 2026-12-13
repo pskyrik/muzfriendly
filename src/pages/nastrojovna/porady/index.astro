@@ -1,0 +1,41 @@
+---
+/** Porady Nástrojovny: krátké týmové formáty na 30 minut (content/meetings). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { visible } from '../../../lib/content';
+import { href } from '../../../lib/site';
+import { toolbox } from '../../../lib/toolbox';
+
+const meetings = (await visible('meetings')).sort((a, b) => a.data.order - b.data.order);
+const sit = Object.fromEntries((await toolbox()).situations.map((s) => [s.id, s.label]));
+---
+<BaseLayout title="Porady" description="Krátké týmové porady na třicet minut: jedna otázka, jeden výstup, jeden další krok.">
+  <PageHead no="05" eyebrow="Nástrojovna / Porady" title="Porady na třicet minut"
+    lead="Krátké pracovní formáty pro běžnou poradu týmu. Každá má jednu otázku, jasný postup a plátno pro závěr." />
+  <section class="section"><div class="wrap">
+    <ol class="list-ruled pr">
+      {meetings.map((m) => (
+        <li>
+          <a class="row-link pr__row" href={href(`/nastrojovna/porady/${m.id}/`)}>
+            <span class="label">{String(m.data.order).padStart(2, '0')}</span>
+            <span>
+              <span class="row-link__title">{m.data.title}</span>
+              {(m.data.question || m.data.meta) && <span class="meta pr__q">{m.data.question || m.data.meta}</span>}
+              {m.data.situations.length > 0 && <span class="label pr__sit">{m.data.situations.map((s) => sit[s] ?? s).join(' · ')}</span>}
+            </span>
+            <span class="pr__meta"><span class="label">{m.data.minutes ?? 30} min</span><StatusBadge status={m.data.status} /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div></section>
+</BaseLayout>
+<style>
+  .pr { list-style: none; padding: 0; }
+  .pr__row { grid-template-columns: 3rem 1fr auto; }
+  .pr__q { display: block; margin-top: 0.2rem; }
+  .pr__sit { display: block; margin-top: 0.5rem; color: var(--ink-3); text-transform: none; letter-spacing: 0; font-family: var(--font-text); font-size: var(--fs-xs); }
+  .pr__meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 48rem) { .pr__row { grid-template-columns: 1fr; } }
+</style>
