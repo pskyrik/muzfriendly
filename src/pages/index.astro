@@ -226,9 +226,10 @@ const toolEntries: { title: string; text: string; to?: string }[] = [
   .hero__title { grid-column: 1 / span 7; max-width: 16ch; }
   .hero__accent { color: var(--muni-blue); }
   .hero__side { grid-column: 1 / span 7; margin-top: 1rem; }
-  .hero__art { grid-column: 8 / span 5; grid-row: 2 / span 2; align-self: center; justify-self: center; width: 100%; max-width: 24rem; height: auto; }
+  /* Kulaté logo: na výšku nadpisu (čtyři řádky × 0,98) a svisle na jeho střed, zarovnané k pravému okraji mřížky. */
+  .hero__art { grid-column: 8 / span 5; grid-row: 2; align-self: center; justify-self: end; width: min(100%, calc(var(--fs-3xl) * 0.98 * 3.6)); height: auto; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  @media (max-width: 56rem) { .hero__title, .hero__side, .hero__art { grid-column: 1 / -1; grid-row: auto; } .hero__art { max-width: 16rem; justify-self: start; } }
+  @media (max-width: 56rem) { .hero__title, .hero__side, .hero__art { grid-column: 1 / -1; grid-row: auto; } .hero__art { width: 12rem; justify-self: start; margin-top: 1.5rem; } }
 
   /* Tematický celek: velká římská číslice a název, pod ním sekce různé váhy */
   .part { padding-bottom: var(--section); }
