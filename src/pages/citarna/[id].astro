@@ -49,7 +49,6 @@ const hasFacts = d.year || d.originalTitle || languageLabel[d.languageStatus] ||
     <header class="item__head">
       <figure class="item__art">
         <CultureArtwork item={entry} size="detail" priority />
-        {!d.image && <figcaption class="meta">Vlastní náhled Čítárny, nejde o obálku ani plakát díla.</figcaption>}
         {d.image && <figcaption class="meta">{d.image.credit}</figcaption>}
       </figure>
       <div class="item__id">
