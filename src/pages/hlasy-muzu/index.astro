@@ -25,15 +25,15 @@ const questions = [
   'Kdyby knihovna říkala, že je „MužFriendly“, co by sis pod tím představil? Co by ti vadilo?',
 ];
 ---
-<BaseLayout title="Hlasy mužů" description="159 rozhovorů s muži o knihovnách, které vedli realizátoři projektu, knihovníci a studenti KISK. Témata, citace a pracovní deska pro tým.">
+<BaseLayout title="Hlasy mužů" description="159 rozhovorů s muži o knihovnách, které vedli realizátoři projektu, knihovníci a studenti KISK. Témata, výpovědi a pracovní deska pro tým.">
   <div class="hm">
     <header class="hm-head">
       <div class="wrap">
         <div class="hm-intro">
         <div>
         <p class="label hm-eyebrow"><span>03 /</span> Hlasy mužů</p>
-        <h1 class="h1 hm-title">Hlasy mužů: co si myslí o knihovnách</h1>
-        <p class="lead hm-lead">159 rozhovorů, které vedli realizátoři projektu, zapojení knihovníci a studenti KISK s muži ve svém okolí. Vyberte otázku, klikněte na téma a čtěte, co muži v rozhovorech řekli. Citace si můžete připnout, okomentovat a sdílet s týmem. <strong>Nejde o reprezentativní výzkum:</strong> rozhovory vznikly jako cvičení v kladení otázek. <a href="#jak-cist">Jak data číst</a></p>
+        <h1 class="h1 hm-title">Co nám muži vyprávějí?</h1>
+        <p class="lead hm-lead">159 rozhovorů, které vedli realizátoři projektu, zapojení knihovníci a studenti KISK s muži ve svém okolí. Vyberte otázku a téma a objevujte zaznamenané výpovědi. Můžete si je připnout, okomentovat a sdílet s týmem. Rozhovory vznikly jako cvičení v kladení otázek a naslouchání, <strong>nikoli jako systematický výzkum</strong>. <a href="#jak-cist">Jak rozhovory číst</a></p>
         </div>
         {art && <img class="hm-art" src={href(art.src)} width={art.width} height={art.height} alt={art.alt} decoding="async" fetchpriority="high" />}
         </div>
@@ -54,7 +54,7 @@ const questions = [
         <span class="hm-sw">Věk:</span><span id="ages"></span>
         <input id="q" type="search" placeholder="Hledat ve výpovědích…" aria-label="Hledat ve výpovědích" />
         <label class="hm-sw"><input type="checkbox" id="guess" /> Nejdřív si tipnout</label>
-        <label class="hm-sw"><input type="checkbox" id="noise" /> Zobrazit šum</label>
+        <label class="hm-sw"><input type="checkbox" id="noise" /> Zobrazit ostatní odpovědi</label>
       </div>
       <div class="hm-cols">
         <section aria-label="Témata">
@@ -63,7 +63,7 @@ const questions = [
             <h3>Pro poradu týmu</h3>
             <div id="prompt"></div>
             <textarea id="teamNote" aria-label="Poznámka týmu k této otázce" placeholder="Co z toho plyne pro naši knihovnu? Jeden malý pokus, který zkusíme…"></textarea>
-            <small>Ukládá se jen ve vašem prohlížeči. Do exportu se přidá k připnutým citacím.</small>
+            <small>Ukládá se jen ve vašem prohlížeči. Do exportu se přidá k připnutým výpovědím.</small>
           </div>
         </section>
         <section aria-label="Výpovědi">
@@ -83,13 +83,13 @@ const questions = [
         <div>
           <p class="label">Co z rozhovorů vyčtete a co ne</p>
           <ul class="hm-list">
-            <li>Nejde o reprezentativní výzkum. Respondenti jsou muži ve věku zhruba 30 až 89 let z okolí tazatelů. Procenta ukazují, jak často se téma objevilo v rozhovorech, ne kolik mužů v populaci to tak vidí.</li>
+            <li>Rozhovory nejsou systematickým ani reprezentativním výzkumem. Vedli jsme je s muži přibližně od 30 do 89 let z okolí tazatelů. Počty tematicky označených odpovědí slouží pouze k orientaci v této kolekci. Nevypovídají o četnosti zkušeností mezi muži obecně.</li>
             <li>Jedna odpověď může patřit do více témat. Témata byla přiřazena poloautomaticky podle klíčových slov a namátkově zkontrolována; pokud s přiřazením nesouhlasíte, přidejte vlastní štítek.</li>
-            <li>Část odpovědí je shrnutím tazatele, ne přímou citací. Jsou označené štítkem „shrnutí tazatele“.</li>
-            <li>Šum je vyčleněn zvlášť: chybějící odpovědi, holé „ano/ne/nevím“, vtipy a provokace a odpovědi zapsané k jiné otázce. Vtipy nejsou chyba: ukazují, jaké stereotypy téma vyvolává.</li>
+            <li>Část odpovědí je shrnutím tazatele, ne přímou citací. Jsou označené štítkem „shrnutí tazatele“, a to i na pracovní desce a v exportu.</li>
+            <li>Samostatně zobrazujeme chybějící odpovědi, stručná „ano/ne/nevím“, vtipy, provokace a odpovědi zapsané k jiné otázce. I ty mohou nabídnout podnět k přemýšlení; jejich význam nelze předem určit.</li>
             <li>Odpovědi jsou anonymizované. Uvádí se jen přibližný věk.</li>
           </ul>
-          <details class="hm-details"><summary>Co se ukládá a kam</summary><p>Připnuté citace, poznámky, vlastní štítky a tipy se ukládají jen ve vašem prohlížeči. Nikdo jiný je nevidí. Sdílet je můžete z pracovní desky (kopírovat nebo stáhnout jako text).</p></details>
+          <details class="hm-details"><summary>Co se ukládá a kam</summary><p>Připnuté výpovědi, poznámky, vlastní štítky a tipy se ukládají jen ve vašem prohlížeči. Nikdo jiný je nevidí. Sdílet je můžete z pracovní desky (kopírovat nebo stáhnout jako text).</p></details>
         </div>
       </div>
     </section>
@@ -132,7 +132,7 @@ fetch(dataUrl).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('#list').inn
 function init(){
  const ans=D.r.reduce((s,r)=>s+r[3].filter(a=>a[1]===0).length,0),tot=D.r.length*6;
  const ages=D.r.map(r=>r[1]);
- $('#figs').innerHTML=[[D.r.length,'rozhovorů'],[Math.min(...ages)+'–'+Math.max(...ages),'let věk mužů'],[6,'otevřených otázek'],[Math.round(ans/tot*100)+' %','odpovědí s obsahem']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+ $('#figs').innerHTML=[[D.r.length,'rozhovorů'],[Math.min(...ages)+'–'+Math.max(...ages),'let věk mužů'],[6,'otevřených otázek'],[ans,'odpovědí s obsahem (z '+tot+')']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
  $('#tabs').innerHTML=D.q.map((q,i)=>`<button type="button" role="tab" id="t${i}" aria-selected="${i===qi}">${i+1}. ${esc(q.short)}</button>`).join('');
  $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;qi=+b.id.slice(1);theme=null;noiseSel=null;shown=30;history.replaceState(null,'','#otazka-'+(qi+1));render()};
  $('#ages').innerHTML=AGES.map((a,i)=>`<button type="button" class="hm-chip" data-a="${i}" aria-pressed="${i===age}">${a[0]}</button>`).join(' ');
@@ -146,7 +146,6 @@ function init(){
  render();
 }
 function inAge(r){const a=AGES[age];return r[1]>=a[1]&&r[1]<=a[2]}
-function ageGroup(v){for(let i=1;i<AGES.length;i++)if(v>=AGES[i][1]&&v<=AGES[i][2])return i;return 0}
 function render(){
  const q=D.q[qi];
  document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===qi));
@@ -160,32 +159,29 @@ function render(){
 }
 function counts(){
  const rows=D.r.filter(inAge),q=qi,c=new Array(D.q[q].themes.length).fill(0),st=[0,0,0,0,0];
- const byAge=[0,1,2,3,4].map(()=>({n:0,c:new Array(D.q[q].themes.length).fill(0)}));
- D.r.forEach(r=>{const a=r[3][q];if(a[1]!==0)return;const g=byAge[ageGroup(r[1])];g.n++;a[2].forEach(t=>g.c[t]++)});
  rows.forEach(r=>{const a=r[3][q];st[a[1]]++;if(a[1]===0)a[2].forEach(t=>c[t]++)});
- return {rows,c,st,byAge,base:st[0]};
+ return {rows,c,st,base:st[0]};
 }
 function renderThemes(){
  const q=D.q[qi],k=counts(),order=q.themes.map((_t,i)=>i).sort((a,b)=>k.c[b]-k.c[a]);
  $('#qsub').textContent=`${k.base} odpovědí s obsahem${age?' ve věkové skupině '+AGES[age][0]:''}. Klikněte na téma a zobrazí se výpovědi.`;
  const g=guesses[q.id];
  if($('#guess').checked&&!g){
-  $('#themes').innerHTML=`<div class="hm-gbox"><h3>Nejdřív si tipněte</h3><p>Která tři témata muži u této otázky podle vás zmiňovali nejčastěji? Vyberte tři a pak se podívejte na data.</p><div class="hm-gl">${q.themes.map((t,i)=>`<button type="button" class="hm-chip" data-g="${i}" aria-pressed="false">${esc(t.name)}</button>`).join('')}</div><button type="button" class="btn btn--primary" id="gok" disabled>Ukázat data</button></div>`;
+  $('#themes').innerHTML=`<div class="hm-gbox"><h3>Nejdřív si tipněte</h3><p>Než začnete číst, zastavte se u vlastních předpokladů: která tři témata podle vás v odpovědích na tuto otázku zazní nejčastěji? Nejde o kvíz o mužích obecně. Svůj odhad pak porovnáte s touto kolekcí rozhovorů.</p><div class="hm-gl">${q.themes.map((t,i)=>`<button type="button" class="hm-chip" data-g="${i}" aria-pressed="false">${esc(t.name)}</button>`).join('')}</div><button type="button" class="btn btn--primary" id="gok" disabled>Ukázat témata a výpovědi</button></div>`;
   const sel=new Set();
   $('#themes').onclick=e=>{const b=e.target.closest('[data-g]');if(b){const i=+b.dataset.g;sel.has(i)?sel.delete(i):sel.size<3&&sel.add(i);document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',sel.has(+x.dataset.g)));$('#gok').disabled=sel.size!==3;return}
    if(e.target.id==='gok'){guesses[q.id]=[...sel];LS.set('guess',guesses);renderThemes();renderList()}};
   return;
  }
  let gres='';
- if(g){const top3=order.slice(0,3),hit=g.filter(i=>top3.includes(i)).length;gres=`<div class="hm-gres">Váš tip: trefili jste <b>${hit} ze 3</b> nejčastějších témat. <button type="button" class="hm-chip" id="greset">Tipnout znovu</button></div>`}
+ if(g){const top3=order.slice(0,3),hit=g.filter(i=>top3.includes(i)).length;gres=`<div class="hm-gres">Váš odhad: <b>${hit} ze 3</b> vybraných témat patří v této kolekci k nejčastěji označeným. Co vás překvapilo? <button type="button" class="hm-chip" id="greset">Tipnout znovu</button></div>`}
  const mx=Math.max(1,...k.c);
- const ageCells=i=>[1,2,3,4].map(a=>{const G=k.byAge[a],p=G.n?Math.round(G.c[i]/G.n*100):0;return `<span style="background:color-mix(in srgb,var(--arts-blue) ${Math.min(100,p*1.6)}%,transparent)" title="${AGES[a][0]}: ${p} %">${p}</span>`}).join('');
- let h=gres+`<div class="hm-aghead"><span>Téma · podíl odpovědí</span><span>% podle věku: do 39 · 40–49 · 50–59 · 60+</span></div>`;
- h+=order.map(i=>{const t=q.themes[i],n=k.c[i],p=k.base?Math.round(n/k.base*100):0;return `<button type="button" class="hm-th${g&&g.includes(i)?' mine':''}" data-t="${i}" aria-pressed="${theme===i}" title="${esc(t.desc)}"><span class="nm">${esc(t.name)}</span><span class="n">${n} · ${p} %</span><span class="tr"><i style="width:${n/mx*100}%"></i></span><span class="ag">${ageCells(i)}</span></button>`}).join('');
+ let h=gres+`<div class="hm-aghead"><span>Téma</span><span>Počet odpovědí</span></div>`;
+ h+=order.map(i=>{const t=q.themes[i],n=k.c[i];return `<button type="button" class="hm-th${g&&g.includes(i)?' mine':''}" data-t="${i}" aria-pressed="${theme===i}" title="${esc(t.desc)}"><span class="nm">${esc(t.name)}</span><span class="n">${n}</span><span class="tr" aria-hidden="true"><i style="width:${n/mx*100}%"></i></span></button>`}).join('');
  const other=k.rows.filter(r=>r[3][qi][1]===0&&!r[3][qi][2].length).length;
- if(other)h+=`<button type="button" class="hm-th" data-t="-1" aria-pressed="${theme===-1}"><span class="nm">Nezařazené</span><span class="n">${other}</span><span class="tr"><i style="width:${other/mx*100}%"></i></span></button>`;
- h+=`<p class="hm-note">Čísla v řádku pod pruhem: kolik procent mužů dané věkové skupiny (s odpovědí) téma v rozhovoru zmínilo.</p>`;
- if($('#noise').checked){h+=`<div class="hm-noisebox"><h3>Šum a vtipy (mimo počty)</h3>${[1,2,3,4].map(s=>`<button type="button" class="hm-th" data-n="${s}" aria-pressed="${noiseSel===s}"><span class="nm">${STATUS[s]}</span><span class="n">${k.st[s]}</span></button>`).join('')}</div>`}
+ if(other)h+=`<button type="button" class="hm-th" data-t="-1" aria-pressed="${theme===-1}"><span class="nm">Nezařazené</span><span class="n">${other}</span><span class="tr" aria-hidden="true"><i style="width:${other/mx*100}%"></i></span></button>`;
+ h+=`<p class="hm-note">Číslo udává, kolik odpovědí s obsahem v aktuálním výběru (${k.base}${age?', věk '+AGES[age][0]:''}) bylo označeno daným tématem. Každý muž má u otázky nejvýš jednu odpověď, číslo je tedy zároveň počtem různých mužů. Jedna odpověď může patřit k více tématům, proto se počty nesčítají. Témata byla přiřazena poloautomaticky. Délka pruhu jen porovnává počty v tomto výběru.</p>`;
+ if($('#noise').checked){h+=`<div class="hm-noisebox"><h3>Ostatní odpovědi (mimo tematické počty)</h3>${[1,2,3,4].map(s=>`<button type="button" class="hm-th" data-n="${s}" aria-pressed="${noiseSel===s}"><span class="nm">${STATUS[s]}</span><span class="n">${k.st[s]}</span></button>`).join('')}</div>`}
  $('#themes').innerHTML=h;
  $('#themes').onclick=e=>{if(e.target.id==='greset'){delete guesses[q.id];LS.set('guess',guesses);$('#guess').checked=true;renderThemes();renderList();return}
   const b=e.target.closest('.hm-th');if(!b)return;shown=30;
@@ -204,11 +200,11 @@ function renderList(){
   return true});
  if(s)rows=rows.filter(r=>r[3][qi][0].toLowerCase().includes(s)||(tags[key(r)]||[]).join(' ').toLowerCase().includes(s));
  rows.sort((a,b)=>b[3][qi][0].length-a[3][qi][0].length);
- if($('#guess').checked&&!guesses[q.id]&&!noiseSel){$('#lt').textContent='Výpovědi';$('#ln').textContent='';$('#list').innerHTML='<p class="hm-empty">Nejdřív si vlevo tipněte tři nejčastější témata. Pak se tu zobrazí, co muži v rozhovorech řekli.</p>';return}
+ if($('#guess').checked&&!guesses[q.id]&&!noiseSel){$('#lt').textContent='Výpovědi';$('#ln').textContent='';$('#list').innerHTML='<p class="hm-empty">Nejdřív si vlevo vyberte tři témata, která podle vás zazní nejčastěji. Pak se tu zobrazí zaznamenané výpovědi.</p>';return}
  $('#lt').textContent=noiseSel?STATUS[noiseSel]:theme===-1?'Nezařazené odpovědi':theme!==null?q.themes[theme].name:'Všechny odpovědi';
  $('#ln').textContent=rows.length+' výpovědí';
  const card=r=>{const a=r[3][qi],k=key(r),p=pins.includes(k);
-  return `<article class="hm-card${a[1]?' noise':''}"><blockquote>${hl(a[0]||'(bez odpovědi)',s)}</blockquote>
+  return `<article class="hm-card${a[1]?' noise':''}">${a[3]?`<p class="hm-txt hm-txt--sum">${hl(a[0],s)}</p>`:`<blockquote class="hm-txt">${hl(a[0]||'(bez odpovědi)',s)}</blockquote>`}
   <div class="hm-meta"><span>${esc(r[2]||'věk neuveden')}${yrs(r[2])}</span>${a[3]?'<span class="hm-tag par">shrnutí tazatele</span>':''}${a[2].map(t=>`<span class="hm-tag">${esc(q.themes[t].name)}</span>`).join('')}${(tags[k]||[]).map(t=>`<span class="hm-tag own">${esc(t)}</span>`).join('')}</div>
   <div class="hm-acts"><button type="button" data-pin="${esc(r[0])}" class="${p?'on':''}" aria-pressed="${p}">${p?'Připnuto':'Připnout'}</button><button type="button" data-full="${esc(r[0])}">Celý rozhovor</button><button type="button" data-tag="${esc(r[0])}">Vlastní štítek</button></div></article>`};
  $('#list').innerHTML=rows.length?rows.slice(0,shown).map(card).join('')+(rows.length>shown?`<button type="button" class="btn hm-more" id="more">Zobrazit dalších ${Math.min(30,rows.length-shown)}</button>`:''):'<p class="hm-empty">Žádná výpověď neodpovídá výběru.</p>';
@@ -223,7 +219,7 @@ function renderList(){
 }
 function openFull(r){
  $('#dt').textContent=`Rozhovor ${r[0]} · ${r[2]}${yrs(r[2])}`;
- $('#dbody').innerHTML=D.q.map((q,i)=>`<h3>${i+1}. ${esc(q.text)}</h3><p>${esc(r[3][i][0]||'(bez odpovědi)')}</p>`).join('');
+ $('#dbody').innerHTML=D.q.map((q,i)=>`<h3>${i+1}. ${esc(q.text)}</h3><p>${esc(r[3][i][0]||'(bez odpovědi)')}${r[3][i][3]?' <span class="hm-tag par">shrnutí tazatele</span>':''}</p>`).join('');
  $('#dlg').showModal();
 }
 function randomVoice(){
@@ -235,7 +231,7 @@ function exportText(){
  let out='MužFriendly knihovny: pracovní deska\n\n';
  D.q.forEach(q=>{const ps=pins.filter(p=>p.endsWith('|'+q.id));if(!ps.length&&!team[q.id])return;out+=`## ${q.text}\n\n`;
   if(team[q.id])out+=`Poznámka týmu: ${team[q.id]}\n\n`;
-  ps.forEach(p=>{const [id]=p.split('|'),r=D.r.find(x=>x[0]===id),i=D.q.indexOf(q);if(!r)return;out+=`- „${r[3][i][0]}“ (${r[2]}${yrs(r[2])})${(tags[p]||[]).length?' [štítky: '+tags[p].join(', ')+']':''}${notes[p]?'\n  Poznámka: '+notes[p]:''}\n`});out+='\n'});
+  ps.forEach(p=>{const [id]=p.split('|'),r=D.r.find(x=>x[0]===id),i=D.q.indexOf(q);if(!r)return;out+=`- ${r[3][i][3]?'[shrnutí tazatele] '+r[3][i][0]:'„'+r[3][i][0]+'“'} (${r[2]}${yrs(r[2])})${(tags[p]||[]).length?' [štítky: '+tags[p].join(', ')+']':''}${notes[p]?'\n  Poznámka: '+notes[p]:''}\n`});out+='\n'});
  return out;
 }
 function download(){
@@ -246,13 +242,13 @@ function openDesk(){
  $('#dt').textContent='Moje pracovní deska';
  const items=pins.map(p=>{const [id,qid]=p.split('|'),r=D.r.find(x=>x[0]===id),i=D.q.findIndex(q=>q.id===qid);return r&&i>=0?{p,r,i}:null}).filter(Boolean);
  $('#dbody').innerHTML=(items.length?`<div class="hm-acts"><button type="button" id="cp">Kopírovat jako text</button><button type="button" id="dl">Stáhnout jako .md</button><button type="button" id="clr">Vyprázdnit desku</button></div>`:'')+
-  (items.length?items.map(o=>`<div class="hm-pin"><small>${esc(D.q[o.i].short)} · ${esc(o.r[2])}${yrs(o.r[2])}</small><p>„${esc(o.r[3][o.i][0])}“</p><textarea data-note="${esc(o.p)}" placeholder="Proč je to důležité pro naši knihovnu?" aria-label="Poznámka k citaci">${esc(notes[o.p]||'')}</textarea><div class="hm-acts"><button type="button" data-un="${esc(o.p)}">Odepnout</button></div></div>`).join(''):'<p class="hm-empty">Zatím nic. U výpovědí klikněte na „Připnout“ a sestavte si výběr pro poradu, prezentaci nebo návrh služby.</p>');
+  (items.length?items.map(o=>`<div class="hm-pin"><small>${esc(D.q[o.i].short)} · ${esc(o.r[2])}${yrs(o.r[2])}${o.r[3][o.i][3]?' · <span class="hm-tag par">shrnutí tazatele</span>':''}</small><p>${o.r[3][o.i][3]?esc(o.r[3][o.i][0]):'„'+esc(o.r[3][o.i][0])+'“'}</p><textarea data-note="${esc(o.p)}" placeholder="Proč je to důležité pro naši knihovnu?" aria-label="Poznámka k výpovědi">${esc(notes[o.p]||'')}</textarea><div class="hm-acts"><button type="button" data-un="${esc(o.p)}">Odepnout</button></div></div>`).join(''):'<p class="hm-empty">Zatím nic. U výpovědí klikněte na „Připnout“ a sestavte si výběr pro poradu, prezentaci nebo návrh služby.</p>');
  const db=$('#dbody');
  db.oninput=e=>{const t=e.target.dataset.note;if(t){notes[t]=e.target.value;LS.set('notes',notes)}};
  db.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='cp'){try{await navigator.clipboard.writeText(exportText());b.textContent='Zkopírováno'}catch(err){b.textContent='Kopírování se nepovedlo'}}
   if(b.id==='dl')download();
-  if(b.id==='clr'){if(!confirm('Opravdu odepnout všechny citace? Poznámky zůstanou uložené.'))return;pins=[];LS.set('pins',pins);openDesk();render()}
+  if(b.id==='clr'){if(!confirm('Opravdu odepnout všechny výpovědi? Poznámky zůstanou uložené.'))return;pins=[];LS.set('pins',pins);openDesk();render()}
   if(b.dataset.un){pins=pins.filter(x=>x!==b.dataset.un);LS.set('pins',pins);openDesk();render()}};
  if(!$('#dlg').open)$('#dlg').showModal();
 }
@@ -307,8 +303,6 @@ addEventListener('hashchange',()=>{const h=location.hash.match(/otazka-(\d)/);if
   .hm-th .tr i { display: block; height: 100%; background: var(--ink); }
   .hm-th[aria-pressed='true'] .tr i { background: var(--muni-blue); }
   .hm-th.mine .nm::after { content: '  ● váš tip'; color: var(--muni-blue); font-size: var(--fs-xs); }
-  .hm-th .ag { grid-column: 1 / -1; display: flex; gap: 4px; font-size: 0.75rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .hm-th .ag span { flex: 1; text-align: center; padding: 1px 0; }
   .hm-aghead { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); margin: 0.25rem 0.75rem 0.75rem; }
   .hm-note { font-size: var(--fs-xs); color: var(--ink-3); margin: 0.75rem; }
   .hm-gbox, .hm-team { padding-top: 1rem; border-top: 1px solid var(--line); }
@@ -325,8 +319,9 @@ addEventListener('hashchange',()=>{const h=location.hash.match(/otazka-(\d)/);if
   .hm-lhead h3 { font-size: var(--fs-l); }
   .hm-lhead span { font-size: var(--fs-s); color: var(--ink-3); }
   .hm-card { border-bottom: 1px solid var(--line-soft); padding: 1.25rem 0; }
-  .hm-card blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
-  .hm-card.noise blockquote { color: var(--ink-2); }
+  .hm-card .hm-txt { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+  .hm-card .hm-txt--sum { font-style: italic; color: var(--ink-2); }
+  .hm-card.noise .hm-txt { color: var(--ink-2); }
   .hm-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--ink-3); }
   .hm-tag { border: 1px solid var(--line-soft); background: var(--paper-2); padding: 0.1rem 0.5rem; color: var(--ink); }
   .hm-tag.own { background: transparent; border-color: var(--muni-blue); color: var(--muni-blue); }

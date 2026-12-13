@@ -2,7 +2,7 @@
 export const site = {
   name: 'MužFriendly knihovny',
   description:
-    'Výzkum, inspirace a praktické nástroje pro knihovny, které chtějí lépe rozumět mužům a rozvíjet relevantní veřejné služby.',
+    'Poznatky, inspirace a praktické nástroje pro knihovny, které chtějí lépe rozumět mužům a rozvíjet relevantní veřejné služby.',
   lang: 'cs',
 };
 

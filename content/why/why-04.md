@@ -8,7 +8,7 @@ claim: concept
 claims: [concept]
 example: "Kolekce knih o otcovství, péči a vztazích."
 limit: "Nenahrazovat jeden povinný ideál jiným."
-question: "Jaké mužské příběhy chybějí?"
+question: "Jaké další mužské příběhy můžeme nabídnout?"
 references: [connell-messerschmidt-2005, elliott-2016]
 ---
 

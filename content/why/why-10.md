@@ -1,5 +1,5 @@
 ---
-title: "Navrhování pro konkrétní lidi může zlepšovat služby všem."
+title: "Navrhování pro konkrétní lidi může zlepšovat služby pro všechny."
 summary: ''
 status: published
 updated: '2026-12-12'

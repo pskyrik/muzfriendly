@@ -1,5 +1,5 @@
 ---
-title: "Knihovny mohou vytvářet podmínky pro wellbeing."
+title: "Knihovny mohou přispívat ke kvalitě života."
 summary: ''
 status: published
 updated: '2026-12-12'
