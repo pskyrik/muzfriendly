@@ -1,0 +1,26 @@
+{
+  "shelves": [
+    "muzstvi-jinak",
+    "kdo-vlastne-jsem"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Barbie",
+  "summary": "Satira otevírá otázky uznání, identity a genderových rolí.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "film",
+  "creator": "Greta Gerwig",
+  "year": 2023,
+  "question": "Kdy se naše hodnota stává závislou na uznání druhých?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "description": "Barbie a Ken opouštějí svůj fantazijní svět a poznávají svět lidí."
+}

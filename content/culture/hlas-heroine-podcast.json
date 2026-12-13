@@ -1,0 +1,28 @@
+{
+  "shelves": [
+    "byt-tatou",
+    "domov-tvorime-spolecne",
+    "byt-spolu"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Hlas Heroine",
+  "summary": "Rozšiřuje pohled na péči a vztahy.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "podcast-series",
+  "creator": "Heroine",
+  "question": "Co se můžeme dozvědět ze zkušeností jiných rodičů?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://www.heroine.cz/hlas-heroine",
+  "sourceLabel": "Zdroj pořadu nebo díla",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdrojová stránka dohledána; další údaje ověřit.",
+  "description": "Rozhovory s osobnostmi o rodinných a společenských tématech."
+}

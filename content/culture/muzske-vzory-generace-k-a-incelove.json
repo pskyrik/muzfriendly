@@ -32,5 +32,6 @@
     "minutes": 72
   },
   "metadataStatus": "source-linked",
-  "verificationNote": ""
+  "verificationNote": "",
+  "parentPodcastId": "bojs-podcast"
 }

@@ -1,0 +1,26 @@
+{
+  "shelves": [
+    "byt-tatou",
+    "domov-tvorime-spolecne"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Mlčenlivá dívka",
+  "summary": "Péči a bezpečí ukazuje očima dítěte.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "film",
+  "creator": "Colm Bairéad",
+  "year": 2022,
+  "question": "Jak může dítě poznat, že je přijímané?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "description": "Dívka tráví léto u příbuzných na irském venkově."
+}

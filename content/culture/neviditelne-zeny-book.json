@@ -1,0 +1,26 @@
+{
+  "shelves": [
+    "muzstvi-jinak",
+    "mam-co-nabidnout"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Neviditelné ženy",
+  "summary": "Umožňuje přemýšlet o institucionálních podmínkách rovnosti.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "book",
+  "creator": "Caroline Criado Perez",
+  "year": 2019,
+  "question": "Čí zkušenost bereme za výchozí při navrhování služeb?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "description": "Publikace zkoumá mezery v datech o ženách v různých oblastech života."
+}

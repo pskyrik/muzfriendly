@@ -1,8 +1,8 @@
 {
-  "title": "Vůle ke změně",
+  "title": "Vůle ke změně: Muži, maskulinita a láska",
   "summary": "Feministická esej propojuje mužské emoce, lásku a patriarchální normy.",
   "status": "published",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "kind": "book",
   "creator": "bell hooks",
   "shelves": [
@@ -23,9 +23,15 @@
     "public",
     "librarians"
   ],
-  "sourceUrl": "https://knihy.artmap.cz/vule-ke-zmene/",
-  "sourceLabel": "Artmap",
+  "sourceUrl": "https://matterof.art/cz/obchod/bell-hooks-vule-ke-zmene-muzi-maskulinita-a-laska",
+  "sourceLabel": "České vydání",
   "languageStatus": "cs-edition",
   "metadataStatus": "source-linked",
-  "verificationNote": ""
+  "verificationNote": "České vydání potvrzuje stránka publikace; celý obsah redakčně nekontrolován.",
+  "edition": {
+    "publisher": "tranzit.cz",
+    "year": "2026",
+    "isbn": "978-80-87259-84-9",
+    "note": "Překlad Anna Kudrnová; první vydání."
+  }
 }

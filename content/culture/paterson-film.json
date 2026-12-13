@@ -1,0 +1,25 @@
+{
+  "shelves": [
+    "zivot-neni-jen-prace"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Paterson",
+  "summary": "Nabízí pohled na tvořivost a hodnotu obyčejného dne.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "film",
+  "creator": "Jim Jarmusch",
+  "year": 2016,
+  "question": "Co dává hodnotu mému obyčejnému dni?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "description": "Řidič autobusu píše básně a prožívá každodenní život se svou partnerkou."
+}

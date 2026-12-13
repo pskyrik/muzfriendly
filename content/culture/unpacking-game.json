@@ -1,0 +1,26 @@
+{
+  "shelves": [
+    "domov-tvorime-spolecne",
+    "kdyz-se-zivot-zmeni"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Unpacking",
+  "summary": "Každodenní předměty otevírají otázky domova a autonomie.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "game",
+  "creator": "Witch Beam",
+  "year": 2021,
+  "question": "Co o našem životě vyprávějí věci, které si ponecháváme?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "description": "Hráč vybalováním věcí postupně poznává život postavy."
+}

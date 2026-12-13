@@ -1,0 +1,26 @@
+{
+  "shelves": [
+    "byt-tatou",
+    "kdyz-se-zivot-zmeni"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Kolja",
+  "summary": "Neheroická proměna muže skrze každodenní péči o dítě; široce známý a laskavý český film.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "film",
+  "creator": "Jan Svěrák, Zdeněk Svěrák",
+  "year": 1996,
+  "question": "Jak nás dokáže změnit péče o někoho, koho jsme si původně nevybrali?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Kurátorsky vybráno; údaje z návrhu Gemini nejsou samy o sobě ověřením. Ověřit před publikací.",
+  "description": "Starý mládenec a violoncellista se shodou okolností musí postarat o pětiletého chlapce, se kterým si zpočátku ani nerozumí jazykově."
+}

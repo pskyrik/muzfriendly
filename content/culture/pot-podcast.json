@@ -1,0 +1,43 @@
+{
+  "shelves": [
+    "byt-spolu",
+    "sila-bez-ublizovani"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Pot",
+  "summary": "Otevírá prostor pro otázky tělesnosti, respektu a hranic.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "podcast-series",
+  "creator": "Radio Wave (Český rozhlas)",
+  "question": "Jak mluvíme o potřebách a hranicích?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://wave.rozhlas.cz/pot-8876253/o-poradu",
+  "sourceLabel": "Radio Wave – O pořadu Pot",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": true,
+  "verificationNote": "Pořad, tvůrci a vstupní epizoda ověřeny na wave.rozhlas.cz (13. 12. 2026). Celý obsah redakčně nekontrolován; upozornění na obsah neověřeno na všech dílech.",
+  "description": "Podcast Radia Wave o lásce, sexu a intimitě. Moderují Eliška Soukupová a Karel Vladyka.",
+  "contentNote": "Otevřené rozhovory o sexualitě a intimitě.",
+  "availability": {
+    "language": "cs",
+    "access": "free",
+    "status": "active",
+    "url": "https://wave.rozhlas.cz/pot-8876253/o-poradu",
+    "checkedAt": "2026-12-13"
+  },
+  "recommendedEpisodes": [
+    {
+      "title": "Mazlete se víc! Objímání je podceňované",
+      "url": "https://wave.rozhlas.cz/mazlete-se-vic-objimani-je-podcenovane-a-pomazlenim-na-dusi-je-i-kompliment-9629408",
+      "access": "free",
+      "verification": "verified"
+    }
+  ]
+}

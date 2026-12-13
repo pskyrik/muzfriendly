@@ -2,7 +2,7 @@
   "title": "Masculinities",
   "summary": "Základní sociologický rámec plurality maskulinit.",
   "status": "published",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "kind": "book",
   "creator": "Raewyn Connell",
   "shelves": [],
@@ -17,15 +17,15 @@
   "audiences": [
     "librarians"
   ],
-  "edition": {
+  "languageStatus": "unverified",
+  "reference": "connell-1995",
+  "metadataStatus": "catalogue",
+  "verificationNote": "Původní údaj o zahraničním vydání byl veden jako české vydání. Přesunut do oddělené evidence; český překlad neověřen.",
+  "foreignEdition": {
     "publisher": "University of California Press",
     "year": "2005",
     "isbn": "0520246985",
     "catalogueUrl": "https://www.knihovny.cz/Record/upol.UpolUsCat*m0167634",
     "note": "Údaj o vydání: 2nd ed.."
-  },
-  "languageStatus": "unverified",
-  "reference": "connell-1995",
-  "metadataStatus": "catalogue",
-  "verificationNote": ""
+  }
 }

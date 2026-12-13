@@ -1,0 +1,26 @@
+{
+  "shelves": [
+    "mam-co-nabidnout",
+    "sila-bez-ublizovani"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Vlastníci",
+  "summary": "Humor, komunitní solidarita (i její limity), mezigenerační a sousedské vztahy v prostředí, které zná každý v Česku.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "film",
+  "creator": "Jiří Havelka",
+  "year": 2019,
+  "question": "Kdy se dokážeme domluvit se sousedy, se kterými nesouhlasíme?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Kurátorsky vybráno; údaje z návrhu Gemini nejsou samy o sobě ověřením. Ověřit před publikací.",
+  "description": "Konverzační komedie ze schůze společenství vlastníků jednotek, kde se střetávají různé generace, zájmy a představy o společném domě."
+}

@@ -1,0 +1,27 @@
+{
+  "shelves": [
+    "umeni-starnout",
+    "zivot-neni-jen-prace",
+    "byt-spolu"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Vratné lahve",
+  "summary": "Přístupný český humor pro muže bez předchozího zájmu o genderová témata; mužské stárnutí, každodenní užitečnost a vztah po desetiletích.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "film",
+  "creator": "Jan Svěrák, Zdeněk Svěrák",
+  "year": 2007,
+  "question": "Podle čeho poznáme, že jsme stále potřební?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Kurátorsky vybráno; údaje z návrhu Gemini nejsou samy o sobě ověřením. Ověřit před publikací.",
+  "description": "Hořkosladká komedie o stárnoucím učiteli, který po odchodu ze školy hledá nový smysl života v brigádě ve výkupu lahví a v dlouhodobém manželství."
+}

@@ -1,0 +1,28 @@
+{
+  "shelves": [
+    "domov-tvorime-spolecne",
+    "muzstvi-jinak"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Kim Čijong – ročník 82",
+  "summary": "Perspektiva ženy otevírá otázku každodenních nerovností.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "book",
+  "creator": "Čo Namdžu",
+  "year": 2016,
+  "question": "Které zkušenosti druhých považujeme za samozřejmé?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://www.hostbrno.cz/kim-cijong-rocnik-82",
+  "sourceLabel": "Nakladatelství Host – české vydání",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs-edition",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": true,
+  "verificationNote": "České vydání a téma ověřeny na stránce nakladatelství Host (13. 12. 2026). Celý obsah redakčně nekontrolován; rok 2016 je rok původního vydání.",
+  "description": "Román o postavení žen v Jižní Koreji, sledující život jedné ženy od dětství po mateřství."
+}

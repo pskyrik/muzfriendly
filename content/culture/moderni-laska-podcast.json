@@ -1,0 +1,25 @@
+{
+  "shelves": [
+    "byt-spolu",
+    "byt-tatou"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Moderní láska",
+  "summary": "Blízkost lze poznávat z různých životních zkušeností.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "podcast-series",
+  "creator": "Radio Wave",
+  "question": "Jak se mění naše potřeby blízkosti?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "description": "Rozhovory o partnerských vztazích a jejich proměnách."
+}

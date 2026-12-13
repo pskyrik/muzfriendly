@@ -1,0 +1,28 @@
+{
+  "shelves": [
+    "zivot-neni-jen-prace",
+    "kdo-vlastne-jsem"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Karpatské hry",
+  "summary": "Radost z obyčejného života, mužské přátelství a skromnost v autentickém českém kontextu mimo krizový narativ.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "book",
+  "creator": "Miloslav Nevrlý",
+  "year": 1976,
+  "question": "Kdy jsme naposledy zažili radost, která nic nestála?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://www.vestri.cz/karpatske-hry-detail-10.html",
+  "sourceLabel": "Nakladatel",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Kurátorsky vybráno; údaje z návrhu Gemini nejsou samy o sobě ověřením. Ověřit před publikací.",
+  "description": "Kultovní česká kniha o putování, přírodě, přátelství, prostotě a radosti z obyčejných věcí."
+}

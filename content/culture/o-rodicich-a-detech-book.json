@@ -1,0 +1,34 @@
+{
+  "shelves": [
+    "jakymi-muzi-budou-nasi-synove",
+    "umeni-starnout"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "O rodičích a dětech",
+  "summary": "Autentický český pohled na mezigenerační vztah otce a syna, humor, nedořečené emoce a přijetí nedokonalosti.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "book",
+  "creator": "Emil Hakl",
+  "year": 2002,
+  "question": "O čem si se svým tátou (nebo synem) dokážeme povídat jen při chůzi?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://argo.cz/knihy/o-rodicich-a-detech/",
+  "sourceLabel": "Nakladatel",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": true,
+  "verificationNote": "Autor, téma a vydání ověřeny na stránce nakladatelství Argo (13. 12. 2026). Celý obsah redakčně nekontrolován.",
+  "description": "Próza Emila Hakla o setkání dvaačtyřicetiletého Jana Beneše s jeho o třicet let starším otcem.",
+  "edition": {
+    "publisher": "Argo",
+    "year": "2008",
+    "isbn": "978-80-7203-986-9",
+    "note": "3. vydání (údaj nakladatele)."
+  }
+}

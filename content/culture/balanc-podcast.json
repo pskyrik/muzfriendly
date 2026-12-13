@@ -2,10 +2,14 @@
   "title": "Balanc",
   "summary": "Pořad o vztazích a duševním zdraví; vybírat konkrétní epizody.",
   "status": "published",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "kind": "podcast-series",
-  "creator": "",
-  "shelves": [],
+  "creator": "Petr Bouška / Radio Wave (Český rozhlas)",
+  "shelves": [
+    "byt-spolu",
+    "co-citim-a-co-s-tim",
+    "nemusim-vsechno-zvladnout-sam"
+  ],
   "dimensions": [],
   "question": "",
   "contentNote": "",
@@ -15,9 +19,27 @@
   "fullContentReviewed": false,
   "libraryTip": "",
   "audiences": [
+    "public",
     "librarians"
   ],
-  "metadataStatus": "pending",
-  "languageStatus": "unverified",
-  "verificationNote": ""
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "verificationNote": "Ukončení pořadu a vstupní epizoda ověřeny na wave.rozhlas.cz (13. 12. 2026). Původní stránka pořadu už neexistuje. Celý obsah redakčně nekontrolován.",
+  "sourceUrl": "https://wave.rozhlas.cz/balanc-a-moderni-laska-konci-petr-bouska-a-marketa-setinova-se-loucili-nazivo-v-9614485",
+  "sourceLabel": "Radio Wave – Balanc a Moderní láska končí",
+  "availability": {
+    "language": "cs",
+    "access": "free",
+    "status": "archive",
+    "note": "Pořad skončil; epizody zůstávají v archivu Radia Wave.",
+    "checkedAt": "2026-12-13"
+  },
+  "recommendedEpisodes": [
+    {
+      "title": "Balanc o mužském přátelství: Muži nepracují s emocemi a nesdílejí problémy",
+      "url": "https://wave.rozhlas.cz/balanc-o-muzskem-pratelstvi-muzi-nepracuji-s-emocemi-a-nesdileji-problemy-plati-7642803",
+      "access": "free",
+      "verification": "verified"
+    }
+  ]
 }

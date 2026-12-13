@@ -1,0 +1,27 @@
+{
+  "shelves": [
+    "zivot-neni-jen-prace"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "A Short Hike",
+  "summary": "Připomíná radost z objevování bez požadavku na produktivitu.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "game",
+  "creator": "Adam Robinson-Yu",
+  "year": 2019,
+  "question": "Kdy jsem naposledy něco dělal jen pro radost?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://store.steampowered.com/app/1055540/A_Short_Hike/",
+  "sourceLabel": "Steam – stránka hry",
+  "metadataStatus": "source-linked",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": true,
+  "verificationNote": "Hra a autor ověřeny na stránce Steam (13. 12. 2026). Česká lokalizace neověřena. Celý obsah redakčně nekontrolován.",
+  "description": "Klidná průzkumná hra o cestě na vrchol hory v přírodním parku Hawk Peak."
+}

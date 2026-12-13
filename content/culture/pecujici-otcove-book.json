@@ -1,9 +1,9 @@
 {
-  "title": "Pečující otcové: Příběhy plné odlišnosti",
+  "title": "Pečující otcové: Příběhy plné odlišností",
   "summary": "Kvalitativní studie otců, kteří převzali hlavní péči o děti.",
   "status": "published",
-  "updated": "2026-12-12",
-  "kind": "book",
+  "updated": "2026-12-13",
+  "kind": "article",
   "creator": "Hana Maříková",
   "shelves": [],
   "dimensions": [],
@@ -17,9 +17,11 @@
   "audiences": [
     "librarians"
   ],
-  "sourceUrl": "https://www.soc.cas.cz/cz/publikace/pecujici-otcove-pribehy-plne-odlisnosti",
-  "sourceLabel": "Sociologický ústav AV ČR",
+  "sourceUrl": "https://doi.org/10.13060/00380288.2009.45.1.05",
+  "sourceLabel": "Sociologický časopis / Czech Sociological Review",
   "metadataStatus": "source-linked",
   "languageStatus": "cs",
-  "verificationNote": ""
+  "verificationNote": "Ověřeno na stránce časopisu: 45(1), 89–114; DOI 10.13060/00380288.2009.45.1.05. Celý obsah redakčně nekontrolován.",
+  "year": 2009,
+  "description": "Časopisecká studie v Sociologickém časopise / Czech Sociological Review 45(1), s. 89–114."
 }

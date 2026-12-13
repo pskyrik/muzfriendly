@@ -2,10 +2,15 @@
   "title": "Bojs",
   "summary": "Pořad Kryštofa Šimka, rozhovory o mužství a mužských zkušenostech; navazuje na Pochlap se.",
   "status": "published",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "kind": "podcast-series",
   "creator": "Radio Wave (Český rozhlas)",
-  "shelves": [],
+  "shelves": [
+    "byt-tatou",
+    "co-citim-a-co-s-tim",
+    "kdo-vlastne-jsem",
+    "kdyz-se-zivot-zmeni"
+  ],
   "dimensions": [],
   "question": "",
   "contentNote": "",
@@ -15,11 +20,42 @@
   "fullContentReviewed": false,
   "libraryTip": "",
   "audiences": [
+    "public",
     "librarians"
   ],
   "sourceUrl": "https://wave.rozhlas.cz/bojs-8442399/o-poradu",
   "sourceLabel": "Radio Wave (Český rozhlas)",
   "metadataStatus": "source-linked",
   "languageStatus": "cs",
-  "verificationNote": ""
+  "verificationNote": "Stránka pořadu a odkazy na tři vstupní epizody ověřeny na wave.rozhlas.cz (13. 12. 2026). Celý obsah redakčně nekontrolován.",
+  "availability": {
+    "language": "cs",
+    "access": "free",
+    "status": "active",
+    "url": "https://wave.rozhlas.cz/bojs-8442399",
+    "checkedAt": "2026-12-13"
+  },
+  "recommendedEpisodes": [
+    {
+      "item": "po-dvaceti-letech-v-managementu-znovu-hledam-kdo-vlastne-jsem",
+      "title": "Po dvaceti letech v managementu znovu hledám, kdo vlastně jsem, říká Ondřej Tyl",
+      "url": "https://wave.rozhlas.cz/po-dvaceti-letech-v-managementu-znovu-hledam-kdo-vlastne-jsem-rika-ondrej-tyl-9662067",
+      "access": "free",
+      "verification": "verified"
+    },
+    {
+      "item": "tatu-nikdy-nepoznal-po-triceti-letech-ho-vyrazil-hledat",
+      "title": "Tátu nikdy nepoznal, po třiceti letech ho vyrazil hledat",
+      "url": "https://wave.rozhlas.cz/tatu-nikdy-nepoznal-po-triceti-letech-ho-vyrazil-hledat-roman-kuncar-otevrene-v-9643050",
+      "access": "free",
+      "verification": "verified"
+    },
+    {
+      "item": "muzske-vzory-generace-k-a-incelove",
+      "title": "Mužské vzory, generace K a incelové",
+      "url": "https://wave.rozhlas.cz/muzske-vzory-generace-k-a-incelove-proc-musime-mluvit-o-moderni-maskulinite-9558625",
+      "access": "free",
+      "verification": "verified"
+    }
+  ]
 }

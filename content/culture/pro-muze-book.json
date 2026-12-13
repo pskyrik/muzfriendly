@@ -2,11 +2,14 @@
   "title": "Pro muže",
   "summary": "Rozhovory otevírají různé zkušenosti s očekáváními vůči mužům.",
   "status": "published",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "kind": "book",
   "creator": "Václav Rouček",
   "shelves": [
-    "kdo-vlastne-jsem"
+    "kdo-vlastne-jsem",
+    "co-citim-a-co-s-tim",
+    "byt-tatou",
+    "muzstvi-jinak"
   ],
   "dimensions": [
     "sebepoznani-a-autenticita",

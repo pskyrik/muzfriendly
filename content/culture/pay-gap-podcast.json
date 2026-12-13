@@ -1,0 +1,25 @@
+{
+  "shelves": [
+    "zivot-neni-jen-prace",
+    "domov-tvorime-spolecne"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Pay Gap",
+  "summary": "Přibližuje ekonomické a institucionální podmínky péče.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "podcast-series",
+  "creator": "Šárka Homfray, Lucie Václavková",
+  "question": "Jak pracovní podmínky ovlivňují rozdělení péče?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "description": "Rozhovory o práci, odměňování a rovnosti."
+}

@@ -1,0 +1,27 @@
+{
+  "shelves": [
+    "mit-nekoho-komu-zavolam",
+    "zivot-neni-jen-prace"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Chlast (Druk)",
+  "summary": "Přátelství a hledání životní radosti ve středním věku; ambivalentní role alkoholu, nikoli návod k řešení krize.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "film",
+  "creator": "Thomas Vinterberg",
+  "year": 2020,
+  "question": "Co děláme, když máme pocit, že z našeho života vyprchala radost?",
+  "contentNote": "Alkohol, rizikové pití; upozornění nebylo ověřeno na celém díle.",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Kurátorsky vybráno; údaje z návrhu Gemini nejsou samy o sobě ověřením. Ověřit před publikací.",
+  "description": "Čtyři středoškolští učitelé ve středním věku testují teorii o udržování mírné hladiny alkoholu v krvi, aby znovu našli životní jiskru."
+}

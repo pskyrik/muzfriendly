@@ -1,0 +1,26 @@
+{
+  "shelves": [
+    "kdo-vlastne-jsem",
+    "kdyz-se-zivot-zmeni"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Návrat do Remeše",
+  "summary": "Otevírá vztah identity, vzdělání a třídní zkušenosti.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "book",
+  "creator": "Didier Eribon",
+  "year": 2009,
+  "question": "Jak můj původ ovlivnil představu o tom, kým mohu být?",
+  "contentNoteChecked": false,
+  "metadataStatus": "pending",
+  "languageStatus": "unverified",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdroj a metadata vyžadují kontrolu.",
+  "description": "Autor reflektuje návrat k rodině, sociální původ a vlastní životní dráhu."
+}

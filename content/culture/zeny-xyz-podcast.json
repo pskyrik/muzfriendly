@@ -1,0 +1,28 @@
+{
+  "shelves": [
+    "co-citim-a-co-s-tim",
+    "domov-tvorime-spolecne",
+    "muzstvi-jinak"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Ženy XYZ",
+  "summary": "Propojuje osobní zkušenosti a veřejné otázky.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "podcast-series",
+  "creator": "Respekt",
+  "question": "Jak se mění očekávání mezi generacemi?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://www.respekt.cz/podcasty",
+  "sourceLabel": "Zdroj pořadu nebo díla",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdrojová stránka dohledána; další údaje ověřit.",
+  "description": "Mezigenerační feministické rozhovory o společenských tématech."
+}

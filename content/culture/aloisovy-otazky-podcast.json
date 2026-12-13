@@ -1,0 +1,49 @@
+{
+  "shelves": [
+    "umeni-starnout",
+    "nemusim-vsechno-zvladnout-sam",
+    "domov-tvorime-spolecne"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Aloisovy otázky",
+  "summary": "Zviditelňuje zkušenosti pečujících i příjemců péče.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "podcast-series",
+  "creator": "Centrum Seňorina",
+  "question": "Kdo pečuje o ty, kteří dlouhodobě pečují?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://podcasts.apple.com/cz/podcast/aloisovy-ot%C3%A1zky/id1641086118?l=cs",
+  "sourceLabel": "Apple Podcasts – popis pořadu",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": true,
+  "verificationNote": "Producent a téma ověřeny v popisu pořadu, vstupní epizody přímými odkazy (13. 12. 2026). Celý obsah redakčně nekontrolován.",
+  "description": "Podcast Centra Seňorina o péči, paměti a životě s Alzheimerovou nemocí a demencí, ale i o vztazích a emocích.",
+  "availability": {
+    "language": "cs",
+    "access": "free",
+    "status": "active",
+    "url": "https://podcasts.apple.com/cz/podcast/aloisovy-ot%C3%A1zky/id1641086118?l=cs",
+    "checkedAt": "2026-12-13"
+  },
+  "recommendedEpisodes": [
+    {
+      "title": "Muži v roli pečujících: Jak prožívají péči o blízké a s čím zůstávají sami",
+      "url": "https://podcasty.seznam.cz/podcast/aloisovy-otazky/muzi-v-roli-pecujicich-jak-prozivaji-peci-o-blizke-a-s-cim-zustavaji-sami-mgr-josef-petr-832633",
+      "access": "free",
+      "verification": "verified"
+    },
+    {
+      "title": "Neformální péče v rodině: Jak si rozdělit síly a kde hledat pomoc",
+      "url": "https://podcasty.seznam.cz/podcast/aloisovy-otazky/neformalni-pece-v-rodine-jak-si-rozdelit-sily-zvladnout-financni-bariery-a-kde-hledat-pomoc-kdyz-sluzby-chybi-mgr-sarah-huikari-764246",
+      "access": "free",
+      "verification": "verified"
+    }
+  ]
+}

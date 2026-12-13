@@ -1,0 +1,28 @@
+{
+  "shelves": [
+    "domov-tvorime-spolecne",
+    "muzstvi-jinak",
+    "zivot-neni-jen-prace"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "MDŽ",
+  "summary": "Umožňuje poznávat zkušenosti, které nemusíme sami zažívat.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "podcast-series",
+  "creator": "Seznam Zprávy / 5:59",
+  "question": "Čí zkušenosti v běžném životě přehlížíme?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://www.seznamzpravy.cz/clanek/audio-podcast-5-59-zeny-na-trhu-prace-stale-hraji-druhe-housle-hlavne-kvuli-peci-305038",
+  "sourceLabel": "Zdroj pořadu nebo díla",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdrojová stránka dohledána; další údaje ověřit.",
+  "description": "Rozhovory o společenských tématech z perspektiv žen."
+}

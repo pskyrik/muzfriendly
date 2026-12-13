@@ -454,6 +454,11 @@ export const metadataStatus = z.enum(['original', 'pending', 'source-linked', 'c
  */
 export const languageStatus = z.enum(['cs', 'cs-edition', 'unverified', 'not-cs']);
 
+/** Vydání díla (české v edition, zahraniční ve foreignEdition). */
+const editionSchema = z.object({ publisher: z.string().default(''), year: z.string().default(''), isbn: z.string().default(''), catalogueUrl: z.url().optional(), note: z.string().default('') });
+/** Přístup k pořadu či epizodě: neznámý přístup se nikdy nevydává za bezplatný. */
+export const accessType = z.enum(['free', 'paid', 'preview-paid', 'unknown']);
+
 /**
  * Kulturní položka Inspirace: kniha, film, seriál, hra, epizoda podcastu, pořad, článek nebo dobrovolný experiment.
  * Nahrazuje dřívější kolekce books (reading-room) a resources (obě byly prázdné). JSON.
@@ -476,8 +481,50 @@ const culture = defineCollection({
     sourceLabel: z.string().default(''),
     metadataStatus,
     languageStatus,
+    /** Faktografická anotace díla (co dílo je). summary zůstává kurátorskou interpretací. */
+    description: z.string().default(''),
+    /** Původní název, pokud se liší od zobrazovaného (jen ověřený). */
+    originalTitle: z.string().optional(),
+    /** Role tvůrce (autor, režie, studio…), pokud je ověřená. */
+    creatorRole: z.string().optional(),
     /** Ověřené vydání (jen z katalogu nebo od vydavatele). */
-    edition: z.object({ publisher: z.string().default(''), year: z.string().default(''), isbn: z.string().default(''), catalogueUrl: z.url().optional(), note: z.string().default('') }).optional(),
+    edition: editionSchema.optional(),
+    /** Zahraniční vydání vedené odděleně od českého (nikdy se nevydává za české vydání). */
+    foreignEdition: editionSchema.optional(),
+    /** Epizoda patří k pořadu, který je v Čítárně samostatnou položkou. */
+    parentPodcastId: reference('culture').optional(),
+    /** Vstupní epizody pořadu: jen ověřené přímé odkazy; datum a délka jen ověřené. */
+    recommendedEpisodes: z.array(z.object({
+      item: reference('culture').optional(),
+      title: z.string(),
+      url: z.url(),
+      reason: z.string().default(''),
+      access: accessType.default('unknown'),
+      published: z.coerce.date().optional(),
+      minutes: z.number().int().optional(),
+      verification: z.enum(['verified', 'unverified']).default('unverified'),
+    })).default([]),
+    /** Dostupnost: jazyk, přístup (zdarma / placené / ukázka), stav pořadu a datum kontroly. */
+    availability: z.object({
+      language: z.string().optional(),
+      access: accessType.optional(),
+      status: z.enum(['active', 'archive', 'complete', 'unknown']).optional(),
+      url: z.url().optional(),
+      note: z.string().default(''),
+      checkedAt: z.coerce.date().optional(),
+    }).optional(),
+    /** Obrázek díla: jen lokální soubor s doloženým oprávněním. Bez něj se zobrazí vlastní náhled Čítárny. */
+    image: z.object({
+      src: z.string().startsWith('/images/'),
+      width: z.number().int(),
+      height: z.number().int(),
+      alt: z.string(),
+      credit: z.string(),
+      sourceUrl: z.url().optional(),
+      rightsStatus: z.enum(['own', 'licensed', 'permission', 'public-domain']),
+      rightsEvidence: z.string().min(1),
+      checkedAt: z.coerce.date(),
+    }).optional(),
     /** Epizoda podcastu: pořad, datum vydání a délka podle stránky vysílatele. */
     episode: z.object({ show: z.string(), published: z.coerce.date().optional(), minutes: z.number().int().optional() }).optional(),
     /** Celé dílo zhlédnuto, přečteno nebo poslechnuto redakcí. */

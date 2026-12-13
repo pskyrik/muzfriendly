@@ -1,0 +1,27 @@
+{
+  "shelves": [
+    "kdo-vlastne-jsem",
+    "muzstvi-jinak"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Sirény",
+  "summary": "Nabízí kritickou perspektivu na společenské normy.",
+  "status": "review",
+  "updated": "2026-12-13",
+  "kind": "podcast-series",
+  "creator": "Linda Bartošová, Aneta Martínková, Hana Řičicová",
+  "question": "Které mediální představy o mužství považujeme za samozřejmé?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://herohero.co/sireny",
+  "sourceLabel": "Zdroj pořadu nebo díla",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": false,
+  "verificationNote": "Kandidát Čítárny v3 (review): výběr redakčně odsouhlasen, fakta zatím neověřena proti konkrétnímu zdroji. Redakční návrh; celý obsah nezkontrolován. Zdrojová stránka dohledána; další údaje ověřit.",
+  "description": "Rozhovory o kulturních stereotypech a mediálních debatách."
+}

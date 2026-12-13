@@ -1,0 +1,36 @@
+{
+  "shelves": [
+    "domov-tvorime-spolecne",
+    "umeni-starnout",
+    "kdyz-se-zivot-zmeni"
+  ],
+  "dimensions": [],
+  "audiences": [
+    "public"
+  ],
+  "title": "Pečuje celé Česko",
+  "summary": "Přibližuje péči v každodenním životě rodin.",
+  "status": "published",
+  "updated": "2026-12-13",
+  "kind": "podcast-series",
+  "creator": "Diakonie ČCE",
+  "question": "Jak lze podporovat pečující v našem okolí?",
+  "contentNoteChecked": false,
+  "sourceUrl": "https://oporadiakonie.cz/podcast-pecuje-cele-cesko/",
+  "sourceLabel": "Opora Diakonie – stránka série",
+  "metadataStatus": "source-linked",
+  "languageStatus": "cs",
+  "fullContentReviewed": false,
+  "claim": "interpretation",
+  "curationApproved": true,
+  "verificationNote": "Autor, rozsah a téma série ověřeny na stránce Opory Diakonie (13. 12. 2026). Celý obsah redakčně nekontrolován.",
+  "description": "Pětidílný audioseriál Diakonie ČCE o lidech, kteří pečují o stárnoucí blízké.",
+  "availability": {
+    "language": "cs",
+    "access": "free",
+    "status": "complete",
+    "note": "Uzavřená série; všechny díly jsou na stránce série.",
+    "url": "https://oporadiakonie.cz/podcast-pecuje-cele-cesko/",
+    "checkedAt": "2026-12-13"
+  }
+}
